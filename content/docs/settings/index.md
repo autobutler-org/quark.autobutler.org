@@ -42,6 +42,16 @@ Each tab has its own link, so you can bookmark one or send it to someone in your
   Saved on this device only.
 - **Notifications**: admins only. One switch for each backup reminder: **No backup yet** and **Backup out of date**.
   Turning one off affects only you. Other admins still get it.
+- **Albums kept on this phone**: on the iPhone, Android, and desktop apps. Albums you chose with **Keep on this
+  phone** in [Photos](/docs/photos#keep-an-album-on-this-phone). Each row names the album, whether it is previews or
+  full originals, how much space it uses, and a status such as **Ready offline**. **Remove** stops keeping it. With
+  none, the section says to open an album's menu in Photos. A web browser does not show this section.
+- **Phone backup**: on the iPhone and Android apps, and only while you are signed in. **Phone backup is opt-in. It
+  is off until you turn it on.** The section says: "Every photo and video on this phone is copied to your Quark while
+  the app is open. Nothing is ever deleted from this phone or your Quark." The switch is **Back up this phone**.
+  While it is off, Quark does not copy this phone's photos or videos. A computer and a web browser do not show this
+  section. The rest of the controls, including **Wi-Fi only**, appear only after you turn the switch on. See
+  [Photos](/docs/photos#phone-backup).
 - **Auto-refresh interval**: how often pages that update themselves, like Health and the drive list, check for new
   numbers. It starts at 15 seconds. You can pick anything from 10 seconds to 5 minutes, or **Disabled**. It belongs to
   your account, like the theme.
@@ -125,6 +135,12 @@ It only shows on a Quark that something will start again: one installed straight
 up for it. Anywhere else the button isn't there. **Repair installation** restarts Quark too, and also sets its system
 setup right. If you only want a fresh start, use **Restart Quark**.
 
+### Music library
+
+Admins only, under **Maintenance** on this tab. **Rescan music library** looks through every drive for music again
+when a song is missing from [Music](/docs/music). Quark says "Scan queued. Its progress shows in Jobs." Other
+accounts do not see Maintenance, so they do not see this button.
+
 ---
 
 ## About
@@ -202,6 +218,7 @@ After a reset, the Quark restarts within a few seconds, so the app may briefly l
 - [SSH Access](/docs/settings/ssh): the admin's command-line login
 - [Versions and release notes](/docs/settings/versions): which version you run and what changed
 - [System](/docs/system): Health, Storage and Jobs
+- [Photos](/docs/photos): Phone backup, albums kept on this phone, and the library
 - [Vault](/docs/vault): your own saved logins
 
 ## Nerd Notes
@@ -234,8 +251,14 @@ tried as typed only.
 transaction it re-wraps the account's chat identity and vault key under the new password, and signs out every other
 session of the account. The session that made the change stays signed in. This has been the behavior since v0.53.0.
 
+**Phone backup and kept albums.** Both are app settings, not routes. Phone backup is `PhoneBackupSection` on the
+General tab when `PhoneBackupController.isSupported` (iOS or Android), a host is set, and a session exists. The
+stored default is `enabled: false` (`PhoneBackupSettings`). Kept albums are `KeptAlbumsSetting`, hidden on the web
+(`kIsWeb`), under the title **Albums kept on this phone**.
+
 **Features.** `GET /api/v0/settings/features` lists the registered beta flags; `PUT /api/v0/settings/features/:key`
-flips one (admin only). In v0.56.2 the registry is empty, so the tab is hidden.
+flips one (admin only). In v0.66.0 (`eb35150`) `pkg/util/featureflagutil/registry.go` is still an empty list, so the
+tab is hidden.
 
 **Delete account and reset.** Both are `DELETE /api/v0/auth/account`, with the password's auth key in the JSON body,
 never the URL. Delete account sends `account=true` and nothing else. Reset sends `database`, `files` and `devices`

@@ -82,7 +82,8 @@ The **Storage** tab is about your drives and your backups:
   **Unknown**.
 
 The buttons that change things are admins only: **Mount**, **Set Role**, **Eject**, and on a backup drive **Back up
-onto this drive**, **Schedule**, **Verify**, **Restore files**, **Restore vaults** and **Restore chat**.
+onto this drive**, **Schedule**, **Verify**, **Restore files**, **Restore vaults**, **Restore chat**, and **Restore
+albums and favorites**.
 
 [Storage and Backups](/docs/system/storage-and-backups) explains every part of this tab, and walks you through making
 a backup.
