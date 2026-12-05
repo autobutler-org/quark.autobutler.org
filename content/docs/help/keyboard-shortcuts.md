@@ -36,6 +36,16 @@ too.
 | ---- | ------------------------------------------------------------- |
 | Esc  | Leave selection mode, or close the search field if it is open |
 
+These work while a slideshow is playing in the app. They were checked against quark v0.66.0 (`eb35150`). The rest of
+this page was checked against v0.56.2.
+
+| Keys  | Action             |
+| ----- | ------------------ |
+| ←     | Previous photo     |
+| →     | Next photo         |
+| Space | Pause / play       |
+| Esc   | Exit the slideshow |
+
 ## Files
 
 | Keys | Action                                     |
@@ -233,7 +243,9 @@ Type `@` to mention someone. A list of names appears: ↑ ↓ move through it, T
 ## Nerd Notes
 
 Checked against quark v0.56.2 (`main` at `c0f4eefc`) by reading every `LogicalKeyboardKey` and `SingleActivator`
-handler in the app.
+handler in the app. The slideshow keys were checked against v0.66.0 (`eb35150`).
+
+- Slideshow: `lib/pages/slideshow_page.dart` handles ArrowLeft, ArrowRight, Space, and Escape (quark #4340).
 
 - Slides: `lib/utils/slide_shortcuts.dart` is the list the in-app dialog shows, documented in Quark's
   [`docs/slides-keyboard-shortcuts.md`](https://github.com/autobutler-org/quark/blob/main/docs/slides-keyboard-shortcuts.md).

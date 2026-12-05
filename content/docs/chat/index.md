@@ -112,6 +112,8 @@ A few things chat does not do:
 - A very long message won't send. Chat says "That message is too long. Split it into shorter ones."
 - You can't attach files. Share them from [Files](/docs/files) instead.
 - If you send a lot of messages very fast, chat asks you to wait: "Too many requests. Wait a moment and try again."
+  That is separate from a channel's [slow mode](#slow-mode), which is off until someone who manages the channel turns
+  it on.
 
 If a message can't be sent, a row above the box says so, with **Retry** and **Discard**.
 
@@ -163,7 +165,31 @@ Tap the gear beside the channel's name. What you see depends on your role:
 - **Leave channel**
 - **Delete channel for everyone**: type the channel's name to confirm. Its messages are gone for everyone.
 
-`general` can't be left or deleted.
+`general` can't be left or deleted. A conversation with one person has none of the settings below. Slow mode and
+the history switch are on a named channel, in **Edit name and topic**, and only for an admin or for someone whose
+role can rename the channel.
+
+### Slow mode
+
+**Edit name and topic** opens **Edit #name**. **Slow mode** is there, and it starts at **Off**. It sets how often
+each member may post, replies included. The choices are **Off**, **One message every 5 seconds**, **10 seconds**,
+**30 seconds**, **One message every minute**, **5 minutes**, **15 minutes**, **1 hour**, and **6 hours**.
+
+People who manage the channel or delete messages, and admins, are exempt. Everyone else who posts too soon sees
+"Slow mode is on. You can send again in …" and the send waits. A new channel starts with slow mode off. You set it
+after the channel exists.
+
+### Earlier messages
+
+The same dialog has **New members see earlier messages**. It starts on. The line under it says people you add can
+read everything sent here before they joined.
+
+Turn it off and people you add see only what is sent after they join. Anyone already in the channel keeps what they
+can read. The messages are not deleted. Turn the switch back on and people who joined while it was off can catch up,
+once a member who already has the older key is online to share it.
+
+This does not hide a person from the Quark, from an admin, or from a backup. It only decides which messages a new
+member can open.
 
 ## What you might see
 
@@ -243,9 +269,11 @@ Chat is honest about what it can't protect against yet:
 
 ## Nerd Notes
 
-Checked against quark v0.65.0 (`43eecd35`). Quark's own write-up is
-[`docs/chat-security.md`](https://github.com/autobutler-org/quark/blob/main/docs/chat-security.md); the user journeys
-are [`docs/user-journeys/chat.md`](https://github.com/autobutler-org/quark/blob/main/docs/user-journeys/chat.md).
+Checked against quark v0.66.0 (`eb35150`) for slow mode and hiding earlier messages from new members. The rest of
+this page was checked against v0.65.0 (`43eecd35`). Quark's own write-up is
+[`docs/chat-security.md`](https://github.com/autobutler-org/quark/blob/v0.66.0/docs/chat-security.md); the user journeys
+are
+[`docs/user-journeys/chat.md`](https://github.com/autobutler-org/quark/blob/v0.66.0/docs/user-journeys/chat.md).
 
 **Not a beta any more.** Chat left beta in v0.54.0 (quark #3327). The beta flag registry
 (`pkg/util/featureflagutil/registry.go`) is empty, so there is no admin switch for chat and no **Features** tab in
@@ -328,6 +356,20 @@ stores them on the pseudonym's row and uses them for grants and events in that c
 on the message text, which stays under the channel key. They do not stop the Quark, an admin, or a database backup
 from mapping the pseudonym to the account. A signature still verifies against the key the Quark stored, the same
 trust as account keys. A channel that is not anonymous rejects that publish with 400.
+
+**Slow mode.** `slowModeSeconds` on `PATCH /api/v0/chat/channels/:id` is 0 through 21600 (`MaxSlowModeSeconds`, six
+hours). 0 is off. A new channel is created at 0. The dialog's menu is 0, 5, 10, 30, 60, 300, 900, 3600, and 21600,
+labeled by `QuarkChannelDialog.slowModeLabel`. A post sooner than that after the caller's previous post in the
+channel, a reply and a deleted message included, is 429 with `Retry-After`, and the row is not stored. Admins, and
+holders of `manage_channel` or `delete_messages`, are `slowModeExempt` and are not held. A direct message is 400.
+The composer shows "Slow mode is on. You can send again in …" from `nextPostAt` instead of failing the send.
+
+**Earlier messages.** `hideHistory` on the same PATCH. It defaults to false, which is the switch **New members see
+earlier messages** on. With it true, a member who joins from then on is granted only key versions made after they
+joined, and is served only messages sealed under those versions. Members already in the channel get a join point of
+version 1, so they keep the history. Turning it off deletes those join points and makes the later members pending
+for the earlier versions (`chat_key_needed`). The ciphertext stays. A direct message is 400 (`ErrDirectMessage`).
+Needs `manage_channel`, or an admin.
 
 **Known gaps** (from `docs/chat-security.md`, "What it doesn't protect against"): public keys are not verified out of
 band; the web app's crypto code is served by the Quark; a compromised Quark can claim an account is `legacy` once to
