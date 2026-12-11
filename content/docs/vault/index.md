@@ -12,14 +12,16 @@ The vault is where you keep logins you would rather not memorize. Each person on
 with the password you already use to sign in. There is no second password, and there is no vault shared by the
 household.
 
-Quark locks each login on your phone or computer before it saves anything. Your Quark keeps only that locked copy, and
-nobody, an admin included, can open it through Quark. That protection assumes the app you type your password into
-hasn't been tampered with. The [Security Guide](/docs/help/security-guide#what-quark-does-not-do) explains.
+Quark locks each login on your phone or computer before it saves anything. Your Quark keeps only that locked copy,
+and nobody else, an admin included, can open it through Quark. [Good to know](#good-to-know) says what that promise
+rests on.
 
 You can open the vault whenever you are signed in. At home, that is your own WiFi. Away from home, it is the same vault
 over remote access, once an admin has turned that on in **Settings → Network**.
 
 ## How to use it
+
+![The Set up your vault screen, with a Password box, an optional Recovery phrase box and a Set up vault button.](/assets/docs/vault.webp)
 
 On a phone, **New entry**, **New folder**, **Import**, and **Export** are in the **Manage** menu at the top of the
 vault. On a wider screen they sit in a row above the list.
@@ -49,6 +51,16 @@ Once it is open, it stays open while you move around Quark. It locks after 15 mi
 **Lock vault**, and when you sign out. Locking forgets the open copy on this device. The locked copy on your Quark is
 left as it was.
 
+### Where the buttons are
+
+- **On a wide window**, a second bar under the top bar holds **New entry**, **New folder**, **Import** and **Export**.
+- **On a narrower window**, those four are in one menu called **Manage**.
+- **On a phone**, tap the **+** button. A sheet titled **Add to your vault** offers **New entry**, **New folder** and
+  **Import**. **Export** is under **More** in the top bar.
+
+**Lock vault** stays in the top bar at every size. The steps below name each button. On a narrower window or a phone,
+open **Manage**, **+** or **More** first.
+
 ### Add a login
 
 1. Tap **New entry**.
@@ -67,6 +79,9 @@ changing codes. Keep using the authenticator app that does.
 
 Tap **Edit entry** to change a login, or **Delete entry** to remove it. Deleting asks first. The login is removed from
 your vault on every device, and this cannot be undone.
+
+Each login in the list also has a ⋮ menu with **Copy password**, **Copy username**, **Edit** and **Delete**, so you
+can copy a password without opening the login.
 
 ### Folders and search
 
@@ -99,8 +114,9 @@ Tap **Export**, then **Export as JSON** or **Export as CSV**.
 An export is an ordinary file. It is not locked, and anyone who has the file can read every login in it. Keep it
 somewhere safe, and delete it when you are done with it.
 
-A snapshot backup copies every account's vault too, still locked. A vault in that copy opens only with that account's
-password or recovery phrase. Nobody sets a separate password for the backup. The app cannot restore that copy yet. See
+A backup onto a backup drive copies every account's vault too, still locked. A vault in that copy stays locked under
+that account's password at the time of the backup, and its recovery phrase if it had one. Nobody sets a separate
+password for the backup. See
 [Storage and Backups](/docs/system/storage-and-backups).
 
 ## If something goes wrong
@@ -129,12 +145,15 @@ password deletes nothing. Quark says "That password isn't right. Nothing was del
 After that, the page says **Set up your vault** again. Your other signed-in devices show that too.
 
 **You lost both your password and your recovery phrase.** Start over lives on the locked vault page, so you have to be
-signed in to use it. Without the password and without the phrase, you cannot sign in, and nobody can open the vault.
+signed in to use it. Without the password and without the phrase, you cannot sign in, and the vault stays locked.
 There is no admin recovery. The logins stay locked on your Quark.
 
 ## Good to know
 
 - Every account has a vault, whether or not you are an admin. You see only yours.
+- The protection rests on the app you type your password into. In a web browser, that app is sent to you by your
+  Quark, so someone who controls the Quark itself could change it to capture your password. The phone and desktop apps
+  don't come from your Quark.
 - Quark does not fill passwords into other websites.
 - The locked copy stays on your Quark. This is not a password product running on our servers.
 
@@ -147,7 +166,7 @@ There is no admin recovery. The logins stay locked on your Quark.
 
 ## Nerd Notes
 
-Checked against quark v0.56.2. `main` was one commit ahead (`c0f4eefc`), and that commit does not touch the vault.
+Checked against quark v0.69.0. The vault's model and crypto are the same as in v0.56.2.
 
 The household vault, one master password shared by every account, is gone. Migration `038_drop_household_vault` drops
 it. Migration `037_per_account_vault` is the model below. There is no master password.
@@ -180,10 +199,17 @@ the vault stays under the password it was made with. The same re-wrap is `vaultK
 item reads as not found, for an admin too. `vault_changed` goes only to that account's sessions.
 
 Someone with the database, or with a snapshot, reads ciphertext. An app that has been tampered with can still see the
-password as it is typed. Quark's `docs/chat-security.md` states that limit for the vault.
+password as it is typed. Quark's `docs/chat-security.md` states that limit for the vault: "a malicious running Quark,
+or the web app it serves, can still capture the password." In a browser the code doing the crypto is served by the
+Quark, so only the native apps are outside its reach. The same document notes that a compromised Quark can claim an
+account is `legacy` and be sent the raw password at that sign-in.
 
 **Idle lock.** `VaultConfig.autoLockAfter` in `lib/utils/vault_config.dart` is 15 minutes. Lock, that idle time, and
 sign-out forget the key and the decrypted items on that device.
+
+**Layout.** `lib/widgets/vault/vault_bar_bottom.dart` is the second bar. Below `QuarkAppBarBottom.collapseBreakpoint`,
+860 px, it collapses into the **Manage** menu. On a phone-width bar the page drops it for the `+` button
+(`vault_create_sheet.dart`) and a **More** menu that holds Export (`vault_export_menu.dart`).
 
 **Routes.** Each route below acts on the signed-in account and none of them are admin-only. An unknown `/api/v0/...`
 path can answer 200 with the web app's HTML, so check `Content-Type` before trusting a 200.
@@ -195,10 +221,11 @@ path can answer 200 with the web app's HTML, so check `Content-Type` before trus
   or 426.
 - `GET /api/v0/vault/items` returns that account's ciphertext. An account with no items gets `[]`.
 - `POST /api/v0/vault/items` and `GET`, `PUT`, and `DELETE /api/v0/vault/items/:id` are one ciphertext item.
-- `DELETE /api/v0/vault` is **Start over**. The body carries the auth key as `password`. A wrong or missing key, `{}`
-  included, is 403 `incorrect password`, and nothing is deleted. A body that isn't JSON is 400 `password is required`.
-  A raw password is 426. An account with no vault gets 204, like a successful delete. It shares the sign-in rate
-  limit, so a session alone cannot wipe a vault (v0.55.1, quark #3653). The dialog title is **Delete your vault?**.
+- `DELETE /api/v0/vault` is **Start over**. The body must include `password` (the auth key). A wrong key, or a JSON
+  body with no `password`, is 403 `incorrect password` and nothing is deleted. No body, or a body that is not JSON, is
+  400 `password is required`. A raw password is 426, and a body over 1 KiB is 413. The right key answers 204, and so
+  does an account with no vault. It shares the sign-in rate limit, so a session alone cannot wipe a vault (v0.55.1,
+  quark #3653). The dialog title is **Delete your vault?**.
 - `POST /api/v0/auth/recover/vault-key` fetches the wrapped key during recovery and needs no session. No vault is 404.
 - `POST /api/v0/vault/unlock` and `POST /api/v0/vault/import-backup` are gone.
 
@@ -206,13 +233,13 @@ path can answer 200 with the web app's HTML, so check `Content-Type` before trus
 with `entries` and `folders`. CSV is `quark_vault.csv`, with the header
 `name,url,username,password,notes,totp_secret,folder`. Import recognizes JSON by its first character, Bitwarden and
 Proton Pass by their CSV headers, and any other CSV, including Google Password Manager, by its column names. A file
-over 10 MiB (`VaultConfig.maxImportBytes` in `lib/utils/vault_config.dart`) is refused. The app's own sentence says 10 MB.
-A duplicate is
-the same name and URL host, ignoring case. Proton Pass notes, aliases, and cards are counted as left out, not as
-errors. A generic CSV does not take a two-factor column. Bitwarden and Proton Pass do. The details view shows **Set
-up** for a stored seed and does not derive codes.
+over 10 MiB (`VaultConfig.maxImportBytes` in `lib/utils/vault_config.dart`) is refused. The app's own sentence says
+10 MB. A duplicate is the same name and URL host, ignoring case. Proton Pass notes, aliases, and cards are counted as
+left out, not as errors. A generic CSV does not take a two-factor column. Bitwarden and Proton Pass do. The details
+view shows **Set up** for a stored seed and does not derive codes.
 
 **Backups.** A snapshot copies `vault_keys` and `vault_items` as they are into `vault_items_backup.db` and asks for no
-password (`ExportVault`). `backup.ImportVault` restores that file only while no account has a vault item, and no HTTP
-route calls it yet (quark #2428). An older `vault_backup.db`, the household vault, is not read. Nothing in the vault
+password (`ExportVault`). Since v0.59.0 the file sits in that backup's dated folder, with a `vault_items_backup.db.mac`
+beside it that binds it to the Quark that wrote it. On PostgreSQL no such file is written, and the vault is in the
+operator's database backups. An older `vault_backup.db`, the household vault, is not read. Nothing in the vault
 routes checks where the request came from, so remote access reaches the same vault once the account is signed in.

@@ -9,21 +9,32 @@ navigation:
 # System
 
 The **System** page tells you how your Quark is doing: how hard it's working, which drives it can see, how well your
-files are backed up, and what long jobs it's busy with. Everyone in your household can open it.
+files are backed up, and what long jobs it's busy with.
 
-It's a good place to look now and then, and before a big upload.
+**Health** and **Storage** are for admins. **Jobs** is for everyone, so each person can follow their own uploads and
+jobs.
+
+If you're an admin, it's a good place to look now and then, and before a big upload.
 
 ## How to use it
+
+![The Health tab, with bars for CPU, memory, disk and temperature, and a banner saying some readings are elevated.](/assets/docs/health.webp)
+
+If you're an admin:
 
 1. Open **System** from the app drawer.
 2. It opens on the **Health** tab. Pick **Storage** or **Jobs** along the top to switch.
 3. Tap the refresh button in the top bar for fresh numbers right away.
 
+If you're not an admin, there is no **System** row in your drawer. You get to **Jobs** from the badge in the top bar
+that appears while an upload or a job of yours is running. See [Ways into Jobs](#ways-into-jobs). If you follow a link
+to Health or Storage, Quark takes you to Files and says "Only an admin can open that page."
+
 The three tabs:
 
-- **Health**: live readings for the processor, memory, disk and temperature.
-- **Storage**: your drives, how healthy they are, and how well your files are protected.
-- **Jobs**: long-running work, such as converting a video.
+- **Health** (admins): live readings for the processor, memory, disk and temperature.
+- **Storage** (admins): your drives, how healthy they are, and how well your files are protected.
+- **Jobs** (everyone): uploads in progress and long-running work, such as converting a video or a backup.
 
 ---
 
@@ -38,7 +49,8 @@ Health shows up to four readings, each with a bar:
 - **Temperature**: the hottest reading, in °C. Shown only when the Quark has a temperature sensor.
 
 Above the readings, a summary says **All systems healthy**, **Some readings are elevated**, or **Issues detected**.
-When the Quark itself raises an alert, it's listed under the summary.
+When the Quark itself raises an alert, it's listed under the summary. One of those alerts says the Quark's database is
+not answering. If that alert stays, see [Help](/docs/help).
 
 ### When a bar turns orange or red
 
@@ -68,18 +80,24 @@ If something stays red, see [I'm having performance issues](/docs/help#im-having
 ### How often it updates
 
 Health refreshes itself every 15 seconds, but only while the Health tab is on screen. To change that, go to **Settings
-→ General → Auto-refresh interval**.
+→ General → Auto-refresh interval**. The interval is saved with your account, so it follows you to your other devices.
 
 ---
 
 ## Storage
 
-The **Storage** tab is about your drives and your backups:
+The **Storage** tab is about your drives and your backups. Only admins can open it.
 
 - **How protected your files are**: a card at the top rates your files **Unprotected**, **Basic** or **Protected**,
-  depending on how many backup drives hold a recent copy. It also suggests your next step.
+  depending on how many backup drives hold a recent copy of each drive. It also suggests your next step, and has a
+  **Back up now** button.
 - **Each drive**: its name, how full it is, its role, and its health: **Healthy**, **Watch**, **Replace soon** or
-  **Unknown**.
+  **Unknown**. A drive that holds your files also shows when it was last backed up.
+- **Each backup drive**: what it holds, its backups, and the buttons to back up, set a schedule, check a backup,
+  restore from one, and eject the drive.
+
+A collapsed **Where things live** card sits at the top of the tab. Open it for a short map of where Quark keeps
+people, folder access, connected clients, disks and passwords, each with a link.
 
 The buttons that change things are admins only: **Mount**, **Set Role**, **Eject**, and on a backup drive **Back up
 onto this drive**, **Schedule**, **Verify**, **Restore files**, **Restore vaults** and **Restore chat**.
@@ -93,16 +111,46 @@ a backup.
 
 ## Jobs
 
-The **Jobs** tab lists long-running work on the Quark, newest first. Each job shows its progress and where it's at:
-**Queued**, **Running**, **Completed**, **Failed** or **Canceled**.
+The **Jobs** tab shows two things: your uploads, then long-running work on the Quark, newest first. If there is
+nothing to show, it says **No jobs yet**.
 
-Today the only kind of job listed here is a video conversion, started with **Convert video** in Files. A backup isn't
-listed here. Its progress shows on the drive's card on the **Storage** tab.
+### Uploads
+
+Your uploads are listed first, from any device you're signed in on. Start an upload on your phone and you can watch it
+here on your computer.
+
+Each upload shows how much has been sent out of the total, how fast it's going, about how long is left, and where
+it's at:
+
+- **Uploading**: on its way.
+- **Finishing**: every byte has arrived and the Quark is putting the file in place.
+- **Stalled**: nothing has arrived for 30 seconds. Check the connection on the device that is sending.
+- **Uploaded**, **Failed**, **Canceled** or **Timed out**: it has ended.
+
+**Cancel** stops an upload that is still going, even one that another of your devices started.
+
+Uploads that have ended stay on the list for 24 hours. Quark keeps your last 50.
+
+### Long-running jobs
+
+Each job shows its progress and where it's at: **Queued**, **Running**, **Completed**, **Failed** or **Canceled**.
+
+These kinds of work are listed:
+
+- a video conversion, started with **Convert video** in Files
+- a backup onto a backup drive, and **Restore files** from one. A backup also shows its progress on the drive's card
+  on the **Storage** tab.
+- a photo export, and an edit preset applied to a selection of photos, both started in Photos
+
+Use the buttons on a job's row:
 
 - **Cancel** stops a job that is queued or running.
 - **Retry** runs a failed job again.
 
-An admin sees everyone's jobs. Everyone else sees the jobs they started, for files they can still open.
+An admin sees everyone's jobs. Everyone else sees the jobs they started, for files they can still open. A backup
+that Quark starts on a schedule belongs to no one, so only admins see it.
+
+If the Quark restarts in the middle of a job, the job goes back to **Queued** and runs again from the start.
 
 Quark keeps each person's last 100 finished jobs, for up to 30 days. Jobs that are queued or running are never
 cleared.
@@ -115,7 +163,9 @@ button's menu in Files has **Show progress**, which opens this tab.
 
 ### Ways into Jobs
 
-- While a job is running, a badge in the top bar counts the running jobs. Tap it to open the Jobs tab.
+- While a job or an upload is running, a badge in the top bar counts them. Tap it to open the Jobs tab. This is the
+  way in for someone who isn't an admin.
+- While an upload runs in Files, the **Upload** button's menu has **Show progress**, which opens the Jobs tab.
 - Starting a conversion shows "Conversion started" with **View**, which opens the Jobs tab.
 - When a conversion finishes, a message says so, with **Show** to open the folder holding the new file.
 - When a job fails, a message says so, with **View** to open the Jobs tab.
@@ -126,13 +176,13 @@ button's menu in Files has **Show progress**, which opens this tab.
 
 Quark only tells you things inside the app. It doesn't send emails, text messages or push notifications to your phone.
 
-- **The bell in the top bar** carries backup reminders, for admins. It reminds you when the Quark has never been backed
-  up, or when its last backup is 30 days old or more. Each admin can turn either reminder off under **Settings →
+- **The bell in the top bar** carries backup reminders, for admins. It reminds you while no backup drive holds a
+  backup, or when the newest backup is 30 days old or more. Each admin can turn either reminder off under **Settings →
   General → Notifications**.
 - **Everything else shows up on this page.** A full disk or a hot Quark turns a bar orange or red on the **Health**
   tab. Nobody gets a message about it.
 
-So open **System → Health** now and then, especially before a big upload.
+So if you're an admin, open **System → Health** now and then, especially before a big upload.
 
 ---
 
@@ -145,35 +195,48 @@ So open **System → Health** now and then, especially before a big upload.
 
 ## Nerd Notes
 
+Checked against quark v0.69.0.
+
 **Tab addresses.** Each tab has its own route: `/system/health`, `/system/storage` and `/system/jobs`. A bare
 `/system` opens Health. Older `/health`, `/devices` and `/jobs` links still work and open the matching tab.
+
+**Who can open what.** The admin-only rule for Health and Storage is in the app: `adminRoutes` in `lib/router.dart`
+lists `/system/health` and `/system/storage`, and the drawer shows **System** to admins only. The read routes did not
+change. `GET /api/v0/health`, `GET /api/v0/storage/devices/status` and `GET /api/v0/storage/protection` still answer
+any signed-in account. The routes that change a drive are admin-only on the server.
 
 **Health.** `GET /api/v0/health` returns the readings and the Quark's own alerts. The limits are constants in
 `pkg/util/healthutil`: CPU 90%, memory 95%, disk 90%, temperature 80 °C. The bars warn at 75% of each limit; the
 per-core chips warn at a whole 67%. The server raises its CPU alert only after `CPUSustainedDuration`, 60 seconds at or
 above the limit. Temperature is the hottest thermal zone, and the card is hidden when that reads 0. The Disk bar
-measures the filesystem holding the Quark's data directory. Every call also pings the database. If it doesn't answer
-within 2 seconds, `healthy` is `false` and the alert "The SQLite database is not answering" (or "The PostgreSQL
-database …") is added (`healthutil.CheckDatabase`).
+measures the filesystem holding the Quark's data directory. Every request also pings the database
+(`healthutil.CheckDatabase`). If it does not answer within 2 seconds, `healthy` is `false` and the alert reads "The
+SQLite database is not answering", or "The PostgreSQL database is not answering".
 
-**Auto-refresh.** The interval belongs to the account: it is `refreshIntervalSeconds` in `GET`/`PUT
-/api/v0/settings/me` (0, off, through 3600), so it follows you to your other devices. It defaults to 15 seconds and
-only runs while the tab is visible.
+**Auto-refresh.** The interval is `refreshIntervalSeconds` in the account's settings (`GET` and `PUT
+/api/v0/settings/me`, 0 to 3600, where 0 turns it off). It defaults to 15 seconds, and only runs while the tab is
+visible.
 
-**Jobs.** `GET /api/v0/jobs?kind=…` lists jobs (the app asks for `video-transcode`, `snapshot-backup`,
-`snapshot-restore` and `photo-export`, `JobKinds.all` in `lib/models/job.dart`), `GET /api/v0/jobs/{id}` reads one,
-`DELETE /api/v0/jobs/{id}` cancels, and `POST /api/v0/jobs/{id}/retry` retries. Retention is
-`MaxFinishedJobsPerAccount = 100` and `FinishedJobMaxAge = 30 days` in `pkg/util/jobutil`. Live progress arrives as
-`job_*` events on the event socket; a snapshot backup also sends `backup_*` events for the drive card. A scheduled
-backup runs as the system, so only admins see it. Uploads come from `GET /api/v0/files/upload-sessions`: the caller's
-own sessions in flight, then those that ended in the last 24 hours, at most 50, refetched on each
-`upload_session_changed` event. Sessions live in the server's memory, so a restart empties that list.
+**Jobs.** `GET /api/v0/jobs?kind=…` lists jobs. The app asks for every kind in `JobKinds.all` (`lib/models/job.dart`):
+`video-transcode`, `snapshot-backup`, `snapshot-restore`, `photo-export`, `photo-file-export` and
+`photo_apply_preset`. `GET /api/v0/jobs/{id}` reads one, `DELETE /api/v0/jobs/{id}` cancels, and
+`POST /api/v0/jobs/{id}/retry` retries. Retention is `MaxFinishedJobsPerAccount = 100` and `FinishedJobMaxAge = 30
+days` in `pkg/util/jobutil`. Live progress arrives as `job_*` events on the event socket. A backup also reports
+through the `backup_*` events, which is what the Storage tab follows. A scheduled backup is queued as the system (user
+0), so only admins list it. A job that was running through three crashes comes back failed with "interrupted by
+restart".
+
+**Uploads.** `GET /api/v0/files/upload-sessions` returns the caller's sessions as `active` and `finished`, and an
+`upload_session_changed` event announces each change. Ended sessions are kept for `FinishedSessionMaxAge`, 24 hours,
+up to `MaxFinishedSessionsPerUser`, 50 (`pkg/util/uploadutil`). **Stalled** is worked out in the app: no byte for
+`UploadConfig.stallAfter`, 30 seconds.
 
 **Notifications.** `GET /api/v0/notifications` derives the list on each request; nothing is stored. An admin gets
-`backup_due` while no backup drive holds a complete backup run, and `backup_stale` once the newest run is 30 days old;
-other accounts get neither. Runs are the record, so deleting or pruning the last one brings `backup_due` back. A type
-listed in your `disabledNotifications` (`PUT /api/v0/settings/me`) is left out. Quark has no push, email or SMS
-channel: there is no notification service dependency in `go.mod` or `pubspec.yaml`.
+`backup_due` while no backup drive holds a complete backup, and `backup_stale` once the newest one on any backup
+drive is 30 days old; other accounts get neither. A backup drive that is unplugged still counts, from what the Quark
+read the last time it was attached. Deleting the last backup brings `backup_due` back. A type listed in your
+`disabledNotifications` (`PUT /api/v0/settings/me`) is left out. Quark has no push, email or SMS channel: there is no
+notification service dependency in `go.mod` or `pubspec.yaml`.
 
 **Storage.** The Storage tab's endpoints, drive health readings and backup layout are in the
 [Storage and Backups Nerd Notes](/docs/system/storage-and-backups#nerd-notes).
