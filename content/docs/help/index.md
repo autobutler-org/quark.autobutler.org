@@ -63,9 +63,15 @@ If the card says **Couldn't connect**, it also says "Remote access is still swit
 connect. It keeps trying, but you can't reach it away from home yet." Check that the internet at home works. An admin
 can then tap **Try again**.
 
+Set up each phone on your home WiFi. After remote access is on, open the Quark app on the phone once while you are
+at home. A phone that was never set up says, away from home, "Open Quark once on your home Wi-Fi to finish setting up
+remote access." Signing out forgets the phone's setup, so open the app at home once after you sign in again.
+
 On an iPhone or Android phone, **Remote access on this phone** can pause remote access for that phone alone. The
 choices are **For 1 hour**, **Until I'm back on home Wi-Fi**, and **Until I turn it back on**. If you meant to reach
 Quark while you were out, turn that pause off.
+
+The desktop app says "Remote access isn't available in the desktop app yet. At home, Quark works as usual."
 
 You do not change anything on your router. [The security guide](/docs/help/security-guide#remote-access) says when to
 leave remote access off.
@@ -77,18 +83,39 @@ you are at home. When you are away, use remote access if an admin has turned it 
 
 ### The app says you are not connected
 
-The headline is **You're not connected**. The line under it is "You're not connected — the app can't reach your Quark
-right now."
+The headline is **You're not connected**. The line under it is "The app can't reach your Quark right now." If the
+app says **Reconnecting…** instead, wait a moment. It is still trying.
 
-Check that you are on the same network, that the Quark is on, and that the address under **Settings → General →
-Backend hosts** is right. When the app cannot reach the Quark at home or away, the connection sheet says "The app
-can't reach your Quark right now. Check your internet connection, or try again when you're home."
+In a browser, or in the desktop app, the screen lists three things to check:
+
+- "Make sure you're on your home Wi‑Fi."
+- "Make sure your Quark is switched on."
+- "Check the Quark address in Settings." The address is under **Settings → General → Backend hosts**.
+
+Then tap **Try again**.
+
+On a phone with remote access, the screen gives one reason instead:
+
+- **Finish setting up at home.** This phone is not set up for remote access yet. Open the app the next time you are
+  on your home WiFi.
+- **Remote access is paused.** You paused it on this phone. Turn the pause off.
+- **Your Quark isn't answering.** The Quark may be switched off, or the internet at home may be down. The app
+  reconnects on its own once it is back.
+- **No internet on this phone.** The app reconnects when the phone is back online.
+- **This Wi‑Fi needs a sign-in first.** A hotel or café network wants you to sign in or accept its terms in a
+  browser. Do that, or switch to mobile data.
+
+When the app cannot reach the Quark at home or away, the connection sheet says "The app can't reach your Quark right
+now. Check your internet connection, or try again when you're home."
 
 If you are adding a Quark and nothing answers, the app says "Could not connect. Check the address and try again."
 Typing `quark.local` also tries `quark.lan` and plain `quark`. If none of those answers, type the address your router
 shows.
 
-If the app says the security certificate has changed, do not choose **Forget certificate** until you know why.
+If the app says the security certificate has changed, do not choose **Forget certificate** until you know why. The
+ordinary reason is that you reset or reinstalled your Quark. **Forget certificate** asks you to confirm with
+**Forget**. After that the app still will not connect. Open the same menu under **Backend hosts**, choose **Review
+certificate**, check the fingerprint it shows, and tap **Trust**. Only then does the app connect again.
 [Connecting](/docs/start/connecting#the-certificate) explains the ordinary causes.
 
 ### You are installing Quark on a computer
@@ -111,8 +138,10 @@ files are done, such as `3/10`.
   **Cancel**. **Cancel** skips only that file. **Keep both** adds a number to the new name.
 - **A large file stopped partway.** Quark sends large files in pieces and tries again on its own. If the page reloaded
   in the middle, upload the same file to the same folder again. Quark continues where it stopped.
-- **More than one drive.** The files went to your **Default Storage** drive, unless you picked another with the ▾
-  beside **Upload** (a long press on a phone), or Files was showing only one drive. Look there.
+- **More than one drive.** The files went to your **Default Storage** drive, unless you picked another under
+  **Choose device** in the **Upload** menu (the ▾ beside the chip, or a long press on a phone), or Files was
+  showing only one drive. Look there. If no default drive is plugged in and switched on, an **Upload to device**
+  sheet asks where the files should go.
 
 Refreshing the page is the last thing to try. [Files](/docs/files#uploading) has the rest.
 
@@ -129,9 +158,12 @@ need, or **Empty trash**. See [Trash still uses space](/docs/trash#trash-still-u
 
 ### I'm having performance issues
 
-Open **System** from the app menu. It opens on **Health**. A bar that has turned orange or red is running high. A
-short spike while a photo uploads is normal. A temperature bar near the top of its scale means the Quark needs more
-air around it.
+Ask an admin to open **System** from the app menu. It opens on **Health**, which only admins can see. A bar that
+has turned orange or red is running high. A short spike while a photo uploads is normal. A temperature bar near the
+top of its scale means the Quark needs more air around it.
+
+If something just seems stuck, an admin can restart the Quark: **Settings → Updates**, then **Restart Quark** under
+**Maintenance**. Quark is away for a few seconds, and anything in progress, such as an upload, stops.
 
 If a bar stays red, include what Health shows when you [get in touch](#get-in-touch).
 [System](/docs/system#when-a-bar-turns-orange-or-red) explains each reading.
@@ -192,9 +224,9 @@ A file with that name is already in the folder. When you upload, choose **Keep b
 
 #### "This video format (…) isn't supported for in-browser playback."
 
-The player names the file's format, its container, or its codec, and asks you to download it. `.mov`, `.avi`, `.mkv`,
-`.wmv`, `.flv`, and `.3gp` are the usual ones. "Unable to play this media. The file may use an unsupported
-codec/profile." means the picture itself is encoded in a way this device cannot play.
+The player names the file's format or its container, and asks you to download it. `.mov`, `.avi`, `.mkv`, `.wmv`,
+`.flv`, and `.3gp` are the usual ones. "This video's codec isn't supported for in-browser playback. Download the
+file to watch it locally." means the picture itself is encoded in a way this device cannot play.
 
 **Convert…** in the player, or **Convert video** on the file's menu, changes the wrapper around the video. It does
 not re-encode the picture, so it will not fix a codec this device cannot play. Download the file and play it on your
@@ -231,6 +263,21 @@ video to a folder you can change, then convert it there.
 
 You dropped files onto **Photos** that are not images. Photos only takes images. Upload the others in **Files**. With
 more than one, the message names the count instead of 1.
+
+#### "This photo can't be shown here. You can still download it."
+
+The photo is in a format this phone, computer, or browser cannot draw, such as JPEG XL. The file is fine. Download it
+and open it in another program.
+
+#### "Location could not be removed from this file type."
+
+You asked Quark to take the location out of photos you download, and this file is a kind it cannot change yet: a
+HEIC, a TIFF, a camera RAW file, or a video. The download still has its location. JPEG, PNG, and WebP photos lose
+theirs. [Photos](/docs/photos) has the setting.
+
+#### "This device can't convert … to JPEG, so the original was downloaded."
+
+You chose **Download as JPEG** on a photo this device cannot convert. You got the original file instead.
 
 #### "There's already an album with that name here." or "Album names can't contain a slash."
 
@@ -296,6 +343,13 @@ There is no Features tab on screen. Right now nothing is in beta, so Calendar, B
 app menu. A bookmark to the old Features address still sends anyone who is not an admin to **Files**. An admin who
 opens that address lands on **General**.
 
+#### "Quark didn't come back after restarting."
+
+The rest says "Check that it's running on the device, then reload this page." An admin used **Restart Quark**, and
+the Quark did not answer within a minute and a half. Check that it is switched on, wait a little longer, and reload
+the page. On a computer you set up yourself, [Self-Hosting](/docs/nerd-notes/self-hosting) covers a Quark that stays
+stopped.
+
 #### "This Quark needs at least one admin. Make someone else an admin first."
 
 You tried to remove, turn off, or delete the last admin. Make another account an admin, then try again.
@@ -322,6 +376,11 @@ once they do. [Chat](/docs/chat#what-you-might-see) describes the waiting screen
 #### "That channel doesn't exist, or you aren't in it."
 
 The channel was deleted, or you are not a member. Ask someone in the channel to add you.
+
+#### "Someone in this channel already goes by that name. Pick another one."
+
+In an anonymous channel, each person has a made-up name. The one you typed is taken, or matches a username. Choose a
+different one.
 
 #### "That message is too long. Split it into shorter ones."
 
@@ -390,8 +449,8 @@ About → Copy app logs** copies this device's app log so you can paste it into 
 
 ## Nerd Notes
 
-Checked against quark v0.56.2. `main` was one commit ahead (`c0f4eefc`), a performance-test change that does not touch
-these screens.
+Checked against quark v0.69.0. Every quoted message was read from `lib/utils/error_text.dart` and
+`packages/quark_widgets/lib/src/core/quark_disconnected_state.dart` at that tag. No screen was run.
 
 **Reaching the box.** With TLS on, the server accepts TLS 1.3 only (`MinVersion` in `internal/server/server.go`) and
 listens on the HTTPS port, 443 by default (`ServerHttpsPort` in `pkg/util/serverutil/serverutil.go`). Nothing listens
@@ -430,8 +489,9 @@ and **Start over** are on [Vault](/docs/vault#nerd-notes), including `DELETE /ap
 fails on the device and sends nothing.
 
 **Uploads.** The chip label is `uploadCompleted/uploadTotal` (`file_top_bar_upload_chip.dart`). A 409 opens **That
-name is taken** (`upload_conflict_dialog.dart`). Large files use `POST /api/v0/files/upload-session` and can resume
-when the same file is sent to the same folder (`upload_manager.dart`).
+name is taken** (`lib/widgets/file_browser/upload_conflict_prompt.dart`). Where an upload lands is
+`resolveUploadSerial` in `lib/utils/upload_destination.dart`. Large files use `POST /api/v0/files/upload-session`
+and can resume when the same file is sent to the same folder (`upload_manager.dart`).
 
 **Trash.** `TrashRetentionDays` is 30 (`pkg/util/storageutil/trash.go`).
 
@@ -440,7 +500,25 @@ rate-limit text is `errTooManyRequests` in `internal/server/api/v0/chat/types.go
 
 **Remote access.** Off until an admin turns it on. The card and the setup sheet are `RemoteAccessPanel` and
 `RemoteAccessSetupView` in `packages/quark_widgets`. The failure copy is `Errors.remoteAccessFailing`. The phone pause
-choices are in `lib/widgets/layout/remote_access_pause_banner.dart`. This page does not name the network vendor.
+choices are in `lib/widgets/layout/remote_access_pause_banner.dart`. The phone's setup line is
+`Errors.finishRemoteAccessAtHome`, and sign-out forgets the pairing (`_forgetDevice` in
+`lib/services/auth_service.dart`). This page does not name the network vendor.
+
+**Not connected.** The headline, the checklist, and the five phone reasons are in `quark_disconnected_state.dart`.
+
+**Certificate.** The app pins the certificate it first saw. `Errors.certificateChanged` and
+`Errors.certificateUnconfirmed` are the two messages, and **Forget certificate** and **Review certificate** are in
+`lib/widgets/host_manager.dart`. The new pin is saved only on **Trust**.
+
+**Restart.** `POST /api/v0/admin/restart`, admin only. The card waits 90 seconds before it shows
+`Errors.restartDidNotFinish`. It is hidden where nothing would start Quark again.
+
+**Drives.** `Errors.driveNotConnected` and `Errors.driveNeedsRestart` are the two drive messages. A drive with no
+filesystem Quark can read answers a mount with `400` "this drive has no readable filesystem" (`ErrNoFilesystem` in
+`pkg/util/storageutil/partition.go`). The app shows its own "Couldn't …" sentence for that status, not the
+server's.
+
+**Photos.** `Errors.photoUnshowable`, `Errors.locationNotRemoved`, and `Errors.jpegConversionUnavailable`.
 
 **App too old.** A body that still sends a raw password gets HTTP 426 and `ErrAppTooOld` in
 `pkg/util/authutil/authutil.go`. The reverse, a Quark with no auth-key salt, is `Errors.quarkTooOld`.
