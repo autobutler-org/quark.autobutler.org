@@ -89,8 +89,8 @@ Quark tells you how you are doing. Open **System** from the app drawer and pick 
 rates your files **Unprotected**, **Basic**, or **Protected**, and tells you the next step.
 
 An admin backs up onto a [backup drive](/docs/system/storage-and-backups) in the app, by hand or on a daily, weekly or
-monthly schedule. A backup drive at home is still not the copy out of the house. That one is up to you. A drive at a relative's
-house that you swap every so often is enough.
+monthly schedule. A backup drive at home is still not the copy out of the house. That one is up to you. A drive at a
+relative's house that you swap every so often is enough.
 
 There is no backup plan that can save you from _no backup at all._
 
@@ -148,9 +148,14 @@ This is not morbid. It is the same reason you leave a spare key with a neighbor.
 
 ## If you think someone got in
 
-Quark has no API keys or app passwords to hunt down. Getting in means a username and password. The exception is
-[SSH access](/docs/settings/ssh): if an admin turned it on, its keys and password are a way in too. Turn it off and
-remove any key you do not recognize.
+Quark has no API keys or app passwords to hunt down. Getting in means a username and password. There are two
+exceptions.
+
+- [SSH access](/docs/settings/ssh): if an admin turned it on, its keys and password are a way in too. Turn it off
+  and remove any key you do not recognize.
+- A calendar link. If you copied the link under **Sync** in [Calendar](/docs/calendar) into another calendar app,
+  that link works like being signed in on the device you copied it from, and anyone holding it can read the
+  household calendar. Signing that device out ends it.
 
 Then:
 
@@ -179,6 +184,9 @@ To be direct about the limits:
 - It does not scan uploads for viruses. It stores what you give it.
 - It does not stop someone carrying the box out of your house. Vaults stay locked, but ordinary files on the drive
   could be read by whoever is holding it. A vault export you saved is ordinary too.
+- It does not keep your photos only on the Quark. The phone and desktop apps keep copies of photos you have opened,
+  so they open quickly. Signing out on that device removes them, and so does **Clear cached photos** under
+  **Settings → General**. Keep a screen lock on your phone.
 - It does not protect your vault or chat from an app that has been tampered with. Both stay locked only as long as the
   app you type your password into is honest. In a web browser, that app comes from your Quark, so someone who controls
   the Quark itself could change it. The phone and desktop apps don't come from your Quark.
@@ -221,11 +229,23 @@ yet"}`.
   `vault_items_backup.db.mac` that binds the file to the Quark that wrote it. Chat goes the same way, into
   `chat_backup.db` and its `.mac`. On PostgreSQL neither file is written; the database backup covers them.
 
-**Sessions and lockout.** Sessions last 30 days. `GET /api/v0/auth/sessions` lists them and
-`DELETE /api/v0/auth/sessions/:id` signs one out. `PUT /api/v0/auth/password` signs out every other session of the
-account in the same transaction (since quark v0.53.0). An admin's **Disable** is `PUT /api/v0/admin/disable/:username`.
-After five wrong sign-ins, the next one gets **429** with `Retry-After`. The wait starts at 30 seconds and doubles with
-each further miss, up to 15 minutes. HTTP Basic shares the same lockout.
+**The calendar link.** `GET /api/v0/calendar/ical/url` returns a link to `GET /api/v0/calendar/ical` that carries the
+caller's own session token as `?token=`. The other calendar app presents it on every fetch, which keeps that session
+alive. Signing the session out ends the subscription. The feed is read-only.
+
+**Photos marked private are not encrypted.** A photo an account marks private leaves that account's own library,
+search, and albums until it types its password again (`POST /api/v0/photos/private/unlock`, open for 10 minutes on
+that one session). The file is not changed or locked. Other accounts that can read it, an admin included, still see
+it, and it stays in Files by name. Only the vault and chat are locked with your password.
+
+**Photos on a device.** The phone and desktop apps cache photos you open (`PhotoDiskCache`). `logout()` in
+`lib/services/auth_service.dart` clears the account's cache on that device. The web app uses the browser's cache.
+
+**Sessions and lockout.** A session lasts 30 days without use, and 90 days at most. `GET /api/v0/auth/sessions` lists
+them and `DELETE /api/v0/auth/sessions/:id` signs one out. `PUT /api/v0/auth/password` signs out every other session of
+the account in the same transaction (since quark v0.53.0). An admin's **Disable** is
+`PUT /api/v0/admin/disable/:username`. After five wrong sign-ins, the next one gets **429** with `Retry-After`. The wait
+starts at 30 seconds and doubles with each further miss, up to 15 minutes. HTTP Basic shares the same lockout.
 
 **Outbound contact.** Debian's `unattended-upgrades` is set to the security pocket only (`pkg/util/aptutil`). The
 version check, `GET /api/v0/version/available`, runs when the Updates tab opens. It lists releases on the Azure storage

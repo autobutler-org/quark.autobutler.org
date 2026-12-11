@@ -85,6 +85,8 @@ When your device asks for less motion, Quark uses less. That covers your browser
 - The photo viewer jumps straight to the next photo, and turns a rotated photo at once, without sliding or spinning.
 - On a phone, Photos jumps straight to the grid after you pick an album, instead of scrolling there.
 - In a presentation, slide transitions become a quick fade with no movement.
+- In a photo slideshow, and on a photo frame, photos change at once with no fade.
+- In Photos, switching between days, months, and years swaps the view without the zoom.
 
 ## Color is not the only signal
 
@@ -115,7 +117,9 @@ Tell us what you were doing, on which device, and what got in the way:
 
 ## Nerd Notes
 
-Checked against quark `main` at `c0f4eefc` (v0.56.2 plus one test-only commit).
+Checked against quark `main` at `c0f4eefc` (v0.56.2 plus one test-only commit). At v0.69.0 the two switches, the
+focus ring widths, the web screen reader guard, and the slideshow and Photos reduced-motion lines were checked. The
+rest was not.
 
 **Large text.** The 200% helpers set a 2.0 text scale at 360×640 and 1280×800 and fail on clipped text
 (`test/support/text_scale.dart`, `packages/quark_widgets/test/support/pump.dart`, `expectNoClippedText`). Page tests use

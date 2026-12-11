@@ -21,20 +21,47 @@ Quark accepts either key on any keyboard. **Alt** is Option (⌥) on a Mac.
 Press **?** in the photo viewer to see this list in the app. On a computer, the keyboard button in the top bar opens it
 too.
 
-| Keys | Action                  |
-| ---- | ----------------------- |
-| ← →  | Previous / next photo   |
-| F    | Toggle favorite         |
-| R    | Rotate 90° clockwise    |
-| I    | Show or hide info panel |
-| Esc  | Close the viewer        |
-| ?    | Show the shortcuts list |
+| Keys     | Action                                            |
+| -------- | ------------------------------------------------- |
+| ← →      | Previous / next photo                             |
+| F        | Toggle favorite                                   |
+| R        | Rotate 90° clockwise                              |
+| I        | Show or hide info panel                           |
+| Ctrl/⌘+C | Copy the photo to the clipboard, in a web browser |
+| Esc      | Close the viewer                                  |
+| ?        | Show the shortcuts list                           |
+
+The list in the app does not show Ctrl/⌘+C.
 
 ## Photos
 
-| Keys | Action                                                        |
-| ---- | ------------------------------------------------------------- |
-| Esc  | Leave selection mode, or close the search field if it is open |
+| Keys     | Action                                                         |
+| -------- | -------------------------------------------------------------- |
+| Ctrl/⌘+C | Copy the one selected photo to the clipboard, in a web browser |
+| Esc      | Leave selection mode, or close the search field if it is open  |
+
+With the timeline at the edge of the grid in focus, ↑ ↓ (or ← →, Page Up, Page Down) move a month at a time, and
+Home and End jump to the first and last month.
+
+## Photo slideshow
+
+These work while a slideshow is playing in the app.
+
+| Keys  | Action                |
+| ----- | --------------------- |
+| ← →   | Previous / next photo |
+| Space | Pause or play         |
+| Esc   | Leave the slideshow   |
+
+## Photo editor
+
+These work in **Adjust light and color**.
+
+| Keys           | Action                                    |
+| -------------- | ----------------------------------------- |
+| Ctrl/⌘+Z       | Undo                                      |
+| Ctrl/⌘+Shift+Z | Redo                                      |
+| `\`            | Switch between your edit and the original |
 
 ## Files
 
@@ -119,15 +146,15 @@ Add Shift to a move to select the text it passes over.
 
 ### Editing
 
-| Keys                       | Action                                        |
-| -------------------------- | --------------------------------------------- |
-| Start typing               | Edit the highlighted cell                     |
-| F2                         | Edit the highlighted cell                     |
-| Enter                      | Edit the highlighted cell, or finish the edit |
-| Esc                        | Cancel the edit and keep the old value        |
-| Delete / Backspace         | Clear every selected cell                     |
-| Ctrl/⌘+Z                   | Undo                                          |
-| Ctrl/⌘+Y or Ctrl/⌘+Shift+Z | Redo                                          |
+| Keys                       | Action                                         |
+| -------------------------- | ---------------------------------------------- |
+| Start typing               | Replace the cell's contents with what you type |
+| F2                         | Edit what is already in the highlighted cell   |
+| Enter                      | Edit the highlighted cell, or finish the edit  |
+| Esc                        | Cancel the edit and keep the old value         |
+| Delete / Backspace         | Clear every selected cell                      |
+| Ctrl/⌘+Z                   | Undo                                           |
+| Ctrl/⌘+Y or Ctrl/⌘+Shift+Z | Redo                                           |
 
 ### Selecting, copying, and filling
 
@@ -232,8 +259,9 @@ Type `@` to mention someone. A list of names appears: ↑ ↓ move through it, T
 
 ## Nerd Notes
 
-Checked against quark v0.56.2 (`main` at `c0f4eefc`) by reading every `LogicalKeyboardKey` and `SingleActivator`
-handler in the app.
+Checked against quark v0.69.0 for the photo viewer, Photos, the slideshow, the photo editor, the video player, and
+Sheets, by reading their `LogicalKeyboardKey` and `SingleActivator` handlers. The other sections were last checked
+against v0.56.2.
 
 - Slides: `lib/utils/slide_shortcuts.dart` is the list the in-app dialog shows, documented in Quark's
   [`docs/slides-keyboard-shortcuts.md`](https://github.com/autobutler-org/quark/blob/main/docs/slides-keyboard-shortcuts.md).
@@ -244,4 +272,9 @@ handler in the app.
 - Calendar: `packages/quark_widgets/lib/src/calendar/calendar_time_grid/time_grid_event_mover.dart`.
 - Docs text keys: `lib/utils/editor_shortcuts.dart`. Sheets: `packages/data_table/lib/src/data_sheet/`. The 3D viewer:
   `packages/quark_widgets/lib/src/model_viewer/quark_model_viewer.dart`.
+- Photos: `_handleKey` in `lib/pages/image_viewer_page.dart`, the bindings in `lib/pages/photos_page.dart` and
+  `lib/pages/slideshow_page.dart`, and `packages/quark_widgets/lib/src/photos/photo_edit_shortcuts.dart` and
+  `photo_timeline_scrubber.dart`.
+- Sheets: typing on a cell replaces its text since quark #4393. The package's own list is
+  `packages/data_table/lib/src/data_sheet/keyboard_shortcuts.md`.
 - Video player: `_handleKey` in `lib/widgets/video_viewer/video_surface_with_controls.dart` (skip is 10 seconds).

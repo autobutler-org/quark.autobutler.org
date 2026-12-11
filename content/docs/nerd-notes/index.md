@@ -11,7 +11,7 @@ navigation:
 Each feature's page ends with a Nerd Notes section. That section holds the detail the rest of the page leaves out.
 This page lists those sections. It also covers how Quark is built, when that does not belong on one feature.
 
-These notes match Quark 0.63.0.
+These notes match Quark 0.69.0.
 
 ## How to use it
 
@@ -34,6 +34,7 @@ These notes match Quark 0.63.0.
 - [File Types](/docs/files/file-types#nerd-notes): which files open inside Quark
 - [Google Takeout Guide](/docs/files/google-takeout#nerd-notes): bringing a Google export onto Quark
 - [Photos](/docs/photos#nerd-notes): the picture library, and playing an album on a spare screen
+- [Music](/docs/music): the songs already on your drives, in one library
 - [Calendar](/docs/calendar): one shared calendar for the household
 - [Docs](/docs/docs#nerd-notes): writing documents on your Quark
 - [Sheets](/docs/sheets#nerd-notes): spreadsheets
@@ -81,7 +82,9 @@ A page that will not open, or a file that seems missing, is on [Help](/docs/help
 
 ## Nerd Notes
 
-Checked against quark v0.63.0.
+Checked against quark v0.69.0: the container image's settings, the route and event lists, the upload and download
+recipes, the rate limits, and the database notes, each against the source and `docs/swagger/swagger.yaml` at that
+tag. The recipes were last run end to end on v0.59.0.
 
 ### Stack
 
@@ -114,7 +117,7 @@ Every release publishes an image to the GitHub Container Registry, for `linux/am
 
 | Tag                                   | What it is                                           |
 | ------------------------------------- | ---------------------------------------------------- |
-| `ghcr.io/autobutler-org/quark:0.63.0` | One release. The tag is the version without the `v`  |
+| `ghcr.io/autobutler-org/quark:0.69.0` | One release. The tag is the version without the `v`  |
 | `ghcr.io/autobutler-org/quark:latest` | The newest release. It moves when a release goes out |
 
 The image doesn't build Quark. It downloads that release's Linux archive, checks it against the release's checksums,
@@ -227,7 +230,7 @@ In the container, run it there: `docker exec -it quark quark auth-key --host htt
 with a raw `password` and no `authKey` gets a `426`: only an app from before auth keys sends one. The examples use
 `http://localhost:8080`, the local dev server. On a device the base URL is `https://quark.local`, and `curl` needs
 `-k` because the certificate is self-signed. The product's
-[docs/auth.md](https://github.com/autobutler-org/quark/blob/v0.56.2/docs/auth.md) has the full flow.
+[docs/auth.md](https://github.com/autobutler-org/quark/blob/v0.69.0/docs/auth.md) has the full flow.
 
 The server stores the SHA-256 of the auth key, not the password. Session tokens are 32 bytes from `crypto/rand` (64
 hex characters). A session lasts 30 days without use, and at most 90 days from sign-in (`sessionDuration` and
@@ -255,7 +258,9 @@ covers what Swagger can't show, plus the routes that have no feature page of the
 **Document previews** (v0.56.0, slides in v0.58.0) are read-only, and none of them is admin-only. Each one
 needs read access on the file and writes nothing:
 
-- `GET /api/v0/previews/document` streams a `.docx`, `.docm`, or `.odt` as blocks.
+- `GET /api/v0/previews/document` streams a `.docx`, `.docm`, `.odt`, or `.rtf` as blocks, one JSON line each. It
+  is what the read-only document viewer shows. Swagger's text names only the first three; the reader in
+  `pkg/util/docreadutil` takes `.rtf` too. Nothing in the document is run or fetched.
 - `GET /api/v0/previews/part` returns one image that stream names.
 - `GET /api/v0/previews/properties` returns the title, author, and counts a file saved for itself. It reads the
   metadata entry, not the body. The extensions are the ones `formatForName` in `pkg/util/docpropsutil/helpers.go`
@@ -267,8 +272,9 @@ needs read access on the file and writes nothing:
   `X-Quark-Import-Warnings` header counts what the import left out or approximated. A server busy converting other
   documents answers `503`.
 
-Calendar and Books are not in this table. [Calendar](/docs/calendar) and [Books](/docs/books#nerd-notes) have their
-own pages.
+Calendar, Books, and Music are not in this table. [Calendar](/docs/calendar), [Books](/docs/books#nerd-notes), and
+[Music](/docs/music) have their own pages. The photo routes, such as `/api/v0/photos`, `/api/v0/albums`, and
+`/api/v0/thumbnails`, are on [Photos](/docs/photos#nerd-notes).
 
 ### Moving files with the API
 
@@ -315,7 +321,37 @@ curl -k -OJ --retry 5 "$BASE/files/download?filePath=Photos/2024" -H "$AUTH"
 A folder is zipped as it streams, so an interrupted zip starts over. When every zip slot is busy for 10 seconds, Quark
 answers `503` with a `Retry-After` header, which `--retry` honors. A single file downloads as itself and supports
 `Range` requests, so `curl -C -` resumes it. Add `format=jpeg` to get a TIFF, BMP, or raw photo as a JPEG. A HEIC is
-served as stored (quark #3915); fetch `/api/v0/thumbnails/<path>?size=lg` for a JPEG of it.
+served as stored (quark #3915). For a JPEG of one, fetch `/api/v0/thumbnails/<path>?size=lg` (400 pixels) or
+`?size=preview` (the whole photo, up to 2048 pixels on its long edge). Both exist only where Quark or an app could
+make one, and answer `404` otherwise.
+
+**Location in photos that leave.** Since v0.68.0 a zip does not carry the GPS tags of the JPEG, PNG, and WebP photos
+in it. The stored files are never changed. The rule, from `pkg/util/usersettingsutil/download_strip.go`:
+
+- A folder zip, a selection zip, and a download made with a `downloadToken` follow the account's settings:
+  `removeDownloadLocation` (on unless turned off) and `removeDownloadCamera` (off unless turned on), both on
+  `GET` and `PUT /api/v0/settings/me`. That `PUT` replaces the settings whole, so send every field you want kept.
+- A single file fetched with a bearer token, a cookie, or HTTP Basic comes back as stored.
+- `stripLocation=true|false` and `stripCamera=true|false` on the request override both. Any other value is a
+  `400`. `stripCamera` also blanks the make, model, lens, serial numbers, and maker note.
+- A single download that was asked to lose metadata answers with `X-Quark-Metadata-Removed`: `true` when it did,
+  `false` when the type can't be stripped yet (HEIC, TIFF, camera RAW, video) and went out unchanged.
+- A zip ends with `location-not-removed.txt` when it holds files of those types. A photo whose location could not
+  be removed is left out of the zip, and the same file names it.
+
+**Download a selection as one zip.** `POST $BASE/files/download-selection` takes a form field `paths`: a JSON array
+of 1 to 2000 `{"serial": "", "filePath": "…"}` entries, from any folders and drives. It streams `selection.zip`.
+A path you can't read, a missing one, a folder, or one on a drive that isn't attached is left out and named in
+`skipped.txt` at the end of the zip. It never fails the download. Two files with the same name get `(1)`, `(2)`.
+
+```bash
+curl -k -o selection.zip -X POST "$BASE/files/download-selection" -H "$AUTH" \
+  --form-string 'paths=[{"serial":"","filePath":"Photos/2024/a.jpg"},{"serial":"","filePath":"Documents/b.pdf"}]'
+```
+
+For a browser form, `POST $BASE/files/download-selection-token` with a JSON body `{"paths": […]}` returns
+`{"token", "expiresAt", "selection"}`. Pass them as `downloadToken=` and `filePath=<selection>` on the form's URL.
+The token fits that selection only.
 
 **Resumable upload.** This is how the app sends files of 8 MiB and up. Open a session, then send chunks with a
 `Content-Range` header. The chunk that reaches the end commits the file:
@@ -345,6 +381,10 @@ done
 - A `409` with an `X-Upload-Offset` header means the chunk was out of step: that header is the offset to resume from.
   A `409` without it means the name is taken. Set `"overwrite": true` or `"keepBoth": true` when you open the session.
 - One account can hold 32 sessions open, and a Quark 256 in all. Past that, opening one answers `429`.
+- Add `"sha256": "<64 lowercase hex characters>"` when you open the session, and Quark hashes the staged file on the
+  last chunk. A match commits the file and echoes `sha256` in the answer. A mismatch is a `422`, ends the session,
+  and writes nothing. A value that isn't 64 lowercase hex characters is a `400` when the session opens.
+- `GET $BASE/files/upload-sessions` lists the caller's open sessions.
 - Quark clears staged chunks when it restarts. A `404` partway through means start again with a new session.
 
 **Download links for a browser.** A plain link can't send an `Authorization` header.
@@ -380,11 +420,13 @@ The kinds, by group (`pkg/util/eventbus/eventbus.go`):
 - **Background jobs:** `job_queued`, `job_started`, `job_progress`, `job_completed`, `job_failed`, `job_canceled`
 - **Vault:** `vault_changed`, when an account's vault key or one of its items changes. See
   [Vault](/docs/vault#nerd-notes).
-- **Music:** `music_library_changed`, when a drive's music library changed and is worth fetching again
+- **Music:** `music_library_changed`, when a drive's music library changed and is worth fetching again. See
+  [Music](/docs/music).
 - **Accounts and settings:** `account_changed`, `access_changed`, `feature_flag_changed`,
   `public_settings_changed`, `hostname_changed`
 - **Chat:** `chat_channel_changed`, `chat_key_needed`, `chat_key_granted`, `chat_message_created`,
-  `chat_message_deleted`, `chat_message_edited`, `chat_reaction_changed`, `chat_read_marker_changed`, `chat_typing`
+  `chat_message_deleted`, `chat_message_edited`, `chat_reaction_changed`, `chat_read_marker_changed`, `chat_typing`,
+  and `chat_branch_changed` (a reply in a message's side conversation was posted or deleted)
 - **Chat polls:** `chat_poll_answer_changed` (someone answered a poll that shows names, or changed their answer),
   `chat_poll_answers_changed` (an anonymous poll's answers changed; it carries no answer, so fetch again), and
   `chat_poll_closed` (the author closed a poll; a poll that closes on its timer sends nothing)
@@ -395,18 +437,20 @@ The kinds, by group (`pkg/util/eventbus/eventbus.go`):
 - **Calendar:** `calendar_changed`, when an event is created, updated, or deleted. The calendar is shared, so every
   signed-in account hears it. [Calendar](/docs/calendar) is its page.
 - **Photos:** `photo_index_changed`, when the library index pass starts, finishes, pauses, resumes, or reports
-  progress. The message carries nothing. The status it points at is admin-only. See
-  [Photos](/docs/photos#nerd-notes).
+  progress. The message carries nothing. The status it points at is admin-only. `photo_tags_changed`, when an
+  account creates, renames, or deletes one of its photo tags, or puts its tags on photos or takes them off. It only
+  says to fetch `GET /api/v0/photos/tags` again. See [Photos](/docs/photos#nerd-notes).
 - **Catching up:** `resync` means you missed events (`data.dropped` says how many), so fetch again what you hold
 
 Books has no event of its own. [Books](/docs/books#nerd-notes) builds its list on each request.
 
 The rules (`FilterEvent` in `pkg/util/accessutil/accessutil.go`):
 
-- Being an admin adds nobody to these: chat messages, edits, reactions, poll events, and typing go only to the
-  people in that channel. Key requests and grants go only to the members they concern. Every event about a direct
-  message goes only to the people in it. A read marker, `vault_changed`, `feed_changed`, and
-  `upload_session_changed` go only to the account they belong to. Admins hear every other event.
+- Being an admin adds nobody to these: chat messages, edits, reactions, side-conversation replies, poll events, and
+  typing go only to the people in that channel. Key requests and grants go only to the members they concern. Every
+  event about a direct message goes only to the people in it. A read marker, `vault_changed`, `feed_changed`,
+  `photo_tags_changed`, and `upload_session_changed` go only to the account they belong to. Admins hear every other
+  event.
 - Everyone else hears an event about a path only when they can read that path. Trash changes, account and settings
   changes, hostname changes, `calendar_changed`, `music_library_changed`, and `resync` go to every signed-in account.
   Backup events go to admins only. A chat channel event goes to that channel's members, and to admins.
@@ -424,6 +468,10 @@ separate web server is needed.
 **Database.** Your files are the main data, and they live on disk as ordinary files. The database holds only what
 can't: accounts and sessions, sharing, albums and favorites, job history, settings, and the search index. By default
 that's SQLite, in `quark.db` in the data directory. Migrations run on startup, so an upgrade needs no manual step.
+If a migration was cut off partway, the database is marked dirty. Since v0.67.0 Quark checks on the next start
+whether that migration had already landed, and carries on when it can. When it can't, it refuses to start and
+changes nothing. Self-Hosting has
+[that message](/docs/nerd-notes/self-hosting#quark-wont-start-this-build-of-quark-will-not-start-on-this-database).
 
 To keep it in PostgreSQL instead, set `QUARK_DB_BACKEND=postgres` and
 `QUARK_DATABASE_URL=postgres://user:password@host:5432/quark` before Quark starts. A new PostgreSQL install starts
@@ -432,18 +480,18 @@ table into an empty PostgreSQL database in one transaction, checks the row count
 file. It is one-way. `quark bundle export` and `quark bundle import` start a new install from an old one, on either
 database.
 
-Content search works on both: FTS5 on SQLite, PostgreSQL's full-text search on PostgreSQL, which ranks results a
-little differently. Snapshot backups work on both too. On PostgreSQL a snapshot copies your files and its manifest,
-but not `chat_backup.db` or `vault_items_backup.db`: the chat and the vault are in the database, so back it up with
-`pg_dump`. Music search still answers `501` on PostgreSQL, and the database is chosen with environment variables
-only. The product's
-[docs/architecture/data.md](https://github.com/autobutler-org/quark/blob/v0.63.0/docs/architecture/data.md) has the
+Content search works on both: FTS5 on SQLite, PostgreSQL's full-text search on PostgreSQL, which ranks results a little
+differently. Snapshot backups work on both too. On PostgreSQL a snapshot copies your files and its manifest, but not
+`chat_backup.db`, `vault_items_backup.db`, or `library_backup.db`: the chat, the vault, and albums and favorites are in
+the database, so back it up with `pg_dump`. Music search still answers `501` on PostgreSQL, and the database is chosen
+with environment variables only. The product's
+[docs/architecture/data.md](https://github.com/autobutler-org/quark/blob/v0.69.0/docs/architecture/data.md) has the
 list. [Self-Hosting](/docs/nerd-notes/self-hosting#postgresql) has the container form.
 
 **Device detection.** On Linux, Quark finds its own disk from `/proc/mounts` and USB drives from
 `/sys/bus/usb/devices`. The service runs as the unprivileged `quark` user. It mounts and unmounts drives through a
 sudoers rule `quark install` writes. The rule allows `mount` and `umount` only under `/var/lib/quark/data/mounts`,
-plus two fixed helpers, one for SSH access and one for renaming the machine.
+plus three fixed helpers: one for SSH access, one for renaming the machine, and one that reads a drive's health.
 
 **Auth.** The server never sees the password: the client derives an auth key from it (Argon2id, then HKDF-SHA256),
 and the server stores the SHA-256 of that key. Argon2id on the client is the slow step, so a second slow hash on the
@@ -508,6 +556,8 @@ the `quark-data` volume.
 | Remote-access state                     | Beside `data/`, under `/var/lib/quark`, once an admin turns it on |
 | HTTPS certificate and key               | `certs/` in the data directory                                    |
 | The key behind anonymous poll answers   | `secrets/` in the data directory; never in a backup or bundle     |
+| Chat attachments, as ciphertext         | `chat-attachments/` in the data directory, beside `files/`        |
+| Originals of photos you edited          | A hidden `.quark-originals/` folder beside each edited photo      |
 | Uploads in progress                     | `tmp/upload-sessions/`, emptied on every start                    |
 | Logs                                    | The systemd journal (`journalctl -u quark`), or `docker logs`     |
 
@@ -553,5 +603,5 @@ Swagger UI is at `http://localhost:8080/swagger` when the backend is running loc
 ### Source
 
 - GitHub: [autobutler-org/quark](https://github.com/autobutler-org/quark)
-- License: [MIT No Attribution (MIT-0)](https://github.com/autobutler-org/quark/blob/v0.56.2/LICENSE)
-- Contributing: [CONTRIBUTING.md](https://github.com/autobutler-org/quark/blob/v0.56.2/CONTRIBUTING.md)
+- License: [MIT No Attribution (MIT-0)](https://github.com/autobutler-org/quark/blob/v0.69.0/LICENSE)
+- Contributing: [CONTRIBUTING.md](https://github.com/autobutler-org/quark/blob/v0.69.0/CONTRIBUTING.md)

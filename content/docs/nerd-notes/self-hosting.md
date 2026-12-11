@@ -37,6 +37,8 @@ The commands, addresses, and settings are in Nerd Notes. A shorter container rec
   Nerd Notes explains [how to keep that data](#mount-the-whole-varlibquark) and
   [which user the container runs as](#dont-override-the-user).
 - **Everyone is locked out of sign-in behind a proxy.** See [Behind a proxy](#behind-a-proxy).
+- **Quark will not start after an update, and the log talks about its database.** See
+  [Quark won't start on its database](#quark-wont-start-this-build-of-quark-will-not-start-on-this-database).
 - **An update from Settings leaves a container stopped.** Something has to start it again. See
   [I updated from Settings and the container is gone](#i-updated-from-settings-and-the-container-is-gone).
 - **A drive in a container says it needs a restart.** See
@@ -53,9 +55,10 @@ The commands, addresses, and settings are in Nerd Notes. A shorter container rec
 
 ## Nerd Notes
 
-Checked against quark v0.63.0: its source, its `Dockerfile`, and the product's
-[container guide](https://github.com/autobutler-org/quark/blob/v0.63.0/docs/container.md). The image is published as
-`ghcr.io/autobutler-org/quark:0.63.0` and `:latest`, for `linux/amd64` and `linux/arm64`.
+Checked against quark v0.69.0: its source, its `Dockerfile`, and the product's
+[container guide](https://github.com/autobutler-org/quark/blob/v0.69.0/docs/container.md). The image is published as
+`ghcr.io/autobutler-org/quark:0.69.0` and `:latest`, for `linux/amd64` and `linux/arm64`. Nothing was run for this
+check. The container results quoted here come from earlier runs of the published images.
 
 | Route                                     | Good for                      | How you reach it                     |
 | ----------------------------------------- | ----------------------------- | ------------------------------------ |
@@ -64,8 +67,8 @@ Checked against quark v0.63.0: its source, its `Dockerfile`, and the product's
 
 Both run the same binary from the same release. Releases are built for Linux on `x86_64` and `arm64` only. There is no
 macOS, Windows, or 32-bit server build (`.goreleaser.yaml` builds `linux` / `amd64` and `arm64`). The `.AppImage`
-files on a release page are the Linux desktop app, not the server. v0.63.0 publishes
-`quark_Linux_x86_64.tar.gz`, `quark_Linux_arm64.tar.gz`, and `quark_0.63.0_checksums.txt`, plus the AppImage files.
+files on a release page are the Linux desktop app, not the server. v0.69.0 publishes
+`quark_Linux_x86_64.tar.gz`, `quark_Linux_arm64.tar.gz`, and `quark_0.69.0_checksums.txt`, plus the AppImage files.
 
 ### Your Linux machine
 
@@ -85,10 +88,13 @@ Optional, each for one thing:
 | ------------------------------ | -------------------------------------------------------------------------------- |
 | apt and dpkg (Debian-based OS) | Automatic Debian security updates and the kernel hold. Skipped without them.     |
 | `avahi-daemon`                 | `<hostname>.local` on your network, and the iOS and Android apps finding the box |
-| `dcraw` or `exiftool`          | Previews of camera RAW photos                                                    |
+| `dcraw` or `exiftool`          | Previews of camera RAW photos that carry no embedded preview Quark can find      |
 | `openssh-server`               | The admin SSH access setting                                                     |
 
-Video needs nothing extra. Quark handles it in its own code. The container image installs no `ffmpeg`.
+Video needs nothing extra. Quark handles it in its own code. The container image installs no `ffmpeg`. Most camera
+RAW photos need nothing extra either: since v0.68.0 Quark reads the JPEG preview the camera stored inside the file,
+and tries `dcraw`, then `exiftool`, only when it finds none (`pkg/util/photoutil/raw_preview.go`). The container
+image ships both tools.
 
 #### Install
 
@@ -323,9 +329,12 @@ with an error naming the flag. The same flags work on a Linux machine.
 Sign-in, setup, and account recovery are rate-limited per client IP address. Unlocking a vault is not part of that
 limit. The vault opens in the app with the account's sign-in password, and a wrong password never reaches the server.
 There is no `POST /api/v0/vault/unlock`. The limited paths are login, salt, setup, recover, recover keys, the vault
-key during recovery, account requests, the recovery phrase, password changes, and a storage device's role, plus `PUT`
-of a vault key and `DELETE` of a vault (`authRateLimitedPaths` and `authRateLimitedMethods` in
-`internal/server/middleware/middleware.go`). The bucket is 5 requests a second, with a burst of 10.
+key during recovery, account requests, the recovery phrase, password changes, and a storage device's role. So are
+the routes that ask for the password again: unlocking the private photo collection
+(`POST /api/v0/photos/private/unlock`), the restore routes under `/api/v0/storage/devices/snapshot-backup/`, `PUT`
+of a vault key, and `DELETE` of a vault (`authRateLimitedPaths` and `authRateLimitedMethods` in
+`internal/server/middleware/middleware.go`). The bucket is 5 requests a second, with a burst of 10. Past it the
+answer is `429` "too many requests, please slow down".
 
 Behind a proxy, every request comes from the proxy, so set `QUARK_TRUSTED_PROXIES` to the proxy's IP or range
 (comma-separated, such as `10.244.0.0/16`). Then Quark reads the real client address from `X-Forwarded-For`. Without
@@ -370,23 +379,33 @@ Content search works on PostgreSQL, with PostgreSQL's own full-text search, whic
 SQLite. Music search still answers 501. One replica is still the rule.
 
 Snapshot backups work too, but on PostgreSQL a snapshot holds your files and its manifest only, with no
-`chat_backup.db` or `vault_items_backup.db`. The chat and the vault are in the database, so back it up with
+`chat_backup.db`, `vault_items_backup.db`, or `library_backup.db`. The chat, the vault, and albums and favorites
+are in the database, so back it up with
 `pg_dump --format=custom` and restore it with `pg_restore`. A dump restores onto PostgreSQL only.
 
 To move an existing SQLite install across, stop Quark and run `quark move-to-postgres` against the same volume. The
 PostgreSQL database must be empty. The command copies every table in one transaction, checks the row counts, and
 never changes the SQLite file. A failed run leaves PostgreSQL empty, so running it again is safe. There is no way
-back in place. `quark bundle export` and `quark bundle import` start a new install from an old one, on either
-database. The product's
-[container guide](https://github.com/autobutler-org/quark/blob/v0.63.0/docs/container.md#postgresql) has the steps.
+back in place.
+
+To move a whole install to a new machine or a new volume, take a bundle. With Quark stopped,
+`quark bundle export -o <file>` writes one tar file with the database rows, the built-in drive's files and trash,
+and profile pictures. `quark bundle import <file>` starts a new install from it, and either side can be SQLite or
+PostgreSQL. The target must have no account yet: one that does is refused before anything is written, and nothing
+is merged. A bundle from an older Quark imports into a newer one. Sessions are copied, so people stay signed in.
+Certificates, the remote-access state, and the key behind anonymous poll answers stay behind, and a USB drive's
+files move with the drive. The product's
+[bundle notes](https://github.com/autobutler-org/quark/blob/v0.69.0/docs/architecture/bundle.md) have the steps.
+The product's
+[container guide](https://github.com/autobutler-org/quark/blob/v0.69.0/docs/container.md#postgresql) has the steps.
 Its line that content search answers 501 is out of date. The
-[data notes](https://github.com/autobutler-org/quark/blob/v0.63.0/docs/architecture/data.md) have the current list.
+[data notes](https://github.com/autobutler-org/quark/blob/v0.69.0/docs/architecture/data.md) have the current list.
 
 #### Kubernetes
 
 Run one replica with `strategy: Recreate`, on a `ReadWriteOnce` volume mounted at `/var/lib/quark`. A second copy
 writing the same files would corrupt them, and scaling out is not supported, with PostgreSQL or without. The product's
-[container guide](https://github.com/autobutler-org/quark/blob/v0.63.0/docs/container.md) has a full manifest. Set
+[container guide](https://github.com/autobutler-org/quark/blob/v0.69.0/docs/container.md) has a full manifest. Set
 `QUARK_TRUSTED_PROXIES` to the ingress range, and keep `127.0.0.1,::1` in that list for remote access. Set
 `QUARK_RESTART_SUPERVISED=1` in the Deployment's `env`, since the Deployment starts Quark again.
 
@@ -411,6 +430,29 @@ writing the same files would corrupt them, and scaling out is not supported, wit
 Read the log with `journalctl -u quark`. This line means Quark couldn't open port 443. Either another program has it
 (a web server, another proxy), or the service lost its permission to use the port. Free the port, or run
 `sudo quark install` to rewrite the service.
+
+#### Quark won't start: `this build of Quark will not start on this database`
+
+Quark updates its database when a new version first starts. If that step was cut off, by a power cut for example,
+the database is marked dirty and the next start stops with this message in the log (`journalctl -u quark`, or
+`docker logs quark`). A container with a restart policy restarts in a loop.
+
+- **Update first.** From v0.67.0, Quark checks on start whether the interrupted step had already finished. If it
+  had, Quark clears the mark and starts, and logs `cleared a dirty schema flag`. Accounts and files stay. Install
+  the newest release, or pull the newest image, and start it again.
+- **If it still refuses,** nothing has been changed. The message names the database file, the version it found,
+  and the steps to take. Make a copy of the database before you try any of them. The steps end with where to report
+  the error if they don't work.
+- **The database is newer than this build.** An older Quark was started on a newer database. Install the release
+  that last ran on this machine, or a later one.
+
+The same message offers a way to start over: move the database aside and start Quark, which comes up at first-run
+setup. Your stored files are not touched, but accounts, sharing, albums, chat, and vaults are in the database, so
+treat that as a last resort.
+
+On PostgreSQL the same check runs first. What it can't fix reads `the PostgreSQL database … is marked dirty at
+migration N`. Quark never resets a PostgreSQL database on its own, so restore it from your database backup, or
+follow the message.
 
 #### An update from Settings failed
 
