@@ -25,6 +25,9 @@ Quark. There is nothing to turn on.
 
 The editor opens on a new deck with one title slide. It saves as you go.
 
+![The slide editor. A strip of slide thumbnails runs down the left, the current slide is in the middle, and the
+tools are along the top, with Present at the top right.](/assets/docs/slides-overview.webp){width="1600" height="1013"}
+
 ### Present it
 
 1. In the editor, tap **Present** in the top bar.

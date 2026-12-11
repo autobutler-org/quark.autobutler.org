@@ -25,6 +25,9 @@ browser or the Quark app. Away from home, the iPhone and Android apps can open i
 
 To come back to it later, open **Docs** and pick it from the list.
 
+![A document open in Docs. A plan for a weekend trip fills a white page, with a title,
+a packing list and a meal plan. Edit is at the top right.](/assets/docs/docs-overview.webp){width="1600" height="1013"}
+
 ---
 
 ## Find your documents

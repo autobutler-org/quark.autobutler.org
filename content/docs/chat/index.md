@@ -81,6 +81,9 @@ Adding a group, such as `Family`, gives everyone in it the channel.
 A picture shows in the conversation with its name. A video has a play button. Any other file is listed by its name
 and size. See [Attachments](/docs/chat#attachments) for opening and saving them.
 
+![A photo sent in a channel. The picture shows in the conversation with its file name and size, and Save
+to device and Save to my files buttons under it.](/assets/docs/chat-photo-attachment.webp){width="1600" height="1013"}
+
 ### Ask a question with a poll
 
 1. Tap **New poll** beside the message box.
@@ -93,6 +96,10 @@ People answer on the card that appears in the conversation. [Polls](/docs/chat#p
 
 On a wide window, the channels, the messages and the members sit side by side. On a phone, the messages fill the
 screen. The channel list opens as a drawer, and the members open as a sheet.
+
+![The general channel on a wide window. The channel list is on the
+left, the conversation is in the middle, and the member list is on
+the right. One message has a "3 replies" line under it.](/assets/docs/chat-general.webp){width="1600" height="1013"}
 
 On a wide window you can drag the edge of the channel list or the member list to make it wider or narrower. **Hide
 channels** and **Hide members**, beside the channel's name, fold a list away. **Show channels** and **Show members**
@@ -185,6 +192,10 @@ A side conversation is a set of replies under one message. It keeps a long back-
 The reply shows in the panel, not in the channel. A side conversation only exists once it has a reply, so opening the
 panel and closing it again changes nothing.
 
+![A side conversation open beside the channel. The original message
+is at the top of the panel, three replies sit below it, and a Reply
+box with an Also send to channel tick box is at the bottom.](/assets/docs/chat-thread.webp){width="1600" height="1013"}
+
 - **Finding one.** A message with replies has a line under it, such as "2 replies, last 5m ago". Tap it. A dot before
   the line means there are replies you have not read. **Side conversations**, in the channel's header, lists them all.
   One with no reply in the last week is folded under **Quiet**.
@@ -201,6 +212,9 @@ You need to be able to send in the channel to start one or reply in one. A Viewe
 ## Polls
 
 A poll is a message with a question on it. Anyone who can send messages in a channel can post one.
+
+![A poll in a channel asking where to have dinner. Each choice has a bar showing how many people picked
+it, with Answer, Close poll and Export buttons under it.](/assets/docs/chat-poll.webp){width="1600" height="1013"}
 
 Each question is one of six kinds: **One choice**, **Several choices**, **Written answer**, **Number**, **Date** or
 **Rating**. **Add question** puts another question on the same poll. One person gives one answer, covering every
