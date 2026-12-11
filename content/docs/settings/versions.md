@@ -8,7 +8,7 @@ navigation:
 
 # Versions and release notes
 
-These docs describe **Quark v0.56.2**. If your Quark runs a different version, some screens may not match what you
+These docs describe **Quark v0.69.0**. If your Quark runs a different version, some screens may not match what you
 read here.
 
 Quark gets new versions every so often. Each one fixes problems or adds features. This page shows you how to see which
@@ -36,10 +36,17 @@ Quark never updates itself. An admin starts each update.
 
 1. Open **Settings → Updates**.
 2. Pick a version from **Update Quark to version**.
-3. Tap **Start update**. Quark updates, then restarts.
+3. Tap **Start update**. The button reads **Updating...**, then **Restarting...**. Quark is away for a moment while
+   it restarts.
 
 When there is nothing newer, the tab says **No updates available**. Everyone can see the installed version, but only
 an admin can update.
+
+An update, a restart and a repair can't run at the same time. If you start an update while one is under way, Quark
+says "An update is already in progress. Wait for Quark to finish restarting."
+
+Admins also get a **Maintenance** group under the version card, with **Repair installation**, **Restart Quark**,
+**Music library** and **Reset this Quark**. [Settings](/docs/settings#maintenance) explains each.
 
 ## About release notes
 
@@ -67,9 +74,9 @@ link.
 
 ## Nerd Notes
 
-Checked against quark `main` at `c0f4eefc` (v0.56.2, tagged 2026-10-24, plus one test-only commit).
+Checked against quark v0.69.0.
 
-**Tags and releases.** Each release is a tag like `v0.56.2`. Pushing a tag runs GoReleaser, which builds and uploads
+**Tags and releases.** Each release is a tag like `v0.69.0`. Pushing a tag runs GoReleaser, which builds and uploads
 the release to Azure blob storage (the main update source) and to GitHub Releases (`docs/release.md`). The notes are
 GitHub's generated "What's Changed" list. `docs:` and `test:` commits are left out (`.goreleaser.yaml`).
 
@@ -77,17 +84,24 @@ GitHub's generated "What's Changed" list. `docs:` and `test:` commits are left o
 deleted. **Settings → Updates** lists only non-development releases newer than the installed one
 (`pkg/util/updateutil/updateutil.go`), read from Azure first, so a pulled version disappears.
 
+**What the version check contacts.** The check runs only when someone opens **Settings → Updates**. It lists the
+release files on the Azure storage account `quarkrelease.blob.core.windows.net`. Only if that fails does it ask
+`api.github.com` for the releases of `autobutler-org/quark`. The download of an update is a separate step, limited to
+three hosts: `github.com`, `objects.githubusercontent.com` and `quarkrelease.blob.core.windows.net`
+(`allowedUpdateHosts`).
+
 **API.** Paths are relative to `/api/v0`. All need a signed-in user.
 
 - `GET /version` returns `{"semver", "gitCommit", "goVersion", "buildDate"}`. A development build sends `"NOSEMVER"`
-  as `semver`.
+  as `semver`. A release stamps only the version, so it sends `"gitCommit":"NOCOMMIT"` and an empty `buildDate`.
 - `GET /version/available` lists newer releases. Add `?all=true` to list every release.
 - `GET /sbom` returns the Go dependency list shown on **Settings → About**.
-- `POST /version/update` starts an update. It is admin only.
+- `POST /version/update` starts an update. It is admin only. It answers `409` while an update or restart is already
+  under way.
 
 ```bash
 curl -s http://<your-quark>/api/v0/version -H "Authorization: Bearer $TOKEN"
 ```
 
-**On the box.** `quark version` prints `semver@commit`, plus the build date when one is stamped. A development build
-prints only the commit.
+**On the box.** On a release, `quark version` prints just the number, such as `0.69.0`. `@commit` and the build date
+are added only on a build that stamps them. A development build prints only the commit.

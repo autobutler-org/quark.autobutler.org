@@ -15,8 +15,9 @@ hardware you control.
 
 1. At home, open Quark on any phone or computer on your WiFi. See [Connecting](/docs/start/connecting).
 2. Away from home, use the iPhone or Android app. This needs remote access, which an admin turns on in **Settings →
-   Network**.
-3. Copy the files you can't replace onto a second drive now and then. See [Backups](#backups) below.
+   Network**. Each phone is set up at home first.
+3. Keep a copy of the files you can't replace on a second drive. Quark can make that copy on a schedule. See
+   [Backups](#backups) below.
 
 ## Your files, your network
 
@@ -53,7 +54,7 @@ When you plug in a drive, Quark keeps things in ordinary folders:
 
 - **Photos and videos** — from your phone or computer, browsable by date
 - **Documents** — PDFs, notes, spreadsheets, whatever you keep
-- **Media** — books, videos, and files from any device on your network
+- **Media** — books, music, videos, and files from any device on your network
 
 Everything is real files in real folders. No proprietary lock-in. On a plugged-in drive, Quark keeps them in a folder
 it makes for itself. Files already on the drive outside that folder do not show up in Quark until you bring them in. See
@@ -79,12 +80,14 @@ It is a solved problem, though, and you solve it once. Copy the irreplaceable fo
 drive somewhere a bad day cannot reach — a fireproof box, a relative's house. Do that and the tradeoff costs you an
 afternoon rather than your photos.
 
-Quark can make that second copy for you, when an admin starts it: a **snapshot backup** on **System → Storage**. It
-does not run on a schedule yet, so start one every so often. [Storage and Backups](/docs/system/storage-and-backups) covers
-the steps and how to get files back.
+Quark can make that second copy for you. On **System → Storage**, an admin gives a drive the **Backup drive** role,
+then taps **Back up onto this drive**. To stop having to remember, tap **Schedule** and pick **Daily**, **Weekly** or
+**Monthly**. Quark then backs up by itself whenever the drive is plugged in and a backup is due.
+[Storage and Backups](/docs/system/storage-and-backups) covers the steps and how to get files back.
 
-The plan is still the ordinary one: a second drive, and a third copy somewhere that is
-not your house. See the [Security Guide](/docs/help/security-guide) for the 3-2-1 version of that.
+A scheduled backup onto a drive that sits beside your Quark is still a copy in your house. The plan is still the
+ordinary one: a second drive, and a third copy somewhere that is not your house. See the
+[Security Guide](/docs/help/security-guide) for the 3-2-1 version of that.
 
 ## Related
 
@@ -95,7 +98,7 @@ not your house. See the [Security Guide](/docs/help/security-guide) for the 3-2-
 
 ## Nerd Notes
 
-Checked against quark `main` at `c0f4eefc` (v0.56.2 plus one test-only commit).
+Checked against quark v0.69.0.
 
 - On a plugged-in drive, Quark's files sit in `quark/data/files/` on that drive. Anything outside it is not listed until
   you bring it in.

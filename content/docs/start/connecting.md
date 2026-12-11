@@ -32,7 +32,7 @@ You can open Quark in any browser on your home network. The iPhone and Android a
 | ------------------- | ------------------- | ----------------------- | ----------------------- |
 | Finding the Quark   | Type its address    | Tap it in a list        | Tap it in a list        |
 | Certificate warning | Yes                 | No                      | No                      |
-| Certificate changes | Warns again         | Refuses until forgotten | Refuses until forgotten |
+| Certificate changes | Warns again         | Refuses until you check | Refuses until you check |
 | Several Quarks      | One address each    | **Backend hosts** list  | **Backend hosts** list  |
 | Upload a folder     | Yes                 | No                      | No                      |
 | Photo library       | Browser file picker | **Photos** under Upload | In the file picker      |
@@ -118,6 +118,17 @@ When the app can't reach the Quark it's set to, pages show **You're not connecte
 right now." Check that you're on your home WiFi and the Quark is on. If the address is wrong, fix it under **Backend
 hosts**.
 
+On a phone, the screen names a reason in place of that checklist:
+
+- **Finish setting up at home.** This phone isn't set up for remote access yet. Open Quark the next time you're on
+  your home WiFi. See [Remote Access](/docs/settings/remote-access#use-it-on-your-phone).
+- **Remote access is paused.** You paused it on this phone.
+- **Your Quark isn't answering.** It may be switched off, or your home internet may be down.
+- **No internet on this phone.**
+- **This Wi‑Fi needs a sign-in first.** Sign in to the WiFi in your browser, or switch to mobile data.
+
+A brief **Reconnecting…** is normal. It clears by itself.
+
 ---
 
 ## The certificate
@@ -152,11 +163,25 @@ different certificate, the app refuses to connect. The Quark's row under **Backe
 > This Quark's security certificate has changed, so the app won't connect to it.
 
 That can mean someone on the network is pretending to be your Quark. It can also have an ordinary cause: you reset or
-reinstalled the Quark, renamed it, or it made its yearly new certificate. If you know why it changed, open that Quark's
-menu under **Backend hosts** and choose **Forget certificate**. The next connection remembers the new one. There is no
-confirmation step, so only do it when you know the reason.
+reinstalled the Quark, renamed it, or it made its yearly new certificate.
 
-If you don't know why it changed, don't forget the certificate. Check that you're on your own WiFi first.
+If you know why it changed, you forget the old certificate, then check and trust the new one:
+
+1. Open that Quark's menu under **Backend hosts** and choose **Forget certificate**. The app asks first: "Only do this
+   if you reset or reinstalled your Quark." Tap **Forget**.
+2. Connect again. The app still won't connect yet. The row now says "This Quark presented a new security
+   certificate."
+3. Open the menu again and choose **Review certificate**. It shows the **New fingerprint (SHA-256)**, a long string of
+   letters and numbers that identifies the certificate, with the **Previous fingerprint** under it.
+4. If the new fingerprint is your Quark's, tap **Trust**. If it isn't, tap **Cancel**. The app connects only after
+   **Trust**.
+
+The app has no screen that shows your Quark's own fingerprint to compare against. A web browser does: open your
+Quark's address in a browser on the same WiFi, and look at the certificate details behind the warning or the padlock.
+The SHA-256 fingerprint there should match the new one in the app.
+
+If you don't know why it changed, don't forget the certificate. Check that you're on your own WiFi first. The desktop
+app remembers and checks certificates the same way.
 
 ---
 
@@ -182,7 +207,7 @@ If you don't know why it changed, don't forget the certificate. Check that you'r
 
 ## Nerd Notes
 
-Checked against quark `main` at `c0f4eefc` (v0.56.2 plus one test-only commit).
+Checked against quark v0.69.0.
 
 - The certificate is ECDSA P-256, self-signed, issued as "Quark Self-Signed", and valid for 365 days.
 - Quark checks it every time it starts. It makes a new one when there is none, when the current one expires within 30
@@ -196,5 +221,14 @@ Checked against quark `main` at `c0f4eefc` (v0.56.2 plus one test-only commit).
   name. That's what the phone apps look for.
 - The container image serves plain HTTP on port 8080 instead, with no certificate. See
   [Nerd Notes](/docs/nerd-notes).
-- Away from home, the iPhone and Android apps reach the Quark through an on-device proxy, after pairing once at home.
-  The web app has no remote path. [Remote Access](/docs/settings/remote-access#nerd-notes) has the details.
+- You can serve a certificate of your own instead of the self-signed one: `quark serve --tls-cert <path> --tls-key
+<path>`, or `QUARK_TLS_CERT` and `QUARK_TLS_KEY`, both PEM files. Quark then writes no self-signed pair, and a pair
+  replaced on disk is picked up without a restart. One without the other, a pair that won't load, or either with
+  `QUARK_INSECURE` stops `quark serve` at startup with an error naming the flag.
+- The apps pin the SHA-256 of a saved Quark's certificate per address and port, for local addresses only. Renaming the
+  saved entry keeps the pin. Changing its address or removing it drops the pin. After **Forget certificate**, the next
+  certificate is held and pinned only on **Trust**. Nothing is pinned in a browser, or for a remote-access or public
+  address.
+- Away from home, the iPhone and Android apps reach the Quark through an on-device proxy, after each phone is set up
+  at home. The web app has no remote path. [Remote Access](/docs/settings/remote-access#use-it-on-your-phone) has the
+  phone steps, and its [Nerd Notes](/docs/settings/remote-access#nerd-notes) have the details.

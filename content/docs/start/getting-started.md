@@ -226,11 +226,14 @@ Quark can manage several storage devices (hard drives, USB drives) connected to 
 
 - Set **Grouping** to **Unified** in the views menu to see everything in one place.
 - Set it to **Per-device** to see what's on each drive separately.
-- When you upload, Quark may ask which drive to upload to.
+- **Upload** and **New folder** go to the drive with the **Default Storage** role, without asking. To pick another
+  drive for one upload, use **Choose device**. If no default drive is switched on, an **Upload to device** sheet asks
+  where the files should go. [Files](/docs/files#uploading) has the details.
 
-Your drives are listed on the **Storage** tab of the **System** page. Each drive shows a health word, from **Healthy**
-to **Replace soon**. A card at the top of the tab says how well protected your files are: **Unprotected**, **Basic**, or
-**Protected**, depending on how many backup drives hold a recent copy. It also suggests your next step.
+For admins, the drives are listed on the **Storage** tab of the **System** page. Each drive shows a health word, from
+**Healthy** to **Replace soon**. A card at the top of the tab says how well protected your files are: **Unprotected**,
+**Basic**, or **Protected**, depending on how many backup drives hold a recent copy. It also suggests your next step.
+An admin can also put a backup drive on a schedule, so Quark backs up by itself.
 
 See [Storage and Backups](/docs/system/storage-and-backups) for what each rating means, what Quark does with a
 plugged-in drive, and how to back one up.
@@ -247,6 +250,9 @@ Photos shows your images organized by time. See [Photos](/docs/photos) for brows
 
 **Calendar** is one shared calendar for the whole household. **Books** gathers every PDF and EPUB on your Quark into
 one list, whatever folder it's in. Both are in the app drawer. See [Calendar](/docs/calendar) and [Books](/docs/books).
+
+**Music** is in the app drawer too, next to Photos. It gathers the audio files already on your Quark into **Songs**,
+**Albums**, **Artists** and **Genres**, with a search box. See [Music](/docs/music).
 
 ---
 
@@ -266,8 +272,11 @@ steps, and the [Security Guide](/docs/help/security-guide#the-vault) for what ha
 
 ## Health
 
-Health is a tab on the **System** page. Open **System** from the app drawer. It has three tabs: **Health**, **Storage**,
-and **Jobs**. The Health tab shows how Quark is doing:
+Health is a tab on the **System** page, and it is for admins. An admin opens **System** from the app drawer. It has
+three tabs: **Health**, **Storage**, and **Jobs**. Other accounts have no **System** row in the drawer. They can still
+open **Jobs**, from the jobs badge, to follow their own uploads and jobs.
+
+The Health tab shows how Quark is doing:
 
 - **CPU**: how busy the processor is
 - **Memory**: how much memory is in use
@@ -284,12 +293,14 @@ explains each reading and its limits.
 
 Settings is split into tabs. Everyone sees **General**, **Account**, **Network**, **Updates**, and **About**.
 
-- **General**: which Quark the app connects to, the theme, and a link to your drives
+- **General**: which Quark the app connects to, the theme, your photo download choices, which folders Photos shows,
+  and a link to your drives
 - **Account**: **Change password**, **Sign out**, and a list of your **Sessions**, where you can sign out a session you
   no longer use
 - **Network**: remote access and connected devices. Admins also see the Quark's device name and SSH access.
-- **Updates**: the installed version, any newer versions, and where an admin starts an update or restarts Quark
-- **About**: Help & Support, the terms, and the list of software Quark is built from
+- **Updates**: the installed version and any newer versions. Admins also start updates here, and get a **Maintenance**
+  group: **Repair installation**, **Restart Quark**, **Music library** and **Reset this Quark**.
+- **About**: Help & Support, the terms, the API Explorer, and the list of software Quark is built from
 
 Admins also see a **Features** tab, but only while Quark has a beta feature to try. The current release has none, so
 the tab doesn't show.
@@ -297,12 +308,13 @@ the tab doesn't show.
 **Change password** asks for your current password, then the new one twice. You stay signed in on the device you're
 using, and every other session is signed out. Your vault keeps working with the new password.
 
-Deleting your account and resetting the Quark live behind the **Account and data** row at the bottom of the **Account**
-tab, so neither is a stray tap away:
+Deleting your account and resetting the Quark are kept apart, so neither is a stray tap away:
 
-- **Delete account**: removes your login from this Quark (separate from wiping the box). Your files stay on the Quark.
-- **Reset this Quark**: admins only. Erases what you tick. With **Accounts and settings** ticked, which is how it
-  starts, every account goes and the Quark goes back to first-time setup. Untick it and the accounts stay.
+- **Delete account**: behind the **Account and data** row at the bottom of the **Account** tab. It removes your login
+  from this Quark (separate from wiping the box). Your files stay on the Quark.
+- **Reset this Quark**: admins only, the last entry under **Maintenance** on the **Updates** tab. Erases what you
+  tick. With **Accounts and settings** ticked, which is how it starts, every account goes and the Quark goes back to
+  first-time setup. Untick it and the accounts stay.
 
 Deleting an account and resetting the Quark are different on purpose. One removes your login; the other can wipe data on
 the device. Read the confirmations carefully.
@@ -355,7 +367,8 @@ or browser name to look for.
 - [Security Guide](/docs/help/security-guide): passwords, backups, and limits
 - [Help & Support](/docs/help): troubleshooting and how to get in touch
 - [Google Takeout](/docs/files/google-takeout): moving Photos and Drive exports onto Quark
-- [Photos](/docs/photos), [Calendar](/docs/calendar), [Books](/docs/books), and [Vault](/docs/vault)
+- [Photos](/docs/photos), [Music](/docs/music), [Calendar](/docs/calendar), [Books](/docs/books), and
+  [Vault](/docs/vault)
 - [Docs](/docs/docs): writing, saving, and exporting documents
 - [Sheets](/docs/sheets): spreadsheets, and bringing in CSV and Excel files
 - [Sheets formulas](/docs/sheets/formulas): every function, and where formulas differ from Excel
@@ -364,9 +377,9 @@ or browser name to look for.
 
 ## Nerd Notes
 
-Everything below was checked against Quark `main` at v0.56.2. Paths are relative to `/api/v0`, and every call except
-setup needs `Authorization: Bearer <token>`. An unknown `/api/v0/...` path answers `200` with the web app's HTML, not a
-`404`, so check `Content-Type` before trusting a `200`.
+The routes, session limits, Trash retention and the empty features registry below were checked against Quark v0.69.0.
+Paths are relative to `/api/v0`, and every call except setup needs `Authorization: Bearer <token>`. An unknown
+`/api/v0/...` path answers `200` with the web app's HTML, not a `404`, so check `Content-Type` before trusting a `200`.
 
 ### First run
 
@@ -393,6 +406,7 @@ setup needs `Authorization: Bearer <token>`. An unknown `/api/v0/...` path answe
 
 - `GET /storage/protection` returns the protection `level` (`unprotected`, `basic`, `protected`). A backup counts for
   30 days. Details in [Storage and Backups](/docs/system/storage-and-backups#nerd-notes).
-- `GET /health` feeds the Health tab.
+- `GET /health` feeds the Health tab. Since v0.61.1 the app shows Health and Storage to admins only. That is a gate in
+  the app: `GET /health` itself still answers any signed-in account.
 - Trash keeps items for 30 days before the sweep removes them. `GET /trash` lists them, and `POST /trash/restore`,
   `POST /trash/delete` and `POST /trash/empty` act on them.
