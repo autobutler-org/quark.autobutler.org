@@ -10,6 +10,13 @@ navigation:
 
 Deleting from Files asks **Move to Trash?** and moves the item there. Open **Trash** from the app drawer.
 
+## How to use it
+
+1. Open the app menu and tap **Trash**.
+2. Find what you deleted. The newest deletions are at the top. Each row says where it came from, such as "From
+   /Documents", and how many days it has left.
+3. Open the row's menu and choose **Restore** to put it back, or **Delete permanently** to remove it now.
+
 ## How long things stay
 
 Thirty days. Quark checks every hour and deletes anything older than that for good. Each row shows how many days it has
@@ -43,7 +50,13 @@ empties the drives shown.
 ## What ends up in Trash
 
 - Deletes from Files, one at a time or with **Delete selected**
+- Documents, spreadsheets, and slideshows you delete with **Delete** on their row in [Docs](/docs/docs),
+  [Sheets](/docs/sheets), or [Slides](/docs/slides)
 - Photos you delete in [Photos](/docs/photos), including copies cleared out with **Duplicates**
+
+Photos has its own window onto the same Trash. **Recently deleted** there shows the trashed photos as pictures, with
+**Restore** and **Delete forever**. It is the same Trash, not a second one: a photo restored or removed in one place
+is restored or removed in the other.
 
 ## Who sees what
 
@@ -54,3 +67,39 @@ open. If a shared folder stops being shared with you, its deleted items leave yo
 can edit. An admin's **Empty trash** clears everything shown.
 
 Trash updates live: delete something on your laptop and it shows up in Trash on your phone.
+
+## If something goes wrong
+
+- **Restore says "Something is already at that location. Move or rename it, then restore again."** A new file or
+  folder now sits where the old one was. Move or rename the new one in Files, then restore again. Nothing was
+  overwritten.
+- **The drive is still full after deleting.** Things in Trash still take up room. Use **Delete permanently** or
+  **Empty trash**.
+- **A deleted file isn't in Trash.** It may be past its 30 days, or on a drive whose chip is switched off at the top
+  of Trash. If you are not an admin, you only see what you deleted or what came from folders you can still open.
+
+## Related
+
+- [Files](/docs/files): deleting, moving, and version history
+- [Photos](/docs/photos): **Recently deleted** and **Duplicates**
+- [Storage and backups](/docs/system/storage-and-backups): how much room each drive has left
+
+## Nerd Notes
+
+Checked against quark v0.69.0. Every route takes the drive's `serial`, empty for internal storage.
+
+| Route                        | What it does                                                              |
+| ---------------------------- | ------------------------------------------------------------------------- |
+| `GET /api/v0/trash`          | Lists a drive's trashed items, most recently trashed first                |
+| `GET /api/v0/trash/contents` | Lists a trashed folder, or a folder inside one (`trashName`, `path`)      |
+| `GET /api/v0/trash/photos`   | Lists the images in a drive's trash, for Photos' **Recently deleted**     |
+| `POST /api/v0/trash/restore` | Moves items back where they came from. An occupied destination is refused |
+| `POST /api/v0/trash/delete`  | Deletes the named items for good                                          |
+| `POST /api/v0/trash/empty`   | Deletes everything the caller may delete in a drive's trash               |
+
+- Retention is 30 days, and the sweep that removes expired items runs hourly.
+- Each drive keeps its trash on that drive, so a trashed file still counts toward that drive's used space.
+- A non-admin sees an item they trashed themselves, or one from a place they can read. The check runs on every
+  listing, so a sharing change shows at once.
+- The page refreshes on the `trash_changed` and `access_changed` events from `/api/v0/events`. `trash_changed` also
+  fires when the hourly sweep removes something.

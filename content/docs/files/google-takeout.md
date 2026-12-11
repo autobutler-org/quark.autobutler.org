@@ -48,7 +48,11 @@ anyway.
 2. If you like, tap **New folder** and make a folder for your Google data, such as `Google Import`. Open it.
 3. Tap **Upload** and pick your zip files. If a small menu opens first, choose **Files**. You can pick several zip
    files at once.
-4. Wait for the upload to finish. Large files can take a while.
+4. Wait for the upload to finish. Large files can take a while. To watch each file's progress, open the **Upload**
+   menu and choose **Show progress**.
+
+If your Quark has more than one drive, the zips go to its default drive. [Files](/docs/files#more-than-one-drive)
+explains how to pick another.
 
 ### Step 4: Unpack the zip files
 
@@ -74,7 +78,10 @@ Your photos and documents now live on your Quark, at home. Anyone in your househ
 share with them.
 
 - Browse everything in **Files**.
-- See your pictures in **Photos**. Quark finds them in your files on its own. Videos stay in **Files**.
+- See your pictures and videos in **Photos**. Quark finds them in your files on its own.
+
+If you have told Photos to show **Only these folders**, in **Settings → General → Folders in Photos**, your new
+Takeout folder is hidden from Photos until you add it to that list. The files are still in **Files**.
 
 ## Tips
 
@@ -92,19 +99,24 @@ PowerPoint) or as PDFs. Here is what Quark does with each:
   **Open as presentation** from the file's menu in **Files**.
 - **Excel files**: open one in **Files**, and Quark offers to turn it into a spreadsheet you can edit. Your original
   file stays as it is. See [Sheets](/docs/sheets#bring-a-spreadsheet-into-quark).
-- **Word files** are kept safe in **Files**, but they don't open inside Quark yet, and [Docs](/docs/docs) can't bring
-  them in. Download one to edit it elsewhere, or start a new document in Docs.
+- **Word files** open in **Files** to read. To edit one, tap **Open as Quark doc** at the top of the document. Quark
+  makes a copy you can edit in [Docs](/docs/docs) and leaves your Word file as it is. The copy leaves out pictures
+  and flattens tables. See [Word documents](/docs/files/file-types#word-documents).
 - **PDFs** show up in [Books](/docs/books), along with your e-books.
 
 ## What about other Google services?
 
 This guide covers Photos and Drive. Takeout can also export other things, such as your Gmail and Google Calendar.
-Quark can keep those files safe in **Files**, but it can't open them yet. Calendar can't bring in a Google Calendar
-export yet, either. See [Calendar](/docs/calendar).
+Quark can keep the Gmail files safe in **Files**, but it can't open them yet. A Google Calendar export is an `.ics`
+file, and Calendar can bring it in: open **Calendar**, tap **Sync**, then **Import .ics file**. See
+[Calendar](/docs/calendar).
 
 ## If something goes wrong
 
-- **The upload stopped.** Check that you are still on your home WiFi, then upload that zip again.
+- **The upload stopped.** Check that you are still on your home WiFi, then upload that zip again. Quark picks up a
+  big file where it stopped.
+- **My photos aren't in Photos.** Check **Settings → General → Folders in Photos**. An **Only these folders** list
+  leaves out every folder that isn't on it.
 - **Extract here isn't in the menu.** It only appears on zip files and other archives. A zip that is still inside
   another zip has to come out first.
 - **Extract here failed.** Quark refuses zips that are locked with a password. Download a fresh export from Google,
@@ -117,10 +129,11 @@ Still stuck? See [Help & Support](/docs/help).
 - [Files](/docs/files): uploading, folders, and [Extract here](/docs/files#extract-here)
 - [Photos](/docs/photos): browsing and sorting your pictures
 - [Slides](/docs/slides): presentations, including PowerPoint files
+- [File types](/docs/files/file-types): what opens inside Quark, Word documents included
 
 ## Nerd Notes
 
-Checked against quark `main` at `c0f4eefc` (v0.56.2 plus one test-only commit).
+Checked against quark v0.69.0.
 
 **Where Extract here puts things.** `POST /api/v0/files/extract` unpacks into a hidden staging folder, then moves it
 into place beside the archive, named after the archive without its extension (double extensions such as `.tar.gz`
@@ -141,8 +154,13 @@ deep.
 **Excel.** Opening a workbook asks **Convert to .qsheet?** and writes a new `.qsheet` beside it. The workbook is not
 modified.
 
-**Word.** The server has a `POST /api/v0/files/convert/document` endpoint and a document preview, but the app doesn't
-call either in v0.56.2, so a `.docx` opens the generic file viewer.
+**Word.** A `.docx`, `.docm`, `.odt`, or `.rtf` opens in the read-only document viewer, which reads
+`GET /api/v0/previews/document`. **Open as Quark doc** calls `POST /api/v0/files/convert/document`, which writes a
+sibling `.qdoc` and leaves the original in place. A `.qdoc` of that name already there is a 409 unless `overwrite`
+is asked for.
 
-**Photos.** Photos lists every readable `image/*` file, HEIC included (`pkg/util/photoutil/list.go`). Videos are read
-only to pair Live Photos, and are never listed.
+**Photos.** `GET /api/v0/photos` lists every readable `image/*` file, HEIC included (`pkg/util/photoutil/list.go`).
+With `includeVideos=true`, which the app sends, videos are listed beside them with `isVideo` and `durationMs`. A Live
+Photo's companion video is folded into its photo and not listed on its own. The account's `photoFolders` setting
+(`/api/v0/settings/me`) leaves out the folders it excludes, or everything outside the folders it includes, and the
+listing then carries `folderFilter: true`.

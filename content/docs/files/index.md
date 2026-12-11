@@ -37,6 +37,9 @@ Which kinds of file open inside Quark is covered in [File types](/docs/files/fil
 - **On a phone**, tap the **Create** button, then pick from the **Add to this folder** sheet: **Upload files**, plus
   **Upload folder** and **Upload photos** where they apply.
 
+Right after setting up a new Quark, the owner also sees a welcome card where Files opens, with its own **Upload** and
+**New folder** buttons. They do the same thing. **Dismiss** puts the card away for good on that device.
+
 ### Files, folders, and photos
 
 - **Files** opens your device's file picker. You can pick several at once.
@@ -53,30 +56,26 @@ files using the button above, or drag and drop here."
 
 ### More than one drive
 
-Uploads and new folders go to your Quark's default drive without asking. That is the drive an admin gave the
-**Default Storage** role under **System → Storage**. If you've filtered Files to a single drive, they go there instead.
+If your Quark has more than one drive switched on, **Upload** and **New folder** go to the drive an admin set as
+**Default Storage**, without asking. If you've filtered Files to a single drive, they go to that drive instead.
 
-To put them on another drive, ask for the choice:
+To pick a different drive for one upload or one new folder:
 
-- **On a wide screen**, tap the **▾** beside **Upload** or **New folder**. Where **Upload** opens a menu, pick **Choose
-  device** in it.
-- **On a phone**, press and hold **New folder**, or an upload row in the **Create** sheet.
+- **On a wide screen**, open the **Upload** menu and choose a source under **Choose device**. Where **Upload** has no
+  menu, click the **▾** beside it. **New folder** has the same **▾**.
+- **On a phone**, press and hold the upload row or **New folder** in the **Create** sheet.
 
-An **Upload to device** sheet then asks which drive. With only one drive there is nothing to choose, and the **▾** is
-not there.
+Either way, an **Upload to device** sheet lets you choose the drive. With only one drive there is no **▾** and no
+press and hold. Files you drag in always go to the default drive.
 
-The sheet also opens on its own when there is no default drive to use. A line at the top says why: "No default storage
-device is connected." or "The default storage device is not enabled." It starts on the drive you picked last time. A
-drive that is plugged in but not switched on is listed as unavailable, with a note to mount it under **System →
-Storage**.
+The **Upload to device** sheet also opens on its own when Quark can't tell where to send things. A line at the top
+says why:
 
-In the file list, each file and folder has a colored tag naming the drive it is on. Each drive keeps its own color.
-Hover over a tag, or press and hold it, to see the drive's name. The **(i)** button beside the **Unified** or
-**Per-device** switch explains the two views:
+- "The default storage device is not enabled." The default drive is plugged in but not switched on.
+- "No default storage device is connected." No default drive is set, or it is unplugged.
 
-- **Unified** shows all your drives together. A folder that is on more than one drive appears once.
-- **Per-device** lists each drive in its own section, in the list, the grid, and search results. A folder on several
-  drives appears under each of them.
+The sheet starts on the drive you picked last time. Closing it uploads nothing. A drive that is plugged in but not
+switched on is listed as unavailable, with a note to mount it under **System → Storage**.
 
 ### When the name is already taken
 
@@ -102,9 +101,15 @@ that file. In a web browser, if the page reloads in the middle of a big upload, 
 again and Quark picks up where it stopped instead of starting over.
 
 While an upload runs, the **Upload** chip shows how many files are done out of the total, such as `3/10`. Its menu then
-offers **Show progress** and **Cancel upload**. **Show progress** opens **Jobs**, which lists your uploads from every
-phone and computer, with how much is sent, the speed, and the time left. You can cancel an upload there, even one
-started on another device.
+offers **Show progress** and **Cancel upload**.
+
+**Show progress** opens the **Jobs** tab. It lists your uploads from every phone and computer you are signed in on,
+each with how much has been sent, the speed, and the time left. You can cancel an upload there too, even one that
+another of your devices started. An upload that has sent nothing for a while is marked **Stalled**. Finished uploads
+stay on the list for a day. See [System](/docs/system).
+
+If an upload of several files fails partway, the files that already arrived stay where they are. Upload the batch
+again and Quark sends only the ones that are missing. It doesn't make second copies.
 
 Keep Quark powered on until a big upload finishes. Your home network speed decides how long it takes.
 
@@ -114,13 +119,29 @@ New files show up on every open phone and computer without a refresh. If you upl
 your phone too. If something you uploaded is missing, check the **Upload** chip first. Refreshing the page is the
 fallback.
 
+## Unified and Per-device views
+
+With more than one drive, Files can show them two ways. The **Unified** / **Per-device** chip in the top bar switches
+between them. On a phone it is under **Grouping** in the **Views** menu.
+
+- **Unified** shows the files on all your drives together, as one library. A folder that exists on more than one
+  drive appears once.
+- **Per-device** lists each drive in its own section, so you can see what is stored where. A folder on several drives
+  appears under each of them.
+
+Every file and folder carries a small colored tag that names the drive it is on. Each drive keeps its own color.
+Hover over a tag, or press and hold it, to see the drive's name.
+
+The **(i)** button beside the toggle, labeled **About these views**, explains all of this inside the app.
+
 ## A photo opened from Files
 
 A picture you open from Files can step through the other pictures in that same folder.
 
-Once the folder's list has loaded, the viewer shows **Previous** and **Next**, and the arrow keys do the same. The
-order is by file name, and capital letters don't matter. Folders, files that are not pictures, and files on another
-drive are skipped. SVG drawings open in their own viewer and are not part of this sequence.
+Once the folder's list has loaded, the viewer shows **Previous** and **Next**, and the arrow keys do the same. On a
+phone, swipe left or right instead. The order is by file name, and capital letters don't matter. Folders, files that are
+not pictures, and files on another drive are skipped. SVG drawings open in their own viewer and are not part of this
+sequence.
 
 If the folder can't be listed, you only see that one photo.
 
@@ -131,7 +152,8 @@ opened the picture from.
 
 **Download** is in every file's and folder's menu.
 
-- **A file** downloads as it is.
+- **A file** downloads as it is stored, with two exceptions for photos. Both are below, under
+  [Photos you download](#photos-you-download).
 - **A folder** downloads as a `.zip` named after the folder. Quark builds the zip while it sends it, so the download
   starts right away. Photos, videos, and archives inside it are not squeezed again, so a zip of a photo folder is about
   as big as the photos. It doesn't save space.
@@ -151,8 +173,32 @@ On a computer, or in a web browser, **Download** uses the ordinary save dialog.
 
 If your Quark is already zipping other folders, it may turn a folder download away. Try again in a moment.
 
-There is no download or move for several files at once yet. **Select** in the Files top bar offers **Delete
-selected**. To get a lot of files in one go, download the folder they are in.
+There is no download for several files at once in Files yet. **Select** in the Files top bar offers **Move selected**
+and **Delete selected**. To get a lot of files in one go, download the folder they are in.
+
+### Photos you download
+
+Quark never changes the photo it stores. What it can change is the copy that leaves.
+
+**Where the photo was taken.** Phone photos usually record the place they were taken. By default, Quark removes that
+location from the copy you download. The picture looks the same, and it keeps its date and camera details.
+
+- This works for JPEG, PNG, and WebP photos, downloaded one at a time or inside a folder's zip.
+- It does not work yet for HEIC, TIFF, raw camera files, or videos. Those download with their location still inside.
+  Quark tells you: "Location could not be removed from this file type." A zip that holds any of them ends with a
+  short text file, `location-not-removed.txt`, that lists them.
+- The switch is your own, in **Settings → General**, under **Photo details in downloads**: **Remove location from
+  photos I download**. It is on unless you turn it off. **Also remove camera details** is off unless you turn it on.
+  Both follow your account to every device.
+- Your Quark still knows where the photo was taken. Only the downloaded copy loses it.
+
+**iPhone photos (HEIC).** **Settings → General → Photo downloads** decides what **Download** saves for a HEIC photo.
+**Original** is the default and saves the HEIC file as it is. **Most compatible (JPEG)** saves a full-size JPEG that
+opens anywhere. Your phone or browser does the converting, so this choice shows in the iPhone and Android apps and in
+a web browser, not in the desktop apps. A browser that can't read HEIC saves the original and says so. A folder zip
+always holds the HEIC files as stored.
+
+[Photos](/docs/photos) has more download choices for a single photo.
 
 ## Archives
 
@@ -234,23 +280,28 @@ When Quark starts, it reads the files already on your drives in the background, 
 drive you just plugged in may take a while before its contents turn up.
 
 Photo search, which also looks at file names and does not stop at 500, is on the [Photos](/docs/photos) page.
+[Music](/docs/music) has its own search over song titles, artists, albums, and genres.
 
 ## Moving several things at once
 
-1. Tap **Select** in the Files top bar, and pick the files and folders you want to move.
-2. Tap the **Move selected** button in the bar.
-3. Go to the folder you want them in. If your Quark has more than one drive, you can pick another drive too.
-4. Tap **Move**. To make a new folder for them instead, tap **New folder**, name it, and confirm. Quark makes the folder
-   and moves everything into it in one step.
+1. Tap **Select** in the Files top bar and tick the files and folders you want.
+2. Tap **Move selected**.
+3. Go to the folder they should land in. With more than one drive, you can also choose a **Destination device**. The
+   top of a drive is a fine place to land.
+4. Tap **Move**. Or tap **New folder**, name it, and confirm: Quark makes the folder there and moves everything into
+   it in one go.
 
-Each item keeps its own name. If a file with the same name is already in that folder, the moved file replaces it. A
-folder whose name is taken is not moved.
+Each thing keeps its own name. **Cancel** moves nothing and leaves your selection as it was.
 
-Some things stay where they are, and Quark names them: anything inside an archive, and the folders Quark keeps for
-each person and group, unless you are an admin. A folder can't go inside itself.
+- A file that lands on a file with the same name replaces it. A folder whose name is already taken there is not
+  moved.
+- Some things stay put, and the message names them: anything inside an archive, and your home folder or a group's
+  folder unless you are an admin.
+- A folder is not moved into itself.
+- If some moves fail, the rest stay moved and the message says how many failed. Selection mode ends once everything
+  you picked has moved.
 
-If some items could not move, the rest still move, and a message says how many failed. Selection stays on until every
-item has moved.
+To move or rename one thing, use **Move/Rename** on its menu.
 
 ## Trash
 
@@ -299,10 +350,11 @@ Deleting a file to Trash keeps its history. Restore the file and the history com
 
 ## If something goes wrong
 
-- **The file I uploaded isn't there.** Look at the **Upload** chip. A name clash offers **Keep both**, **Replace**, or
-  **Cancel**. A large file that stopped can be continued by uploading the same file to the same folder again. If you
-  have more than one drive, look on the default drive, or on the drive you picked. **Show progress** in the chip's
-  menu lists each upload in **Jobs**.
+- **The file I uploaded isn't there.** Look at the **Upload** chip, or tap **Show progress** to see the upload on the
+  **Jobs** tab. A name clash offers **Keep both**, **Replace**, or **Cancel**. A large file that stopped can be
+  continued by uploading the same file to the same folder again. If you have more than one drive, look on the
+  **Default Storage** drive, or on the drive you picked.
+- **A photo I downloaded has no location.** That is the default. See [Photos you download](#photos-you-download).
 - **Download went to Files, not Photos.** On a phone, that happens when photo permission was declined, or when the
   photo library won't take that format. The message on screen says which.
 - **A photo won't step to the next one.** The folder list didn't load, or the neighbors aren't pictures in that same
@@ -315,37 +367,61 @@ Deleting a file to Trash keeps its history. Restore the file and the history com
 - [Getting Started](/docs/start/getting-started): the Files basics
 - [File types](/docs/files/file-types): which kinds of file open in Quark
 - [Photos](/docs/photos): uploading and browsing pictures
+- [Music](/docs/music): the songs among your files, by album, artist, and genre
+- [Books](/docs/books): every PDF and EPUB, in one list
 - [Trash](/docs/trash): putting a deleted file back
 - [Google Takeout](/docs/files/google-takeout): moving a Google export onto Quark
 - [Remote Access](/docs/settings/remote-access): using the phone apps away from home
 
 ## Nerd Notes
 
-Checked against quark `main` at `c0f4eefc` (v0.56.2 plus one test-only commit).
+Checked against quark v0.69.0.
 
-**Uploads.** `POST /api/v0/files/upload/<folder>?keepBoth=true` takes a multipart field named `files`. A resumed
-upload sends the same file to the same folder. The **Upload** chip's `3/10` count is the client upload queue. Since
-v0.58.0 an upload error carries `landed` beside `error`: the files-relative paths that were saved before the batch
-failed, so a script knows which to skip on retry. `GET /api/v0/files/upload-sessions` lists the account's uploads
-from every device, and the `upload_session_changed` event says when to fetch it again. The destination drive is
-picked in the app (`resolveUploadSerial` in `lib/utils/upload_destination.dart`), not by the server.
+**Uploads.** `POST /api/v0/files/upload/<folder>?keepBoth=true` takes a multipart field named `files`. `serial` names
+the drive. A name already in use is a 409 unless `overwrite` or `keepBoth` says what to do. Error bodies carry
+`landed`, the paths saved before the batch failed: `{"error":"vfs: conflict","landed":[]}`. A retry should resend
+only the rest. The app does that itself. A large file goes through a resumable session,
+`POST /api/v0/files/upload-session`, which takes an optional `sha256` (64 lowercase hex characters) and refuses the
+file if the bytes don't match. A resumed upload sends the same file to the same folder. The **Upload** chip's `3/10`
+count is the client upload queue.
+
+**Uploads on Jobs.** `GET /api/v0/files/upload-sessions` returns the caller's own sessions: those in flight, oldest
+first, then those that ended in the last 24 hours, newest first, at most 50. Sessions live in memory, so a restart
+empties the list. `upload_session_changed` events are a hint to refetch. The app marks an upload stalled after 30
+seconds without a byte (`UploadConfig.stallAfter`).
+
+**Upload destination.** `resolveUploadSerial` in `lib/utils/upload_destination.dart` picks the drive: the one Files
+is filtered to, else the only enabled drive, else the enabled Default Storage drive, else the **Upload to device**
+sheet. This is client-side only. The app reads `GET /api/v0/storage/devices`.
+
+**Listing.** In `GET /api/v0/files`, a folder that the unified view merged carries a `devices` array naming every
+drive it exists on, such as `[{"serial":"","name":"Built-in storage"}]`. The internal drive's serial is empty.
 
 **Name search.** `GET /api/v0/files/search?query=` returns at most `MaxSearchResults` (500) readable files, from
 `pkg/util/fileutil/list.go`. An empty query returns an empty list. `serial` limits the search to one drive. This does
 not read file contents.
 
-**Drives on a folder.** In `GET /api/v0/files`, a folder merged from several drives carries a `devices` array naming
-each one, such as `[{"serial":"","name":"Built-in storage"}]` for the internal drive.
-
-**Content search.** `GET /api/v0/files/search/content?q=` is FTS5 over indexed text on SQLite, and a `tsvector`
-column ranked with `ts_rank` on PostgreSQL, so the order can differ (quark #3847). `searchutil.MaxExtractBytes` is
-512 KB, so bytes past that are not indexed. `limit` defaults to 50 and caps at 200. PDF, Office, EPUB, images, video,
-and audio are not indexed. The Docs, Sheets, and Slides pages call this.
+**Content search.** `GET /api/v0/files/search/content?q=` searches indexed text: FTS5 on SQLite, and a `tsvector`
+column on PostgreSQL, which ranks differently. It works on both. `searchutil.MaxExtractBytes` is 512 KB, so bytes
+past that are not indexed. `limit` defaults to 50 and caps at 200. PDF, Office, EPUB, images, video, and audio are not
+indexed. The Docs, Sheets, and Slides pages call this.
 
 **Photo stepping.** `FileViewerPage` in `lib/pages/file_viewer_page.dart` lists the photo's folder on that file's
 drive only, keeps entries whose `fileKindForName` is `FileKind.image`, and sorts names with `toLowerCase`. SVG is
 `FileKind.svg`, so it is not in the sequence. A failed list, or a name missing from the list, leaves `onLoadImage`
 null and the viewer on that one photo.
+
+**Downloads and photo metadata.** `GET /api/v0/files/download` takes `stripLocation` and `stripCamera`, each `true`
+or `false`. Anything else is a 400. Left out, a download through `downloadToken` and a folder zip follow the
+account's `removeDownloadLocation` (on unless turned off) and `removeDownloadCamera` (off unless turned on) settings
+from `/api/v0/settings/me`. Any other request, such as a plain bearer-token `GET`, returns the stored bytes. The app
+sends both parameters on every single-file download. JPEG, PNG, and WebP are stripped in place at the same length, so
+`Range` requests still work. The response header `X-Quark-Metadata-Removed` is `true` when metadata was removed and
+`false` when the type can't be stripped yet (HEIC, TIFF, RAW, video). A zip ends with `location-not-removed.txt`
+instead. A photo whose metadata can't be read is left out of a zip, and that file says so. `format=jpeg` converts
+camera RAW and other images the Quark decodes. HEIC and HEIF are served as they are, because the Quark has no HEIC
+decoder. The **Most compatible (JPEG)** download is converted on the client (`lib/services/photo_jpeg_download.dart`),
+under the account setting `photoDownloadFormat`.
 
 **Phone downloads.** `downloadDestinationFor` in `lib/services/download_destination.dart` sends `.jpg`, `.jpeg`,
 `.png`, `.gif`, `.heic`, `.heif`, `.webp`, `.tif`, `.tiff`, `.bmp`, and `.dng` to the photo library as images, and
@@ -353,16 +429,26 @@ null and the viewer on that one photo.
 Declining calls `Errors.photoLibraryAccessDenied`. Viewers share `downloadViewedFile`, which shows `Downloaded <name>`
 unless the dialog is canceled.
 
+**Moving a selection.** **Move selected** has no route of its own. The app sends one `PUT /api/v0/files` per item.
+
 **Archives.** `DefaultArchiveLimits` in `pkg/util/fileutil/archive.go`: 100,000 entries, 10 GiB per entry, 256 GiB
 total, depth 128. Password-protected archives are refused. The extension list mirrors `file_kind.dart`.
 
 **Versions.** Automatic snapshots run only for `.qdoc`, `.qsheet`, and `.qslide` (`IsVersioned` in
 `pkg/util/fileversionutil/fileversionutil.go`), including the upload `BeforeSave` hook. The menu still offers
 **Version history** for any non-directory file on the internal drive (empty serial), outside an archive.
-`POST /api/v0/versions` with `{path, kind, label}` snapshots. `kind` defaults to `named`, and a named version needs a
-`label` of up to 100 characters, or the answer is 400. Content identical to the newest version is not copied again,
-and the answer says `created: false`. `GET /api/v0/versions?path=` lists. `POST /api/v0/versions/<id>/restore?path=`,
-`GET /api/v0/versions/<id>/content?path=`, and `DELETE /api/v0/versions/<id>?path=` each need the file's path.
-Retention is 50 automatic versions, 90 days, and 256 MiB per file, with at most one automatic snapshot every 10
-minutes. Preview refuses kinds without a viewer, and anything over 25 MB
+
+| Route                                            | What it does                                              |
+| ------------------------------------------------ | --------------------------------------------------------- |
+| `GET /api/v0/versions?path=<file>`               | Lists a file's versions, newest first                     |
+| `POST /api/v0/versions`                          | Snapshots the file. Body `{"path": …, "label": …}`        |
+| `GET /api/v0/versions/<id>/content?path=<file>`  | Streams one version's content                             |
+| `POST /api/v0/versions/<id>/restore?path=<file>` | Restores it. Answers `{restored, backup}`                 |
+| `DELETE /api/v0/versions/<id>?path=<file>`       | Deletes a named version. Retention removes automatic ones |
+
+`POST /api/v0/versions` makes a named version unless `kind` says otherwise, and a named version needs a `label` of up
+to 100 characters. Without one the answer is 400 `fileversionutil: invalid label`. Content identical to the newest
+version isn't copied again: the answer has `created: false`. Restore without `?path=` is 400
+`fileversionutil: invalid path`. Retention is 50 automatic versions, 90 days, and 256 MiB per file, with at most one
+automatic snapshot every 10 minutes. Preview refuses kinds without a viewer, and anything over 25 MB
 (`FileVersionsSheet.maxPreviewBytes`). Stores live beside the file, so they are not a second copy.
