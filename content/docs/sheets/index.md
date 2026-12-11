@@ -20,7 +20,7 @@ Formulas have their own page: [Sheets formulas](/docs/sheets/formulas).
 ## How to use it
 
 1. Open **Sheets** from the app menu.
-2. Click **New spreadsheet** in the top bar.
+2. Click **New spreadsheet** in the top bar. On a phone, tap the **+** button in the bottom corner instead.
 3. Type a name and confirm. The spreadsheet opens with one empty tab, **Sheet 1**.
 4. Click a cell and start typing. Press **Enter** to confirm.
 5. Quark saves on its own a couple of seconds after each change.
@@ -43,9 +43,14 @@ formulas:
 
 Only Docs, Sheets and Slides search inside files. The search in Files looks at names only.
 
-Each row has a menu with **Rename** and **Delete**. **Delete** asks first, then moves the spreadsheet to
-[Trash](/docs/trash), the same as deleting it in Files. A member sees **Delete** only on spreadsheets in their own home
-folder. An admin sees it on every spreadsheet in the list. A row listed only under **Content matches** has no menu.
+Search reads what is in Quark spreadsheets, documents and presentations. It does not look inside Excel files, PDFs,
+photos or videos. Convert an Excel file first if you want its contents to be searchable: see
+[Bring a spreadsheet into Quark](#bring-a-spreadsheet-into-quark).
+
+Each row has a menu with **Rename** and **Delete**. You can also right-click the row.
+
+**Delete** asks **Move to Trash?** first, then moves the spreadsheet to [Trash](/docs/trash), where you can restore
+it. You see **Delete** only on spreadsheets in your own home folder. An admin sees it on every spreadsheet.
 
 ---
 
@@ -160,7 +165,8 @@ Column widths, row heights, frozen rows and columns, filters, and formatting are
 | Arrow keys                  | Move one cell                              |
 | Tab / Shift+Tab             | Move right / left                          |
 | Enter                       | Confirm an edit                            |
-| Start typing, or F2         | Edit the cell                              |
+| Start typing                | Replace what is in the cell                |
+| F2                          | Edit what is in the cell                   |
 | Esc                         | Cancel the edit                            |
 | Delete or Backspace         | Clear the selected cells                   |
 | Home / End                  | First / last column in the row             |
@@ -175,6 +181,9 @@ Column widths, row heights, frozen rows and columns, filters, and formatting are
 
 On a Mac, Cmd works wherever the table says Ctrl. The plus and minus keys on a number pad work in place of = and -.
 Page Up and Page Down do nothing yet.
+
+Typing on a cell that already holds something replaces it with what you type. To change part of a cell, press **F2**
+first, or edit it in the formula bar. **Esc** puts the old contents back.
 
 ---
 
@@ -273,6 +282,7 @@ size limits above.
 
 - [Sheets formulas](/docs/sheets/formulas): every function, and where formulas differ from Excel
 - [Docs](/docs/docs): the document editor
+- [Trash](/docs/trash): getting a deleted spreadsheet back
 - [Google Takeout](/docs/files/google-takeout): moving files over from Google
 - [Remote access](/docs/settings/remote-access): using Quark away from home
 
@@ -283,6 +293,11 @@ size limits above.
   filters. The page is `lib/pages/spreadsheet_editor_page.dart`; the grid and toolbars are the `data_table` package,
   and formulas are the `quark_formula` package.
 - **Address.** A spreadsheet opens at `/sheets/` followed by its path, for example `/sheets/data/budget.qsheet`.
+- **List page.** Docs, Sheets and Slides share one page layout (`lib/widgets/layout/file_library_page.dart`). Below the
+  app bar's phone breakpoint the create chip gives way to a **+** button. The row menu is **Rename** and **Delete**;
+  [Docs](/docs/docs#nerd-notes) says when **Delete** is offered.
+- **Typing on a cell.** Any printable key replaces the cell's text with the typed character, and F2 opens the cell
+  with its text kept (`packages/data_table/lib/src/data_sheet/keyboard_shortcuts.md`).
 - **Auto-save.** A fixed 2-second debounce after each change, with no off switch.
 - **Narrow screens.** Below 600 pixels wide, the formatting row becomes the single **Format** menu.
 - **Excel export.** `GET /api/v0/files/export/xlsx` streams the `.qsheet` back as an `.xlsx`, one worksheet per tab.
