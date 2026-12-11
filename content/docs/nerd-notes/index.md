@@ -11,7 +11,8 @@ navigation:
 Each feature's page ends with a Nerd Notes section. That section holds the detail the rest of the page leaves out.
 This page lists those sections. It also covers how Quark is built, when that does not belong on one feature.
 
-These notes match Quark 0.63.0.
+These notes match Quark 0.63.0, except the Music link, which matches 0.65.0, and the document-preview paragraph,
+which matches 0.66.0 (`eb35150`).
 
 ## How to use it
 
@@ -34,6 +35,7 @@ These notes match Quark 0.63.0.
 - [File Types](/docs/files/file-types#nerd-notes): which files open inside Quark
 - [Google Takeout Guide](/docs/files/google-takeout#nerd-notes): bringing a Google export onto Quark
 - [Photos](/docs/photos#nerd-notes): the picture library, and playing an album on a spare screen
+- [Music](/docs/music#nerd-notes): songs, albums, artists, and genres read from the audio files on your Quark
 - [Calendar](/docs/calendar): one shared calendar for the household
 - [Docs](/docs/docs#nerd-notes): writing documents on your Quark
 - [Sheets](/docs/sheets#nerd-notes): spreadsheets
@@ -81,7 +83,7 @@ A page that will not open, or a file that seems missing, is on [Help](/docs/help
 
 ## Nerd Notes
 
-Checked against quark v0.63.0.
+Checked against quark v0.65.0 (`43eecd35`) for the Music link. Earlier sections were checked against v0.63.0.
 
 ### Stack
 
@@ -252,10 +254,12 @@ for every route is in Swagger at `/swagger` on your Quark. The same reference is
 permissions. Anything other than a `GET` asks before it is sent, because it really changes things. This page
 covers what Swagger can't show, plus the routes that have no feature page of their own.
 
-**Document previews** (v0.56.0, slides in v0.58.0) are read-only, and none of them is admin-only. Each one
-needs read access on the file and writes nothing:
+**Document previews** (v0.56.0, slides in v0.58.0, the app viewer in v0.66.0) are read-only, and none of them is
+admin-only. Each one needs read access on the file and writes nothing. Tapping a `.docx`, `.docm`, `.odt`, or
+`.rtf` file opens that stream in the app (quark #4445). **Open as Quark doc** is the separate write,
+`POST /api/v0/files/convert/document`.
 
-- `GET /api/v0/previews/document` streams a `.docx`, `.docm`, or `.odt` as blocks.
+- `GET /api/v0/previews/document` streams a `.docx`, `.docm`, `.odt`, or `.rtf` as blocks.
 - `GET /api/v0/previews/part` returns one image that stream names.
 - `GET /api/v0/previews/properties` returns the title, author, and counts a file saved for itself. It reads the
   metadata entry, not the body. The extensions are the ones `formatForName` in `pkg/util/docpropsutil/helpers.go`

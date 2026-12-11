@@ -74,7 +74,8 @@ Your photos and documents now live on your Quark, at home. Anyone in your househ
 share with them.
 
 - Browse everything in **Files**.
-- See your pictures in **Photos**. Quark finds them in your files on its own. Videos stay in **Files**.
+- See your pictures and videos in **Photos**. Quark finds them in your files on its own. A Live Photo's short clip
+  stays with its picture.
 
 ## Tips
 
@@ -92,8 +93,9 @@ PowerPoint) or as PDFs. Here is what Quark does with each:
   **Open as presentation** from the file's menu in **Files**.
 - **Excel files**: open one in **Files**, and Quark offers to turn it into a spreadsheet you can edit. Your original
   file stays as it is. See [Sheets](/docs/sheets#bring-a-spreadsheet-into-quark).
-- **Word files** are kept safe in **Files**, but they don't open inside Quark yet, and [Docs](/docs/docs) can't bring
-  them in. Download one to edit it elsewhere, or start a new document in Docs.
+- **Word files** open read-only in [Files](/docs/files/file-types#word-opendocument-and-rich-text). **Open as Quark
+  doc** makes an editable copy in [Docs](/docs/docs). The original stays as it is. A table in that copy becomes
+  lines of text, and pictures are left out of it.
 - **PDFs** show up in [Books](/docs/books), along with your e-books.
 
 ## What about other Google services?
@@ -120,7 +122,8 @@ Still stuck? See [Help & Support](/docs/help).
 
 ## Nerd Notes
 
-Checked against quark `main` at `c0f4eefc` (v0.56.2 plus one test-only commit).
+Checked against quark v0.66.0 (`eb35150`) for Word files opening in the app. The rest of this page was checked
+against v0.65.0 (`43eecd35`).
 
 **Where Extract here puts things.** `POST /api/v0/files/extract` unpacks into a hidden staging folder, then moves it
 into place beside the archive, named after the archive without its extension (double extensions such as `.tar.gz`
@@ -141,8 +144,10 @@ deep.
 **Excel.** Opening a workbook asks **Convert to .qsheet?** and writes a new `.qsheet` beside it. The workbook is not
 modified.
 
-**Word.** The server has a `POST /api/v0/files/convert/document` endpoint and a document preview, but the app doesn't
-call either in v0.56.2, so a `.docx` opens the generic file viewer.
+**Word.** `.docx`, `.docm`, `.odt`, and `.rtf` open `/document/…`. `GET /api/v0/previews/document` draws the
+read-only view, and **Open as Quark doc** calls `POST /api/v0/files/convert/document` (quark #4445). The original
+file is not modified.
 
-**Photos.** Photos lists every readable `image/*` file, HEIC included (`pkg/util/photoutil/list.go`). Videos are read
-only to pair Live Photos, and are never listed.
+**Photos.** Photos lists every readable `image/*` file, HEIC included, and every video when the client sends
+`includeVideos=true`, which the app always does (`pkg/util/photoutil/list.go`, quark #4341). A Live Photo's
+companion video is read to pair the photo and is not listed on its own.

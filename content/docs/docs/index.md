@@ -138,7 +138,11 @@ the rest of the app. The choice belongs to your account, so it follows you to yo
 - No links, images, or other embedded content
 - No choice of font or font size, no text alignment, no subscript or superscript
 - No find and replace
-- No Word (`.docx`) import or export. PDF is the only export.
+- No export to Word. PDF is the only export.
+
+A Word, OpenDocument, or rich-text file is not a Quark document until you open it from Files and choose **Open as
+Quark doc**. See [File types](/docs/files/file-types#word-opendocument-and-rich-text). The original file stays as it
+is.
 
 ---
 
@@ -184,9 +188,10 @@ back on, or click **Save** before you leave.
 - **Row menu.** **Delete** (quark #3844) moves the file to Trash through the same delete Files uses. The app offers it
   when `canWritePath` allows: always for an admin, and for a member only inside their home on the internal drive.
 - **PDF export.** Rendered on the device at A4.
-- **Word files.** The server has `POST /api/v0/files/convert/document`, which turns a `.docx`, `.docm` or `.odt` into
-  a sibling `.qdoc`. Tables become tab-separated lines and images are dropped. The app does not call it yet, so the
-  user-facing part of this page still says there is no Word import.
+- **Word files.** `POST /api/v0/files/convert/document` turns a `.docx`, `.docm`, `.odt`, or `.rtf` into a sibling
+  `.qdoc`. Tables become tab-separated lines and images are dropped. The read-only viewer calls it from **Open as
+  Quark doc** (quark #4445, checked at v0.66.0 `eb35150`). Docs itself still has no Word export. PDF is the only
+  export from the editor.
 - **Content search.** The list page calls `GET /api/v0/files/search/content?q=<query>` about 400 ms after typing
   stops, and lists up to 50 hits. The server uses SQLite FTS5 and only returns files the caller can read. For a
   `.qdoc` it indexes the text pulled out of the Delta, not the JSON around it, and reads the first 512 KB of a file.

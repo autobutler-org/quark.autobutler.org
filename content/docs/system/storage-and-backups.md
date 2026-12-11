@@ -22,8 +22,8 @@ To see your drives:
 2. Pick the **Storage** tab.
 
 Only admins see the buttons that change things: **Mount**, **Set Role** and **Eject** on a drive, and on a backup
-drive **Back up onto this drive**, **Schedule**, **Verify**, **Restore files**, **Restore vaults** and **Restore
-chat**.
+drive **Back up onto this drive**, **Schedule**, **Verify**, **Restore files**, **Restore vaults**, **Restore
+chat**, and **Restore albums and favorites**.
 
 To back up your Quark (admins only):
 
@@ -103,7 +103,10 @@ anywhere, though, because they are on the same disk. For those, use a plugged-in
 
 A backup copies your other drives onto the backup drive: all of them, or only the ones you leave ticked. One backup
 drive is never copied onto another. Your chat and every account's vault are copied too, still locked with the same
-encryption. A vault in the backup stays locked under the password its account had when the backup was made, and its
+encryption. Each person's albums, favorites, and the settings that person chose on the Quark are copied as well:
+theme, theme color, how often pages refresh, the Docs editor's auto-save and dark page, and which backup
+reminders are turned off. The photo sort and the grid size stay on the device. They are not in the backup. A vault
+in the backup stays locked under the password its account had when the backup was made, and its
 recovery phrase if it had one. Nobody sets a separate backup password.
 
 While the backup runs, the backup drive's card shows its progress, naming the drives being copied and how far along
@@ -174,7 +177,17 @@ You can also copy files back yourself. Plug the backup drive into a laptop, open
 **files**, **backups**, the dated folder you want, and the drive's folder. They are ordinary files, so any computer can
 open them.
 
-The app can't restore the chat or vault copies yet.
+**Restore chat** and **Restore vaults** put those locked copies back. A chat or vault copy with no proof file beside
+it is refused, on every drive, and nothing is restored. A chat that already has messages or channels is refused too,
+and a vault restore is refused while anyone here already has vault items.
+
+**Restore albums and favorites** puts those back. The window is **Restore albums and favorites from this drive**. It
+says this brings back everyone's albums, favorites, and personal settings. If anyone already has an album of their
+own, or a favorite, it is refused and nothing changes. The empty Favorites album each account starts with does not
+count. The backup does not carry accounts. Each person is matched by username, so create their accounts first. It
+also says to restore the files as well, so the photos in the albums are there to show. It asks for **Your login
+password**. A copy with no proof file beside it is refused, on every drive, and nothing is restored. The same
+refusal covers a file this Quark did not write, or one changed since the backup.
 
 ### Before you reset your Quark
 
@@ -262,24 +275,45 @@ rows, so the attachment files themselves are not in a backup (quark `docs/chat-s
 
 A snapshot copies every managed device except the target into the target's `quark/data/files/`:
 
-| Entry                   | What it is                                                                      |
-| ----------------------- | ------------------------------------------------------------------------------- |
-| `internal/`             | the built-in storage's files                                                    |
-| `<name>_<serial>/`      | each USB drive's files: its name, `_`, and the first 8 characters of its serial |
-| `chat_backup.db`        | the chat tables, as the ciphertext they already are                             |
-| `vault_items_backup.db` | every account's wrapped vault key and vault items, as ciphertext                |
-| `backup_manifest.json`  | the SHA-256 and size of every file above, which **Verify** checks against       |
+| Entry                       | What it is                                                                      |
+| --------------------------- | ------------------------------------------------------------------------------- |
+| `internal/`                 | the built-in storage's files                                                    |
+| `<name>_<serial>/`          | each USB drive's files: its name, `_`, and the first 8 characters of its serial |
+| `chat_backup.db`            | the chat tables, as the ciphertext they already are                             |
+| `chat_backup.db.mac`        | the proof that this Quark wrote `chat_backup.db`                                |
+| `vault_items_backup.db`     | every account's wrapped vault key and vault items, as ciphertext                |
+| `vault_items_backup.db.mac` | the proof that this Quark wrote `vault_items_backup.db`                         |
+| `library_backup.db`         | each account's albums, favorites, personal settings, and backup-check devices   |
+| `library_backup.db.mac`     | the proof that this Quark wrote `library_backup.db`                             |
+| `backup_manifest.json`      | the SHA-256 and size of every file above, which **Verify** checks against       |
 
 A file is skipped when the target already has it with the same size and a modification time no older than the source.
-Nothing on the target is deleted, apart from the temp files the copy itself makes. The rest of the main database
-(accounts, sessions, groups, albums, sharing) is not in a snapshot.
+Nothing on the target is deleted, apart from the temp files the copy itself makes. Accounts, sessions, groups,
+sharing, and the household's own settings are not in a snapshot. Albums, favorites, each account's personal
+settings, and the backup-check device rows are, in `library_backup.db` (quark #4477). Photo sort and grid size are
+app preferences on the device, not rows in that file.
 
 The vault export needs no password. Each account's vault key is stored wrapped under that account's password and, when
 the client had it, its recovery phrase, so the copy is exactly as private as the live database. Older snapshots may
 hold `vault_backup.db`, the retired household vault encrypted under a separate recovery password. This version doesn't
 read it.
 
-Restore has app buttons and routes now: **Restore files**, **Restore vaults** and **Restore chat**.
+Restore has app buttons and routes now: **Restore files**, **Restore vaults**, **Restore chat**, and **Restore
+albums and favorites**. A chat, vault, or library file with no `.mac` beside it is refused on every drive, and
+nothing is restored (quark #4444, and the same check on `library_backup.db`). The same refusal covers a file this
+Quark did not write, or one changed after the snapshot.
+
+`POST /api/v0/storage/devices/snapshot-backup/restore-library` (admin, body `{deviceSerial, run, password}`)
+restores `library_backup.db`. The tables are `photo_albums`, `photo_album_items`, `photo_favorites`,
+`user_settings`, `photo_backup_devices`, and `photo_backup_uploads`. `user_settings` is the account JSON from
+`usersettingsutil.Settings`: `themeColor`, `themeMode`, `refreshIntervalSeconds`, `documentAutoSave`,
+`documentDarkPage`, and `disabledNotifications`. It replaces that account's row. An account the backup does not
+know keeps what it chose. The restore refuses with 409 when any account already has an album of its own
+(`smart_type` null) or a favorite. Empty system Favorites albums do not count, and they are replaced. Accounts are
+matched by username. `unmatchedUsers` names the ones missing here, whose albums, favorites, and settings are left
+out. On PostgreSQL the route answers 501, as the chat and vault restores do. A drive without the backup role is
+refused. Every snapshot of a SQLite-backed Quark writes the library file beside chat and vault. On PostgreSQL the
+database's own backups carry them, and the run is the files and the manifest.
 
 ### Protection and reminders
 

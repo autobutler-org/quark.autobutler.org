@@ -39,15 +39,17 @@ Nothing on the details page converts the file. It stays on your drive as it is.
 | 3D models              | `.stl`, `.obj`, `.ply`, `.3mf`       | Opens the 3D viewer                          |
 | CSV and Excel          | `.csv`, `.xlsx`, `.xlsm`             | Offers to convert it to a Quark sheet        |
 | Archives               | `.zip`, `.tar`, `.gz`, `.7z`, `.rar` | Opens like a folder                          |
-| Everything else        | `.docx`, `.pptx`, `.epub`, `.xls`    | Details page with **Download**               |
+| Word and rich text     | `.docx`, `.docm`, `.odt`, `.rtf`     | Opens a read-only viewer                     |
+| Everything else        | `.pptx`, `.epub`, `.xls`             | Details page with **Download**               |
 
 Quark decides by the extension, not by what is inside the file. A photo opened from Files can also step through the
 other pictures in that folder. See [A photo opened from Files](/docs/files#a-photo-opened-from-files).
 
 ## What does not open in Quark
 
-Word documents, older `.xls` workbooks, EPUB books, and any kind not listed above don't open inside Quark. Tapping one
-shows its name and type, with **Download** and, on the phone apps, **Open with…**.
+Older `.xls` workbooks, EPUB books, and any kind not listed above don't open inside Quark. Tapping one shows its name
+and type, with **Download** and, on the phone apps, **Open with…**. Word, OpenDocument text, and rich text do open.
+See [below](#word-opendocument-and-rich-text).
 
 A PowerPoint file (`.pptx`, `.pptm`, or `.ppsx`) lands on that same details page when you tap it. Its menu also has
 **Open as presentation**, which makes a Quark slideshow beside the file and opens it. The PowerPoint file is left
@@ -84,6 +86,26 @@ Then:
   that same button.
 - HTML written inside the file shows as plain text. It is not turned into a web page.
 
+## Word, OpenDocument, and rich text
+
+Tapping a `.docx`, `.docm`, `.odt`, or `.rtf` file opens a read-only view. You see the headings, lists, tables, and
+pictures your Quark could read. You cannot type in that view. A Word file that contains macros (`.docm`) opens the
+same way, and the macros are not run.
+
+**Open as Quark doc** writes a Quark document beside the file, with the same name and a `.qdoc` ending, and opens it
+in [Docs](/docs/docs). The original file is not changed. If that `.qdoc` is already there, **Document already
+exists** asks you to **Open existing**, **Replace**, or **Cancel**. Replacing throws away edits in the Quark
+document.
+
+A Quark document cannot hold everything the original can. A table becomes lines of text, and pictures are left out of
+the copy. The read-only view still shows them. If something did not carry over, Quark says **Saved as "…"** and lists
+what was left out before you open the copy. A document that was too long to convert in full says the copy holds only
+its beginning.
+
+**Download** saves the original. A web link or an email link in the document opens outside Quark. Other links do not.
+
+## Code
+
 **Code, config files, and logs** open in a read-only code viewer with syntax coloring, line numbers, **Wrap lines**,
 and **Search**. A large log loads 256 KB at a time as you scroll, so it still opens. Search only looks through what has
 loaded so far. **Edit** opens the file in the text editor, once the viewer has loaded all of it.
@@ -105,17 +127,18 @@ Older `.xls` workbooks are not converted. They get the details page with **Downl
 
 ## Photos and pictures
 
-JPEG, PNG, GIF, WebP, HEIC, HEIF, BMP, TIFF, AVIF, and raw camera files open in the image viewer. SVG drawings open in
-their own viewer.
+JPEG, PNG, GIF, WebP, HEIC, HEIF, BMP, TIFF, AVIF, JPEG XL, and raw camera files open in the image viewer. SVG
+drawings open in their own viewer.
 
-- BMP, TIFF, and the raw formats `.cr2`, `.cr3`, `.nef`, `.arw`, `.dng`, `.orf`, and `.rw2` are turned into a JPEG by
-  your Quark for viewing. The original file is not changed.
+- BMP, TIFF, and every camera RAW name Quark knows are turned into a JPEG by your Quark for viewing. That list is
+  `.raw`, `.cr2`, `.cr3`, `.nef`, `.nrw`, `.arw`, `.srf`, `.sr2`, `.orf`, `.rw2`, `.pef`, `.dng`, `.raf`, `.rwl`,
+  `.x3f`, `.3fr`, `.iiq`, `.erf`, `.mrw`, `.srw`, `.kdc`, `.dcr`, and `.mos`. The original file is not changed.
 - HEIC and HEIF open from a preview the app makes and stores on your Quark. Your Quark can't read these itself. The
   iPhone and Android apps, and Safari, make the preview the first time they open the photo. Until one of them has, a
   computer app or another browser may show no picture. The preview is small, 400 pixels on its longest side, so
   zooming in adds no detail. The original file is not changed, and **Download** saves it as it is.
-- Other raw formats, such as `.raf`, `.pef`, and `.x3f`, are listed as images, but the viewer may not be able to show
-  them. Download them to open on your computer.
+- JPEG XL (`.jxl`) is listed with the photos. Quark does not decode it yet. The viewer shows it where the device
+  itself can, and says it cannot where the device cannot. AVIF is the same.
 - Only JPEG, PNG, GIF, WebP, HEIC, and HEIF get thumbnails in the file list. Other pictures show a plain icon, unless
   the tile says why a preview is missing. See [Photos](/docs/photos#if-something-goes-wrong).
 
@@ -223,8 +246,8 @@ The new file holds the same encoding, so it won't play there either.
 
 ## If something goes wrong
 
-- **I tapped a Word file and only saw Download.** That is expected. Quark does not open Word, older Excel, RTF, or
-  OpenDocument files in the app. Use **Download** or **Open with…**.
+- **I tapped a Word file and only saw Download.** A `.docx`, `.docm`, `.odt`, or `.rtf` should open in the read-only
+  viewer. Older `.doc` files, and OpenDocument spreadsheets and presentations, still get **Download**.
 - **A PowerPoint didn't open in Slides.** Tap is the details page. Use **Open as presentation** on the file's menu, or
   **Import PowerPoint** on the Slides page.
 - **A Markdown alert looks like a quote.** The marker has to be `> [!NOTE]` (or Tip, Important, Warning, Caution) at
@@ -243,19 +266,26 @@ The new file holds the same encoding, so it won't play there either.
 
 ## Nerd Notes
 
-Checked against quark `main` at `c0f4eefc` (v0.56.2 plus one test-only commit).
+Checked against quark v0.66.0 (`eb35150`) for the read-only document viewer, **Open as Quark doc**, the camera RAW
+list, and JPEG XL. The rest of this page was checked against `c0f4eefc` (v0.56.2 plus one test-only commit).
 
 **Routing.** The client extension table is `lib/utils/file_kind.dart`. The server's `fileType` is a hint for older
 clients and is not what picks a viewer. `viewerRouteFor` in `lib/router.dart` sends Markdown to `/markdown/…`, source
 and plain text to `/code/…`, and 3D models to `/model/…`. `.qdoc`, `.qsheet`, and `.qslide` open their editors.
-`FileKind.docx`, `slideshow` (`.pptx`, `.ppt`), `epub`, `xlsx`, `csv`, and `generic` use the details page
-(`usesGenericFileViewer`). CSV and Excel are offered a conversion before that page when you tap them in Files.
+`slideshow` (`.pptx`, `.ppt`), `epub`, `xlsx`, `csv`, and `generic` use the details page (`usesGenericFileViewer`).
+CSV and Excel are offered a conversion before that page when you tap them in Files. `.docx`, `.docm`, `.odt`, and
+`.rtf` are `FileKind.docx` and open `/document/…` (`opensInDocumentViewer`, quark #4445). They are not on the details
+page.
 
-**Not wired up.** Server-side readers for Word (`.docx`), OpenDocument (`.odt`, `.ods`, `.odp`), RTF, and older `.xls`
-are not called by a viewer. `.odp` import lives in `pkg/util/odputil` and nothing in the app calls it. Those files
-stay on the details page. Do not describe them as opening in Quark. PowerPoint import is the exception that is on
-screen: `SlidesService.powerPointExtensions` is `.pptx`, `.pptm`, and `.ppsx`, and the file menu entry is **Open as
-presentation**.
+**Word, OpenDocument text, and RTF.** `GET /api/v0/previews/document` streams the file as NDJSON blocks for that
+viewer: headings, paragraphs, lists, tables, images, and omitted markers. Nothing in the file is executed or fetched.
+A `.docm` macro is never opened. `POST /api/v0/files/convert/document` writes the sibling `.qdoc` (**Open as Quark
+doc**). A table becomes one line per row with tab-separated cells, and images are dropped, named in `warnings`.
+`truncated` means the copy holds only the beginning (50,000 blocks or 16 MiB). An existing `.qdoc` without
+`overwrite=true` is 409. The button needs read access on the file and write access on its folder. `.ods`, `.odp`,
+and older `.xls` are still not opened. `.odp` import lives in `pkg/util/odputil` and nothing in the app calls it.
+PowerPoint import is separate: `SlidesService.powerPointExtensions` is `.pptx`, `.pptm`, and `.ppsx`, and the file
+menu entry is **Open as presentation**.
 
 **Slides.** Migration `035_drop_slides_feature_flag` removed the old admin switch. `.qslide` always opens in the editor.
 
