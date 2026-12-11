@@ -26,28 +26,32 @@ Nothing on the details page converts the file. It stays on your drive as it is.
 
 ## At a glance
 
-| Kind of file           | Examples                             | What tapping it does                         |
-| ---------------------- | ------------------------------------ | -------------------------------------------- |
-| Quark docs and sheets  | `.qdoc`, `.qsheet`, `.qslide`        | Opens the Docs, Sheets, or Slides editor     |
-| Plain text             | `.txt`, `.rst`, `.env`               | Opens the text editor                        |
-| Markdown               | `.md`, `.markdown`                   | Opens a rendered view, with **Edit**         |
-| Code, config, and logs | `.json`, `.yaml`, `.py`, `.log`      | Opens a read-only code viewer, with **Edit** |
-| Pictures               | `.jpg`, `.png`, `.heic`, `.svg`      | Opens the image viewer                       |
-| PDF                    | `.pdf`                               | Opens the PDF viewer                         |
-| Video                  | `.mp4`, `.mov`, `.mkv`, `.webm`      | Opens the video player                       |
-| Audio                  | `.mp3`, `.m4a`, `.flac`, `.wav`      | Opens the audio player                       |
-| 3D models              | `.stl`, `.obj`, `.ply`, `.3mf`       | Opens the 3D viewer                          |
-| CSV and Excel          | `.csv`, `.xlsx`, `.xlsm`             | Offers to convert it to a Quark sheet        |
-| Archives               | `.zip`, `.tar`, `.gz`, `.7z`, `.rar` | Opens like a folder                          |
-| Everything else        | `.docx`, `.pptx`, `.epub`, `.xls`    | Details page with **Download**               |
+| Kind of file            | Examples                             | What tapping it does                         |
+| ----------------------- | ------------------------------------ | -------------------------------------------- |
+| Quark docs and sheets   | `.qdoc`, `.qsheet`, `.qslide`        | Opens the Docs, Sheets, or Slides editor     |
+| Plain text              | `.txt`, `.rst`, `.env`               | Opens the text editor                        |
+| Markdown                | `.md`, `.markdown`                   | Opens a rendered view, with **Edit**         |
+| Code, config, and logs  | `.json`, `.yaml`, `.py`, `.log`      | Opens a read-only code viewer, with **Edit** |
+| Word, OpenDocument, RTF | `.docx`, `.docm`, `.odt`, `.rtf`     | Opens a read-only document viewer            |
+| Pictures                | `.jpg`, `.png`, `.heic`, `.svg`      | Opens the image viewer                       |
+| PDF                     | `.pdf`                               | Opens the PDF viewer                         |
+| Video                   | `.mp4`, `.mov`, `.mkv`, `.webm`      | Opens the video player                       |
+| Audio                   | `.mp3`, `.m4a`, `.flac`, `.wav`      | Opens the audio player                       |
+| 3D models               | `.stl`, `.obj`, `.ply`, `.3mf`       | Opens the 3D viewer                          |
+| CSV and Excel           | `.csv`, `.xlsx`, `.xlsm`             | Offers to convert it to a Quark sheet        |
+| Archives                | `.zip`, `.tar`, `.gz`, `.7z`, `.rar` | Opens like a folder                          |
+| Everything else         | `.pptx`, `.epub`, `.xls`, `.ods`     | Details page with **Download**               |
 
 Quark decides by the extension, not by what is inside the file. A photo opened from Files can also step through the
 other pictures in that folder. See [A photo opened from Files](/docs/files#a-photo-opened-from-files).
 
 ## What does not open in Quark
 
-Word documents, older `.xls` workbooks, EPUB books, and any kind not listed above don't open inside Quark. Tapping one
-shows its name and type, with **Download** and, on the phone apps, **Open with…**.
+Older `.xls` workbooks, OpenDocument spreadsheets and presentations (`.ods`, `.odp`), older `.doc` Word files, EPUB
+books, and any kind not listed above don't open inside Quark. Tapping one shows its name and type, with **Download**
+and, on the phone apps, **Open with…**.
+
+Word documents (`.docx`) do open now, to read. See [Word documents](#word-documents).
 
 A PowerPoint file (`.pptx`, `.pptm`, or `.ppsx`) lands on that same details page when you tap it. Its menu also has
 **Open as presentation**, which makes a Quark slideshow beside the file and opens it. The PowerPoint file is left
@@ -84,9 +88,42 @@ Then:
   that same button.
 - HTML written inside the file shows as plain text. It is not turned into a web page.
 
+**Diagrams.** A Markdown file can hold a Mermaid diagram: a block that starts with ` ```mermaid `. In a web
+browser and in the iPhone and Android apps, Quark draws it as the flowchart, sequence diagram, or other diagram it
+describes, in the app's colors. A wide diagram shrinks to fit. **Source** still shows the text behind it.
+
+The drawing happens inside the app, with no internet connection. A diagram can't load anything from the web or reach
+the rest of the app. The desktop apps don't draw diagrams. They show the block as code.
+
 **Code, config files, and logs** open in a read-only code viewer with syntax coloring, line numbers, **Wrap lines**,
 and **Search**. A large log loads 256 KB at a time as you scroll, so it still opens. Search only looks through what has
 loaded so far. **Edit** opens the file in the text editor, once the viewer has loaded all of it.
+
+### Word documents
+
+Tapping a Word document (`.docx` or `.docm`), an OpenDocument text file (`.odt`), or a rich text file (`.rtf`) opens
+it to read. You see its headings, lists, tables, and pictures, with bold, italic, underline, and links. Nothing is
+downloaded to your device to read it.
+
+You can't type in this view. To edit the document:
+
+1. Tap **Open as Quark doc** in the top bar.
+2. Quark saves a copy beside the original, with the same name ending in `.qdoc`, and opens it in
+   [Docs](/docs/docs). The original file is not changed.
+3. If a `.qdoc` with that name is already there, choose **Open existing**, **Replace**, or **Cancel**.
+4. If the copy couldn't hold everything, Quark lists what was left out first. Choose **Open** or **Not now**.
+
+What to expect:
+
+- The copy leaves out pictures and turns each table row into one line. A Quark doc can't hold either yet.
+- Text color and highlighting are not shown, so the page stays readable in the dark theme.
+- A very long document is shown up to a limit, with a notice at the top.
+- Macros in the document never run. A picture the document links to on the web is never fetched.
+- **Download** saves the original file.
+- A document Quark can't read says "Couldn't open the document", with **Retry**. **Download** still works.
+- A document inside an archive only downloads. Extract the archive first.
+
+Older `.doc` files are not read. They get the details page with **Download**.
 
 ### Spell check
 
@@ -105,19 +142,23 @@ Older `.xls` workbooks are not converted. They get the details page with **Downl
 
 ## Photos and pictures
 
-JPEG, PNG, GIF, WebP, HEIC, HEIF, BMP, TIFF, AVIF, and raw camera files open in the image viewer. SVG drawings open in
+JPEG, PNG, GIF, WebP, HEIC, HEIF, BMP, TIFF, and raw camera files open in the image viewer. SVG drawings open in
 their own viewer.
 
-- BMP, TIFF, and the raw formats `.cr2`, `.cr3`, `.nef`, `.arw`, `.dng`, `.orf`, and `.rw2` are turned into a JPEG by
-  your Quark for viewing. The original file is not changed.
-- HEIC and HEIF open from a preview the app makes and stores on your Quark. Your Quark can't read these itself. The
-  iPhone and Android apps, and Safari, make the preview the first time they open the photo. Until one of them has, a
-  computer app or another browser may show no picture. The preview is small, 400 pixels on its longest side, so
-  zooming in adds no detail. The original file is not changed, and **Download** saves it as it is.
-- Other raw formats, such as `.raf`, `.pef`, and `.x3f`, are listed as images, but the viewer may not be able to show
-  them. Download them to open on your computer.
-- Only JPEG, PNG, GIF, WebP, HEIC, and HEIF get thumbnails in the file list. Other pictures show a plain icon, unless
-  the tile says why a preview is missing. See [Photos](/docs/photos#if-something-goes-wrong).
+- **BMP, TIFF, and raw camera files** are turned into a JPEG by your Quark for viewing. The original file is not
+  changed. Every common raw format counts, including `.cr2`, `.cr3`, `.nef`, `.arw`, `.dng`, `.orf`, `.rw2`, `.raf`,
+  `.pef`, and `.x3f`. For a raw file, Quark shows the preview picture the camera saved inside it.
+- **HEIC and HEIF** (the iPhone's format) are not converted by your Quark. The viewer shows a preview that a phone app
+  or Safari made and stored. A HEIC that nobody has opened on a phone or in Safari yet may show nothing in a desktop
+  app or another browser. The original is untouched, and **Download** still saves it.
+- **AVIF and JPEG XL** (`.jxl`) are listed as pictures, but nothing in Quark can draw them yet. The tile reads **No
+  preview on this device**. The viewer shows the picture where your device can, and otherwise says "This photo can't
+  be shown here. You can still download it."
+- **Thumbnails in the file list.** JPEG, PNG, GIF, WebP, TIFF, BMP, and raw camera files get a small picture. A HEIC
+  gets one once an app has made it. AVIF and JPEG XL keep a plain icon. A tile that has no preview says why. See
+  [Photos](/docs/photos#if-something-goes-wrong).
+- A very large TIFF, such as a big scan, still opens. The viewer shows it at 4096 pixels on its long side.
+  **Download** saves the full-size original.
 
 For albums and favorites, see [Photos](/docs/photos).
 
@@ -129,8 +170,8 @@ scroll and zoom. **Download** sits in the top bar, and the phone apps also have 
 
 ### Books
 
-**Books**, in the app menu, lists every PDF and EPUB you can open on your Quark, on any drive, whatever folder it is
-in. A PDF opens in the PDF viewer. An EPUB gets the details page with **Download**, because Quark has no EPUB reader.
+**Books**, in the app menu, lists every PDF and EPUB you can open, whatever folder or drive it is on. A PDF opens in
+the PDF viewer. An EPUB gets the details page with **Download**, because Quark has no EPUB reader.
 [Books](/docs/books) has the rest.
 
 ## 3D models
@@ -140,6 +181,20 @@ open there too.
 
 A 3MF file is a package, the kind a 3D printer's software writes. Quark reads the model inside it. The file, and the
 model pieces it unpacks, share one size cap with the other formats.
+
+Under the model, a strip of numbers tells you about it:
+
+- Its size along X, Y, and Z, its surface area, and its volume. If the model has gaps in its surface, the volume is
+  an estimate and the strip says "mesh is open".
+- **Units** offers **File units**, **Millimeters**, or **Inches**. A model file doesn't record its unit, so this only
+  labels the numbers. It doesn't convert them.
+- **Bed** checks whether the model fits a 3D printer's bed: **Prusa MINI**, **Creality Ender-3**, **Prusa MK4**, or
+  **Bambu Lab X1 / P1**. It reads **Fits** or **Too big for**, and tries the model turned a quarter on the bed too.
+  With **File units** chosen, the line ends "if in mm", because Quark is assuming millimeters.
+
+STL, OBJ, and PLY files get a small picture in the Files list and grid. The app draws it the first time the model is
+opened or its tile comes up, so a new file shows a plain icon at first. 3MF and glTF files, models over the size
+caps, and models inside an archive keep the icon.
 
 A model over 64 MB, with more than 2 million triangles, or that takes too long to open, shows its details and
 **Download** instead. The note says why: too big, too detailed, or too slow to open. The file itself is unchanged.
@@ -164,17 +219,19 @@ A model too big for the viewer keeps the plain file icon. 3MF and glTF models sh
 
 ### Playing
 
-Videos open in the video player, and audio files in the audio player. Both have a **Playback speed** menu, from 0.5x
-to 2.0x. The audio player has **Download** in its top bar. To save a video that is playing, use **Download** on its
-file menu in Files. If a video won't play, the player offers **Download** there instead.
+Videos open in the video player, and audio files in the audio player. Both have a **Playback speed** menu, from 0.5x to
+2.0x. With a keyboard, **Space** plays and pauses a video, the left and right arrow keys skip back and forward 10
+seconds, and **?** lists the shortcuts. The audio player has **Download** in its top bar. To save a video that is
+playing, use **Download** on its file menu in Files. If a video won't play, the player offers **Download** there
+instead.
 
 Quark doesn't change the file to play it. Your browser or phone plays it as it is, so a format it can't play won't
 play in Quark either:
 
-- For a `.mov`, `.avi`, `.mkv`, `.wmv`, `.flv`, or `.3gp` that won't play, the player says the format isn't supported
-  for in-browser playback and offers **Download**.
-- A video that opens but shows no picture says its codec isn't supported for in-browser playback, and offers
-  **Download**.
+- For a `.mov`, `.avi`, `.mkv`, `.wmv`, `.flv`, `.3gp`, or `.ts` that won't play, the player says the format or its
+  container isn't supported for in-browser playback and offers **Download**.
+- A video that opens but shows no picture says "This video's codec isn't supported for in-browser playback. Download
+  the file to watch it locally."
 - Any other video that won't play says "This video won't play here. It may be damaged, or in a format this browser
   can't play."
 - Audio that won't play says "Unable to play this audio file. The format may not be supported by this browser."
@@ -200,10 +257,9 @@ change the original. You need permission to save files in the video's folder.
 **Trim Clip** lets you pick a start and an end. **Save Clip** writes the piece as a new file named like
 `holiday_trimmed.mp4`, and **Cancel** leaves trim mode. Trimming copies the video without re-encoding it, so it is
 fast and keeps full quality. If a video can't be cut at exactly the point you chose, Quark says where the clip starts
-instead. MPEG-TS (`.ts`) videos and some MP4s recorded in fragments can't be trimmed. On a `.ts`, Quark says so as soon
-as you pick **Trim Clip**. Otherwise it says which case it hit when you save: "This video was saved in a streaming
-layout your Quark can't trim." or "Your Quark can't trim videos in this format." Download the video to edit it on your
-computer.
+instead. MPEG-TS (`.ts`) videos and some MP4s recorded in fragments can't be trimmed. Quark says so as soon as you
+pick **Trim Clip** on a `.ts` video. For a fragmented one it says "This video was saved in a streaming layout your
+Quark can't trim. Download it to edit it on your computer."
 
 **Convert…** moves the video into a different container: MP4, MOV, MKV, WebM, M4V, 3GP, 3G2, or TS. It's also on a
 video's file menu in Files, as **Convert video**. Quark offers only the containers that can hold that video as it is.
@@ -223,14 +279,21 @@ The new file holds the same encoding, so it won't play there either.
 
 ## If something goes wrong
 
-- **I tapped a Word file and only saw Download.** That is expected. Quark does not open Word, older Excel, RTF, or
-  OpenDocument files in the app. Use **Download** or **Open with…**.
+- **I tapped an office file and only saw Download.** Quark opens `.docx`, `.docm`, `.odt`, and `.rtf` to read. Older
+  `.doc` and `.xls` files, and OpenDocument spreadsheets and presentations, don't open in the app. Use **Download** or
+  **Open with…**.
+- **I can't type in a Word document.** The viewer is read-only. Tap **Open as Quark doc** to get a copy you can edit.
 - **A PowerPoint didn't open in Slides.** Tap is the details page. Use **Open as presentation** on the file's menu, or
   **Import PowerPoint** on the Slides page.
 - **A Markdown alert looks like a quote.** The marker has to be `> [!NOTE]` (or Tip, Important, Warning, Caution) at
   the start of the quote. Other quote styles stay quotes.
+- **A diagram in a Markdown file shows as code.** Quark couldn't draw it and says why under the block: "Couldn't draw
+  this diagram, so its source is shown instead." or "This diagram is too long to draw, so its source is shown
+  instead." The desktop apps always show the code, with no note.
 - **A picture in a Markdown file is a button.** It is hosted on the web. Tap **Load remote image** if you want it.
   Quark waits so that opening the file does not contact that site on its own.
+- **A HEIC photo shows nothing.** No phone app or Safari has made its preview yet. Open it once in the iPhone or
+  Android app, or download it.
 - **A 3D model shows a note instead of the model.** It is over 64 MB, too detailed, or too slow to open. **Download**
   still works.
 
@@ -238,23 +301,34 @@ The new file holds the same encoding, so it won't play there either.
 
 - [Files](/docs/files): uploads, downloads, archives, search, and Trash
 - [Photos](/docs/photos): albums, favorites, and a slideshow on a spare screen
-- [Books](/docs/books): every PDF and EPUB on your Quark
+- [Books](/docs/books): every PDF and EPUB, in one list
+- [Music](/docs/music): your songs by album, artist, and genre
 - [Getting Started](/docs/start/getting-started): the first hour with Quark
 
 ## Nerd Notes
 
-Checked against quark `main` at `c0f4eefc` (v0.56.2 plus one test-only commit).
+Checked against quark v0.69.0.
 
 **Routing.** The client extension table is `lib/utils/file_kind.dart`. The server's `fileType` is a hint for older
 clients and is not what picks a viewer. `viewerRouteFor` in `lib/router.dart` sends Markdown to `/markdown/…`, source
-and plain text to `/code/…`, and 3D models to `/model/…`. `.qdoc`, `.qsheet`, and `.qslide` open their editors.
-`FileKind.docx`, `slideshow` (`.pptx`, `.ppt`), `epub`, `xlsx`, `csv`, and `generic` use the details page
-(`usesGenericFileViewer`). CSV and Excel are offered a conversion before that page when you tap them in Files.
+and plain text to `/code/…`, 3D models to `/model/…`, and Word-like documents to `/document/…`. `.qdoc`, `.qsheet`,
+and `.qslide` open their editors. `slideshow` (`.pptx`, `.ppt`), `epub`, `xlsx`, `csv`, and `generic` use the details
+page (`usesGenericFileViewer`). CSV and Excel are offered a conversion before that page when you tap them in Files.
 
-**Not wired up.** Server-side readers for Word (`.docx`), OpenDocument (`.odt`, `.ods`, `.odp`), RTF, and older `.xls`
-are not called by a viewer. `.odp` import lives in `pkg/util/odputil` and nothing in the app calls it. Those files
-stay on the details page. Do not describe them as opening in Quark. PowerPoint import is the exception that is on
-screen: `SlidesService.powerPointExtensions` is `.pptx`, `.pptm`, and `.ppsx`, and the file menu entry is **Open as
+**Document viewer.** `documentViewerExtensions` in `lib/utils/document_viewer_files.dart` is `.docx`, `.docm`,
+`.odt`, and `.rtf`. All four map to `FileKind.docx`. `DocumentViewerPage` reads
+`GET /api/v0/previews/document?filePath=`, which streams the document as NDJSON, one block per line: a `meta` line,
+then headings, paragraphs, list items, tables, images, page breaks, and omitted markers, then an `end` line with
+counts, warnings, and `truncated` when a limit stopped it early. A stream with no `end` line was cut off by a server
+error. Pictures come from `GET /api/v0/previews/part`. Nothing in the document is executed or fetched. **Open as
+Quark doc** calls `POST /api/v0/files/convert/document?filePath=`, which writes the `.qdoc` and answers with its
+`path` and any `warnings`, such as `1 table flattened to text`. A `.qdoc` of that name already there is a 409 unless
+`overwrite` is asked for.
+
+**Not wired up.** Server-side readers for OpenDocument spreadsheets and presentations (`.ods`, `.odp`) and older
+`.xls` are not called by a viewer. `.odp` import lives in `pkg/util/odputil` and nothing in the app calls it. Those
+files stay on the details page. Do not describe them as opening in Quark. PowerPoint import is on screen:
+`SlidesService.powerPointExtensions` is `.pptx`, `.pptm`, and `.ppsx`, and the file menu entry is **Open as
 presentation**.
 
 **Slides.** Migration `035_drop_slides_feature_flag` removed the old admin switch. `.qslide` always opens in the editor.
@@ -266,22 +340,35 @@ presentation**.
 do not run, and the SVG's own external references are not fetched. An SVG whose URL has no `.svg` suffix shows its
 alt text.
 
+**Mermaid.** Mermaid ships inside the app under `assets/mermaid/` and is never loaded from a CDN. A fenced `mermaid`
+block is drawn in a sandboxed iframe on the web and a locked-down web view on phones, with Mermaid's
+`securityLevel: "strict"` and a content security policy of `connect-src 'none'; img-src data:`. A block over 50,000
+characters (`MarkdownViewerConfig.maxDiagramLength`) is not drawn, and one that draws nothing within 20 seconds
+(`diagramTimeout`) falls back to its source. The desktop apps have no web view, so they show the block as code.
+
 **3D.** `modelFormatForName` accepts `.stl`, `.obj`, `.ply`, `.gltf`, `.glb`, and `.3mf`.
 `ModelViewerConfig` caps a model at 64 MB and 2,000,000 triangles, and gives up after 10 seconds. While a model
 moves, the viewer draws at most 150,000 triangles. A `.gltf` may pull sibling files in the same folder. Those bytes
 plus the file count toward the cap (`quarkModelResources`). A 3MF zip is read with random access. Only the model
 parts it reaches are decompressed, and those decompressed bytes are held to the same cap
-(`parseQuarkModel` in `packages/quark_widgets`). The measurements and print-bed check (v0.56.5, quark #3841) are
-`model_viewer_stats.dart`, `quark_print_bed.dart`, `quark_model_unit.dart`, and `measure_mesh.dart` in
-`packages/quark_widgets`. Thumbnails for STL, OBJ, and PLY (v0.58.0, quark #3948) are drawn by the client
-(`lib/services/model_thumbnails.dart`) and sent with `PUT /api/v0/thumbnails/<path>`, which needs write access. Until
-then `GET /api/v0/thumbnails/<path>` is a 404 with `"clientRender": true`.
-
-**Video keys.** `_handleKey` in `lib/widgets/video_viewer/video_surface_with_controls.dart`: Space, ←/→ by 10 seconds,
-and `?` for the shortcut list. A trim refused by the Quark is a 422 whose `reason` is `fragmented` or `cannot_trim`
-(`Errors._videoRefusal` in `lib/utils/error_text.dart`).
+(`parseQuarkModel` in `packages/quark_widgets`). The stats strip is `model_viewer_stats.dart`, with the beds in
+`models/quark_print_bed.dart` and the units in `models/quark_model_unit.dart`. A unit choice multiplies the numbers
+only for the bed check. Thumbnails for `.stl`, `.obj`, and `.ply` are rendered by the app
+(`lib/utils/client_thumbnail_config.dart`) and stored with `PUT /api/v0/thumbnails/<path>`, the same route HEIC
+previews use.
 
 **Code viewer.** `CodeViewerConfig.pageBytes` is 256 KB.
 
-**Pictures.** `serverConvertedImageExtensions` are the formats asked for as JPEG. `thumbnailImageExtensions` are the
-ones that get a file-list thumbnail. Stepping through a folder is `FileKind.image` only, so SVG does not step.
+**Pictures.** `rawImageExtensions` in `file_kind.dart` mirrors the server's RAW list: `.raw`, `.cr2`, `.cr3`, `.nef`,
+`.nrw`, `.arw`, `.srf`, `.sr2`, `.orf`, `.rw2`, `.pef`, `.dng`, `.raf`, `.rwl`, `.x3f`, `.3fr`, `.iiq`, `.erf`,
+`.mrw`, `.srw`, `.kdc`, `.dcr`, and `.mos`. `serverConvertedImageExtensions` (TIFF, BMP, and every RAW) are asked for
+with `?format=jpeg`. A RAW is served from the JPEG preview embedded in it. `heicImageExtensions` are shown from the
+stored thumbnail, `GET /api/v0/thumbnails/<path>`, which is a 404 with `"clientRender": true` until an app uploads
+one. `format=jpeg` on a HEIC returns the HEIC. `undecodedImageExtensions` is `.avif` and `.jxl`.
+`thumbnailImageExtensions` are the ones that get a file-list thumbnail. Stepping through a folder is
+`FileKind.image` only, so SVG does not step.
+
+**Video.** Keys are handled in `lib/widgets/video_viewer/video_surface_with_controls.dart` (`_handleKey`, a
+10-second `_skip`). The `/api/v0/videos/*` routes answer 422 with a `reason` of `unsupported_format`, `damaged`,
+`fragmented`, or `cannot_trim`, which the app turns into the sentences in `lib/utils/error_text.dart`. Resume and
+watched state are `GET` and `PUT /api/v0/playback`, and `PUT /api/v0/playback/watched`.
