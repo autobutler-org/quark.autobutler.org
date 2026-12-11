@@ -24,6 +24,9 @@ There is nothing to set up. Add a PDF or EPUB anywhere in Files, and it shows up
 A book you add, move, delete, or restore in Files shows up here on its own. The refresh button at the top fetches
 the list again if you ever need it.
 
+![The Books page, listing three EPUB books. Each row
+shows the book's name, the folder it is in and its size.](/assets/docs/books-overview.webp){width="1600" height="1013"}
+
 ## What opens how
 
 - **A PDF** opens in the PDF viewer, where you can scroll, zoom and download it.
