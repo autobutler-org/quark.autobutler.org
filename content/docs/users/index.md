@@ -20,6 +20,8 @@ admin can turn it off again. On your home Wi-Fi, Quark works the same either way
 
 ## How to use it
 
+![The Users page. Accounts tab with a Requests section, the Allow account requests switch, and the list of accounts with an Add user button.](/assets/docs/users.webp)
+
 ### Share a file or folder
 
 1. Open the file or folder's menu and choose **Share…**.
@@ -93,7 +95,9 @@ one, Quark says "This Quark needs at least one admin. Make someone else an admin
 - Use their own home folder, their groups' folders, and anything shared with them
 - Share what they own
 - Open their own vault. See [Vault](/docs/vault)
-- Open **System**: Health, the list of drives, and the jobs they started on files they can still open
+- Open **Jobs** from the jobs badge in the top bar, to watch their own uploads and the jobs they started on files
+  they can still open. The rest of **System** is for admins.
+- Use Chat, including direct messages. See [Chat](/docs/chat)
 - Change their own password, profile picture, and theme color
 - See where they are signed in, and sign a session out
 - Delete their own account
@@ -103,8 +107,11 @@ one, Quark says "This Quark needs at least one admin. Make someone else an admin
 - Open every folder in Files, including other people's homes. Files opens at the top for an admin, with an **All
   files** shortcut.
 - Use the **Users** page: add accounts, approve requests, turn accounts off, delete them, and manage groups
-- On **System → Storage**, use **Mount**, **Set Role**, **Back Up**, and **Verify**. Everyone can see the drives.
-  Those buttons are the admin's.
+- Open **System** from the app drawer, with its **Health** and **Storage** tabs. A member has no **System** row in
+  the drawer. A link to Health or Storage sends a member to Files, with "Only an admin can open that page."
+- On **System → Storage**, use a drive's buttons: **Mount**, **Set Role**, **Back up onto this drive**, **Schedule**,
+  **Verify**, **Restore chat**, **Restore files**, and **Eject**. See
+  [Storage and Backups](/docs/system/storage-and-backups).
 - See everyone's jobs on **System → Jobs**
 - In Settings, start an update, use **Repair installation**, turn on [SSH access](/docs/settings/ssh), and set the
   **Device name**. Admins can also **Restart Quark** from **Settings → Updates**, on a Quark that can start itself
@@ -117,15 +124,21 @@ one, Quark says "This Quark needs at least one admin. Make someone else an admin
   device out, and the device shows up again the next time it connects. To sign a device out, use **Sessions** on the
   Account tab.
 - Turn remote access on or off in **Settings → Network**
-- **Reset this Quark**
-- In Chat, see private channels they are not in. Those are listed apart, with the name and the topic. An admin can
-  rename one, change its members, or delete it. Opening it shows the members and the settings. It does not show the
-  messages.
+- **Reset this Quark**, under **Settings → Updates → Maintenance**
+- In Chat, see private channels they are not in. Those are listed apart, under **Other channels**, with the name and
+  the topic. An admin can rename one, change its members, or delete it. Opening it shows the members and the settings.
+  It does not show the messages.
+- In an anonymous Chat channel, see which account is behind each alias, and change anyone's alias. This holds for
+  every admin, in the channel or not. See [Anonymous channels](/docs/chat#anonymous-channels).
+- Bring Chat back from a backup drive with **Restore chat**, when chat on the Quark is empty. See
+  [Chat backups](/docs/chat#backups).
 
 A member who opens a Users link lands on Files. Quark refuses those requests from a member either way. In Settings, a
 member sees "Accounts are managed by an admin" where an admin sees **Users and groups**.
 
 An admin cannot open another person's vault. An admin also cannot read Chat messages in a channel they are not in.
+Direct messages go further. An admin who is not in a direct message does not see it listed and cannot open or change
+it.
 
 At the top of the Users page, an admin has a folded **Where things live** card. It names the things an admin looks
 after: people, who can access what, connected clients, disks, and passwords. Each has one line and a link to the page
@@ -220,13 +233,18 @@ Setup, **Add user**, and account requests all ask for the password twice, so a t
 These live in the actions menu on each row of the Users page. Your own row is marked **You** and has no actions. You
 change your own account from Settings. Quark tells an admin who tries anyway to use Settings.
 
+The same menu has **Message** on any account that can sign in. It opens a
+[direct message](/docs/chat#message-one-person) with that person.
+
 - **Disable** signs that person out everywhere. Signing in then says "This account is turned off. Ask an admin of this
   Quark." Their files and shares stay as they were. You cannot turn off your own account here, and you cannot turn off
   the last admin.
 - **Enable** lets them sign in again, with everything they had.
 - **Delete** asks first: "The files they own stay on this Quark and become yours." The account cannot sign in again.
   The folders it owned stay where they are, and you become their owner, including anything of theirs in the trash. The
-  profile picture is deleted. The vault is deleted with the account, and the logins in it are gone.
+  profile picture is deleted. The vault is deleted with the account, and the logins in it are gone. In Chat, their
+  direct messages stay with the other people in them, who keep the history. Their answers to anonymous polls are
+  removed.
 
 When someone deletes their own account from **Settings → Account → Account and data**, Quark asks for their password
 and signs them out everywhere. Their vault goes with the account. Their folders go to the Quark's longest-standing
@@ -236,9 +254,10 @@ it up next can open them.
 The last admin cannot leave other accounts without an admin. Quark says "This Quark needs at least one admin. Make
 someone else an admin first."
 
-**Reset this Quark** is different. It is admin-only. With **Accounts and settings** ticked, which is how it starts,
-every account goes with it. Untick that box and every account stays. Read the confirmation before you tap it. See
-[Delete account vs Reset this Quark](/docs/settings#delete-account-vs-reset-this-quark).
+**Reset this Quark** is different. It is admin-only, and it lives under **Settings → Updates → Maintenance**. With
+**Accounts and settings** ticked, which is how it starts, every account goes with it and the Quark returns to
+first-time setup. Untick that box and every account stays and can still sign in. Read the confirmation before you tap
+it. See [Delete account vs Reset this Quark](/docs/settings#delete-account-vs-reset-this-quark).
 
 ### Groups
 
@@ -261,6 +280,8 @@ Set one under **Settings → Account → Profile**. Tap **Choose picture**, or *
 - Up to 10 MB, as a JPEG, PNG, WebP, GIF, BMP or TIFF picture. A file that is too large, or that Quark cannot read as
   an image, is refused. The picture you already have stays. The message for a large file is "That picture is larger
   than 10 MB. Pick a smaller one."
+- Your Quark does not accept a HEIC file, the kind an iPhone camera makes by default. If a picture is refused, save
+  it as a JPEG and choose that.
 - Quark crops it square around the center and keeps a 256 by 256 copy it made itself. Details from the original,
   including where the photo was taken, are not kept.
 - Every signed-in account on the Quark can see it, the same way they can see your username. It is not locked the way a
@@ -300,7 +321,7 @@ for you.
 - A username can be used only once on a Quark. A waiting request holds its name until it is denied. If a home folder
   for that name is already there, it becomes theirs, with everything already in it.
 - A username is up to 32 characters: lowercase letters, numbers, dots, dashes, or underscores, and it starts with a
-  letter or a number. Nobody can take the name `everyone`, because **@everyone** in Chat means the whole channel.
+  letter or a number. Nobody can take the name `everyone`, because `@everyone` in Chat means the whole channel.
 - **Sessions**, **Connected devices**, and drives are three different lists. Sessions are the places your account is
   signed in. Connected devices is the browsers and apps an admin can tidy. Drives are on **System → Storage**.
 
@@ -314,8 +335,14 @@ for you.
 
 ## Nerd Notes
 
-Checked against quark v0.56.2. `main` was one commit ahead (`c0f4eefc`, perf upload stress files). That commit does
-not touch accounts, sharing, sessions, or the vault.
+Last checked in full against quark v0.56.2. Re-checked against v0.69.0: the admin gate on System, where **Reset this
+Quark** and **Restart Quark** live, the Storage buttons, the **Message** action, the reserved username, the
+self-action rule, what **Delete** removes, profile picture formats, session lifetimes, and the Chat paragraphs.
+
+**System is gated in the app.** `adminRoutes` in `lib/router.dart` holds `/users`, `/system/health` and
+`/system/storage`; a member is sent to Files with "Only an admin can open that page." `/system/jobs` stays open to
+every account. The drawer offers **System** only to an admin (`lib/widgets/layout/app_drawer.dart`). This is an app
+gate: the health and storage status routes still answer a member.
 
 **Where files live.** On the internal drive, a home is `users/<username>` and a group's folder is
 `groups/<group name>`. The built-in group is `groups/everyone`. Members land on their home. Admins land at the drive
@@ -347,14 +374,16 @@ tabs (`ErrInvalidGroupName`). Names are unique ignoring case. Setup, `POST /admi
 `POST /auth/request-account` refuse the name `everyone` with `400` "that username is reserved: @everyone mentions
 everyone in a chat channel" (`ErrReservedUsername`). An account that already has that name keeps it.
 
-**Disable** and **Delete** on the caller's own account are refused with "use Settings to change your own account."
+**Disable** and **Delete** on the caller's own account are refused with "use Settings to change your own account"
 (`ErrSelfAction`). Promote and demote have no such check: the API lets an admin demote themselves while another active
 admin exists. The app offers no actions on your own row. Demoting, disabling or deleting the last active admin is
 409, shown as "This Quark needs at least one admin. Make someone else an admin first."
 
 **Delete.** `DELETE /api/v0/admin/users/:username` hands owned paths to the admin who deleted the account, then
 deletes that account's sessions, chat keys, vault items, vault key, and profile picture. Its answers to anonymous
-polls are found by their voter tags and deleted too, since no cascade reaches them. Files stay. A self-delete
+polls are found by their voter tags and deleted too, since no cascade reaches them. A direct message it was in keeps
+its history for the others; its stored key still names the deleted account, so the people who are left start a new
+conversation when they message each other. Files stay. A self-delete
 hands the paths to the longest-standing active admin (`DeleteUser` in `pkg/util/authutil/authutil.go`, with
 `ActorUserID` 0). When no accounts remain, the Quark returns to setup. The admin dialog says the files stay and
 become theirs. It does not mention the vault. The vault rows are deleted in that same function.
@@ -369,9 +398,11 @@ characters. Sessions last 30 days from last use and end 90 days after they were 
 `POST /api/v0/auth/recover`. `PUT /api/v0/auth/recovery-key` replaces the phrase.
 
 **Profile pictures.** `PUT /api/v0/users/me/avatar` accepts JPEG, PNG, WebP, GIF, BMP or TIFF, up to 10 MiB
-(`avatarutil.MaxUploadBytes`). A HEIC upload is a `400` "the upload is not a supported image". It center-crops,
-and stores a 256×256 re-encode (`avatarutil.Size`). EXIF does not survive. The app tells the person "That picture is
-larger than 10 MB. Pick a smaller one." `GET /api/v0/users/:id/avatar` serves the picture to any signed-in account.
+(`avatarutil.MaxUploadBytes`). A HEIC upload is a `400` "the upload is not a supported image": the Quark has no HEIC
+decoder. The app's message for that 400 still suggests HEIC ("Try a JPEG, PNG, WebP or HEIC",
+`Errors.avatarNotImage`), which is wrong. The Quark center-crops the picture and stores a 256×256 re-encode
+(`avatarutil.Size`). EXIF does not survive. The app tells the person "That picture is larger than 10 MB. Pick a
+smaller one." `GET /api/v0/users/:id/avatar` serves the picture to any signed-in account.
 `DELETE /api/v0/users/me/avatar` clears it. Files live at `avatars/<user id>` in the data directory, outside every
 home.
 
@@ -379,7 +410,17 @@ home.
 (`TestListFeatures_EmptyForAnyUser`). The **Features** tab is hidden while that list is empty. Chat is a normal
 drawer item. An admin's channel list uses `GET /api/v0/chat/channels?all=1`. Channels they are not in come back with
 an empty permission set. Admin may rename, change members, or delete, and is not given the right to read messages by
-being an admin (`pkg/util/chatutil/helpers.go`).
+being an admin (`pkg/util/chatutil/helpers.go`). A direct message is left out of `?all=1`, and an admin outside it gets
+404 on every route. In an anonymous channel, an admin and any holder of `manage_members` are served the account
+beside each pseudonym, and may rename any alias with `PUT /api/v0/chat/channels/:id/members/alias`. The
+`mention_everyone` channel permission is why the username `everyone` is reserved. The **Message** row action calls
+`POST /api/v0/chat/dms`. Chat restore is `POST /api/v0/storage/devices/snapshot-backup/restore-chat`, admin-only; see
+[Chat](/docs/chat#nerd-notes).
+
+**Maintenance.** Admins get a **Maintenance** group at the end of **Settings → Updates**
+(`lib/widgets/settings/settings_updates_tab.dart`). It holds **Repair installation**, **Restart Quark** and **Reset
+this Quark**, among others. Repair and Restart each render only where the Quark can do them. Restart is
+`GET` / `POST /api/v0/admin/restart`, admin-only.
 
 **Remote access.** Off until an admin turns it on. `GET /api/v0/settings/remote-access` is the card's state. `POST`
 turns it on and `DELETE` turns it off. Both changes are admin-only. The buttons are **Set up remote access** and
