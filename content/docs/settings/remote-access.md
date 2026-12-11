@@ -9,7 +9,8 @@ navigation:
 # Remote Access
 
 Remote access lets your household use Quark when you are away from home: on mobile data, at a friend's house, or on a
-trip. It works the same way it does on your WiFi. Your files stay on your drive at home.
+trip. Once a phone is set up, the app works away from home the way it does on your WiFi. Your files stay on your drive
+at home.
 
 It is off until an admin turns it on. One switch covers the whole household. You don't change anything on your router,
 and there is no extra account, subscription or software to install.
@@ -17,6 +18,8 @@ and there is no extra account, subscription or software to install.
 At home, the app still talks to your Quark directly. Remote access is only used when you are away.
 
 ## How to use it
+
+![Settings, Network tab. The Remote access card reads Off and has a Set up remote access button.](/assets/docs/network.webp)
 
 ### Turn it on (admins)
 
@@ -33,9 +36,17 @@ line **Reachable away from home**.
 
 Remote access works in the iPhone and Android apps.
 
-1. Open the Quark app once while you are at home, on your WiFi, after remote access is on. The app gets your phone
-   ready by itself.
-2. Leave home and use the app as usual. It switches to remote access on its own, and back again when you come home.
+1. Set up each phone on your home WiFi. After remote access is on, open the Quark app on that phone while you are at
+   home, and sign in.
+2. Check **Settings → Network → This phone**. If setup isn't finished, the line under **Remote access on this phone**
+   says why.
+3. Away from home, open the app as usual.
+
+If the phone doesn't connect away from home, turn **Remote access on this phone** off and on, then reopen the app at
+home.
+
+Each phone is set up separately, and so is each account on it. Signing out of the app forgets that phone's setup. Sign
+in again at home to set it up again.
 
 In a web browser, Quark still works only on your home WiFi.
 
@@ -77,7 +88,24 @@ Still stuck? Tap **Get help**, or see [Help](/docs/help). An admin can also tap 
 
 **The app doesn't reach Quark away from home.** Check that remote access shows **On** in **Settings → Network**. Check
 that **Remote access on this phone** isn't paused. If you haven't opened the app at home since remote access was turned
-on, do that once.
+on, or since you last signed in, do that. If it still doesn't connect, turn **Remote access on this phone** off and
+on, then reopen the app at home.
+
+**The phone shows a message about remote access.** These are the ones you may see, and what each means:
+
+- "Open Quark once on your home Wi-Fi to finish setting up remote access." This phone isn't set up yet, and it can
+  only be set up at home.
+- "Remote access is off on your Quark. An admin can turn it on in Settings."
+- "Your Quark isn't connected to remote access yet. We'll keep trying." Your Quark is still connecting. Give it a
+  minute.
+- "Your Quark can't add this phone to remote access right now. An admin can turn remote access off and on again in
+  Settings to fix it."
+- "Remote access couldn't start on this phone" or "Your Quark stopped accepting this phone". Open the app at home
+  again so the phone can be set up again.
+
+**The app says You're not connected.** On a phone, the screen gives a reason, such as **Finish setting up at home.**,
+**Remote access is paused.**, **Your Quark isn't answering.**, **No internet on this phone.** or **This Wi‑Fi needs a
+sign-in first.** Follow the line under it. A short **Reconnecting…** is normal and clears by itself.
 
 **The card shows an error with Retry.** The app could not read the card. Tap **Retry**. If it says **Not connected**,
 the app cannot reach your Quark at all. See [Connecting](/docs/start/connecting#when-it-wont-connect).
@@ -91,7 +119,9 @@ the app cannot reach your Quark at all. See [Connecting](/docs/start/connecting#
 
 ## Nerd Notes
 
-Checked against quark `1bde8222` (#3786), on top of `c0f4eefc` (v0.56.2).
+Checked against quark v0.69.0: the Settings card, the setup sheet, the turn-off dialog, the phone messages, the routes
+and the pairing limit. The provisioning and log-upload paragraphs were last read in full at v0.56.2; the files and
+names they cite are still there at v0.69.0.
 
 **What leaves the box.** Only while remote access is on, and each time the Quark starts with it on:
 
@@ -104,8 +134,8 @@ Checked against quark `1bde8222` (#3786), on top of `c0f4eefc` (v0.56.2).
   find it.
 - The Quark and a paired phone do not upload diagnostic logs or client metrics. The release binary and both phone
   libraries compile that uploader out, and each turns it off before its node starts (`pkg/util/remoteutil/helpers.go`,
-  `cmd/tsnetbridge/bridge.go`). When a direct connection is not possible, traffic can pass through third-party relay
-  servers. Those servers see IP addresses and cannot read the traffic.
+  `packages/tailnet_flutter/cmd/tsnetbridge/bridge.go`). When a direct connection is not possible, traffic can pass
+  through third-party relay servers. Those servers see IP addresses and cannot read the traffic.
 - Requests that arrive that way are handed to Quark's own server over loopback, so Quark's sign-in still guards every
   one. Your files are not uploaded to AutoButler.
 
@@ -117,13 +147,28 @@ address. The app keeps them in platform secure storage and starts its own embedd
 front of the Quark (`lib/controllers/connection_controller.dart`, `lib/services/device_pairing_store.dart`). The app
 probes the home address first and the remote address second. The remote address is never shown on screen. The web app
 does nothing here: the page is already on whatever address the browser used. Pausing on one phone stops only that
-phone's node and never calls the Quark.
+phone's node and never calls the Quark. The desktop app has no node yet, so it shows a sentence in place of the
+switch.
+
+The app saves a pairing only after the phone's own connection starts. On each check at home it drops a pairing whose
+connection isn't running, whose key the Quark rejected, or that was made before the Quark's remote address changed,
+and pairs again in the same check. Signing out forgets the phone's node and pairing for that Quark, so the next person
+to sign in doesn't inherit them.
+
+`POST /api/v0/settings/remote-access/devices` answers `409` when remote access is off or the Quark has no household to
+add to, `503` while the Quark is still connecting, and `429` when one account asks for too many keys: three at once,
+then one every 30 minutes (`PairDeviceBurst` and `PairDeviceRate` in `pkg/util/remoteutil/remoteutil.go`).
 
 **API.** `GET /api/v0/settings/remote-access` returns `enabled`, `connected`, and `needsSetup`, plus `remoteUrl` once
 connected. `POST` turns it on and `DELETE` turns it off; both are admin only
 (`internal/server/api/v0/settings/{get,enable,disable}_remote_access.go`). Turning it off logs the node out and keeps
 its machine key, so turning it on again rejoins as the same node. A failure reason goes to the Quark's log, never to
 the screen. The app shows `Errors.remoteAccessFailing` instead.
+
+`GET /api/v0/settings/remote-access/paths` is an admin-only debugging aid. For each device it says whether traffic goes
+`direct` or through a `relay`, with byte counts and the last handshake, and it reports the Quark's last network check.
+`?refresh=true` runs a new check first. Nothing in the app shows it. See `docs/remote-access-path.md` in the Quark
+repository.
 
 **Containers.** Keep the whole `/var/lib/quark` directory on a volume, not just `data/` inside it. The node's state
 lives there, and losing it means joining again as a new device. If you set `QUARK_TRUSTED_PROXIES`, keep

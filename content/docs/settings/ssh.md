@@ -71,8 +71,9 @@ On a container, expect one of those messages. Use your container platform's own 
 
 ## Nerd Notes
 
-Checked against quark v0.56.2. `main` was one commit ahead (`c0f4eefc`), a performance-test change that does not touch
-SSH, the vault, or remote access.
+Checked against quark v0.69.0: the switch, the dialogs and messages, the password limits, the sudoers file, the sshd
+and fail2ban settings, the routes, and the image's Dockerfile. Nothing on this page changed between v0.56.2 and
+v0.69.0.
 
 **The switch and the warning.** The switch title is **SSH access**. The subtitle is "Sign in to this Quark as quark
 over SSH, on port 22". The dialog title is **Turn on SSH access?** and the message is:
@@ -143,8 +144,8 @@ passwords and does not count offered keys. The web app is unaffected.
 The `quark` account is created with no home directory and with `/bin/bash` as its shell. Nobody can sign in until an
 admin adds a key or sets a password.
 
-**In a container.** The published image `ghcr.io/autobutler-org/quark:0.56.2` (the same manifest as `:latest`) has no
-SSH server. Its `quark` user is uid 999, gid 999, home `/var/lib/quark`, shell `/usr/sbin/nologin`. It is in the `disk`
+**In a container.** The published image `ghcr.io/autobutler-org/quark` has no SSH server. Its `quark` user has home
+`/var/lib/quark` and shell `/usr/sbin/nologin` (uid 999, gid 999 when read from the 0.56.2 image). It is in the `disk`
 group, gid 6. The image's `/etc/sudoers.d/quark` allows only `mount` and `umount` under
 `/var/lib/quark/data/mounts/`. The three helpers above are not in the image. Expect one of the messages in the table.
 Use the container platform's shell. [Self-Hosting](/docs/nerd-notes/self-hosting#in-a-container) covers the image.
