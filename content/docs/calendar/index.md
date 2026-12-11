@@ -16,6 +16,8 @@ Your events stay on your Quark. They are not sent to Google, Apple or anyone els
 
 ## How to use it
 
+![Calendar in week view, with Day, Week, Month and Upcoming buttons and New event at the top.](/assets/docs/calendar.webp)
+
 1. Open the app menu and tap **Calendar**. It opens on this week, with today highlighted and a line at the current
    time.
 2. Tap an empty hour to add an event there. Or tap **New event** at the top.
@@ -151,4 +153,9 @@ The API lives under `/api/v0/calendar` and takes the usual bearer token:
 - **Views** have their own routes: `/calendar/day`, `/calendar/week`, `/calendar/month` and `/calendar/upcoming`, with
   the date in `?date=2026-09-29`. Filters add `mine=true` or `person=<name>`.
 - The **Calendar opens on** choice is stored on the device, not on the Quark.
-- There is no `.ics` import or export, and no CalDAV, yet. Phone push alerts for reminders aren't built yet either.
+- **Other calendar apps:** **Sync** in the top bar opens **Sync with other calendar apps**. `GET /calendar/ical`
+  streams the calendar as an iCalendar file, and doubles as a read-only subscription feed. `GET /calendar/ical/url`
+  returns the feed link, which carries the caller's session token. `POST /calendar/ical` imports an `.ics` file of up
+  to 8 MiB, and skips events already on the calendar and repeats it can't represent. Reminders and colors are not
+  exported, and reminders are not imported. Changes made in another app do not come back.
+- There is no CalDAV yet. Phone push alerts for reminders aren't built yet either.

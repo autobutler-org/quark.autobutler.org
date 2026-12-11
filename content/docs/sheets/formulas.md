@@ -181,7 +181,8 @@ Sheets has no `#N/A` or `#NUM!`. The square root of a negative number, for examp
 - **Colors.** Each reference in the formula gets its own color, and the cells it points at are outlined in the same
   color.
 
-You can edit a formula in the cell or in the formula bar above the grid.
+You can edit a formula in the cell or in the formula bar above the grid. To edit it in the cell, press **F2** first.
+If you just start typing, what you type replaces the formula.
 
 ---
 

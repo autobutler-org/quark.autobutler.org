@@ -19,7 +19,8 @@ Quark. There is nothing to turn on.
 ### Make a presentation
 
 1. Open **Slides** from the app drawer.
-2. Tap **New presentation**.
+2. Tap **New presentation** in the top bar. On a phone, tap the **+** button in the bottom corner, then **New
+   presentation**.
 3. Type a name and tap **Create**.
 
 The editor opens on a new deck with one title slide. It saves as you go.
@@ -33,7 +34,8 @@ The editor opens on a new deck with one title slide. It saves as you go.
 
 ### Open a PowerPoint file
 
-1. On the Slides page, tap **Import PowerPoint** (**Import** on a phone).
+1. On the Slides page, tap **Import PowerPoint**. On a phone, tap the **+** button in the bottom corner, then
+   **Import a PowerPoint file**.
 2. Choose **From your Quark** or **From this device**, then pick the file.
 3. If Quark lists anything it could not bring across, read it, then tap **Open presentation**.
 
@@ -48,6 +50,9 @@ The Slides page lists every presentation you can open, newest first.
   presentation to [Trash](/docs/trash). A member sees **Delete** only on presentations in their own home folder. An
   admin sees it on every one.
 - An admin's new presentation goes at the top of the Quark. A member's goes in their own folder.
+- Each row has a menu with **Rename**, **Share** and **Delete**. You can also right-click the row.
+- **Delete** asks **Move to Trash?** first, then moves the presentation to [Trash](/docs/trash), where you can restore
+  it. You see **Delete** only on presentations in your own home folder. An admin sees it on every presentation.
 
 ## Editing
 
@@ -69,6 +74,10 @@ What you can do:
 - **Keyboard shortcuts**: press `?` or F1 for the list.
 
 On a phone, the same tools sit under the **Insert** and **Format** menus.
+
+On a wide window, the slide list sits on the left and the properties panel on the right. Drag the edge of either one
+to make it wider or narrower. **Hide slides** and **Hide properties** in the toolbar put them away, and **Show
+slides** and **Show properties** bring them back. On a phone, the slides stay in a strip across the top.
 
 ## Presenting
 
@@ -113,12 +122,14 @@ If two people edit the same presentation at once, the last save wins. Quark does
 ## Related
 
 - [Files](/docs/files): where your presentations live
+- [Trash](/docs/trash): getting a deleted presentation back
 - [Google Takeout](/docs/files/google-takeout): moving Google exports onto Quark
 - [Keyboard Shortcuts](/docs/help/keyboard-shortcuts#slides): every key in the editor and while presenting
 
 ## Nerd Notes
 
-Checked against quark v0.56.2 (`main` at `c0f4eefc`), with later additions marked by release. The user journeys are
+The page above Nerd Notes was checked against the quark v0.69.0 user journeys. The Import and Export notes below were
+last checked at v0.56.2. The user journeys are
 [`docs/user-journeys/slides.md`](https://github.com/autobutler-org/quark/blob/main/docs/user-journeys/slides.md); the
 shortcut list is
 [`docs/slides-keyboard-shortcuts.md`](https://github.com/autobutler-org/quark/blob/main/docs/slides-keyboard-shortcuts.md).
@@ -132,6 +143,17 @@ home folder, and opens at `/slides/<path>` with one 16:9 title slide. Autosave f
 change. Presenting is `/slides/<path>/present`, and `?slide=N` starts at slide N. Presenter view needs a window at least
 900 pixels wide. Transitions run from 200 to 2000 ms.
 
+**List page.** Below the app bar's phone breakpoint, the **New presentation** chip and the **Import PowerPoint** row
+give way to a **+** button that opens a sheet with both (`lib/widgets/layout/file_library_page.dart`,
+`lib/widgets/slides/slides_create_sheet.dart`). The row menu's **Delete** is the same delete-to-trash call Files makes.
+It is offered to an admin on any path, and to a member on `users/<username>` on the internal drive
+(`lib/utils/delete_doc_sheet.dart`).
+
+**Editor panes.** At 900 pixels wide and up, the slide list and the properties panel resize by dragging, up to 480
+pixels or half the window, whichever is smaller. Dragging one under 100 pixels hides it, and a double-click on its edge
+resets its width. The widths and the hidden slide list are kept per device. The properties panel opens again on every
+visit.
+
 **Import.** `POST /api/v0/files/import/pptx` (`internal/server/api/v0/files/import_pptx.go`, converter in
 `pkg/util/pptxutil/`). It reads `.pptx`, `.pptm` and `.ppsx`, and writes `Talk.qslide` (or `Talk_(1).qslide`) beside
 the source with pictures in `Talk_media/`. A file from the device is streamed into the default upload folder first.
@@ -142,12 +164,11 @@ rows, 100 columns or 5000 cells, oversized pictures, transitions with no match, 
 (#3660). Imported pictures are kept out of Photos (#3669). A damaged or oversized file reads "Quark couldn't read that
 PowerPoint file. It may be damaged or too large to import."
 
-**Preview without importing.** `GET /api/v0/previews/slides?filePath=…` (optional `serial`; v0.58.0, quark #3945) turns
-a `.pptx`, `.pptm` or `.ppsx` into `.qslide` JSON with the same converter as the import, and writes nothing beside the
-file. Pictures are named `part:ppt/media/…`, which `GET /api/v0/previews/part` serves. Macros are never opened. The
-`X-Quark-Import-Warnings` header counts what was left out or approximated. It needs read access. A missing file is a
-404, a file that isn't what its name says is a 400, and a Quark busy converting other documents answers 503. The app
-does not call it yet.
+**Preview without importing.** `GET /api/v0/previews/slides?filePath=…` runs the same converter on a `.pptx`, `.pptm`
+or `.ppsx` and returns the `.qslide` JSON without writing anything beside the file. Pictures are named
+`part:ppt/media/…` and served by `GET /api/v0/previews/part`, macros are never opened, and the import's warnings are
+counted in the `X-Quark-Import-Warnings` response header. The app does not call this route in v0.69.0: tapping a
+PowerPoint file in Files still opens the generic viewer.
 
 **Export.** `GET /api/v0/files/export/pptx` streams the download. It carries the aspect ratio, shapes, lines, text and
 formatting, pictures, groups, rotation, stacking order, backgrounds, speaker notes, and fade, push, wipe and zoom
