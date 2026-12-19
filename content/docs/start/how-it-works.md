@@ -98,11 +98,11 @@ ordinary one: a second drive, and a third copy somewhere that is not your house.
 
 ## Nerd Notes
 
-Checked against quark v0.69.0.
+Checked against quark v0.70.0.
 
 - On a plugged-in drive, Quark's files sit in `quark/data/files/` on that drive. Anything outside it is not listed until
   you bring it in.
-- Remote access runs a network node built into the Quark binary. It forwards requests to Quark's own server over
-  loopback, so no port is opened on your router and Quark's sign-in checks every request
-  (`docs/architecture/system-context.md`, "Remote access"). [Remote Access](/docs/settings/remote-access#nerd-notes)
-  lists what leaves the box while it is on.
+- While remote access is on, the server talks to the host's `tailscaled`. It does not run a Tailscale node inside the
+  Quark binary. Quark's sign-in still checks every request. The product's `docs/architecture/system-context.md` at this
+  tag still describes the older embedded node. [Remote Access](/docs/settings/remote-access#nerd-notes) lists what
+  leaves the box while it is on.

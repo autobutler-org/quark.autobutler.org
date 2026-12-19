@@ -305,7 +305,8 @@ To move or rename one thing, use **Move/Rename** on its menu.
 
 ## Trash
 
-Deleted files wait in [Trash](/docs/trash), for about 30 days, before they are removed for good.
+Deleted files wait in [Trash](/docs/trash), for about 30 days, before they are removed for good. Open Trash from the
+**Trash** shortcut beside **My files** and **Groups**. The app drawer has no Trash row.
 
 ## Version history
 
@@ -375,7 +376,7 @@ Deleting a file to Trash keeps its history. Restore the file and the history com
 
 ## Nerd Notes
 
-Checked against quark v0.69.0.
+Checked against quark v0.70.0.
 
 **Uploads.** `POST /api/v0/files/upload/<folder>?keepBoth=true` takes a multipart field named `files`. `serial` names
 the drive. A name already in use is a 409 unless `overwrite` or `keepBoth` says what to do. Error bodies carry
@@ -401,8 +402,8 @@ drive it exists on, such as `[{"serial":"","name":"Built-in storage"}]`. The int
 `pkg/util/fileutil/list.go`. An empty query returns an empty list. `serial` limits the search to one drive. This does
 not read file contents.
 
-**Content search.** `GET /api/v0/files/search/content?q=` searches indexed text: FTS5 on SQLite, and a `tsvector`
-column on PostgreSQL, which ranks differently. It works on both. `searchutil.MaxExtractBytes` is 512 KB, so bytes
+**Content search.** `GET /api/v0/files/search/content?q=` searches indexed text in a PostgreSQL `tsvector` column.
+`searchutil.MaxExtractBytes` is 512 KB, so bytes
 past that are not indexed. `limit` defaults to 50 and caps at 200. PDF, Office, EPUB, images, video, and audio are not
 indexed. The Docs, Sheets, and Slides pages call this.
 

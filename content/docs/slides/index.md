@@ -99,8 +99,10 @@ The new presentation is saved next to the PowerPoint file. The PowerPoint file i
 out of your Photos library.
 
 Most of a deck comes across: text, shapes, pictures, tables, backgrounds, speaker notes, and fade, push, wipe and zoom
-transitions. Some things don't, such as animations, video and audio, SmartArt, and fonts saved inside the file. When
-something is left out, Quark tells you what, and on which slides, before the presentation opens.
+transitions. Fonts saved inside the file come across when their license allows it, including the compressed fonts
+PowerPoint and Google Slides use. The editor draws the deck in those fonts. Some things don't come across, such as
+animations, video and audio, SmartArt, and a font whose license does not allow it. When something is left out, Quark
+tells you what, and on which slides, before the presentation opens.
 
 A Google Slides deck from [Google Takeout](/docs/files/google-takeout) arrives as a PowerPoint file, so you can open it
 the same way.
@@ -128,7 +130,7 @@ If two people edit the same presentation at once, the last save wins. Quark does
 
 ## Nerd Notes
 
-The page above Nerd Notes was checked against the quark v0.69.0 user journeys. The Import and Export notes below were
+The page above Nerd Notes was checked against the quark v0.70.0 user journeys. The Import and Export notes below were
 last checked at v0.56.2. The user journeys are
 [`docs/user-journeys/slides.md`](https://github.com/autobutler-org/quark/blob/main/docs/user-journeys/slides.md); the
 shortcut list is
@@ -160,14 +162,16 @@ the source with pictures in `Talk_media/`. A file from the device is streamed in
 Preset shapes are drawn as themselves and freeform shapes as vector paths (v0.55.2, quark #3654, #3658), and outer
 shadows are drawn (#3661). The import warns, slide by slide, about what it drops or approximates: animations, video and
 audio, SmartArt, embedded objects, ink, linked pictures, picture fills, unreadable tables or chart data, tables over 500
-rows, 100 columns or 5000 cells, oversized pictures, transitions with no match, other shadows, and embedded fonts by name
-(#3660). Imported pictures are kept out of Photos (#3669). A damaged or oversized file reads "Quark couldn't read that
-PowerPoint file. It may be damaged or too large to import."
+rows, 100 columns or 5000 cells, oversized pictures, transitions with no match, other shadows, and a font it could
+not bring across. Fonts whose license allows installing or editing are copied into `Talk_media`, including MicroType
+Express compressed fonts, which are decompressed on import (#4667, #4689). Imported pictures are kept out of Photos
+(#3669). A damaged or oversized file reads "Quark couldn't read that PowerPoint file. It may be damaged or too large
+to import."
 
 **Preview without importing.** `GET /api/v0/previews/slides?filePath=…` runs the same converter on a `.pptx`, `.pptm`
 or `.ppsx` and returns the `.qslide` JSON without writing anything beside the file. Pictures are named
 `part:ppt/media/…` and served by `GET /api/v0/previews/part`, macros are never opened, and the import's warnings are
-counted in the `X-Quark-Import-Warnings` response header. The app does not call this route in v0.69.0: tapping a
+counted in the `X-Quark-Import-Warnings` response header. The app does not call this route in v0.70.0: tapping a
 PowerPoint file in Files still opens the generic viewer.
 
 **Export.** `GET /api/v0/files/export/pptx` streams the download. It carries the aspect ratio, shapes, lines, text and

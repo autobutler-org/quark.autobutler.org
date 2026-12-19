@@ -66,14 +66,13 @@ On a container, expect one of those messages. Use your container platform's own 
 - [Remote Access](/docs/settings/remote-access): opening the app away from home
 - [Security Guide](/docs/help/security-guide): what to check if you think someone got in
 - [Vault](/docs/vault): each account's vault
-- [Self-Hosting](/docs/nerd-notes/self-hosting): installing Quark on a Linux computer
+- [Self-Hosting](/docs/nerd-notes/self-hosting): running Quark in a container
 - [Nerd Notes](/docs/nerd-notes): how Quark runs on the box
 
 ## Nerd Notes
 
-Checked against quark v0.69.0: the switch, the dialogs and messages, the password limits, the sudoers file, the sshd
-and fail2ban settings, the routes, and the image's Dockerfile. Nothing on this page changed between v0.56.2 and
-v0.69.0.
+Checked against quark v0.70.0: the switch, the dialogs, the unavailable messages in `lib/utils/error_text.dart`, and
+the routes. The installer notes from earlier versions no longer match this release.
 
 **The switch and the warning.** The switch title is **SSH access**. The subtitle is "Sign in to this Quark as quark
 over SSH, on port 22". The dialog title is **Turn on SSH access?** and the message is:
@@ -109,8 +108,7 @@ password set" and "SSH password cleared".
 
 Nothing else is in that file (`sudoersContent` in `internal/install/ssh_access.go`). Turning SSH on enables
 `ssh.service`, keeps `ssh.socket` off, and, when `ufw` is installed, allows `22/tcp`. Turning it off stops the service
-and deletes that rule. The choice survives a restart. `quark install` locks root's password on every start.
-`PermitRootLogin no`.
+and deletes that rule. The choice survives a restart.
 
 **The vault.** Each account has its own vault, and it opens with the password that account uses to sign in. The
 household vault is gone, and there is no master password. Items are ciphertext in the main database, and a query is
@@ -122,24 +120,13 @@ the app. A wrong password fails on the device and sends nothing. `POST /api/v0/v
 of these, and the app shows that sentence (`sshUnavailable` in `lib/utils/error_text.dart`):
 
 - `unsupported_os`: "SSH access can only be managed on a Quark running Linux."
-- `not_service`: "Quark isn't running as its installed service. On the device, run `sudo quark install`, then manage
-  SSH access here."
-- `sshd_missing`: "The SSH server isn't installed. On the device, run `sudo apt install openssh-server`, then
-  `sudo quark install`."
-- `helper_missing`: "Quark's SSH helper isn't installed yet. On the device, run `sudo quark install` to add it."
-- `no_login_shell`: "The quark account can't sign in yet. On the device, run `sudo quark install` to give it a login
-  shell."
+- `not_service`: "Quark isn't running as a systemd service, so SSH access can't be managed here."
+- `no_login_shell`: "The quark account doesn't have a login shell configured."
 
 Anything else shows "SSH access can't be managed on this Quark."
 
-**What `quark install` writes.** On Linux it writes `/etc/ssh/sshd_config.d/00-quark.conf`: `PermitRootLogin no`,
-`AllowUsers quark`, `MaxAuthTries 3`, `LoginGraceTime 30`, keys from `/var/lib/quark/.ssh/authorized_keys`, and
-password authentication for `quark`. `AllowUsers quark` applies to every SSH sign-in on that machine. If you reach
-the machine as your own user, check that you still can before you close the session.
-
-When fail2ban is already installed, install adds the jail `quark-sshd`. It bans an address from port 22 for ten
-minutes after five failed passwords in ten minutes. Quark does not install fail2ban. The filter matches failed
-passwords and does not count offered keys. The web app is unaffected.
+**SSH on the host.** v0.70.0 no longer ships `quark install`, so this page does not describe an installer writing
+`sshd` or fail2ban files. The switch still turns SSH on or off where the host already allows Quark to manage it.
 
 The `quark` account is created with no home directory and with `/bin/bash` as its shell. Nobody can sign in until an
 admin adds a key or sets a password.

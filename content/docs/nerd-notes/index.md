@@ -11,7 +11,7 @@ navigation:
 Each feature's page ends with a Nerd Notes section. That section holds the detail the rest of the page leaves out.
 This page lists those sections. It also covers how Quark is built, when that does not belong on one feature.
 
-These notes match Quark 0.69.0.
+These notes match Quark 0.70.0.
 
 ## How to use it
 
@@ -61,13 +61,13 @@ These notes match Quark 0.69.0.
 - [Keyboard Shortcuts](/docs/help/keyboard-shortcuts#nerd-notes): shortcuts, grouped by where you are
 - [Accessibility](/docs/help/accessibility#nerd-notes): large text, a screen reader, and reduced motion
 
-[Self-Hosting](/docs/nerd-notes/self-hosting#nerd-notes) is the long guide for a Linux computer or a container you
-already run. A Quark device needs no install. [Getting Started](/docs/start/getting-started) covers that first evening.
+[Self-Hosting](/docs/nerd-notes/self-hosting#nerd-notes) is the long guide for a container you run. A Quark device
+needs no install. [Getting Started](/docs/start/getting-started) covers that first evening.
 
 ## If something goes wrong
 
-A page that will not open, or a file that seems missing, is on [Help](/docs/help). A message from an install is on
-[Self-Hosting](/docs/nerd-notes/self-hosting).
+A page that will not open, or a file that seems missing, is on [Help](/docs/help). A container that will not start
+is on [Self-Hosting](/docs/nerd-notes/self-hosting).
 
 ## Related
 
@@ -82,20 +82,20 @@ A page that will not open, or a file that seems missing, is on [Help](/docs/help
 
 ## Nerd Notes
 
-Checked against quark v0.69.0: the container image's settings, the route and event lists, the upload and download
-recipes, the rate limits, and the database notes, each against the source and `docs/swagger/swagger.yaml` at that
-tag. The recipes were last run end to end on v0.59.0.
+Checked against quark v0.70.0: the container image's settings, the route list, the database notes, and the backup
+layout, each against the source at that tag. The API reference is `/openapi.json`. The recipes were last run end to
+end on v0.59.0.
 
 ### Stack
 
-| Layer      | Technology                                                             |
-| ---------- | ---------------------------------------------------------------------- |
-| Backend    | Go + [Gin](https://github.com/gin-gonic/gin)                           |
-| Frontend   | [Flutter](https://flutter.dev) (web, iOS, Android, Linux desktop)      |
-| Database   | SQLite via [modernc.org/sqlite](https://pkg.go.dev/modernc.org/sqlite) |
-| Migrations | [golang-migrate](https://github.com/golang-migrate/migrate)            |
-| DB queries | [sqlc](https://sqlc.dev)                                               |
-| API docs   | [Swagger/swag](https://github.com/swaggo/swag)                         |
+| Layer      | Technology                                                        |
+| ---------- | ----------------------------------------------------------------- |
+| Backend    | Go + [Gin](https://github.com/gin-gonic/gin)                      |
+| Frontend   | [Flutter](https://flutter.dev) (web, iOS, Android, Linux desktop) |
+| Database   | PostgreSQL, required by `QUARK_DATABASE_URL`                      |
+| Migrations | [golang-migrate](https://github.com/golang-migrate/migrate)       |
+| DB queries | [sqlc](https://sqlc.dev)                                          |
+| API docs   | Huma runtime OpenAPI 3.1, at `/openapi.json`                      |
 
 The backend is a single Go binary that serves the REST and WebSocket API and the Flutter web build. Every start runs
 any database migrations the new version brings.
@@ -104,7 +104,8 @@ There is no AI in Quark. The binary and the apps carry no models, and nothing ca
 
 ### On a Quark device
 
-The device runs Quark as a systemd service (`quark serve`), set up by `quark install`. It serves HTTPS on `:443` with
+A Quark device runs `quark serve`. v0.70.0 no longer ships `quark install`. The Updates tab says OS and Quark updates
+are managed by NixOS. It serves HTTPS on `:443` with
 a self-signed certificate it generates on first boot. To serve your own certificate instead, give `quark serve`
 `--tls-cert` and `--tls-key` (or `QUARK_TLS_CERT` and `QUARK_TLS_KEY`). Open `https://quark.local` (or your
 hostname) and expect a certificate warning. [Getting Started](/docs/start/getting-started) explains why.
@@ -117,7 +118,7 @@ Every release publishes an image to the GitHub Container Registry, for `linux/am
 
 | Tag                                   | What it is                                           |
 | ------------------------------------- | ---------------------------------------------------- |
-| `ghcr.io/autobutler-org/quark:0.69.0` | One release. The tag is the version without the `v`  |
+| `ghcr.io/autobutler-org/quark:0.70.0` | One release. The tag is the version without the `v`  |
 | `ghcr.io/autobutler-org/quark:latest` | The newest release. It moves when a release goes out |
 
 The image doesn't build Quark. It downloads that release's Linux archive, checks it against the release's checksums,
@@ -129,6 +130,7 @@ With `docker run`:
 ```bash
 docker run -d --name quark --restart unless-stopped -p 8080:8080 \
   -e QUARK_RESTART_SUPERVISED=1 \
+  -e QUARK_DATABASE_URL=postgres://quark:quark@db.example:5432/quark \
   -v quark-data:/var/lib/quark ghcr.io/autobutler-org/quark:latest
 ```
 
@@ -141,6 +143,7 @@ services:
     restart: unless-stopped
     environment:
       QUARK_RESTART_SUPERVISED: "1"
+      QUARK_DATABASE_URL: postgres://quark:quark@db.example:5432/quark
     ports:
       - "8080:8080"
     volumes:
@@ -151,13 +154,14 @@ volumes:
 ```
 
 Then `docker compose up -d`. Either way, open `http://localhost:8080` and you get the setup screen. Pin a version tag
-instead of `latest` if you want to choose when the image changes.
+instead of `latest` if you want to choose when the image changes. The example URL assumes a PostgreSQL database you
+already run and can reach from the container. Quark will not start without `QUARK_DATABASE_URL`.
 
 What the image expects:
 
-- **One volume, at `/var/lib/quark`.** Mount the whole folder, not just `data/` inside it. `data/` holds the database
-  and every file you upload, remote-access state sits beside `data/`, and `bin/` holds updates you install from
-  Settings. For a folder on the host, use an absolute path owned by uid 999: `sudo chown -R 999:999 /path/to/quark`.
+- **One volume, at `/var/lib/quark`.** Mount the whole folder, not just `data/` inside it. `data/` holds every file
+  you upload. The database is PostgreSQL, named by `QUARK_DATABASE_URL`. For a folder on the host, use an absolute
+  path owned by uid 999: `sudo chown -R 999:999 /path/to/quark`.
   [Self-Hosting](/docs/nerd-notes/self-hosting#mount-the-whole-varlibquark) names each directory.
 - **One port, `8080`.** It's plain HTTP. Put a reverse proxy in front for HTTPS, and don't expose 8080 to the
   internet.
@@ -166,19 +170,18 @@ What the image expects:
   stops Quark from starting at all (`mkdir /quark: permission denied` in `docker logs`), and the container restarts
   in a loop. A user with a home folder, such as root, starts with its data outside the volume, so Quark comes up
   empty. A numeric `999` is fine where a platform needs one.
-- **A restart policy.** Quark exits to finish an update from Settings, or when an admin uses **Restart Quark**, so
-  it needs `unless-stopped` or `always` to come back. `QUARK_RESTART_SUPERVISED=1` tells Quark that something will
-  start it again, which shows **Restart Quark** in **Settings → Updates**. The image can't see its own restart
-  policy, so it doesn't set this. Without a restart policy, leave it unset, or that button stops Quark for good.
+- **A restart policy.** When an admin uses **Restart Quark**, Quark exits, so it needs `unless-stopped` or `always`
+  to come back. `QUARK_RESTART_SUPERVISED=1` tells Quark that something will start it again, which shows
+  **Restart Quark** in **Settings → Updates**. The image can't see its own restart policy, so it doesn't set this.
+  Without a restart policy, leave it unset, or that button stops Quark for good.
 
-The image already sets `PORT=8080`, `QUARK_INSECURE=true`, `QUARK_UPDATE_DIR=/var/lib/quark/bin` and
-`GIN_MODE=release`. You set nothing for a basic install. These are the ones you might add:
+The image already sets `PORT=8080`, `QUARK_INSECURE=true` and `GIN_MODE=release`. A basic install also needs
+`QUARK_DATABASE_URL`. These are the ones you might add:
 
 | Variable                   | When to set it                                                                      |
 | -------------------------- | ----------------------------------------------------------------------------------- |
 | `QUARK_TRUSTED_PROXIES`    | Behind a reverse proxy: its IP or range, so sign-in limits apply per real client    |
-| `QUARK_DB_BACKEND`         | `postgres` to keep the database in PostgreSQL instead of SQLite                     |
-| `QUARK_DATABASE_URL`       | The `postgres://` URL of an empty database, with `QUARK_DB_BACKEND=postgres`        |
+| `QUARK_DATABASE_URL`       | Required. The `postgres://` URL of the database Quark should use                    |
 | `QUARK_INSECURE`           | `false`, with `HTTPS_PORT` (such as `8443`), to serve Quark's own self-signed HTTPS |
 | `QUARK_TLS_CERT`           | With `QUARK_TLS_KEY` and `QUARK_INSECURE=false`: your own PEM certificate and key   |
 | `QUARK_RESTART_SUPERVISED` | `1` beside a restart policy, so an admin can use **Restart Quark**                  |
@@ -189,10 +192,9 @@ The entrypoint is `quark` and the default command is `serve`, so other commands 
 docker run --rm ghcr.io/autobutler-org/quark:latest version
 ```
 
-USB drives need `--privileged`, which gives the container power over the host's devices. Without it, a drive is
-still listed, but its card says "Quark can't reach this drive until it restarts." and it can't be mounted.
-[Self-Hosting](/docs/nerd-notes/self-hosting#in-a-container) covers that, bind mounts, proxies, PostgreSQL and
-Kubernetes in full. To run your own build instead, see [Development](#development).
+On Linux, Quark lists and mounts drives through `udisks2`. The published image does not install `udisks2`.
+[Self-Hosting](/docs/nerd-notes/self-hosting#in-a-container) covers that, proxies, PostgreSQL and Kubernetes.
+To run your own build instead, see [Development](#development).
 
 ### Authentication
 
@@ -230,7 +232,7 @@ In the container, run it there: `docker exec -it quark quark auth-key --host htt
 with a raw `password` and no `authKey` gets a `426`: only an app from before auth keys sends one. The examples use
 `http://localhost:8080`, the local dev server. On a device the base URL is `https://quark.local`, and `curl` needs
 `-k` because the certificate is self-signed. The product's
-[docs/auth.md](https://github.com/autobutler-org/quark/blob/v0.69.0/docs/auth.md) has the full flow.
+[docs/auth.md](https://github.com/autobutler-org/quark/blob/v0.70.0/docs/auth.md) has the full flow.
 
 The server stores the SHA-256 of the auth key, not the password. Session tokens are 32 bytes from `crypto/rand` (64
 hex characters). A session lasts 30 days without use, and at most 90 days from sign-in (`sessionDuration` and
@@ -247,13 +249,13 @@ hex characters). A session lasts 30 days without use, and at most 90 days from s
 | GET    | `/api/v0/storage/devices/status`                 | List storage devices                                     |
 | PATCH  | `/api/v0/storage/devices/rename?serial={serial}` | Rename a device                                          |
 | GET    | `/api/v0/version`                                | Installed version                                        |
-| POST   | `/api/v0/version/update`                         | Update to a given release (admin)                        |
 
 Every route sits under `/api/v0/`. The `v0` is part of the path, so keep it in your scripts. The full parameter list
-for every route is in Swagger at `/swagger` on your Quark. The same reference is in the app, under
+for every route is in the OpenAPI document at `/openapi.json` on your Quark. `/swagger` redirects to `/docs`. The
+same reference is in the app, under
 **Settings → About → API Explorer**: browse every route, and try one signed in as yourself, with your own
 permissions. Anything other than a `GET` asks before it is sent, because it really changes things. This page
-covers what Swagger can't show, plus the routes that have no feature page of their own.
+covers what the OpenAPI document can't show, plus the routes that have no feature page of their own.
 
 **Document previews** (v0.56.0, slides in v0.58.0) are read-only, and none of them is admin-only. Each one
 needs read access on the file and writes nothing:
@@ -466,32 +468,24 @@ The rules (`FilterEvent` in `pkg/util/accessutil/accessutil.go`):
 separate web server is needed.
 
 **Database.** Your files are the main data, and they live on disk as ordinary files. The database holds only what
-can't: accounts and sessions, sharing, albums and favorites, job history, settings, and the search index. By default
-that's SQLite, in `quark.db` in the data directory. Migrations run on startup, so an upgrade needs no manual step.
-If a migration was cut off partway, the database is marked dirty. Since v0.67.0 Quark checks on the next start
-whether that migration had already landed, and carries on when it can. When it can't, it refuses to start and
-changes nothing. Self-Hosting has
+can't: accounts and sessions, sharing, albums and favorites, job history, settings, and the search index. v0.70.0
+keeps that database in PostgreSQL only. Set `QUARK_DATABASE_URL` before Quark starts. Migrations run on startup.
+If a migration was cut off partway, the database is marked dirty. Quark checks on the next start whether that
+migration had already landed, and carries on when it can. When it can't, it refuses to start and changes nothing.
+Self-Hosting has
 [that message](/docs/nerd-notes/self-hosting#quark-wont-start-this-build-of-quark-will-not-start-on-this-database).
 
-To keep it in PostgreSQL instead, set `QUARK_DB_BACKEND=postgres` and
-`QUARK_DATABASE_URL=postgres://user:password@host:5432/quark` before Quark starts. A new PostgreSQL install starts
-empty. To move an existing SQLite install across, stop the service and run `quark move-to-postgres`. It copies every
-table into an empty PostgreSQL database in one transaction, checks the row counts, and never changes the SQLite
-file. It is one-way. `quark bundle export` and `quark bundle import` start a new install from an old one, on either
-database.
+An older install that still has `quark.db` is moved on start when PostgreSQL is empty: Quark copies the rows, checks
+them, and archives the SQLite file as `quark.db.pre-postgres.bak`. `quark move-to-postgres` does the same move by
+hand. The move is one-way. Content search and music search use PostgreSQL's full-text search. A snapshot backup
+stores the files and one `pg_dump` of the database in a restic repository on the backup drive.
+[Self-Hosting](/docs/nerd-notes/self-hosting#postgresql) has the container form.
 
-Content search works on both: FTS5 on SQLite, PostgreSQL's full-text search on PostgreSQL, which ranks results a little
-differently. Snapshot backups work on both too. On PostgreSQL a snapshot copies your files and its manifest, but not
-`chat_backup.db`, `vault_items_backup.db`, or `library_backup.db`: the chat, the vault, and albums and favorites are in
-the database, so back it up with `pg_dump`. Music search still answers `501` on PostgreSQL, and the database is chosen
-with environment variables only. The product's
-[docs/architecture/data.md](https://github.com/autobutler-org/quark/blob/v0.69.0/docs/architecture/data.md) has the
-list. [Self-Hosting](/docs/nerd-notes/self-hosting#postgresql) has the container form.
+**Device detection.** On Linux, Quark watches disks through `udisks2`. Drive health is read the same way. The
+service runs as the unprivileged `quark` user.
 
-**Device detection.** On Linux, Quark finds its own disk from `/proc/mounts` and USB drives from
-`/sys/bus/usb/devices`. The service runs as the unprivileged `quark` user. It mounts and unmounts drives through a
-sudoers rule `quark install` writes. The rule allows `mount` and `umount` only under `/var/lib/quark/data/mounts`,
-plus three fixed helpers: one for SSH access, one for renaming the machine, and one that reads a drive's health.
+**Web assets.** The Flutter web build serves CanvasKit and its fallback fonts from the Quark. It does not fetch them
+from `gstatic`.
 
 **Auth.** The server never sees the password: the client derives an auth key from it (Argon2id, then HKDF-SHA256),
 and the server stores the SHA-256 of that key. Argon2id on the client is the slow step, so a second slow hash on the
@@ -507,59 +501,40 @@ change re-wraps the key. There is no admin recovery: lose both the password and 
 
 **Remote access.** It is off until an admin turns it on in **Settings → Network**. It has been in release builds
 since 0.55.0. Since 0.55.1, a stored flag whose enrollment never finished is not shown as on
-(`DeriveAccessState` in `pkg/util/remoteutil/remoteutil.go`). It works in the iPhone and Android apps. In a web
-browser, Quark still works only on your home WiFi. While it is on, a private-network node built into the `quark`
-binary joins a network AutoButler coordinates. When an admin turns it on, the Quark asks AutoButler's provisioning
-service at `quark.ts.autobutler.org` for a single-use key. Requests that arrive over that network are passed to Quark
-over loopback. Nothing is opened on your router, and your files are not uploaded to AutoButler. The node's state
-sits beside `data/` under `/var/lib/quark`, so a container has to keep that whole folder.
+(`DeriveAccessState` in `internal/settings/remote.go`). It works in the iPhone and Android apps. In a web
+browser, Quark still works only on your home WiFi. While it is on, the server talks to the host's `tailscaled`
+through its local API (`/run/tailscale/tailscaled.sock`, or `QUARK_TAILSCALE_SOCKET`). The phone apps still use
+their own bridge. When an admin turns it on, the Quark asks AutoButler's provisioning service at
+`quark.ts.autobutler.org` for a single-use key. The in-process reverse proxy is gone. Your files are not uploaded
+to AutoButler.
 [Remote Access](/docs/settings/remote-access#nerd-notes) has what leaves the box, the phone pairing route, and the
 API.
 
-**Updates.** Quark never updates itself, and there's no automatic-update switch. An admin picks a version under
-**Update Quark to version** in **Settings → Updates** and taps **Start update**, or calls
-`POST /api/v0/version/update`. Quark downloads the release archive for its platform and checks it against the
-checksums file the release publishes. A missing checksums file, a missing entry, or a mismatch stops the update. It
-fetches only from `quarkrelease.blob.core.windows.net`, `github.com`, and `objects.githubusercontent.com`. Releases
-are published for Linux on `arm64` and `x86_64`.
-
-Once the archive checks out, Quark renames the new binary over the running one in one atomic step and exits, and
-systemd starts it again. Expect a short outage. **Restart Quark**, under **Maintenance** in **Settings → Updates**,
-exits the same way without changing the binary (`GET` and `POST /api/v0/admin/restart`, admin only). It shows only
-where something will start Quark again: the installed Linux service, or a container with
-`QUARK_RESTART_SUPERVISED=1`. A restart, a repair, and an update can't run at once: the second answers `409`.
-
-Before every start, the systemd unit runs `quark install --system-only` as root. So a release that changes the
-service account, the sudoers rule, the unit, the security-update settings, or the kernel hold reaches your device on
-the restart that finishes the update.
-
-In the container, the update is written to `/var/lib/quark/bin` in the data volume, and runs on the next start when
-it's newer than the image's own binary. A newer image wins over an older update in the volume. Quark exits to finish
-an update or a restart, so run the container with `--restart unless-stopped` (or under a Kubernetes Deployment), or
-it stays stopped.
-
-Separately, `quark install` turns on Debian security-only unattended upgrades and holds the kernel and board
-packages at the version the device booted.
+**Updates.** **Settings → Updates** shows the installed version and says **OS and Quark updates are managed by
+NixOS.** v0.70.0 has no in-app **Start update**, no `POST /api/v0/version/update`, and no repair route. This page
+does not describe a NixOS update procedure. **Restart Quark**, under **Maintenance**, exits without changing the
+binary (`GET` and `POST /api/v0/admin/restart`, admin only). It shows only where something will start Quark again,
+such as a container with `QUARK_RESTART_SUPERVISED=1`. Run a container with `--restart unless-stopped` (or under a
+Kubernetes Deployment), or a restart leaves it stopped. Releases are published for Linux on `arm64` and `x86_64`.
 
 ### Where your data lives
 
 The data directory is `/var/lib/quark/data`, on a device and in the container alike. In the container it sits inside
 the `quark-data` volume.
 
-| What                                    | Where                                                             |
-| --------------------------------------- | ----------------------------------------------------------------- |
-| Your files, and each person's home      | `files/` in the data directory; `quark/data/files/` on drives     |
-| Trash                                   | `trash/` beside `files/`, on the same drive                       |
-| Accounts, sharing, albums, jobs, search | `quark.db` in the data directory, or your PostgreSQL database     |
-| Settings, sessions, favorites           | The same database                                                 |
-| Each account's vault, as ciphertext     | The same database; on SQLite, snapshot backups copy it as is      |
-| Remote-access state                     | Beside `data/`, under `/var/lib/quark`, once an admin turns it on |
-| HTTPS certificate and key               | `certs/` in the data directory                                    |
-| The key behind anonymous poll answers   | `secrets/` in the data directory; never in a backup or bundle     |
-| Chat attachments, as ciphertext         | `chat-attachments/` in the data directory, beside `files/`        |
-| Originals of photos you edited          | A hidden `.quark-originals/` folder beside each edited photo      |
-| Uploads in progress                     | `tmp/upload-sessions/`, emptied on every start                    |
-| Logs                                    | The systemd journal (`journalctl -u quark`), or `docker logs`     |
+| What                                    | Where                                                         |
+| --------------------------------------- | ------------------------------------------------------------- |
+| Your files, and each person's home      | `files/` in the data directory; `quark/data/files/` on drives |
+| Trash                                   | `trash/` beside `files/`, on the same drive                   |
+| Accounts, sharing, albums, jobs, search | The PostgreSQL database named by `QUARK_DATABASE_URL`         |
+| Settings, sessions, favorites           | The same database                                             |
+| Each account's vault, as ciphertext     | The same database                                             |
+| HTTPS certificate and key               | `certs/` in the data directory                                |
+| The key behind anonymous poll answers   | `secrets/` in the data directory; never in a backup or bundle |
+| Chat attachments, as ciphertext         | `chat-attachments/` in the data directory, beside `files/`    |
+| Originals of photos you edited          | A hidden `.quark-originals/` folder beside each edited photo  |
+| Uploads in progress                     | `tmp/upload-sessions/`, emptied on every start                |
+| Logs                                    | The systemd journal (`journalctl -u quark`), or `docker logs` |
 
 If the power goes out, an upload still in progress is lost and has to be started again, but it never shows up as a
 broken file. One that finished just before the cut is either there, whole, or not there. A vault change is either
@@ -569,13 +544,13 @@ fix.
 
 ### Development
 
-**Prerequisites:** Go, Flutter, Make, [air](https://github.com/air-verse/air), sqlc, swag
+**Prerequisites:** Go, Flutter, Make, [air](https://github.com/air-verse/air), sqlc
 
 ```bash
 git clone https://github.com/autobutler-org/quark.git
 cd quark
 make setup      # install dev tools
-make generate   # sqlc + swag + flutter icons + sbom + widget docs
+make generate   # sqlc + flutter icons + sbom + widget docs
 make build      # build everything
 ```
 
@@ -598,10 +573,11 @@ make coverage       # backend test coverage
 make help           # list all targets
 ```
 
-Swagger UI is at `http://localhost:8080/swagger` when the backend is running locally.
+The OpenAPI document is at `http://localhost:8080/openapi.json` when the backend is running locally. `/swagger`
+redirects to `/docs`.
 
 ### Source
 
 - GitHub: [autobutler-org/quark](https://github.com/autobutler-org/quark)
-- License: [MIT No Attribution (MIT-0)](https://github.com/autobutler-org/quark/blob/v0.69.0/LICENSE)
-- Contributing: [CONTRIBUTING.md](https://github.com/autobutler-org/quark/blob/v0.69.0/CONTRIBUTING.md)
+- License: [MIT No Attribution (MIT-0)](https://github.com/autobutler-org/quark/blob/v0.70.0/LICENSE)
+- Contributing: [CONTRIBUTING.md](https://github.com/autobutler-org/quark/blob/v0.70.0/CONTRIBUTING.md)

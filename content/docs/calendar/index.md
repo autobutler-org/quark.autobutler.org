@@ -18,8 +18,8 @@ Your events stay on your Quark. They are not sent to Google, Apple or anyone els
 
 ![Calendar in week view, with Day, Week, Month and Upcoming buttons and New event at the top.](/assets/docs/calendar.webp)
 
-1. Open the app menu and tap **Calendar**. It opens on this week, with today highlighted and a line at the current
-   time.
+1. Open the app menu and tap **Calendar**. On a computer it opens on this week, with today highlighted and a line at
+   the current time. On a phone it opens as a list of days under a strip of this week's dates.
 2. Tap an empty hour to add an event there. Or tap **New event** at the top.
 3. Type a title, such as "Soccer practice".
 4. Tap **Save**. The event shows up for everyone straight away.
@@ -101,8 +101,10 @@ This is a filter, not privacy. Everyone can still see and change every event.
 
 ## Choosing the view it opens on
 
-Calendar opens on Week. To change that, go to **Settings → General → Calendar opens on** and choose **Day**,
-**Week**, **Month** or **Upcoming**. Quark remembers this on each phone or browser separately.
+Until you choose otherwise, Calendar opens on **List** on a phone and on **Week** on a wider screen. The phone list
+shows each day under a heading, with this week's dates in a strip above it. Tap a date in the strip to jump to that
+day. To change the view it opens on, go to **Settings → General → Calendar opens on** and choose **Automatic**,
+**List**, **Day**, **Week**, **Month** or **Upcoming**. Quark remembers this on each phone or browser separately.
 
 ## If something goes wrong
 

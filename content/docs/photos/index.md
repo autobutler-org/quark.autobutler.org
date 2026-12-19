@@ -13,19 +13,27 @@ special photo folder. A picture you upload in Files, or unpack from a Google Tak
 leave folders out if you want to. See [Folders Photos leaves out](#folders-photos-leaves-out).
 
 Videos sit in the same grid as your photos. A video's tile shows how long it runs, and tapping it plays it. A Live
-Photo or motion photo counts as one photo, with its short clip inside it.
+Photo or motion photo counts as one photo, with its short clip inside it. In the viewer, **More options → Choose key
+photo** lets you scrub the frames and pick the still the photo shows. The original still and video stay as they were.
 
 You use Photos at home in a web browser, and in the iPhone and Android apps. Away from home, those phone apps reach
 your library once an admin turns on remote access in **Settings → Network**. A web browser still works only on your
 home WiFi. A big upload goes fastest at home.
 
-Migrating from Google? See the [Google Takeout guide](/docs/files/google-takeout).
+Migrating from Google? See the [Google Takeout guide](/docs/files/google-takeout). A zip whose name starts with
+`takeout-` has **Import into Photos** on its menu. That import keeps the dates and albums from the export.
+
+An admin can also import a camera card plugged into the Quark. See
+[Storage and Backups](/docs/system/storage-and-backups).
+
+When several phones upload a photo with the same name, Quark keeps both if the pictures differ, and adds a number
+before the extension. The same name with the same picture is not stored twice.
 
 ## How to use it
 
 1. Open **Photos** from the app menu.
 2. Scroll the grid. Days are the headings when you sort by date.
-3. Tap **Search** and type part of a file name.
+3. Tap **Search** and type part of a file name, a caption, or one of your tags.
 4. Tap a photo to open it. In the viewer you can move to the next photo in this view.
 5. Tap **Upload** and pick the pictures you want. Quark does not copy your camera roll on its own.
 
@@ -42,16 +50,24 @@ Migrating from Google? See the [Google Takeout guide](/docs/files/google-takeout
   capture date stored in the photo, and falls back to the date added when there is none. Under a name sort there are
   no date headers, no timeline, and no months or years view. Quark remembers your choice.
 - **Grid size** opens a slider, with **Larger photos** and **Smaller photos** at its ends.
-- **Search** finds every photo whose file name contains what you typed. Capitals don't matter. It does not stop after
-  a few hundred matches.
+- **Search** finds every photo whose file name, caption, or one of your own tags contains what you typed. Capitals
+  don't matter. It does not stop after a few hundred matches.
 - The **Showing** list picks **All**, **Quark** (photos on your Quark), **Mobile** (the phone's own library, in the
   phone apps), or **Favorites**.
 - On a wide window you can drag the edge of the library sidebar to resize it. **Hide sidebar** and **Show sidebar**
   tuck it away and bring it back.
 
 On a phone the grid comes first. Tap the **Library** chip in the bar to pick **All photos**, a **Showing** category,
-or an album. **Slideshow**, **Filter**, **Grid size**, **Duplicates**, **Storage** and **Export** are under
-**Tools**.
+or an album. **Slideshow**, **Filter**, **Grid size**, **Duplicates**, **Storage**, **Locations** and **Export** are
+under **Tools**. **Trash** is on the library bar, or under **Tools** on a phone.
+
+When the photo map is on for your account, the library also has **Locations** and **Trips**. **Media types** lists
+**Videos**, **Live Photos**, **Screenshots**, **RAW**, **Panoramas**, **Selfies** and **Slow motion**, each with a
+count. A kind with nothing in it has no row.
+
+On the whole library, a **Looking back** row can show photos taken within three days of today's date in earlier
+years. Tap a photo to open it, or dismiss one to hide it from the row. Turn the row off in
+**Settings → General → Show photos from this day in earlier years**.
 
 Pictures that belong to a slideshow are not in this library. Importing a PowerPoint puts them in a folder next to the
 slideshow, with `_media` in the folder name. They stay in Files and in the slideshow. They stay out of Photos even
@@ -145,7 +161,9 @@ the folder that holds the photos instead, from [Files](/docs/files).
   keeps the photos.
 - An album name must be unique among the albums next to it, ignoring capitals, and can't contain a slash.
 - Open an album and tap **Add photos** to pick photos for it. You can also **Select** photos and use **Add to album**.
-  A photo's menu inside an album has **Remove from album**.
+  A photo's menu inside an album has **Make cover photo** and **Remove from album**. Until you choose a cover, the
+  album shows the photo added last. In a user album, the sort list also has **Custom**. Drag a photo onto another to
+  rearrange that album. The order is kept on your Quark.
 - The sort button beside **Albums** orders your albums **A–Z**, **Z–A**, **Newest**, or **Oldest**. Favorites and
   the inbox stay on top.
 
@@ -244,8 +262,17 @@ A photo's menu has **Add to album**, **Favorite** (or **Unfavorite**), **Downloa
 Tap a photo to open it. It opens quickly, as a copy sized for your screen. When you zoom in, Quark loads the full
 detail. In the viewer you can rotate it 90° clockwise (or press **R**), and the rotation is saved on your Quark. The
 info panel shows the date and time, the location and camera when the photo has them, file details, your tags, and
-the albums the photo is in. The location shows as the name of a nearby place when Quark knows one, and as
-coordinates when it doesn't.
+the albums the photo is in, and a **Caption**. A caption the file already carries shows as **From the file**. A
+caption you type is saved on your Quark and does not change the photo file. The location shows as the name of a
+nearby place when Quark knows one, and as coordinates when it doesn't.
+
+Quark reads a photo's location from the photo when it arrives. That is how **Locations** can place it. You can change
+or remove the location Quark shows without changing the original file: open the photo, choose **Edit location**, then
+**Save**, **Remove location**, or **Revert to original**. A selection can use **Location…** the same way. Downloading
+the original still keeps the location the camera saved, unless you ask Quark to leave it out of the download.
+
+Under **Date & Time**, **Edit date and time** fixes one photo. A selection can use **Adjust date…** to shift times,
+set a time zone, or set one date. The file itself is not rewritten.
 
 On a phone the photo fills the screen. **Share**, **Favorite**, **Info** and **Delete** sit under it, and you swipe
 to the next photo. **Info**, or a tap on the photo, opens the details. On a wide screen you can drag the edge of the
@@ -260,8 +287,11 @@ and tapping the badge switches between HDR and the ordinary look. Everywhere els
 HEIC and raw camera files open in the viewer too. The original stays as it was.
 
 - A raw camera file is shown from the preview picture the camera saved inside it.
-- A HEIC is shown from a small preview that a phone app or Safari made, not at full detail. Until a phone or Safari
-  has opened that photo, a desktop app or another browser may show nothing for it. It still downloads as itself.
+- A HEIC is shown from a screen-sized preview that a phone, tablet, or browser that can read HEIC made and stored.
+  Until such an app has opened that photo, a desktop app or another browser may show nothing for it. It still
+  downloads as itself.
+- An AVIF opens in the viewer. Your Quark makes its thumbnail. A JPEG XL picture is listed, but Quark does not draw
+  it.
 
 A picture you open from Files, rather than from this library, steps through that folder by name. See
 [A photo opened from Files](/docs/files#a-photo-opened-from-files).
@@ -335,7 +365,10 @@ Moving the phone to look around is not offered.
 The editing tools are in the viewer's **More options** menu.
 
 - **Adjust light and color** has sliders for highlights, shadows, whites, blacks, local contrast, vibrance and
-  tint, plus **Levels** and **Curves**.
+  tint, plus **Levels**, **Curves**, and **Color by hue**. **Color by hue** picks one color, then **Hue**,
+  **Saturation** and **Luminance** for that color only. **Auto** sets the levels from the photo. **Copy edits** and
+  **Paste edits** carry those adjustments to another photo. A selection can use **Paste edits** too.
+- **Markup** draws on the photo with **Pen**, **Highlighter**, **Arrow**, **Rectangle**, **Ellipse** and **Eraser**.
 - **Fix perspective and lens** straightens a building that leans, and corrects lines that a wide lens bowed.
 - **Retouch** hides part of a photo with **Blur** or **Pixelate**, fixes **Red eye**, and covers a spot with
   **Clone** or **Heal**.
@@ -430,10 +463,7 @@ If a copy you delete was a favorite, or was in an album, the copy you keep takes
 says what moves where.
 
 A copy added outside Quark shows up once its thumbnail loads, or after your Quark restarts. A HEIC can be matched as
-a similar photo only after a phone app or Safari has made its preview.
-
-A HEIC photo can be found as a **Similar photo** only once the iPhone or Android app, or Safari, has made its preview.
-Your Quark can't read HEIC itself.
+a similar photo only after an app that can read HEIC has made its preview. Your Quark can't read HEIC itself.
 
 ### While Quark is still reading photos
 
@@ -451,6 +481,24 @@ The panel is how you tell "no duplicates yet" from "Quark has not finished looki
 If some files could not be read, the panel has a button such as **3 photos couldn't be read**. Open it for each file
 and a short reason, such as "Can't be read as a photo" or "Too large to check."
 
+## Locations and trips
+
+When **Show photos on a map** is on for your account, **Locations** shows photos that have a place on a map. Quark
+reads that place from the photo when the photo arrives. A photo with no place is not put on the map.
+
+1. Tap **Locations** in the Photos bar, or under **Tools** on a phone.
+2. Tap a marker to see the photos taken there. **List** shows the same places as rows.
+3. Tap a photo to open it.
+
+The map uses the offline map stored on your Quark, unless you choose another map in
+**Settings → General → Photo map**. An admin downloads or removes that offline map under
+**Settings → Updates → Offline map**. Until a map is downloaded, Locations shows the photos on a blank background.
+Turning the photo map off hides **Locations** and **Trips**, and no map tile is fetched. The choice belongs to your
+account.
+
+**Trips** groups photos taken away from home. Until home is set, the page asks whether the place most of your photos
+were taken is home. You can name a trip, hide it, or **Save as album**. No file moves.
+
 ## Storage
 
 **Storage** in the Photos bar (under **Tools** on a phone) shows what takes the space.
@@ -458,7 +506,8 @@ and a short reason, such as "Can't be read as a photo" or "Too large to check."
 - **Your photos and videos** shows, for each drive, how much space photos take and how much videos take.
 - An admin also sees **By account**. Everyone else sees only their own numbers.
 - If the Trash holds anything, a line says how much, with **Open trash**.
-- **Review**, beside **Duplicates**, opens the duplicates page.
+- **Review**, beside **Clean up**, opens a review of bursts, screenshots, and videos of 256 MB or more. Nothing is
+  marked until you mark it. A burst always keeps at least one frame. Marked items move to Trash.
 - **Biggest items** lists the largest photos and videos first. Tap one to open it. To clear some out, mark them, tap
   **Delete N items**, and confirm. They move to the Trash. The space comes back once the Trash is emptied.
 
@@ -489,8 +538,10 @@ another house will not open it.
 
 1. On the spare screen, open your Quark in its browser, the same way you do at home.
 2. At the end of the address, add `/frame`.
-3. Sign in with your username and password. On a small screen, signing in can take about ten seconds. The page says
-   so while it works.
+3. Sign in. The screen shows a square. On a phone that is already signed in to Quark, point the camera at the square,
+   open the link, and tap **Sign in the screen**. Or tap **Use a username and password instead** on the screen. On a
+   small screen, signing in with a password can take about ten seconds. The page says so while it works. A screen
+   signed in from a phone can show photos and nothing else.
 4. Choose an album. The list is yours alone, and **Favorites** is one of the choices. Each row shows how many photos
    it holds.
 5. The screen shows each photo whole, never cropped. It shuffles them, and moves on about every 15 seconds.
@@ -506,7 +557,8 @@ Sign in as the person whose albums should be on that screen. Anyone who can reac
 albums. Tap **Sign out** when you are done if other people use the screen.
 
 Photos arrive as copies sized for a screen, so a slow frame can keep up. Raw camera files are shown as ordinary JPEG
-pictures. A HEIC is shown from its small preview, and is skipped if no phone app or Safari has made one yet. Videos
+pictures. A HEIC is shown from its screen-sized preview, and is skipped if no app that can read HEIC has made one
+yet. Videos
 in the album are skipped. If an album has nothing it can show, the page says so.
 
 If the screen can't reach your Quark, it keeps the picture it has, says so, and tries again. If the sign-in has
@@ -519,10 +571,10 @@ If the screen is set to reduce motion, photos change without a fade. The page us
 - Your Quark won't decode an image over 64 megapixels, such as a very large stitched panorama. That photo has no
   thumbnail. The original still downloads as it is. Most large TIFF files are the exception: Quark makes a smaller
   copy to show. An ordinary phone panorama is well under the limit.
-- Your Quark does not decode HEIC, AVIF or JPEG XL pictures. A HEIC shows from a preview a phone app or Safari made.
-  An AVIF or JPEG XL shows only where your phone or browser can draw it. Otherwise Quark says **This photo can't be
-  shown here. You can still download it.**
-- Search matches file names. It does not look at what is in the picture.
+- Your Quark does not decode HEIC pictures. A HEIC shows from a screen-sized preview an app that can read HEIC made.
+  Your Quark does decode AVIF. JPEG XL shows only where your phone or browser can draw it. Otherwise Quark says
+  **This photo can't be shown here. You can still download it.**
+- Search matches file names, captions, and your own tags. It does not look at what is in the picture.
 - You can't share an album with another account.
 
 ## If something goes wrong
@@ -540,8 +592,8 @@ Other snags:
 - **The library looks empty.** There are no images you can open. Upload one, or check Files.
 - **Some photos are missing from the library.** Look for **Some folders are not shown in Photos.** under the bar and
   tap **Change**. Check that no **Filter** chip is on. A stack also folds several photos into one tile.
-- **A HEIC photo is blank on my computer.** Open it once in the iPhone or Android app, or in Safari. That makes the
-  preview the other apps show.
+- **A HEIC photo is blank on my computer.** Open it once in an app or browser that can read HEIC, such as the iPhone
+  or Android app, or Safari. That makes the screen-sized preview the other apps show.
 - **A picture from a slideshow is missing.** It lives in the folder next to the slideshow. Photos leaves that folder
   out on purpose.
 - **A downloaded photo has lost its location.** That is the default. Use **Download with location**, or change
@@ -573,10 +625,11 @@ Other snags:
 
 ## Nerd Notes
 
-Checked against quark `v0.69.0` (tag `1a9fde70`): labels and behavior from the tag's `docs/user-journeys/photos.md`
-and the app source, routes from `docs/swagger/swagger.yaml`.
+Checked against quark `v0.70.0`: labels and behavior from the tag's `docs/user-journeys/photos.md` and the app
+source. The API reference is `/openapi.json`.
 
-**Library.** `GET /api/v0/photos` lists one page. `q` matches the file name, case-insensitive, and `total` is the
+**Library.** `GET /api/v0/photos` lists one page. `q` matches the file name, a caption, or one of the caller's tags,
+case-insensitive, and `total` is the
 full match count, so a search is not cut off. Sort keys are `taken`, `added`, `name`, and `size` (the Storage view's
 **Biggest items**). Other parameters:
 
@@ -605,14 +658,15 @@ for an immutable, year-long cache answer. Without a current `v` the answer is `n
 **Couldn't read this file**, **No preview**, and **Couldn't load preview**.
 
 **HEIC.** The Quark has no HEIC decoder. `GET /api/v0/files/download?...&format=jpeg` on a HEIC returns the HEIC.
-Its thumbnail is a JPEG that an iOS or Android app, or Safari, rendered and uploaded with
+Its thumbnail and screen-sized preview are JPEGs that a client rendered and uploaded with
 `PUT /api/v0/thumbnails/<path>`. Until then the thumbnail is a 404 with `"clientRender": true`, and the photo has no
 perceptual hash for **Similar photos**. **Download as JPEG** converts on the device (`photo_jpeg_download.dart`).
 The account's choice is `photoDownloadFormat` (`original` or `compatible`) on `/api/v0/settings/me`.
 
 **Other formats.** Every camera RAW extension in `rawImageMIMETypes` (`pkg/util/storageutil/storageutil.go`) is a
-photo. The Quark reads the JPEG preview embedded in the RAW (`pkg/util/photoutil/raw_preview.go`). `dcraw`, then
-`exiftool`, are a fallback for a RAW with no preview it can find. AVIF and JPEG XL are listed but not decoded.
+photo. The Quark reads the JPEG preview embedded in the RAW. `dcraw`, then `exiftool`, are a fallback for a RAW with
+no preview it can find. AVIF is decoded on the Quark (`internal/photos/avif.go`). JPEG XL is listed but not decoded
+(`undecodedImageExtensions` is `.jxl`).
 
 **Decode cap.** `photoutil.MaxDecodePixels` is 64,000,000 and `MaxDecodeBytes` is 256 MiB. A large TIFF is read from
 a smaller copy instead, except TIFFs with JPEG compression, separate color planes, CMYK, or floating-point samples.
@@ -681,8 +735,11 @@ until `POST /api/v0/photos/private/unlock` opens the collection on that session 
 encryption and it does not hide anything from other people. The files, and every other account's view of them, an
 admin's included, stay as they are. For files only you can read, use the [Vault](/docs/vault).
 
-**Photo map.** `GET /api/v0/photos/locations` and `/photos/map-tiles/{z}/{x}/{y}` exist on the Quark. The app has no
-map screen in v0.69.0.
+**Photo map.** Positions come from each photo's own GPS, read when the photo is indexed. `GET /api/v0/photos/locations`
+feeds **Locations**. Tiles come from the Quark's offline pack under `maps/tiles` by default. An account can point the
+map at OpenStreetMap or a household tile server in **Settings → General → Photo map**. Turning **Show photos on a
+map** off hides Locations and fetches no tile. A location edit is stored beside the photo; the file's GPS is not
+rewritten. Trips are grouped on the Quark from capture times and positions.
 
 **On-device copies.** `PhotoDiskCacheConfig` in `lib/utils/photo_disk_cache_config.dart`: previews default to 1 GB,
 recent originals get a fixed 500 MB, and an entry unopened for a year is dropped. A cached original is matched by
