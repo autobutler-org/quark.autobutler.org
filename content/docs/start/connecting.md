@@ -207,7 +207,8 @@ app remembers and checks certificates the same way.
 
 ## Nerd Notes
 
-Checked against quark v0.69.0.
+Checked against quark v0.70.0 for the certificate type and the name on it. The rest of this list was last checked at
+v0.69.0.
 
 - The certificate is ECDSA P-256, self-signed, issued as "Quark Self-Signed", and valid for 365 days.
 - Quark checks it every time it starts. It makes a new one when there is none, when the current one expires within 30

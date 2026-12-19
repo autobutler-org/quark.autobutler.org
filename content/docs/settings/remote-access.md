@@ -119,25 +119,26 @@ the app cannot reach your Quark at all. See [Connecting](/docs/start/connecting#
 
 ## Nerd Notes
 
-Checked against quark v0.69.0: the Settings card, the setup sheet, the turn-off dialog, the phone messages, the routes
-and the pairing limit. The provisioning and log-upload paragraphs were last read in full at v0.56.2; the files and
-names they cite are still there at v0.69.0.
+Checked against quark v0.70.0: the Settings card, the setup sheet, the turn-off dialog, the phone messages, the routes
+and the pairing limit. The server talks to the host's `tailscaled` over its local API. The phone apps still use their
+own bridge.
 
 **What leaves the box.** Only while remote access is on, and each time the Quark starts with it on:
 
 - Each time an admin turns it on, the Quark asks AutoButler's provisioning service at `quark.ts.autobutler.org` for a
-  single-use key (`defaultProvisioningURL` in `pkg/util/provisionutil/provisionutil.go`). The request carries a device
-  ID, the SHA-256 of the hostname and machine ID, not the names themselves (`pkg/util/provisionutil/helpers.go`). The
-  first request creates a private network for your household alone. Later requests rejoin it. After a restart, a Quark
-  that is already enrolled reconnects with what it saved and does not fetch a new key.
-- The Quark then joins that network through AutoButler's coordination server and stays connected so your phones can
-  find it.
-- The Quark and a paired phone do not upload diagnostic logs or client metrics. The release binary and both phone
-  libraries compile that uploader out, and each turns it off before its node starts (`pkg/util/remoteutil/helpers.go`,
-  `packages/tailnet_flutter/cmd/tsnetbridge/bridge.go`). When a direct connection is not possible, traffic can pass
-  through third-party relay servers. Those servers see IP addresses and cannot read the traffic.
-- Requests that arrive that way are handed to Quark's own server over loopback, so Quark's sign-in still guards every
-  one. Your files are not uploaded to AutoButler.
+  single-use key (`defaultProvisioningURL` in `internal/settings/provision.go`). The request carries a device ID, the
+  SHA-256 of the hostname and machine ID, not the names themselves (`DeviceID` in the same file). The first request
+  creates a private network for your household alone. Later requests rejoin it. After a restart, a Quark that is
+  already enrolled reconnects with what `tailscaled` saved and does not fetch a new key.
+- The Quark then asks the host's `tailscaled` to join that network through AutoButler's coordination server
+  (`internal/settings/remote.go`, socket `/run/tailscale/tailscaled.sock` or `QUARK_TAILSCALE_SOCKET`) and stays
+  connected so your phones can find it. The in-process reverse proxy is gone: `StartProxy` is a no-op.
+- A paired phone does not upload diagnostic logs or client metrics. Both phone libraries compile that uploader out,
+  and each turns it off before its node starts (`packages/tailnet_flutter/cmd/tsnetbridge/bridge.go`). The server
+  does not embed that library. When a direct connection is not possible, traffic can pass through third-party relay
+  servers. Those servers see IP addresses and cannot read the traffic.
+- Quark's sign-in still guards every request. Your files are not uploaded to AutoButler. The pairing answer names
+  the Quark as `http://<tailnet-address>:80`.
 
 None of this happens while remote access is off.
 
@@ -157,23 +158,23 @@ to sign in doesn't inherit them.
 
 `POST /api/v0/settings/remote-access/devices` answers `409` when remote access is off or the Quark has no household to
 add to, `503` while the Quark is still connecting, and `429` when one account asks for too many keys: three at once,
-then one every 30 minutes (`PairDeviceBurst` and `PairDeviceRate` in `pkg/util/remoteutil/remoteutil.go`).
+then one every 30 minutes (`PairDeviceBurst` and `PairDeviceRate` in `internal/settings/remote.go`).
 
 **API.** `GET /api/v0/settings/remote-access` returns `enabled`, `connected`, and `needsSetup`, plus `remoteUrl` once
 connected. `POST` turns it on and `DELETE` turns it off; both are admin only
-(`internal/server/api/v0/settings/{get,enable,disable}_remote_access.go`). Turning it off logs the node out and keeps
-its machine key, so turning it on again rejoins as the same node. A failure reason goes to the Quark's log, never to
-the screen. The app shows `Errors.remoteAccessFailing` instead.
+(`internal/settings`). Turning it off logs `tailscaled` out and keeps its machine key, so turning it on again rejoins
+as the same node. A failure reason goes to the Quark's log, never to the screen. The app shows
+`Errors.remoteAccessFailing` instead.
 
 `GET /api/v0/settings/remote-access/paths` is an admin-only debugging aid. For each device it says whether traffic goes
 `direct` or through a `relay`, with byte counts and the last handshake, and it reports the Quark's last network check.
 `?refresh=true` runs a new check first. Nothing in the app shows it. See `docs/remote-access-path.md` in the Quark
 repository.
 
-**Containers.** Keep the whole `/var/lib/quark` directory on a volume, not just `data/` inside it. The node's state
-lives there, and losing it means joining again as a new device. If you set `QUARK_TRUSTED_PROXIES`, keep
-`127.0.0.1,::1` in it: remote access reaches Quark over loopback, and the sign-in rate limiter needs the real client
-address. See `docs/container.md` in the Quark repository.
+**Containers.** Keep the whole `/var/lib/quark` directory on a volume, not just `data/` inside it. The server talks
+to the host's `tailscaled` socket. The published image does not include `tailscaled`. This page does not describe a
+container remote-access setup. If you set `QUARK_TRUSTED_PROXIES`, the sign-in rate limiter needs the real client
+address. See [Self-Hosting](/docs/nerd-notes/self-hosting).
 
 **Screens.** The card, the setup sheet and the turn-off dialog are `RemoteAccessPanel`, `RemoteAccessSetupView` and
 `remote_access_turn_off_dialog.dart` in `packages/quark_widgets`. The user journeys are JN-ST-011 and JN-ST-012 in

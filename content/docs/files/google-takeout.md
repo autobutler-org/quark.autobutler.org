@@ -54,7 +54,22 @@ anyway.
 If your Quark has more than one drive, the zips go to its default drive. [Files](/docs/files#more-than-one-drive)
 explains how to pick another.
 
-### Step 4: Unpack the zip files
+### Step 4: Bring photos into Photos, or unpack the zip
+
+A Google Photos export is a zip whose name starts with `takeout-`. To keep the dates and albums Google stored:
+
+1. Find the zip in **Files**. If Google sent several zips of the same export, put them in one folder.
+2. Open the zip's menu and choose **Import into Photos**.
+3. Wait for the job to finish. Photos appear in **Photos** while it runs.
+
+The photos and videos land in a **Google Photos** folder beside the zips. Each photo keeps the date it had in Google
+Photos, including a date you corrected there. Each Takeout album becomes an album of the same name. A photo already
+on your Quark is not stored twice. **Import summary.txt** in that folder counts what was imported and what was
+skipped. Running the import again on the same zip imports nothing new.
+
+You can still unpack a zip instead, for Drive files or if you want the raw export:
+
+### Unpack the zip files
 
 A zip file is a bundle. To get your photos and files out of it:
 
@@ -78,7 +93,8 @@ Your photos and documents now live on your Quark, at home. Anyone in your househ
 share with them.
 
 - Browse everything in **Files**.
-- See your pictures and videos in **Photos**. Quark finds them in your files on its own.
+- See your pictures and videos in **Photos**. After **Import into Photos**, they are already there, with their dates
+  and albums. After **Extract here**, Quark finds pictures in your files on its own, and the dates follow the files.
 
 If you have told Photos to show **Only these folders**, in **Settings → General → Folders in Photos**, your new
 Takeout folder is hidden from Photos until you add it to that list. The files are still in **Files**.
@@ -87,7 +103,8 @@ Takeout folder is hidden from Photos until you add it to that list. The files ar
 
 **Start small.** Try one year of photos first, to get comfortable, before you bring over everything.
 
-**Several zip files?** Upload and unpack each one the same way. Each zip holds different files, so you want them all.
+**Several zip files?** Upload them all. For a Photos export, **Import into Photos** on any one zip reads every
+`takeout-` zip of that export in the same folder. For other zips, unpack each one.
 
 **A zip inside a zip?** Sometimes Google puts zips inside the export. Unpack the outer one, then use **Extract here** on
 the zips you find inside.
@@ -133,7 +150,8 @@ Still stuck? See [Help & Support](/docs/help).
 
 ## Nerd Notes
 
-Checked against quark v0.69.0.
+Checked against quark v0.70.0. **Import into Photos** is on a zip whose name starts with `takeout-`
+(`docs/user-journeys/photos.md`, JN-PH-071).
 
 **Where Extract here puts things.** `POST /api/v0/files/extract` unpacks into a hidden staging folder, then moves it
 into place beside the archive, named after the archive without its extension (double extensions such as `.tar.gz`

@@ -22,7 +22,8 @@ Chat is part of every Quark. There is nothing to turn on.
 
 ### Send your first message
 
-1. Open **Chat** from the app drawer. It opens on `general`, the channel everyone is in.
+1. Open **Chat** from the app drawer. On a wide window it opens on `general`, the channel everyone is in. On a phone
+   it opens on the channel list. Tap a channel to open it full screen, and use the back button to return to the list.
 2. Type in the box at the bottom.
 3. Press Enter on a keyboard, or tap the send button.
 
@@ -91,8 +92,17 @@ People answer on the card that appears in the conversation. [Polls](/docs/chat#p
 
 ## Getting around
 
-On a wide window, the channels, the messages and the members sit side by side. On a phone, the messages fill the
-screen. The channel list opens as a drawer, and the members open as a sheet.
+On a wide window, the channels, the messages and the members sit side by side. On a phone, Chat opens on the channel
+list. Tapping a channel opens it full screen, with a back button. The members open as a sheet.
+
+A small dot on a person's picture means they are online: Quark is open on one of their devices. Online does not mean
+they are reading Chat. There is no "last seen", and nothing about who was online is kept. An anonymous channel shows
+no dots. You only see someone online when you share a channel or a direct message with them.
+
+When you paste a web address in the phone or desktop app, Quark may show a preview card with the page's title. Your
+device fetches that page once, before you send. You can remove the card before sending. People who read the message
+do not contact that website to draw the card, and neither does your Quark. The web app sends the link as plain text
+and still shows a card someone else sent. Only the first address in a message gets a card.
 
 On a wide window you can drag the edge of the channel list or the member list to make it wider or narrower. **Hide
 channels** and **Hide members**, beside the channel's name, fold a list away. **Show channels** and **Show members**
@@ -475,10 +485,10 @@ Chat is honest about what it can't protect against yet:
 
 ## Nerd Notes
 
-Checked against quark v0.69.0. Quark's own write-up is
-[`docs/chat-security.md`](https://github.com/autobutler-org/quark/blob/v0.69.0/docs/chat-security.md); the user
+Checked against quark v0.70.0. Quark's own write-up is
+[`docs/chat-security.md`](https://github.com/autobutler-org/quark/blob/v0.70.0/docs/chat-security.md); the user
 journeys are
-[`docs/user-journeys/chat.md`](https://github.com/autobutler-org/quark/blob/v0.69.0/docs/user-journeys/chat.md). Where
+[`docs/user-journeys/chat.md`](https://github.com/autobutler-org/quark/blob/v0.70.0/docs/user-journeys/chat.md). Where
 this page and `chat-security.md` differ, `chat-security.md` is right.
 
 **Not a beta any more.** Chat left beta in v0.54.0 (quark #3327). The beta flag registry
@@ -534,9 +544,9 @@ every ciphertext is 4136 bytes. Answering needs `read_messages` and `add_reactio
 with `allowChange` off, is 409. An anonymous answer stores a voter tag,
 `HMAC-SHA256(voterKey, "quark-chat-poll-voter-v1" || messageId || userId)`, in place of the account. The key is
 `secrets/chat-poll-voter.key` in the data directory (directory `0700`, file `0600`). It is not in the database, a
-snapshot, `chat_backup.db` or a bundle. The database alone no longer ties an answer to an account; the database and
+snapshot, the database dump, or a bundle. The database alone no longer ties an answer to an account; the database and
 the key file together do. The running Quark still sees who is answering. Snapshots taken before v0.62.0 still hold the
-account ids, and on SQLite the old bytes can linger in free pages. Deleting an account removes its anonymous answers.
+account ids. Deleting an account removes its anonymous answers.
 If the key file is lost, restored answers still count, but nobody's shows as their own, and someone who had answered an
 open poll can answer again. The tally is counted on each device.
 
@@ -601,16 +611,13 @@ Over that is a 429. The limits live in memory and reset when the Quark restarts.
 - `PUT /api/v0/chat/channels/:id/read` and `PUT /api/v0/chat/messages/:id/read`
 - `POST /api/v0/chat/channels/:id/typing`
 
-**Backups.** A snapshot writes `chat_backup.db`: channels, members, pseudonyms, join points, keys, grants, events,
-messages, reactions, polls, poll answers and attachment rows, all as the ciphertext they already are, plus a `.mac`
-that binds it to this Quark. Read markers and the poll voter key in `secrets/` are not copied, and neither are the
-ciphertext files under `chat-attachments`. `POST /api/v0/storage/devices/snapshot-backup/restore-chat` (admin, body
-`{deviceSerial, run, password}`, where `password` is the admin's auth key) restores it into an empty chat only: a chat
-with messages or channels other than `general` gets 409. Accounts are matched by username; `unmatchedUsers` names the
-ones missing here, whose messages keep no author and whose memberships, reactions and chat keys are not restored. A
-backup another Quark wrote, one changed since, or one with no `.mac` is refused. The file's format version
-(`ChatBackupVersion`) has to match the running Quark's exactly, so a backup from before a release that changed the
-chat tables is a 400. A restored direct message loses its `forked` line. On PostgreSQL the route answers 501.
+**Backups.** A snapshot stores one PostgreSQL dump, `postgres_backup.dump`, inside the backup drive's restic
+repository, with a `.mac` that binds the dump to this Quark. Chat tables in that dump are ciphertext. Read markers
+and the poll voter key in `secrets/` are not copied, and neither are the ciphertext files under `chat-attachments`.
+`POST /api/v0/storage/devices/snapshot-backup/restore-chat` (admin, body `{deviceSerial, run, password}`, where
+`password` is the admin's auth key) restores chat from that dump into an empty chat only: a chat with messages or
+channels other than `general` gets 409. Accounts are matched by username. A backup another Quark wrote, one changed
+since, or one with no `.mac` is refused.
 
 **Known gaps** (from `docs/chat-security.md`, "What it doesn't protect against"): public keys are not verified out of
 band; the web app's crypto code is served by the Quark; a compromised Quark can claim an account is `legacy` once to

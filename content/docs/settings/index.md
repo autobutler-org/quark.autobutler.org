@@ -52,6 +52,10 @@ Each tab has its own link, so you can bookmark one or send it to someone in your
   details**. Also covered [below](#photo-downloads-and-photo-details).
 - **Folders in Photos**: which folders [Photos](/docs/photos) shows for your account. See
   [Folders in Photos](#folders-in-photos) below.
+- **Photo map**: **Show photos on a map**, and whether the map uses this Quark's own tiles, OpenStreetMap, or a tile
+  server of your own. The choice belongs to your account. An admin can also set the default for everyone, and whether
+  OpenStreetMap is offered. See [Photos](/docs/photos#locations-and-trips).
+- **Show photos from this day in earlier years**: the **Looking back** row in Photos.
 - **Auto-refresh interval**: how often pages that update themselves, like Health and the drive list, check for new
   numbers. It starts at 15 seconds. You can pick anything from 10 seconds to 5 minutes, or **Disabled**. It belongs to
   your account, like the theme.
@@ -177,22 +181,20 @@ clients, disks and passwords are each managed, with a link to each page.
 ## Updates
 
 - **Quark version (installed)**: the version your Quark is running, with **What's in this release**.
-- **Update Quark to version** and **Start update**: admins only. Pick a newer version and start the update. Quark
-  restarts to finish, so it's away for a moment.
-- Updates are manual. Quark doesn't update itself: an admin starts each one. There is no automatic updates switch.
+- The tab says **OS and Quark updates are managed by NixOS.** There is no **Start update** button.
 
 More on versions and release notes: [Versions and release notes](/docs/settings/versions).
 
 ### Maintenance
 
-Admins only. Below the version card, the **Maintenance** group holds four things, in this order. Other accounts don't
-see the group at all.
+Admins only. Below the version card, the **Maintenance** group holds these, in this order. Other accounts don't see
+the group at all.
 
-- **Repair installation**: on a Quark installed straight onto its device. It restarts Quark, which sets its system
-  setup right again. Quark is unavailable for a few seconds. Use it when support asks you to.
 - **Restart Quark**: turns Quark off and back on. See [Restart Quark](#restart-quark) below.
 - **Music library**: **Rescan music library** looks through every drive for music again. Use it if a song is missing
   from [Music](/docs/music). Quark queues the scan, and Music lists what it finds when the scan is done.
+- **Offline map**: download or remove the map **Locations** draws. Pick a **Region** and tap **Download map**. The
+  region is chosen by name, never from where photos were taken.
 - **Reset this Quark**: the last entry, in its own red box. It erases what you tick. Read
   [Delete account vs Reset this Quark](#delete-account-vs-reset-this-quark) before you use it.
 
@@ -203,11 +205,10 @@ then **Restart** to confirm. Quark is unavailable for a few seconds, and anythin
 The section says **Restarting…**, then **Quark is back.**
 
 If Quark hasn't come back after about a minute and a half, it says "Quark didn't come back after restarting. Check
-that it's running on the device, then reload this page." A restart, a repair and an update can't run at the same time.
+that it's running on the device, then reload this page."
 
-It only shows on a Quark that something will start again: one installed straight onto its device, or a container set
-up for it. Anywhere else the button isn't there. **Repair installation** restarts Quark too, and also sets its system
-setup right. If you only want a fresh start, use **Restart Quark**.
+It only shows on a Quark that something will start again, such as a container set up for it. Anywhere else the button
+isn't there.
 
 ---
 
@@ -323,8 +324,8 @@ chosen". A value out of range is a `400`.
 | `removeDownloadCamera`                 | never chosen means off                                      |
 | `photoFolders`                         | `mode` (`exclude` or `include`) and up to 100 `folders`     |
 
-`photoMapEnabled`, `photoMapTiles` and `photoMapCustomTileUrl` are stored too, but the app has no Photo map setting
-yet.
+`photoMapEnabled`, `photoMapTiles` and `photoMapCustomTileUrl` are the **Photo map** choices. They belong to the
+account.
 
 **Photo details in downloads.** The app sends the two choices as `stripLocation` and `stripCamera` on
 `GET /api/v0/files/download`. The Quark blanks the tags in the copy it sends and marks the answer
@@ -354,7 +355,7 @@ transaction it re-wraps the account's chat identity and vault key under the new 
 session of the account. The session that made the change stays signed in. This has been the behavior since v0.53.0.
 
 **Features.** `GET /api/v0/settings/features` lists the registered beta flags; `PUT /api/v0/settings/features/:key`
-flips one (admin only). In v0.69.0 the registry is empty, so the tab is hidden.
+flips one (admin only). In v0.70.0 the registry is empty, so the tab is hidden.
 
 **Delete account and reset.** Both are `DELETE /api/v0/auth/account`, with the password's auth key in the JSON body,
 never the URL. Delete account sends `account=true` and nothing else. Reset sends `database`, `files` and `devices`
@@ -377,14 +378,12 @@ over SSH, and an SSH password needs at least 12 characters. [SSH Access](/docs/s
 | Connected devices                | `GET /api/v0/devices`, `DELETE /api/v0/devices/:id` (admin)               |
 | Remote access                    | `GET` / `POST` / `DELETE /api/v0/settings/remote-access` (changes: admin) |
 | Device name (admin)              | `GET` / `PUT /api/v0/hostname`                                            |
-| Installed and available versions | `GET /api/v0/version`, `GET /api/v0/version/available`                    |
-| Start an update (admin)          | `POST /api/v0/version/update`                                             |
-| Repair installation (admin)      | `GET` / `POST /api/v0/admin/repair`                                       |
+| Installed version                | `GET /api/v0/version`                                                     |
 | Restart Quark (admin)            | `GET` / `POST /api/v0/admin/restart`                                      |
 | Software Bill of Materials       | `GET /api/v0/sbom`                                                        |
 
 `GET /api/v0/admin/restart` answers `{"available":bool,"reason":""|"not_supervised"}`. `POST` answers `200`, and the
 process exits about two seconds later for its supervisor to start it again. It answers `409` when nothing would start
-Quark again, or when an update, restart or repair is already under way; `POST /api/v0/admin/repair` gives the same
-second `409`. A container only offers a restart with a restart policy and `QUARK_RESTART_SUPERVISED=1`. See
+Quark again, or when a restart is already under way. A container only offers a restart with a restart policy and
+`QUARK_RESTART_SUPERVISED=1`. See
 [Self-Hosting](/docs/nerd-notes/self-hosting).

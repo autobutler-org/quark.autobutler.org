@@ -80,8 +80,8 @@ A photo slideshow in [Photos](/docs/photos) can play one of your albums behind t
   **Maintenance**. See [Settings](/docs/settings).
 - **A song is under the wrong album or artist.** Quark shows what is saved inside the file. Fix the details with a
   music tagging app on your computer, then upload the file again.
-- **Search says "Your Quark doesn't support that yet."** Music search isn't available on a Quark that was set up to
-  use a PostgreSQL database. Browsing by song, album, artist, and genre still works.
+- **A song you know is missing from search.** Search matches titles, artists, albums, and genres. Capitals and
+  accents do not have to match.
 
 ## Related
 
@@ -92,7 +92,7 @@ A photo slideshow in [Photos](/docs/photos) can play one of your albums behind t
 
 ## Nerd Notes
 
-Checked against quark v0.69.0. All routes are under `/api/v0` and take the usual bearer token.
+Checked against quark v0.70.0. All routes are under `/api/v0` and take the usual bearer token.
 
 | Route                | What it does                                                                         |
 | -------------------- | ------------------------------------------------------------------------------------ |
@@ -110,8 +110,8 @@ Checked against quark v0.69.0. All routes are under `/api/v0` and take the usual
 - **Access.** Every listing, count, search hit, and cover is filtered to the tracks the caller can read. An album is
   listed when the caller can read one of its tracks, and its counts, year, and cover come from those tracks alone. A
   member calling `POST /music/rescan` gets 403.
-- **Search.** SQLite FTS5. The `snippet` carries matched terms in `<b>…</b>`, so escape it before rendering it as
-  HTML. On PostgreSQL the route answers 501, which the app shows as "Your Quark doesn't support that yet."
+- **Search.** PostgreSQL full-text search (`066_music_search`). The `snippet` carries matched terms in `<b>…</b>`,
+  so escape it before rendering it as HTML.
 - **Covers.** `GET /api/v0/thumbnails/<path>` with a track's path returns its embedded picture, or a `cover.jpg` or
   `folder.jpg` beside it. A track with neither is a 404. An album's `coverSerial` and `coverPath` name the track to
   ask for.
@@ -120,7 +120,7 @@ Checked against quark v0.69.0. All routes are under `/api/v0` and take the usual
   backfills at startup and when a drive appears, and drops a drive's rows when the drive goes. The trash, version
   stores, and in-flight uploads are skipped. An unchanged file (same size and modified time) is not opened again.
 - **Rescan and Jobs.** A rescan is a `music_rescan` job, listed by `GET /api/v0/jobs?kind=music_rescan`. The
-  Settings card says its progress shows in Jobs, but the app's Jobs list at v0.69.0 only shows the kinds in
+  Settings card says its progress shows in Jobs, but the app's Jobs list at v0.70.0 only shows the kinds in
   `JobKinds.all` (`lib/models/job.dart`), and `music_rescan` is not one of them.
 - **Live updates.** The Quark publishes a debounced `music_library_changed` event when the library changes. The page
   fetches again on it, and on a `resync` after its socket reconnects.
