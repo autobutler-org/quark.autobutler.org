@@ -113,6 +113,9 @@ Quark works on your home network by default. To reach it when you're away from h
 Files is the file browser. Open it from the app drawer. It works like Google Drive or iCloud, except the files are on
 your drive at home.
 
+![The app menu open on the left. It lists Files, Photos, Music, Calendar, Docs, Sheets, Slides,
+Books, Chat and Vault, with Trash under Manage.](/assets/docs/getting-started-menu.webp){width="1600" height="1013"}
+
 ### Where Files opens
 
 That depends on your account:

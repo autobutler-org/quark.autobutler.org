@@ -24,6 +24,10 @@ inside it is listed by its file name.
 To add music, put audio files anywhere in [Files](/docs/files). Music picks them up on its own, usually within
 moments, and drops a song when its file is deleted. You don't need to refresh.
 
+![The Music page on Songs. A search box sits at the top, with the
+Songs, Albums, Artists and Genres tabs under it, and each song is
+listed with its cover, title, artist, album and length.](/assets/docs/music-overview.webp){width="1600" height="1013"}
+
 ## Songs, Albums, Artists, Genres
 
 Four tabs sit across the top of Music.

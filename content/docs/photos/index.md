@@ -49,6 +49,10 @@ Migrating from Google? See the [Google Takeout guide](/docs/files/google-takeout
 - On a wide window you can drag the edge of the library sidebar to resize it. **Hide sidebar** and **Show sidebar**
   tuck it away and bring it back.
 
+![The Photos library on a wide window, set to Days. Photos sit under
+day headings, with the Years, Months and Days buttons at the top, the
+Albums list on the left and the timeline on the right edge.](/assets/docs/photos-days.webp){width="1600" height="1013"}
+
 On a phone the grid comes first. Tap the **Library** chip in the bar to pick **All photos**, a **Showing** category,
 or an album. **Slideshow**, **Filter**, **Grid size**, **Duplicates**, **Storage** and **Export** are under
 **Tools**.
@@ -112,6 +116,9 @@ into Files first.
 1. Tap **Select**, or press and hold a photo. Then tap more photos.
 2. Pick an action from the bar at the bottom. On a phone, most of them are under **More**.
 
+![Three photos selected, each with a tick on its corner. The bar at the bottom shows how many are selected,
+with Add to Album and the other actions beside it.](/assets/docs/photos-selection.webp){width="1600" height="1013"}
+
 To select many at once:
 
 - On a computer, click one photo, then hold Shift and click another to take everything between them. Or drag the
@@ -148,6 +155,9 @@ the folder that holds the photos instead, from [Files](/docs/files).
   A photo's menu inside an album has **Remove from album**.
 - The sort button beside **Albums** orders your albums **A–Z**, **Z–A**, **Newest**, or **Oldest**. Favorites and
   the inbox stay on top.
+
+![The Mountain Hike album open. The Albums list on the left has Mountain Hike highlighted, and the album's
+photos fill the grid, with an Add photos button at the top.](/assets/docs/photos-album.webp){width="1600" height="1013"}
 
 **Favorites** is an album Quark makes for you. **Favorite** on a photo's menu puts it there. **Unfavorite** takes it
 out. You can't rename Favorites or put another album inside it.
@@ -247,6 +257,9 @@ info panel shows the date and time, the location and camera when the photo has t
 the albums the photo is in. The location shows as the name of a nearby place when Quark knows one, and as
 coordinates when it doesn't.
 
+![A photo open in the viewer. The picture fills the left side, and the info panel on the right lists
+its date and time, camera, file details, albums and tags.](/assets/docs/photos-viewer.webp){width="1600" height="1013"}
+
 On a phone the photo fills the screen. **Share**, **Favorite**, **Info** and **Delete** sit under it, and you swipe
 to the next photo. **Info**, or a tap on the photo, opens the details. On a wide screen you can drag the edge of the
 details panel to resize it.
@@ -344,6 +357,9 @@ The editing tools are in the viewer's **More options** menu.
 2. Make your changes. **Undo**, **Redo** and **Reset** step back. Hold the eye button to see the photo as it was.
 3. Tap **Save** to replace the photo, or **Save as copy** to write a new file beside it with `(edited)` in its name.
 
+![The Adjust light and color tool. The photo sits above a Presets row and sliders for Highlights, Shadows and
+Whites, with Cancel, Save as copy and Save at the bottom.](/assets/docs/photos-editor.webp){width="1600" height="1013"}
+
 **Save** keeps the unedited photo. **More options → Revert to original** brings it back exactly, and **Download
 original** saves it. The edited photo stays in its albums and stays a favorite.
 
@@ -395,6 +411,9 @@ A photo's info panel lists its tags, with **Edit tags**.
 - **Filter** narrows the grid to the tags you turn on, to **Favorites**, or both. Chips under the bar show what is
   on. **Clear all** drops them. A filter works inside an album too.
 - **Filter → Manage tags** renames or removes a tag. Removing a tag takes it off every photo. The photos stay.
+
+![The Photos library filtered by a tag. A "landscape" chip sits under
+the top bar, and the grid shows only photos with that tag.](/assets/docs/photos-tags.webp){width="1600" height="1013"}
 
 ## Slideshow
 

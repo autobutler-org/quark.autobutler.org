@@ -28,6 +28,10 @@ Which kinds of file open inside Quark is covered in [File types](/docs/files/fil
    button, a right-click, or a long press on a phone.
 5. To find a file by its name, tap **Search**.
 
+![The Files page open on a home folder. The top bar has Upload, New folder
+and New file buttons and a List and Grid switch. The folders Books,
+Documents, Music, Photos and Projects are listed below.](/assets/docs/files-browser.webp){width="1600" height="1013"}
+
 ## Uploading
 
 ### Where the Upload button is
