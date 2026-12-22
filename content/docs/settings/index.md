@@ -339,11 +339,11 @@ dropped. Kept albums have no limit and are never trimmed (`lib/utils/photo_disk_
 **Rescan music library.** `POST /api/v0/music/rescan` (admin) answers `202` with a `music_rescan` job.
 `GET /api/v0/music/status` reports `trackCount` and, while a scan runs, `scanJobId`.
 
-**API Explorer.** Built from the Swagger document plus the `/// api:` tags on the app's services
-(`lib/generated/api_explorer_registry.g.dart`). Requests go out as the signed-in account: the bearer token in the apps,
-the session cookie on the web. Anything but a `GET` asks to confirm. A response is cut off at 64 KiB or 10 seconds and
-marked truncated, so a download or `/api/v0/events` can't hang the page. It adds no access: a member gets a member's
-`403`s.
+**API Explorer.** Its list of routes ships inside the app (`lib/generated/api_explorer_registry.g.dart`). It is generated
+from the OpenAPI document plus the `/// api:` tags on the app's services. Requests go out as the signed-in account: the
+bearer token in the apps, the session cookie on the web. Anything but a `GET` asks to confirm. A response is cut off at
+64 KiB or 10 seconds and marked truncated, so a download or `/api/v0/events` can't hang the page. It adds no access: a
+member gets a member's `403`s.
 
 **Names tried when adding a Quark.** A name ending in `.local`, `.lan`, `.home` or `.localdomain`, or with no dot at
 all, is stripped to its base and also tried as `<base>.local`, `<base>.lan` and the bare `<base>`. That covers routers
