@@ -122,8 +122,8 @@ certificate**, check the fingerprint it shows, and tap **Trust**. Only then does
 
 The Quark box has no installer to download. You open it in a browser, or in the phone app.
 
-If you are putting Quark on a computer you already own, the
-[install guide](/docs/nerd-notes/self-hosting#messages-from-sudo-quark-install) lists what each message means.
+If you are putting Quark on a computer you already own, [Self-Hosting](/docs/nerd-notes/self-hosting) covers the
+container. v0.70.0 no longer ships the old installer.
 
 ## Files and free space
 
@@ -147,8 +147,9 @@ Refreshing the page is the last thing to try. [Files](/docs/files#uploading) has
 
 ### I deleted a file
 
-Open **Trash** from the app menu. You can put the file back for about 30 days, or delete it for good. Trash is a
-chance to change your mind. It is not a place to keep things. [Trash](/docs/trash) has the details.
+Open **Trash** from the shortcut in **Files**, or from **Trash** in **Photos**. You can put the file back for about
+30 days, or delete it for good. Trash is a chance to change your mind. It is not a place to keep things.
+[Trash](/docs/trash) has the details.
 
 ### The drive is still full
 
@@ -449,7 +450,7 @@ About → Copy app logs** copies this device's app log so you can paste it into 
 
 ## Nerd Notes
 
-Checked against quark v0.69.0. Every quoted message was read from `lib/utils/error_text.dart` and
+Checked against quark v0.70.0. Every quoted message was read from `lib/utils/error_text.dart` and
 `packages/quark_widgets/lib/src/core/quark_disconnected_state.dart` at that tag. No screen was run.
 
 **Reaching the box.** With TLS on, the server accepts TLS 1.3 only (`MinVersion` in `internal/server/server.go`) and
@@ -460,9 +461,9 @@ page. The connection simply fails. The certificate lasts 365 days and is replace
 container image is the exception: insecure mode serves plain HTTP on port 8080. See
 [Self-Hosting](/docs/nerd-notes/self-hosting).
 
-**Install.** Releases are Linux archives for `x86_64` and `arm64`, plus a container image. On the device,
-`sudo quark install` is the installer. Each of its messages is under
-[Messages from `sudo quark install`](/docs/nerd-notes/self-hosting#messages-from-sudo-quark-install).
+**Install.** Releases are Linux archives for `x86_64` and `arm64`, plus a container image. v0.70.0 no longer ships
+`quark install`. [Self-Hosting](/docs/nerd-notes/self-hosting) covers the container and the PostgreSQL database Quark
+needs.
 
 **Sign-in messages.** User-facing strings are built in `lib/utils/error_text.dart`. The lockout sentence is the
 server's `TooManyAttemptsError` ("too many failed sign-in attempts, try again later"), which the app capitalizes.

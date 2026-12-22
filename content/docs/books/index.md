@@ -65,7 +65,7 @@ They appear in Books right away, even if it is already open.
 
 ## Nerd Notes
 
-Checked against quark v0.69.0.
+Checked against quark v0.70.0. Books still lists PDF and EPUB files only.
 
 Books has one endpoint: `GET /api/v0/books`, with the usual bearer token. It walks the file tree of every managed
 drive for `.pdf` and `.epub` files and returns an array of:

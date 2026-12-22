@@ -8,11 +8,13 @@ navigation:
 
 # Trash
 
-Deleting from Files asks **Move to Trash?** and moves the item there. Open **Trash** from the app drawer.
+Deleting from Files asks **Move to Trash?** and moves the item there. The app drawer has no Trash row. Files and
+Photos lead to Trash instead.
 
 ## How to use it
 
-1. Open the app menu and tap **Trash**.
+1. In **Files**, tap the **Trash** shortcut beside **My files** and **Groups**. In **Photos**, tap **Trash** on the
+   library bar, or under **Tools** on a phone.
 2. Find what you deleted. The newest deletions are at the top. Each row says where it came from, such as "From
    /Documents", and how many days it has left.
 3. Open the row's menu and choose **Restore** to put it back, or **Delete permanently** to remove it now.
@@ -86,7 +88,8 @@ Trash updates live: delete something on your laptop and it shows up in Trash on 
 
 ## Nerd Notes
 
-Checked against quark v0.69.0. Every route takes the drive's `serial`, empty for internal storage.
+Checked against quark v0.70.0. Every route takes the drive's `serial`, empty for internal storage. The drawer order
+is in quark's `docs/user-journeys/navigation.md`.
 
 | Route                        | What it does                                                              |
 | ---------------------------- | ------------------------------------------------------------------------- |
