@@ -74,9 +74,10 @@ exception: it is a normal file. Your photos and documents themselves are always 
   releases and its container image are hosted by GitHub. A clone or a fork is a full copy of the source.
 - On a plugged-in drive, your files are under `quark/data/files/`. Quark reads and writes exFAT, FAT and NTFS drives,
   which Windows, macOS and Linux can open.
-- With remote access off, Quark's own outbound contact is the version check against `github.com` when an admin opens
-  **Settings → Updates**. The Quark device also fetches Debian security updates. The
-  [Security Guide](/docs/help/security-guide#nerd-notes) lists every outbound contact.
+- With remote access off, opening Quark does not need a version check. **Settings → Updates** shows the installed
+  version and says OS and Quark updates are managed by NixOS. The
+  [Security Guide](/docs/help/security-guide#nerd-notes) lists outbound contact that still happens when you choose a
+  feature that needs it.
 - Remote access uses AutoButler's provisioning and coordination service, and can use third-party relay servers when a
   direct connection is not possible. [Remote Access](/docs/settings/remote-access#nerd-notes) has the details.
 - You can run Quark on hardware of your own. See [Self-Hosting](/docs/nerd-notes/self-hosting).

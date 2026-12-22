@@ -112,9 +112,8 @@ Quark is built for your home network. It does not need the internet to do its jo
 
 - Password-protect your WiFi with WPA2 or WPA3.
 - Do not hand your WiFi password to people you do not trust.
-- On its own, Quark reaches out to the internet for one routine thing: fetching security fixes for the system it runs
-  on. It looks for new Quark versions only when someone opens the **Updates** tab in **Settings**. The code is public if
-  you want to check.
+- On its own, opening Quark does not look up new versions. **Settings → Updates** shows the installed version and says
+  OS and Quark updates are managed by NixOS. The code is public if you want to check.
 
 ### Remote access
 
@@ -225,9 +224,8 @@ yet"}`.
 - `DELETE /api/v0/vault`: **Start over**.
 - `PUT /api/v0/auth/password` sends the vault key re-wrapped under the new password, in the same transaction.
 - Exports (`quark_vault.json`, `quark_vault.csv`) are written in the app, in plaintext.
-- A snapshot backup copies the ciphertext and wrapped keys into `vault_items_backup.db` in each run folder, with a
-  `vault_items_backup.db.mac` that binds the file to the Quark that wrote it. Chat goes the same way, into
-  `chat_backup.db` and its `.mac`. On PostgreSQL neither file is written; the database backup covers them.
+- A snapshot backup stores the vault and chat inside one PostgreSQL dump, `postgres_backup.dump`, in the backup
+  drive's encrypted restic repository, with a `.mac` that binds the dump to the Quark that wrote it.
 
 **The calendar link.** `GET /api/v0/calendar/ical/url` returns a link to `GET /api/v0/calendar/ical` that carries the
 caller's own session token as `?token=`. The other calendar app presents it on every fetch, which keeps that session
@@ -247,16 +245,14 @@ the account in the same transaction (since quark v0.53.0). An admin's **Disable*
 `PUT /api/v0/admin/disable/:username`. After five wrong sign-ins, the next one gets **429** with `Retry-After`. The wait
 starts at 30 seconds and doubles with each further miss, up to 15 minutes. HTTP Basic shares the same lockout.
 
-**Outbound contact.** Debian's `unattended-upgrades` is set to the security pocket only (`pkg/util/aptutil`). The
-version check, `GET /api/v0/version/available`, runs when the Updates tab opens. It lists releases on the Azure storage
-account `quarkrelease` (`quarkrelease.blob.core.windows.net`) first, and falls back to
-`api.github.com/repos/autobutler-org/quark/releases` if that fails (`DefaultUpdateSources` in
-`pkg/util/updateutil/updateutil.go`). Downloading an update may only contact `github.com`,
-`objects.githubusercontent.com` and `quarkrelease.blob.core.windows.net` (`allowedUpdateHosts`). Remote access, while it
-is on, contacts its provisioning and coordination service and can use third-party relay servers when a direct
-connection is not possible. Those relays see IP addresses and cannot read the traffic. It does not upload diagnostic
-logs or client metrics. [Remote Access](/docs/settings/remote-access) has the details. Remote requests reach Quark
-over loopback, which is why `X-Forwarded-For` is trusted only from loopback (or
-`QUARK_TRUSTED_PROXIES`), keeping the sign-in lockout keyed on the real client.
+**Outbound contact.** The web app's drawing engine and its fallback fonts are served by the Quark itself
+(`web/flutter_bootstrap.js`). Opening Quark does not fetch them from Google. **Settings → Updates** shows the
+installed version and does not look up newer releases. Remote access, while it is on, contacts its provisioning and
+coordination service and can use third-party relay servers when a direct connection is not possible. Those relays
+see IP addresses and cannot read the traffic. The phone apps turn off the networking library's diagnostic log and
+metric upload. The server talks to a networking service on the host and does not run its own node.
+[Remote Access](/docs/settings/remote-access) has the details. `X-Forwarded-For` is trusted only from loopback
+unless `QUARK_TRUSTED_PROXIES` names another proxy. A photo map set to OpenStreetMap, or to a tile server you name,
+fetches map tiles for the area on screen. The default map uses the offline tiles stored on the Quark.
 
 **Backups.** The **Storage** tab's protection card reads `GET /api/v0/storage/protection`.

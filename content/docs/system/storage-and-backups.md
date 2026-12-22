@@ -175,16 +175,17 @@ Guide](/docs/help/security-guide) explains the 3-2-1 rule this is part of.
 
 ## What a backup keeps
 
-Every backup is its own dated copy. On the backup drive, each one is a folder named for the day and time it started,
-such as **2026-11-08 07.10**, inside a folder called **backups**. Inside it, each drive you backed up has its own
-folder. The storage inside your Quark is in **Built-in storage**. A plugged-in drive's folder starts with that drive's
-name. Your files sit in the same folders they had on Quark.
+Every backup is its own dated copy. The Storage tab lists each one by the day and time it started, such as
+**2026-11-08 07.10**. A backup holds the files from each drive you chose, plus Quark's own records: accounts'
+albums, the vault, and chat, stored as Quark keeps them.
 
 A backup never changes an older backup. If you delete or rename a file on Quark, older backups still hold it as it
 was. That helps when you need something you deleted months ago.
 
-Files that haven't changed since the last backup are shared between backups, so they don't take up the space twice.
-A backup drive formatted as exFAT or FAT32 can't share files this way. Each backup onto it is a full copy.
+Files that haven't changed since the last backup are not stored a second time, so later backups take less room.
+
+The copy on the backup drive is not a folder of ordinary files you can open on a laptop. Use **Restore files** in
+Quark to get files back. See [Getting files back](#getting-files-back).
 
 ### Old backups and making room
 
@@ -206,12 +207,13 @@ free less space than its size. Deleting your only recent backup lowers your prot
 
 ### Backups made by an older Quark
 
-Older versions of Quark kept one backup at the top of the backup drive, in a folder called **internal** and one
-folder per drive. Quark no longer reads those. They don't count toward your protection level, and **Verify** and the
-restore buttons don't see them.
+Older versions of Quark kept backups as ordinary folders on the backup drive: either one folder called **internal**
+and one folder per drive, or a dated folder under **backups**. This version keeps new backups in its own store on
+that drive. Quark no longer reads the old folders for **Verify** or the restore buttons, and they don't count toward
+your protection level.
 
 If your last backup was made that way, back up again. Once the new backup is there, you can delete the old folders
-by hand, on a computer.
+by hand, on a computer. Those old folders are still ordinary files.
 
 ## Checking a backup with Verify
 
@@ -245,13 +247,9 @@ backup drive.
 
 The restore runs as a job. Follow it on **System → Jobs**.
 
-You can still copy files back yourself, in one of two ways:
-
-- **Through Quark.** Plug the backup drive into your Quark. An admin can open it in **Files** like any other drive,
-  open **backups**, then the dated folder, then **Built-in storage** or the drive's folder, and copy the file back
-  where it belongs.
-- **Through a computer.** Plug the backup drive into a laptop. Open the **quark** folder, then **data**, then
-  **files**, then **backups**, and copy what you need. They are ordinary files, so any computer can open them.
+A backup made by this version is not a folder of ordinary files. Use **Restore files** on the backup drive's card.
+A backup made by an older Quark may still be ordinary folders. See
+[Backups made by an older Quark](#backups-made-by-an-older-quark).
 
 ### Restore chat
 
@@ -297,8 +295,13 @@ drive plugged in at that moment, a backup drive included. Eject and unplug your 
 
 ## What Quark does with a plugged-in drive
 
-Quark checks for new drives every few seconds and sets them up on its own. You don't need to press anything. If a
+Quark notices a drive when you plug it in and sets it up on its own. You don't need to press anything. If a
 drive is listed but not ready, an admin can press **Mount** on its card to try again.
+
+A camera card, or a camera plugged in so it looks like a drive, can be imported by an admin. The bell says **Camera
+card connected**. Open **System → Storage** and tap **Import photos** on the card. Quark copies the photos and
+videos into a folder, skips any it already holds, and writes **Import summary.txt**. The card is not written to.
+Tick **Eject the card when done** if you want it ejected when the import finishes.
 
 Most drives come formatted as exFAT, FAT32 or NTFS. Quark can use all three, including a drive that was formatted on
 a Windows computer. It has no button to format or erase a drive.
@@ -370,67 +373,49 @@ Uploads and new folders go to the **Default Storage** drive without asking. Quar
 
 ## Nerd Notes
 
-Checked against quark v0.69.0. The backup design is written up in quark's `docs/architecture/backup.md`.
+Checked against quark v0.70.0. The product's `docs/architecture/backup.md` at this tag still describes the older
+folder layout. The notes below follow the v0.70.0 source.
 
 ### Where files live on a drive
 
 On a plugged-in drive, Quark's data directory is `<mount>/quark/data`. Files are in `quark/data/files/` and the trash is
 beside it in `quark/data/trash/`. Nothing outside `quark/data` is shown in Files.
 
-USB drives are polled every 5 seconds and auto-mounted. Quark mounts the largest partition that has a filesystem
+USB drives are watched through `udisks2` and auto-mounted. Quark mounts the largest partition that has a filesystem
 (`storageutil.PickPartition`), so a Windows-formatted drive that starts with a small reserved partition mounts too.
 exFAT, FAT (`vfat`) and NTFS (`ntfs`, `ntfs3`, `ntfs-3g`) are mounted with the Quark service user's uid and gid so it
 can write to them. A drive with no filesystem Quark can read answers **Mount** with 400, "this drive has no readable
 filesystem".
 
-A drive Quark can see but has no device node for carries `needsRestart: true` in `GET /devices/status`, and is never
-mounted. That is the normal case for a drive plugged into a container that isn't `--privileged`, where a restart
-alone does not help.
-
-A drive Quark sees in sysfs but has no `/dev` node for is listed with `needsRestart: true` on
-`GET /api/v0/storage/devices/status`, and Quark never runs `mount` on it (quark #4268). Its card shows the restart line
-in place of **Mount**. In a container this is the normal case without `--privileged`, and a restart alone won't fix it;
-see [Self-Hosting](/docs/nerd-notes/self-hosting).
+A drive marked `needsRestart: true` is listed and not mounted. Its card says "Quark can't reach this drive until it
+restarts." The published container image does not install `udisks2`, which is how this release lists and mounts
+drives. See [Self-Hosting](/docs/nerd-notes/self-hosting).
 
 Chat attachments are stored as ciphertext in `chat-attachments/` in the Quark's data directory, beside `files/`, not
-inside it. A snapshot copies the `files/` area of each drive, and `chat_backup.db` holds only the `chat_attachments`
-rows, so the attachment files themselves are not in a backup (quark `docs/chat-security.md`).
+inside it. A backup includes those files with the rest of the data directory. The chat rows themselves are in the
+database dump.
 
 ### Snapshot layout
 
-Each backup is a run: one folder under `quark/data/files/backups/` on the backup drive, named `YYYY-MM-DD HH.MM` in
-the Quark's local time. A second run in the same minute gets `(2)`.
+Each backup is a restic snapshot in `backups/restic/` on the backup drive (`pkg/backup/restic.go`). The repository
+is encrypted with a password Quark keeps for that install. A run is named `YYYY-MM-DD HH.MM` in the Quark's local
+time. A second run in the same minute gets `(2)`.
 
-| Entry                     | What it is                                                                     |
-| ------------------------- | ------------------------------------------------------------------------------ |
-| `Built-in storage/`       | the built-in storage's files                                                   |
-| `<name> (USB <serial8>)/` | each USB drive's files: its name and the first 8 characters of its serial      |
-| `chat_backup.db`          | the chat tables, as the ciphertext they already are (SQLite only)              |
-| `vault_items_backup.db`   | every account's wrapped vault key and vault items, as ciphertext (SQLite only) |
-| `library_backup.db`       | albums, favorites, archive and private marks, tags, settings (SQLite only)     |
-| `<file>.db.mac`           | one per `.db` file: an HMAC-SHA256 binding it to the Quark that wrote it       |
-| `backup_manifest.json`    | completion time, each folder's source serial, every file's SHA-256 and size    |
+The snapshot holds each source drive's files and one database dump, `postgres_backup.dump`, written with `pg_dump`
+in custom format, plus a `.mac` that binds the dump to this Quark. Chat, the vault, albums, and favorites are in
+that dump. `restic` and `pg_dump` must be on the Quark's `PATH`.
 
-A run is written under `backups/.<run>.partial/` and renamed once its manifest is written, so a backup that fails
-leaves no run. A file whose size matches its copy in the newest run holding its drive, and that is not newer, is
-hard-linked from that run. FAT and exFAT can't hard-link, so every run there is a full copy. Each run is complete on
-its own.
+Unchanged files are not stored again. A drive's own `backups/` folder and `.quark-versions/` are left out. A backup
+that does not finish leaves no complete run.
 
 The sources are the data drives: every managed device except the target and the other `snapshot-backup` drives.
-`.quark-originals/` folders, the kept originals of edited photos, are copied. `.quark-versions/` and a drive's own
-`backups/` folder are not. Accounts, sessions, groups and access grants are not in a snapshot.
 
-Before copying, a backup works out how many bytes it has to copy rather than link. While free space is short, it
-deletes the oldest complete run, one at a time. It never prunes the newest run, a drive's newest copy, or a run a
-restore is reading. If that is not enough, it fails with "not enough space on <drive> for this backup: delete old
-backups or use a bigger drive".
+While free space is short, a backup deletes the oldest complete run, one at a time. It never prunes the newest run
+or a run a restore is reading. If that is not enough, it fails with "not enough space on <drive> for this backup:
+delete old backups or use a bigger drive".
 
-Snapshots from before the dated folders sit at the root of `quark/data/files/` (`internal/`, `<name>_<serial>/`,
-`backup_manifest.json`, the `.db` files). Nothing reads them: not restore, Verify, the run list, protection or the
-reminders.
-
-On PostgreSQL a run holds the drive folders and the manifest only. The chat, the vault, albums and favorites are in
-the operator's database backups, and the three restore routes for them answer 501.
+Snapshots from before this layout, including dated folders of ordinary files, are not read by restore, Verify, the
+run list, protection, or the reminders.
 
 The vault export needs no password. Each account's vault key is stored wrapped under that account's password and, when
 the client had it, its recovery phrase, so the copy is exactly as private as the live database. Older snapshots may
@@ -444,12 +429,11 @@ raw password, and both routes share the sign-in rate limit. An empty `run` means
 
 - The drive must have the `snapshot-backup` role (400 otherwise). No run, or an unknown run, is 404. A wrong auth key
   is 403, and a raw password is 426.
-- The `.mac` beside the file is checked first. The key comes from this install's salt secret, which is in the main
-  database and in no snapshot. A file another Quark wrote, a file changed since, or a file with no `.mac` is refused
-  with 400 and nothing changes. A Quark moved with `quark bundle` keeps its secret and can restore its own snapshots.
-- The file's format version must equal the one this build writes: `ChatBackupVersion` is 8 and `LibraryBackupVersion`
-  is 6 at v0.69.0. Another version is 400, for example "albums and favorites backup was written by a different
-  version of Quark: the file is format 3, this Quark reads format 6".
+- The `.mac` beside the database dump is checked first. The key comes from this install's salt secret, which is in
+  the main database and in no snapshot. A dump another Quark wrote, a dump changed since, or a dump with no `.mac`
+  is refused with 400 and nothing changes. A Quark moved with `quark bundle` keeps its secret and can restore its
+  own snapshots.
+- Chat and library restore read the matching tables from `postgres_backup.dump`.
 - Chat restores only into an empty chat (409 otherwise). It answers `{channels, messages, unmatchedUsers, run}` and
   sends `chat_channel_changed` to every channel's members. Attachment files live in `chat-attachments` in the data
   directory, which the chat export does not copy.
@@ -493,9 +477,9 @@ an empty list. The list is worked out on request, so reminders never pile up.
 ### Drive health
 
 `GET /api/v0/storage/devices/status` carries `health` on each device: `verdict` (`healthy`, `watch`, `replace-soon`,
-`unknown`), a one-sentence `reason`, the readings, and `worseThanDefault`. On Linux it comes from `smartctl` JSON,
-through a root helper that `quark install` writes. Quark doesn't install `smartctl`; without it every drive is
-`unknown`. On macOS it comes from `diskutil info`. A verdict is cached for 15 minutes.
+`unknown`), a one-sentence `reason`, the readings, and `worseThanDefault`. On Linux it comes from `udisks2`
+(`pkg/util/storageutil/disk_health.go`). If `udisks2` is not running, the verdict is `unknown`. A verdict is cached
+for 15 minutes.
 
 40,000 or more power-on hours, or reallocated sectors, give `watch`. Pending sectors, a failed SMART status, or a
 worn-out SSD give `replace-soon`.

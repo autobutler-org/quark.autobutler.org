@@ -13,7 +13,8 @@ password, and their own vault.
 
 This page is who can do what, where those files live, and how you share with each other.
 
-A share is between accounts on your Quark. It is not a public link.
+A share is between accounts on your Quark. It is not a public link. A spare screen can be signed in by scanning a
+square with a phone that is already signed in. See [On a spare screen](/docs/photos#on-a-spare-screen).
 
 Away from home is a separate switch. Remote access stays off until an admin turns it on in **Settings → Network**. An
 admin can turn it off again. On your home Wi-Fi, Quark works the same either way.
@@ -113,9 +114,9 @@ one, Quark says "This Quark needs at least one admin. Make someone else an admin
   **Verify**, **Restore chat**, **Restore files**, and **Eject**. See
   [Storage and Backups](/docs/system/storage-and-backups).
 - See everyone's jobs on **System → Jobs**
-- In Settings, start an update, use **Repair installation**, turn on [SSH access](/docs/settings/ssh), and set the
-  **Device name**. Admins can also **Restart Quark** from **Settings → Updates**, on a Quark that can start itself
-  again.
+- In Settings, turn on [SSH access](/docs/settings/ssh), and set the **Device name**. Admins can also
+  **Restart Quark** from **Settings → Updates**, on a Quark that can start itself again. An admin can download the
+  offline photo map there too.
 - Set **This Quark's default** theme color
 - Get backup reminders under the bell, when the Quark has never been backed up or the last backup is old. The switches
   are **No backup yet** and **Backup out of date**, under **Settings → General → Notifications**. Turning one off
@@ -335,7 +336,7 @@ for you.
 
 ## Nerd Notes
 
-Last checked in full against quark v0.56.2. Re-checked against v0.69.0: the admin gate on System, where **Reset this
+Last checked in full against quark v0.56.2. Re-checked against v0.70.0: the admin gate on System, where **Reset this
 Quark** and **Restart Quark** live, the Storage buttons, the **Message** action, the reserved username, the
 self-action rule, what **Delete** removes, profile picture formats, session lifetimes, and the Chat paragraphs.
 
@@ -418,8 +419,8 @@ beside each pseudonym, and may rename any alias with `PUT /api/v0/chat/channels/
 [Chat](/docs/chat#nerd-notes).
 
 **Maintenance.** Admins get a **Maintenance** group at the end of **Settings → Updates**
-(`lib/widgets/settings/settings_updates_tab.dart`). It holds **Repair installation**, **Restart Quark** and **Reset
-this Quark**, among others. Repair and Restart each render only where the Quark can do them. Restart is
+(`lib/widgets/settings/settings_updates_tab.dart`). It holds **Restart Quark**, **Rescan music library**,
+**Offline map**, and **Reset this Quark**. Restart renders only where the Quark can do it. Restart is
 `GET` / `POST /api/v0/admin/restart`, admin-only.
 
 **Remote access.** Off until an admin turns it on. `GET /api/v0/settings/remote-access` is the card's state. `POST`

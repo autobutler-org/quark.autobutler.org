@@ -195,7 +195,7 @@ So if you're an admin, open **System → Health** now and then, especially befor
 
 ## Nerd Notes
 
-Checked against quark v0.69.0.
+Checked against quark v0.70.0.
 
 **Tab addresses.** Each tab has its own route: `/system/health`, `/system/storage` and `/system/jobs`. A bare
 `/system` opens Health. Older `/health`, `/devices` and `/jobs` links still work and open the matching tab.
@@ -211,7 +211,7 @@ per-core chips warn at a whole 67%. The server raises its CPU alert only after `
 above the limit. Temperature is the hottest thermal zone, and the card is hidden when that reads 0. The Disk bar
 measures the filesystem holding the Quark's data directory. Every request also pings the database
 (`healthutil.CheckDatabase`). If it does not answer within 2 seconds, `healthy` is `false` and the alert reads "The
-SQLite database is not answering", or "The PostgreSQL database is not answering".
+PostgreSQL database is not answering".
 
 **Auto-refresh.** The interval is `refreshIntervalSeconds` in the account's settings (`GET` and `PUT
 /api/v0/settings/me`, 0 to 3600, where 0 turns it off). It defaults to 15 seconds, and only runs while the tab is

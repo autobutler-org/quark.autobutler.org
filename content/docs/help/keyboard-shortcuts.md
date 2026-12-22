@@ -259,9 +259,9 @@ Type `@` to mention someone. A list of names appears: ↑ ↓ move through it, T
 
 ## Nerd Notes
 
-Checked against quark v0.69.0 for the photo viewer, Photos, the slideshow, the photo editor, the video player, and
-Sheets, by reading their `LogicalKeyboardKey` and `SingleActivator` handlers. The other sections were last checked
-against v0.56.2.
+Checked against quark v0.70.0 for the photo viewer, Photos, the slideshow, the photo editor, the video player, and
+Sheets, by reading their `LogicalKeyboardKey` and `SingleActivator` handlers. The photo editor shortcuts are the same
+as at v0.69.0. The other sections were last checked against v0.56.2.
 
 - Slides: `lib/utils/slide_shortcuts.dart` is the list the in-app dialog shows, documented in Quark's
   [`docs/slides-keyboard-shortcuts.md`](https://github.com/autobutler-org/quark/blob/main/docs/slides-keyboard-shortcuts.md).

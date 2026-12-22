@@ -114,7 +114,7 @@ Files is the file browser. Open it from the app drawer. It works like Google Dri
 your drive at home.
 
 ![The app menu open on the left. It lists Files, Photos, Music, Calendar, Docs, Sheets, Slides,
-Books, Chat and Vault, with Trash under Manage.](/assets/docs/getting-started-menu.webp){width="1600" height="1013"}
+Books, Chat and Vault.](/assets/docs/getting-started-menu.webp){width="1600" height="868"}
 
 ### Where Files opens
 
@@ -202,8 +202,9 @@ on those. Everything inside them has the full menu.
 
 ### Trash
 
-Deleted files and folders go to **Trash**. Open it from the app drawer. Each row shows where the item came from and how
-many days are left before Quark removes it for good.
+Deleted files and folders go to **Trash**. Open it from the **Trash** shortcut in Files, or from **Trash** in Photos.
+The app drawer has no Trash row. Each row shows where the item came from and how many days are left before Quark
+removes it for good.
 
 From Trash you can:
 
@@ -301,8 +302,8 @@ Settings is split into tabs. Everyone sees **General**, **Account**, **Network**
 - **Account**: **Change password**, **Sign out**, and a list of your **Sessions**, where you can sign out a session you
   no longer use
 - **Network**: remote access and connected devices. Admins also see the Quark's device name and SSH access.
-- **Updates**: the installed version and any newer versions. Admins also start updates here, and get a **Maintenance**
-  group: **Repair installation**, **Restart Quark**, **Music library** and **Reset this Quark**.
+- **Updates**: the installed version. The tab says **OS and Quark updates are managed by NixOS.** Admins also get a
+  **Maintenance** group: **Restart Quark**, **Music library**, **Offline map**, and **Reset this Quark**.
 - **About**: Help & Support, the terms, the API Explorer, and the list of software Quark is built from
 
 Admins also see a **Features** tab, but only while Quark has a beta feature to try. The current release has none, so
@@ -324,16 +325,12 @@ the device. Read the confirmations carefully.
 
 ### Updates
 
-Quark does not update itself. An admin updates it from **Settings → Updates**: choose a version under **Update Quark to
-version**, then click **Start update**. If you're already up to date, the tab says **No updates available**. Look in on
-the tab now and then. [Versions](/docs/settings/versions) has more.
+**Settings → Updates** shows the version your Quark is running, and **What's in this release**. The tab says
+**OS and Quark updates are managed by NixOS.** There is no **Start update** button, and Quark does not install a new
+version from that screen. [Versions](/docs/settings/versions) has more.
 
-Security fixes for the operating system underneath are different. They install on their own, with no setting to turn
-on. They leave the kernel (the core of the operating system) as it is, and they never restart the box by themselves.
-
-Quark's routine contact with the public internet is fetching those operating system security fixes. It looks for new
-Quark versions only when someone opens the Updates tab. Optional features you choose to use, such as remote access or
-an import you start yourself, are separate from that default.
+Optional features you choose to use, such as remote access or an import you start yourself, are separate from
+day-to-day use at home.
 
 ### Remote access
 
@@ -380,7 +377,7 @@ or browser name to look for.
 
 ## Nerd Notes
 
-The routes, session limits, Trash retention and the empty features registry below were checked against Quark v0.69.0.
+The routes, session limits, Trash retention and the empty features registry below were checked against Quark v0.70.0.
 Paths are relative to `/api/v0`, and every call except setup needs `Authorization: Bearer <token>`. An unknown
 `/api/v0/...` path answers `200` with the web app's HTML, not a `404`, so check `Content-Type` before trusting a `200`.
 
@@ -400,8 +397,8 @@ Paths are relative to `/api/v0`, and every call except setup needs `Authorizatio
 
 - `GET /settings/features` lists the beta flags. The registry is empty on this release, so it returns
   `{"features":[]}` and the app hides the Features tab.
-- `GET /version` is the installed version. `GET /version/available` asks the release feed for newer versions, and only
-  runs when the Updates tab asks. `POST /version/update` starts an update (admins only).
+- `GET /version` is the installed version. v0.70.0 has no `GET /version/available` and no `POST /version/update`.
+  **Settings → Updates** shows the installed version and says OS and Quark updates are managed by NixOS.
 - `GET /settings/remote-access` returns `{"enabled":false,"connected":false}` until an admin turns it on with
   `POST /settings/remote-access`. `DELETE /settings/remote-access` turns it off. Both are admin only.
 

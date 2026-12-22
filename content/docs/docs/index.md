@@ -73,6 +73,10 @@ A document opens read-only, so a stray tap does not change it. The strip under t
 
 The formatting toolbar only appears while you are editing.
 
+On a phone the page fills the screen. While you edit, a format bar sits over the keyboard, with undo, bold, italic,
+heading, a bulleted list, redo, and **Done**. **Find** and **More** stay in the top bar. **More** holds **Save**,
+auto-save, and the other choices a wide screen keeps in the bar.
+
 ---
 
 ## Format text
@@ -220,8 +224,8 @@ Files, it is in the folder you were looking at then, not your home folder.
   `warnings`: tables become tab-separated lines and images are dropped. It answers 409 when a `.qdoc` of that name
   exists and `overwrite` was not set.
 - **Content search.** The list page calls `GET /api/v0/files/search/content?q=<query>` about 400 ms after typing
-  stops, and lists up to 50 hits. The server only returns files the caller can read. On SQLite the index is FTS5. On
-  PostgreSQL it is a `tsvector` column, which can rank the same hits in a different order. For a `.qdoc` it indexes
+  stops, and lists up to 50 hits. The server only returns files the caller can read. The index is a PostgreSQL
+  `tsvector` column. For a `.qdoc` it indexes
   the text pulled out of the Delta, not the JSON around it, and reads the first 512 KB of a file. The same index
   covers `.qsheet`, `.qslide` and plain-text formats such as `.txt`, `.md` and `.csv`. PDF, Word, EPUB and media files
   are not indexed. The Docs page shows only the `.qdoc` and `.qsheet` hits. The Files search

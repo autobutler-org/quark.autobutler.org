@@ -91,7 +91,10 @@ A spreadsheet holds one or more sheets, shown as tabs along the bottom. A new sp
 ## The two toolbars
 
 Two toolbars sit above the grid. Hover over a button for its name. Each scrolls sideways when it does not fit.
-On a narrow screen, such as a phone, the second folds into one **Format** button with the same choices in its menu.
+On a phone the grid is laid out for touch. A formula bar above the grid is where you edit a cell. The toolbars become
+one row under the grid, and that row shows only while a cell is selected. The title shows the sheet name and whether
+the sheet is saved. The top bar keeps **Undo** and a **More** menu with **Redo**, **Save**, and **Export Excel
+workbook**.
 
 The first does the editing:
 
