@@ -463,8 +463,8 @@ parts it reaches are decompressed, and those decompressed bytes are held to the 
 (`parseQuarkModel` in `packages/quark_widgets`). The stats strip is `model_viewer_stats.dart`, with the beds in
 `models/quark_print_bed.dart` and the units in `models/quark_model_unit.dart`. A unit choice multiplies the numbers
 only for the bed check. Thumbnails for `.stl`, `.obj`, and `.ply` are rendered by the app
-(`lib/utils/client_thumbnail_config.dart`) and stored with `PUT /api/v0/thumbnails/<path>`, the same route HEIC
-previews use.
+(`lib/utils/client_thumbnail_config.dart`) and stored with `PUT /api/v0/thumbnails/<path>`, the same route an
+app uses for a HEIC the Quark can't decode.
 
 **Code viewer.** `CodeViewerConfig.pageBytes` is 256 KB.
 

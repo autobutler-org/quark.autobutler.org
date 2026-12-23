@@ -334,11 +334,11 @@ with someone or to remove it.
 
 Set one under **Settings → Account → Profile**. Tap **Choose picture**, or **Remove** to go back to your initials.
 
-- Up to 10 MB, as a JPEG, PNG, WebP, GIF, BMP or TIFF picture. A file that is too large, or that Quark cannot read as
-  an image, is refused. The picture you already have stays. The message for a large file is "That picture is larger
-  than 10 MB. Pick a smaller one."
-- Your Quark does not accept a HEIC file, the kind an iPhone camera makes by default. If a picture is refused, save
-  it as a JPEG and choose that.
+- Up to 10 MB, as a JPEG, PNG, WebP, GIF, BMP, TIFF or HEIC picture. HEIC is what an iPhone camera makes by default,
+  so a photo straight from your phone works. A file that is too large, or that Quark cannot read as an image, is
+  refused. The picture you already have stays. The message for a large file is "That picture is larger than 10 MB.
+  Pick a smaller one."
+- If a picture is refused, save it as a JPEG and choose that.
 - Quark crops it square around the center and keeps a 256 by 256 copy it made itself. Details from the original,
   including where the photo was taken, are not kept.
 - Every signed-in account on the Quark can see it, the same way they can see your username. It is not locked the way a
@@ -476,12 +476,12 @@ characters. Sessions last 30 days from last use and end 90 days after they were 
 **Disable** ends that account's sessions. There is no admin route that sets another account's password. Recovery is
 `POST /api/v0/auth/recover`. `PUT /api/v0/auth/recovery-key` replaces the phrase.
 
-**Profile pictures.** `PUT /api/v0/users/me/avatar` accepts JPEG, PNG, WebP, GIF, BMP or TIFF, up to 10 MiB
-(`avatarutil.MaxUploadBytes`). A HEIC upload is a `400` "the upload is not a supported image": the Quark has no HEIC
-decoder. The app's message for that 400 still suggests HEIC ("Try a JPEG, PNG, WebP or HEIC",
-`Errors.avatarNotImage`), which is wrong. The Quark center-crops the picture and stores a 256×256 re-encode
-(`avatarutil.Size`). EXIF does not survive. The app tells the person "That picture is larger than 10 MB. Pick a
-smaller one." `GET /api/v0/users/:id/avatar` serves the picture to any signed-in account.
+**Profile pictures.** `PUT /api/v0/users/me/avatar` accepts JPEG, PNG, WebP, GIF, BMP, TIFF or HEIC, up to 10 MiB
+(`avatarutil.MaxUploadBytes`) and 64 megapixels. The route's own API description leaves HEIC out, but the Quark decodes
+it like any other picture. Without libheif, which the Docker and NixOS images carry, a HEIC stops at 16 megapixels. A
+picture the Quark can't decode is a `400` "the upload is not a supported image". The Quark center-crops the picture and
+stores a 256×256 re-encode (`avatarutil.Size`). EXIF does not survive. The app tells the person "That picture is larger
+than 10 MB. Pick a smaller one." `GET /api/v0/users/:id/avatar` serves the picture to any signed-in account.
 `DELETE /api/v0/users/me/avatar` clears it. Files live at `avatars/<user id>` in the data directory, outside every
 home.
 
