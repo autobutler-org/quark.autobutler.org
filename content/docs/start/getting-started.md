@@ -258,6 +258,8 @@ one list, whatever folder it's in. Both are in the app drawer. See [Calendar](/d
 **Music** is in the app drawer too, next to Photos. It gathers the audio files already on your Quark into **Songs**,
 **Albums**, **Artists** and **Genres**, with a search box. See [Music](/docs/music).
 
+**Feeds** collects new articles from the news sites and blogs you follow. See [Feeds](/docs/feeds).
+
 ---
 
 ## Vault
@@ -367,8 +369,8 @@ or browser name to look for.
 - [Security Guide](/docs/help/security-guide): passwords, backups, and limits
 - [Help & Support](/docs/help): troubleshooting and how to get in touch
 - [Google Takeout](/docs/files/google-takeout): moving Photos and Drive exports onto Quark
-- [Photos](/docs/photos), [Music](/docs/music), [Calendar](/docs/calendar), [Books](/docs/books), and
-  [Vault](/docs/vault)
+- [Photos](/docs/photos), [Music](/docs/music), [Calendar](/docs/calendar), [Books](/docs/books),
+  [Feeds](/docs/feeds), and [Vault](/docs/vault)
 - [Docs](/docs/docs): writing, saving, and exporting documents
 - [Sheets](/docs/sheets): spreadsheets, and bringing in CSV and Excel files
 - [Sheets formulas](/docs/sheets/formulas): every function, and where formulas differ from Excel

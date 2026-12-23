@@ -28,6 +28,7 @@ describe("docsNav", () => {
       "Sheets",
       "Slides",
       "Books",
+      "Feeds",
       "Chat",
       "Vault",
       "Trash",

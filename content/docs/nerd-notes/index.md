@@ -42,6 +42,7 @@ These notes match Quark 0.70.0.
 - [Sheets formulas](/docs/sheets/formulas#nerd-notes): the functions a spreadsheet can use
 - [Slides](/docs/slides#nerd-notes): slide decks
 - [Books](/docs/books#nerd-notes): every PDF and EPUB on your Quark, in one list
+- [Feeds](/docs/feeds#nerd-notes): articles from the sites you follow
 - [Chat](/docs/chat#nerd-notes): messages between the people on your Quark
 - [Vault](/docs/vault#nerd-notes): your own passwords, opened with the password you already sign in with
 
@@ -433,8 +434,10 @@ The kinds, by group (`pkg/util/eventbus/eventbus.go`):
 - **Chat polls:** `chat_poll_answer_changed` (someone answered a poll that shows names, or changed their answer),
   `chat_poll_answers_changed` (an anonymous poll's answers changed; it carries no answer, so fetch again), and
   `chat_poll_closed` (the author closed a poll; a poll that closes on its timer sends nothing)
-- **Your own account:** `feed_changed`, when the account subscribes to, renames, files, or drops a feed. It never
-  carries the feed's address, which can hold a private token. `upload_session_changed`, when one of the account's
+- **Feeds:** `feed_changed`, when a feed is added, renamed, filed, hidden, published, or dropped. `feed_synced`, when a
+  check for new articles finishes. `feed_state_changed`, when articles are marked read or starred. None of them carries
+  a feed's address, which can hold a private token. See [Feeds](/docs/feeds#nerd-notes).
+- **Your own account:** `upload_session_changed`, when one of the account's
   resumable uploads opens, makes progress, finishes, fails, or is canceled. It's a hint:
   `GET /api/v0/files/upload-sessions` is the source of truth.
 - **Calendar:** `calendar_changed`, when an event is created, updated, or deleted. The calendar is shared, so every
@@ -451,9 +454,10 @@ The rules (`FilterEvent` in `pkg/util/accessutil/accessutil.go`):
 
 - Being an admin adds nobody to these: chat messages, edits, reactions, side-conversation replies, poll events, and
   typing go only to the people in that channel. Key requests and grants go only to the members they concern. Every
-  event about a direct message goes only to the people in it. A read marker, `chat_saved_changed`, `vault_changed`, `feed_changed`,
-  `photo_tags_changed`, and `upload_session_changed` go only to the account they belong to. Admins hear every other
-  event.
+  event about a direct message goes only to the people in it. A read marker, `chat_saved_changed`, `vault_changed`,
+  `feed_state_changed`, `photo_tags_changed`, and `upload_session_changed` go only to the account they belong to.
+  `feed_changed` and `feed_synced` do too, except for a published feed, where they reach its publisher, its groups, and
+  admins. Admins hear every other event.
 - Everyone else hears an event about a path only when they can read that path. Trash changes, account and settings
   changes, hostname changes, `calendar_changed`, `music_library_changed`, and `resync` go to every signed-in account.
   Backup events go to admins only. A chat channel event goes to that channel's members, and to admins.
