@@ -1,6 +1,6 @@
 ---
 title: Versions and release notes
-description: Which Quark version these docs describe, how to see the version you run, and where release notes live
+description: See which Quark version you run, turn on automatic updates, and find the release notes
 navigation:
   title: Versions
   order: 4
@@ -8,11 +8,11 @@ navigation:
 
 # Versions and release notes
 
-These docs describe **Quark v0.70.0**. If your Quark runs a different version, some screens may not match what you
-read here.
+This page describes **Quark v0.72.0**. Some other pages still describe v0.70.0. If your Quark runs a different
+version, some screens may not match what you read here.
 
 Quark gets new versions every so often. Each one fixes problems or adds features. This page shows you how to see which
-version you have, and what changed.
+version you have, how to get a newer one, and what changed.
 
 ## How to use it
 
@@ -22,21 +22,50 @@ There are two versions to know about: your Quark itself, and the app you use to 
 releases, but they can drift apart. For example, your Quark may have been updated while a phone app has not.
 
 1. Open **Settings** from the app menu.
-2. Go to the **Updates** tab. Your Quark's version shows under **Quark version (installed)**.
-3. Go to the **About** tab. Your app's version reads **App version:** followed by a number.
+2. Admins: open **Updates and maintenance**. Your Quark's version shows under **Quark version (installed)**.
+3. Open **About**. Your app's version reads **App version:** followed by a number.
 
 ### Read what changed
 
-- On **Settings → Updates**, tap **What's in this release** to see what changed in your Quark's version.
+- On **Settings → Updates and maintenance**, tap **What's in this release** to see what changed in your Quark's
+  version.
 - On **Settings → About**, tap **App version** to see the same for your app.
 
-### Updates
+### Turn on automatic updates
 
-**Settings → Updates** shows the installed version. The tab says **OS and Quark updates are managed by NixOS.**
-There is no **Start update** button on that screen, and no **Repair installation** button.
+A Quark device can update itself. This is off until an admin turns it on.
 
-Admins also get a **Maintenance** group under the version card, with **Restart Quark**, **Music library**,
-**Offline map** and **Reset this Quark**. [Settings](/docs/settings#maintenance) explains each.
+1. Open **Settings → Updates and maintenance**, then **Automatic updates**.
+2. Under **Schedule**, turn on **Automatic updates**.
+3. Pick a **Quiet time**, an hour when nobody is usually using Quark. It starts at 3:00 AM.
+
+Once a day, in that hour, Quark looks for a new version and downloads it. If someone is uploading or a backup is
+running, it waits. If it is still busy after half an hour, it tries again the next day.
+
+To look right now, tap **Check for updates** on the same screen. This works with automatic updates off too. **Postpone
+for now** stops a check that is waiting or running.
+
+### Finish an update
+
+A downloaded update shows as **Update ready**. It takes over the next time the whole device starts up. Quark does not
+restart the device for you, and **Restart Quark** restarts only the Quark app, so it does not finish the update.
+
+Pick a time when nothing is uploading or backing up, then turn the device off and on again.
+
+If the new version does not start properly, the device goes back to the version you had, and the screen says **Returned
+to previous version**. Your files are not part of the update. Quark skips that version and waits for a newer one.
+
+### If the screen says Managed outside Quark
+
+Automatic updates work on Quark devices, except the ones that show Quark on an attached screen. Anywhere else, the
+screen says **Managed outside Quark**. If you run Quark in a container, you update it by [replacing the container
+image](/docs/nerd-notes/self-hosting#updates-in-a-container).
+
+### What an update check contacts
+
+A check downloads from our release server, which uses an outside content delivery network (CDN). With automatic updates
+off, that only happens when an admin taps **Check for updates**. The
+[Security Guide](/docs/help/security-guide#network-security) covers what else Quark contacts.
 
 ## About release notes
 
@@ -59,14 +88,34 @@ link.
 
 ## Related
 
-- [Settings](/docs/settings#updates): the **Updates** and **About** tabs
+- [Settings](/docs/settings#updates): the rest of the Settings screens
 - [Getting Started](/docs/start/getting-started#updates): updates in the first-run guide
 
 ## Nerd Notes
 
-Checked against quark v0.70.0. The Updates tab text is in `lib/widgets/settings/settings_updates_tab.dart`.
+Checked against the quark v0.72.0 source, not on a device. The version card is in
+`lib/widgets/settings/settings_updates_tab.dart` and still carries the line **OS and Quark updates are managed by
+NixOS.** The update screen is `lib/pages/updates_page.dart`, at `/settings/maintenance/updates`, admins only.
+`/settings/updates` redirects to `/settings/maintenance`.
 
-**Tags and releases.** Each release is a tag like `v0.70.0`. Pushing a tag runs GoReleaser, which builds and uploads
+**How a device updates.** Quark devices run NixOS. Quark's scheduler (`internal/system/updates.go`) starts
+`quark-ota-update.service` over D-Bus. That unit (`nix/modules/ota.nix`):
+
+1. Downloads `latest.json` and `latest.json.sig` for its board from
+   `https://quark.releases.autobutler.org/nixos/boards/<board>/`, and checks the Ed25519 signature with
+   `ssh-keygen -Y verify`.
+2. Copies the new system from `https://quark.releases.autobutler.org/nixos/cache`. Nix refuses any part without a
+   signature from the trusted cache key. Only the parts the device does not already have are downloaded.
+3. Sets the new system to start at the next boot. `autoReboot` is off by default, so nothing reboots the device.
+
+After that boot, `quark-ota-healthcheck.service` waits up to 120 seconds for Quark and its database to answer. If they
+don't, it restores the previous system, reboots, and records the failed one so it is not tried again. The state files
+are in `/var/lib/quark/ota/`.
+
+The release workflow publishes updates for two boards, `odroidn2` and `rpi4b`. The desktop images have updates turned
+off. After a failed check, scheduled checks wait 24 hours, then 48, then 96, then 7 days.
+
+**Tags and releases.** Each release is a tag like `v0.72.0`. Pushing a tag runs GoReleaser, which builds and uploads
 the release to GitHub Releases (`docs/release.md`). The notes are GitHub's generated "What's Changed" list. `docs:`
 and `test:` commits are left out (`.goreleaser.yaml`).
 
@@ -75,11 +124,16 @@ and `test:` commits are left out (`.goreleaser.yaml`).
 - `GET /version` returns `{"semver", "gitCommit", "goVersion", "buildDate"}`. A development build sends `"NOSEMVER"`
   as `semver`. A release stamps only the version, so it sends `"gitCommit":"NOCOMMIT"` and an empty `buildDate`.
 - `GET /sbom` returns the Go dependency list shown on **Settings → About**.
-- v0.70.0 has no `GET /version/available`, `POST /version/update`, or `/admin/repair` route.
+- `GET /updates/status` (admin) returns `available`, `enabled`, `quietHour`, `state`, `message`, `installedVersion`, and,
+  when they apply, `stagedVersion`, `lastCheckedAt` and `nextRetryAt`.
+- `PUT /updates/settings` (admin) takes `{"enabled": true, "quietHour": 3}`. The hour is 0 to 23, in the Quark's local
+  time.
+- `POST /updates/check` (admin) queues a check and answers 202 with a `jobId`. The settings and check routes answer 409
+  where updates aren't available, and the check route also does while one is already running.
 
 ```bash
 curl -s http://<your-quark>/api/v0/version -H "Authorization: Bearer $TOKEN"
 ```
 
-**On the box.** On a release, `quark version` prints just the number, such as `0.70.0`. `@commit` and the build date
+**On the box.** On a release, `quark version` prints just the number, such as `0.72.0`. `@commit` and the build date
 are added only on a build that stamps them. A development build prints only the commit.

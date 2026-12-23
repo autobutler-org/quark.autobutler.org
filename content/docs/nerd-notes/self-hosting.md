@@ -11,10 +11,9 @@ navigation:
 Most people run Quark on a Quark device. [Getting Started](/docs/start/getting-started) covers that first evening. This
 page is for running the same Quark on hardware you already have.
 
-v0.70.0 no longer ships the bare-metal installer, the `apt` helpers, in-place self-update, or **Repair
-installation**. This page covers the container, which is the route this release still documents for a machine you
-already have. A Quark device's **Settings → Updates** tab says **OS and Quark updates are managed by NixOS.** This
-page does not describe a NixOS install or update procedure.
+This page covers the container, which is the way to run Quark on a machine you already have. There is no installer for
+Debian, Ubuntu or Armbian anymore. A Quark device runs its own system image, and an admin can turn on
+[automatic updates](/docs/settings/versions#turn-on-automatic-updates) for it.
 
 Quark needs a PostgreSQL database. Set `QUARK_DATABASE_URL` before it starts. Releases of the server are for Linux
 only. The AppImage files on a release page are the Linux desktop app.
@@ -27,8 +26,8 @@ The commands, addresses, and settings are in Nerd Notes. A shorter container rec
 1. Start PostgreSQL, create an empty database, and run the container in Nerd Notes with `QUARK_DATABASE_URL` set.
 2. Open `http://<host>:8080`. Put HTTPS in front of that port. Do not expose 8080 to the internet. Then you get the
    same first-run setup a Quark device shows: the terms, your owner account, and a theme.
-3. Later, **Settings → Updates** shows the installed version. It does not start an update. To move a container to a
-   newer release, pull the newer image and recreate the container.
+3. Later, **Settings → Updates and maintenance** shows the installed version. To move a container to a newer release,
+   pull the newer image and recreate the container.
 
 ## If something goes wrong
 
@@ -53,27 +52,38 @@ The commands, addresses, and settings are in Nerd Notes. A shorter container rec
 
 ## Nerd Notes
 
-Checked against quark v0.70.0: its source and its `Dockerfile`. The product's container guide and architecture notes
-at this tag still describe SQLite, in-app updates, and an embedded remote-access node, so these notes follow the
-source. The image is published as `ghcr.io/autobutler-org/quark:0.70.0` and `:latest`, for `linux/amd64` and
-`linux/arm64`. Nothing was run for this check.
+The routes, updates, image contents, probes, multi-instance mode and `quark doctor` were checked against the quark
+v0.72.0 source. The proxy, bundle and first-start database notes were last checked at v0.70.0. The image is published as
+`ghcr.io/autobutler-org/quark:0.72.0` and `:latest`, for `linux/amd64` and `linux/arm64`. Nothing was run for these
+checks.
 
 | Route                               | Good for                              | How you reach it                 |
 | ----------------------------------- | ------------------------------------- | -------------------------------- |
+| [A Quark device](#a-quark-device)   | ODROID-N2, N2+ and Raspberry Pi 4     | `https://quark.local`            |
 | [A Linux machine](#a-linux-machine) | Notes only. The old installer is gone | Needs `QUARK_DATABASE_URL`       |
 | [A container](#in-a-container)      | Docker, Podman, or Kubernetes         | `http://<host>:8080`, behind TLS |
 
-Both run the same binary from the same release. Releases are built for Linux on `x86_64` and `arm64` only. There is no
-macOS, Windows, or 32-bit server build (`.goreleaser.yaml` builds `linux` / `amd64` and `arm64`). The `.AppImage`
-files on a release page are the Linux desktop app, not the server. v0.70.0 publishes
-`quark_Linux_x86_64.tar.gz`, `quark_Linux_arm64.tar.gz`, and `quark_0.70.0_checksums.txt`, plus the AppImage files.
+All three run the same binary from the same release. Releases are built for Linux on `x86_64` and `arm64` only. There
+is no macOS, Windows, or 32-bit server build (`.goreleaser.yaml` builds `linux` / `amd64` and `arm64`). The `.AppImage`
+files on a release page are the Linux desktop app, not the server. v0.72.0 publishes `quark_Linux_x86_64.tar.gz`,
+`quark_Linux_arm64.tar.gz`, and `quark_0.72.0_checksums.txt`, plus the AppImage files.
+
+### A Quark device
+
+A Quark device runs a NixOS image that holds the system, PostgreSQL and Quark together. Each release builds it for two
+boards: the ODROID-N2 (and N2+) and the Raspberry Pi 4. The Armbian images are gone, and so are the ODROID-M1S and
+ODROID-C4 images, which v0.71.1 was the last release to build. Each board also has a desktop image, which shows Quark on
+an attached screen.
+
+Updates replace the whole system at once, are signed, and roll back if the new one does not start. An admin turns them
+on in Settings. They come from `quark.releases.autobutler.org`, which is on an outside CDN. The desktop images do not
+get these updates yet. [Versions](/docs/settings/versions#nerd-notes) has the details.
 
 ### A Linux machine
 
-v0.70.0 publishes Linux archives, and `quark serve` still runs from them, but this release removed `quark install`,
-the `apt` helpers, in-place self-update, and repair. This page does not give a bare-metal install recipe for a flow
-the release no longer ships. A Quark device is updated by its host. **Settings → Updates** says
-**OS and Quark updates are managed by NixOS.**
+v0.72.0 publishes Linux archives, and `quark serve` runs from them, but there is no `quark install`, no `apt` updates,
+no in-place self-update, and no repair. This page does not give a bare-metal install recipe for a flow the release does
+not ship. The **Automatic updates** screen says **Managed outside Quark** on such a machine.
 
 `quark serve` needs `QUARK_DATABASE_URL`. Without it, Quark refuses to start and names that variable. The oldest
 PostgreSQL it starts on is 14.
@@ -133,9 +143,9 @@ A basic install needs `QUARK_DATABASE_URL`. These are the ones you might add:
 | `QUARK_TLS_CERT`           | With `QUARK_TLS_KEY` and `QUARK_INSECURE=false`: your own PEM certificate and key   |
 | `QUARK_RESTART_SUPERVISED` | `1` beside a restart policy, so an admin can use **Restart Quark**                  |
 
-Nothing on the host is changed by starting the container. The image's sudoers file still allows `mount` and `umount`
-under `/var/lib/quark/data/mounts/`. The binary mounts drives through `udisks2`, and this image does not install
-`udisks2`, `restic`, or `pg_dump`. Snapshot backups need `restic` and `pg_dump` on `PATH`.
+Nothing on the host is changed by starting the container. The image includes `restic` and the PostgreSQL 19 client tools
+(`pg_dump`, `pg_restore`, `psql`), which snapshot backups and `quark bundle` need. It does not include `udisks2`, which
+Quark uses to mount drives, or `sudo`.
 
 #### Mount the whole `/var/lib/quark`
 
@@ -209,9 +219,10 @@ A drive Quark can see but cannot mount can still carry `needsRestart: true` in
 
 #### Updates in a container
 
-**Settings → Updates** shows the installed version. It does not download a new binary. Pull a newer image and
-recreate the container. **Restart Quark** exits, so run with `--restart unless-stopped` or `always`. The button
-shows only with `QUARK_RESTART_SUPERVISED=1`.
+**Settings → Updates and maintenance** shows the installed version. A container never downloads a new version itself,
+and its **Automatic updates** screen says **Managed outside Quark**. Pull a newer image and recreate the container.
+**Restart Quark** exits, so run with `--restart unless-stopped` or `always`. The button shows only with
+`QUARK_RESTART_SUPERVISED=1`.
 
 #### PostgreSQL
 
@@ -223,10 +234,10 @@ If the data directory still has `quark.db` and PostgreSQL is empty, start moves 
 the SQLite file as `quark.db.pre-postgres.bak`. `quark move-to-postgres` does the same move by hand. The move is
 one-way.
 
-Content search and music search use PostgreSQL's full-text search. One replica is still the rule.
+Content search and music search use PostgreSQL's full-text search.
 
 A snapshot backup stores the files and one `pg_dump` of the database in a restic repository on the backup drive.
-`restic` and `pg_dump` must be on `PATH`.
+The image has both `restic` and `pg_dump`.
 
 To move a whole install to a new machine or a new volume, take a bundle. With Quark stopped,
 `quark bundle export -o <file>` writes one tar file whose first entry is `postgres.dump`, plus the built-in drive's
@@ -238,10 +249,49 @@ Export needs `pg_dump` on `PATH`.
 
 #### Kubernetes
 
-Run one replica with `strategy: Recreate`, on a `ReadWriteOnce` volume mounted at `/var/lib/quark`. A second copy
-writing the same files would corrupt them, and scaling out is not supported. Set `QUARK_DATABASE_URL`, set
-`QUARK_TRUSTED_PROXIES` to the ingress range, and set `QUARK_RESTART_SUPERVISED=1` in the Deployment's `env`, since
-the Deployment starts Quark again.
+Run one replica with `strategy: Recreate`, on a `ReadWriteOnce` volume mounted at `/var/lib/quark`. To run more than
+one, use [multi-instance mode](#more-than-one-instance). Set `QUARK_DATABASE_URL`, set `QUARK_TRUSTED_PROXIES` to the
+ingress range, and set `QUARK_RESTART_SUPERVISED=1` in the Deployment's `env`, since the Deployment starts Quark again.
+
+Two probes need no sign-in. `GET /api/v0/health/live` answers 200 as soon as Quark accepts connections.
+`GET /api/v0/health/ready` answers 200 once migrations are done and the database answers, and 503 before that and while
+Quark is shutting down.
+
+```yaml
+livenessProbe:
+  httpGet:
+    path: /api/v0/health/live
+    port: 8080
+readinessProbe:
+  httpGet:
+    path: /api/v0/health/ready
+    port: 8080
+```
+
+#### More than one instance
+
+Several instances can share one PostgreSQL database and one files store behind a load balancer. Set
+`QUARK_MULTI_INSTANCE=true` on each, or pass `--multi-instance` to `quark serve`. Run one instance per container.
+
+- Quark serves plain HTTP and never writes its own certificate. End HTTPS at the load balancer, and set
+  `QUARK_TRUSTED_PROXIES` to its range. Setting `QUARK_TLS_CERT` or `QUARK_TLS_KEY` as well stops Quark at startup.
+- A leftover `quark.db` is not moved into PostgreSQL. Do that with a single instance first.
+- Features tied to one machine are off: remote access, USB drives and their roles, camera import, SSH, the device name,
+  **Restart Quark**, and casting to a TV. Their routes that change something answer 409.
+- Updates come from a newer image. Only one instance runs the migrations at a time. An older instance can start on a
+  database that a newer release has already migrated, so instances can be replaced one by one.
+
+### Check a machine with `quark doctor`
+
+`quark doctor` lists the optional software Quark looks for, such as `restic`, the PostgreSQL client tools and `udisks2`.
+It says which features work without each one, and how to fix what is missing. It always exits 0, so don't use it as a
+health check.
+
+```bash
+docker exec quark quark doctor
+```
+
+Any signed-in account gets the same report from `GET /api/v0/doctor`. It is cached, and `?refresh=true` checks again.
 
 ### Troubleshooting
 
@@ -260,8 +310,6 @@ the database is marked dirty and the next start stops. A container with a restar
   clears the mark and starts. Install the newest release, or pull the newest image, and start it again.
 - **If it still refuses,** nothing has been changed. Make a copy of the database before you try the steps the
   message names.
-- **The database is newer than this build.** An older Quark was started on a newer database. Install the release
-  that last ran on this machine, or a later one.
 
 On PostgreSQL, what Quark can't fix reads `the PostgreSQL database … is marked dirty at migration N`. Quark never
 resets a PostgreSQL database on its own, so restore it from your database backup, or follow the message.

@@ -215,7 +215,25 @@ your protection level.
 If your last backup was made that way, back up again. Once the new backup is there, you can delete the old folders
 by hand, on a computer. Those old folders are still ordinary files.
 
-## Checking a backup with Verify
+## Checking a backup
+
+### Quark checks on its own
+
+Quark checks a backup drive soon after each backup, and again once a week, as long as the drive is plugged in. You don't
+turn this on. The drive's card then says **Checked** with a date, or **Its backup failed a check on** with a date.
+
+If a check fails, that copy stops counting toward your protection level, and admins see **A backup failed its check**
+under the bell. Back up onto the drive again, or use another drive.
+
+Everyone can see how the backups stand. Open the app menu and read the line under your Quark's name:
+
+- **Two copies. Last checked Tuesday.** Your files have two good copies, and Quark has checked them.
+- **One copy. Not checked yet.** There is a copy, but no check has run on it.
+- **Only on this Quark.** No backup counts right now.
+
+An admin can tap the line to open the storage screen.
+
+### Check one yourself with Verify
 
 **Verify** on a backup drive's card reads every file in the newest backup on that drive. It compares each one with
 the list Quark wrote when that backup finished. You'll see a message such as "Verified the backup of Nov 8, 07.10:
@@ -359,6 +377,8 @@ Uploads and new folders go to the **Default Storage** drive without asking. Quar
   **Replace soon**, or a backup was deleted. Back up again, or onto a healthier drive.
 - **"It says Back up this Quark, but I backed up before."** A backup made by an older version of Quark is no longer
   read. See [Backups made by an older Quark](#backups-made-by-an-older-quark).
+- **"The bell says A backup failed its check."** Something in that backup is missing or damaged. Back up onto the drive
+  again. If it happens again, replace the drive.
 - **"A drive says Unknown."** Quark couldn't read its health. The drive may still work, but don't count on it as your
   only copy.
 - **"The card says Quark can't reach this drive until it restarts."** An admin can choose **Restart Quark** in
@@ -473,6 +493,18 @@ The live mirror on a USB default-storage drive is not a copy. Offsite isn't trac
 `GET /api/v0/notifications` gives an admin `backup_due` while no backup drive holds a complete run, or `backup_stale`
 once the newest run on any backup drive is at least 30 days old (`notificationutil.BackupStaleAfter`). Non-admins get
 an empty list. The list is worked out on request, so reminders never pile up.
+
+### Scheduled checks
+
+`backup.CheckDueBackups` runs every 15 minutes. It checks an attached backup drive when a run finished after the last
+check, or when the last check is 7 days old. It skips a drive that is away, or that has a backup or restore waiting or
+running. The check is `restic check` without reading every file's data, so it is lighter than **Verify**, which does. The
+result is one settings row per drive, `backupCheck:<serial>`. A **Verify** from the card is not recorded there.
+
+`GET /protection` carries the result as `backupDrives[].lastCheck`. Its `copies` and `lastCheckedAt` are what the app menu's
+line shows, for the least protected drive. A copy made before a failed check does not count. An admin's
+`GET /api/v0/notifications` has one `backup_check_failed` per failed drive. Each check publishes `backup_checked` to every
+account. This section was checked against the quark v0.72.0 source.
 
 ### Drive health
 

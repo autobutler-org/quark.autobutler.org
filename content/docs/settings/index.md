@@ -181,7 +181,8 @@ clients, disks and passwords are each managed, with a link to each page.
 ## Updates
 
 - **Quark version (installed)**: the version your Quark is running, with **What's in this release**.
-- The tab says **OS and Quark updates are managed by NixOS.** There is no **Start update** button.
+- **Automatic updates**: on a Quark device, an admin can have Quark download new versions overnight, or check for one
+  now. It is off until an admin turns it on.
 
 More on versions and release notes: [Versions and release notes](/docs/settings/versions).
 
