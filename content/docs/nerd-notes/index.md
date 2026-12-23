@@ -41,7 +41,7 @@ These notes match Quark 0.70.0.
 - [Sheets](/docs/sheets#nerd-notes): spreadsheets
 - [Sheets formulas](/docs/sheets/formulas#nerd-notes): the functions a spreadsheet can use
 - [Slides](/docs/slides#nerd-notes): slide decks
-- [Books](/docs/books#nerd-notes): every PDF and EPUB on your Quark, in one list
+- [Books](/docs/books#nerd-notes): the library index, the readers, and their endpoints
 - [Feeds](/docs/feeds#nerd-notes): articles from the sites you follow
 - [Chat](/docs/chat#nerd-notes): messages between the people on your Quark
 - [Vault](/docs/vault#nerd-notes): your own passwords, opened with the password you already sign in with
@@ -78,7 +78,7 @@ is on [Self-Hosting](/docs/nerd-notes/self-hosting).
 - [Remote Access](/docs/settings/remote-access): using the phone apps away from home
 - [Vault](/docs/vault): passwords, opened with the password you already sign in with
 - [Calendar](/docs/calendar): the shared household calendar
-- [Books](/docs/books): PDFs and EPUBs, gathered into one list
+- [Books](/docs/books): e-books, PDFs, comics, and audiobooks, to read or play
 - [Security Guide](/docs/help/security-guide): what every owner should do
 - [Versions](/docs/settings/versions): which Quark version these docs describe
 
@@ -446,9 +446,9 @@ The kinds, by group (`pkg/util/eventbus/eventbus.go`):
   progress. The message carries nothing. The status it points at is admin-only. `photo_tags_changed`, when an
   account creates, renames, or deletes one of its photo tags, or puts its tags on photos or takes them off. It only
   says to fetch `GET /api/v0/photos/tags` again. See [Photos](/docs/photos#nerd-notes).
+- **Books:** `book_library_changed`, when the library index or a book's details change. See
+  [Books](/docs/books#nerd-notes).
 - **Catching up:** `resync` means you missed events (`data.dropped` says how many), so fetch again what you hold
-
-Books has no event of its own. [Books](/docs/books#nerd-notes) builds its list on each request.
 
 The rules (`FilterEvent` in `pkg/util/accessutil/accessutil.go`):
 

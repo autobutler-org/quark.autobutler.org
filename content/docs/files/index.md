@@ -482,7 +482,7 @@ Deleting a file to Trash keeps its history. Restore the file and the history com
 - [Photos](/docs/photos): uploading and browsing pictures
 - [Videos](/docs/videos): the films and shows in your Movies and TV folders
 - [Music](/docs/music): the songs among your files, by album, artist, and genre
-- [Books](/docs/books): every PDF and EPUB, in one list
+- [Books](/docs/books): your e-books, PDFs, comics, and audiobooks
 - [Trash](/docs/trash): putting a deleted file back
 - [Google Takeout](/docs/files/google-takeout): moving a Google export onto Quark
 - [Remote Access](/docs/settings/remote-access): using the phone apps away from home
@@ -520,9 +520,9 @@ drive it exists on, such as `[{"serial":"","name":"Built-in storage"}]`. The int
 not read file contents.
 
 **Content search.** `GET /api/v0/files/search/content?q=` searches indexed text in a PostgreSQL `tsvector` column.
-`searchutil.MaxExtractBytes` is 512 KB, so bytes
-past that are not indexed. `limit` defaults to 50 and caps at 200. PDF, Office, EPUB, images, video, and audio are not
-indexed. The Docs, Sheets, and Slides pages call this.
+`searchutil.MaxExtractBytes` is 512 KB, so bytes past that are not indexed. `limit` defaults to 50 and caps at 200. PDF,
+Office, images, video, and audio are not indexed. EPUB and FB2 books are, since v0.71.0, but no page shows those matches
+yet. The Docs, Sheets, and Slides pages call this.
 
 **Photo stepping.** `FileViewerPage` in `lib/pages/file_viewer_page.dart` lists the photo's folder on that file's
 drive only, keeps entries whose `fileKindForName` is `FileKind.image`, and sorts names with `toLowerCase`. SVG is
