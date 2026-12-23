@@ -92,7 +92,8 @@ The toolbar above the page has, from left to right:
 - **Code block** and **quote**
 - **Decrease indent** and **increase indent**
 
-On a narrow screen the toolbar scrolls sideways.
+If the window is too narrow for every button, the toolbar scrolls sideways. A phone has the shorter format bar over the
+keyboard instead, described under [Read, then edit](#read-then-edit).
 
 ---
 
@@ -177,6 +178,9 @@ Quark saves the copy beside the original, with the same name, and opens it in Do
 A document is an ordinary file in Files. You can move it, rename it, share it with another account from its
 **Share…** menu, delete it to Trash, and restore it, like any other file. Its words are included in the Docs, Sheets
 and Slides search.
+
+Quark keeps earlier versions of a document on the internal drive. Open the file's menu in Files and choose **Version
+history** to preview, compare, name, or restore one. See [Version history](/docs/files#version-history).
 
 ---
 

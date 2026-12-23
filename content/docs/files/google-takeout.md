@@ -114,8 +114,8 @@ PowerPoint) or as PDFs. Here is what Quark does with each:
 
 - **PowerPoint files** open in [Slides](/docs/slides#powerpoint-in-and-out). Use **Import PowerPoint** in Slides, or
   **Open as presentation** from the file's menu in **Files**.
-- **Excel files**: open one in **Files**, and Quark offers to turn it into a spreadsheet you can edit. Your original
-  file stays as it is. See [Sheets](/docs/sheets#bring-a-spreadsheet-into-quark).
+- **Excel files** open in **Files** to read. To edit one, tap **Open as Quark sheet** at the top. Your original file
+  stays as it is. See [Sheets](/docs/sheets#bring-a-spreadsheet-into-quark).
 - **Word files** open in **Files** to read. To edit one, tap **Open as Quark doc** at the top of the document. Quark
   makes a copy you can edit in [Docs](/docs/docs) and leaves your Word file as it is. The copy leaves out pictures
   and flattens tables. See [Word documents](/docs/files/file-types#word-documents).

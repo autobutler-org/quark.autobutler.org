@@ -37,6 +37,9 @@ tools are along the top, with Present at the top right.](/assets/docs/slides-ove
 
 ### Open a PowerPoint file
 
+To read or present a PowerPoint file as it is, tap it in [Files](/docs/files/file-types#powerpoint-presentations). To
+edit it, bring it into Slides:
+
 1. On the Slides page, tap **Import PowerPoint**. On a phone, tap the **+** button in the bottom corner, then
    **Import a PowerPoint file**.
 2. Choose **From your Quark** or **From this device**, then pick the file.
@@ -76,11 +79,30 @@ What you can do:
 - **Speaker notes** under the slide, one set per slide.
 - **Keyboard shortcuts**: press `?` or F1 for the list.
 
-On a phone, the same tools sit under the **Insert** and **Format** menus.
-
 On a wide window, the slide list sits on the left and the properties panel on the right. Drag the edge of either one
 to make it wider or narrower. **Hide slides** and **Hide properties** in the toolbar put them away, and **Show
-slides** and **Show properties** bring them back. On a phone, the slides stay in a strip across the top.
+slides** and **Show properties** bring them back. On a narrower window, the slides are a strip across the top.
+
+### On a phone
+
+The slide fills the width of the screen, with small pictures of every slide in a strip under it. The line under the
+presentation's name shows which slide you are on and whether it is saved.
+
+- Tap a small slide to go to it. Press and hold it to move, duplicate, or delete it.
+- Tap the **+** at the end of the strip to add a slide.
+- The bar along the bottom has **Text**, **Image**, **Shape**, **Layout**, and **Undo**.
+- **More**, at the top, holds the rest: **Redo**, **Speaker notes**, **Insert**, **Format**, **Share**, **Version
+  history**, and **Download**, which saves a PowerPoint copy.
+
+### Go back to an earlier version
+
+Tap the **Version history** button in the top bar. On a phone, it is under **More**. In a mid-size window, it is under
+**Format**. Quark saves your latest changes first, then lists the versions it has kept. You can preview, compare, name,
+or restore one, the same as in Files. See [Version history](/docs/files#version-history).
+
+After a restore, **Undo** can't take you back. Restore the version called "Before restore" instead.
+
+A presentation on a USB drive has no version history.
 
 ## Presenting
 
@@ -96,7 +118,9 @@ Tap **Present**, or choose **Present from this slide** in a slide's **⋮** menu
 ## PowerPoint in and out
 
 **Bringing a file in.** Quark opens `.pptx` files, and the related `.pptm` and `.ppsx`. It does not open the older
-`.ppt` format. In Files, a PowerPoint file's menu also has **Open as presentation**, which does the same thing.
+`.ppt` format, or OpenDocument presentations (`.odp`). In Files, a PowerPoint file's menu also has **Open as
+presentation**, which does the same thing. So does **Open as Quark slides** in the
+[PowerPoint viewer](/docs/files/file-types#powerpoint-presentations).
 
 The new presentation is saved next to the PowerPoint file. The PowerPoint file itself is not changed. Its pictures stay
 out of your Photos library.
@@ -133,8 +157,9 @@ If two people edit the same presentation at once, the last save wins. Quark does
 
 ## Nerd Notes
 
-The page above Nerd Notes was checked against the quark v0.70.0 user journeys. The Import and Export notes below were
-last checked at v0.56.2. The user journeys are
+The phone layout, version history, and PowerPoint viewer were checked against quark v0.72.0, and the rest of the page
+above Nerd Notes against the v0.70.0 user journeys. The Import and Export notes below were last checked at v0.56.2.
+The user journeys are
 [`docs/user-journeys/slides.md`](https://github.com/autobutler-org/quark/blob/main/docs/user-journeys/slides.md); the
 shortcut list is
 [`docs/slides-keyboard-shortcuts.md`](https://github.com/autobutler-org/quark/blob/main/docs/slides-keyboard-shortcuts.md).
@@ -174,8 +199,11 @@ to import."
 **Preview without importing.** `GET /api/v0/previews/slides?filePath=…` runs the same converter on a `.pptx`, `.pptm`
 or `.ppsx` and returns the `.qslide` JSON without writing anything beside the file. Pictures are named
 `part:ppt/media/…` and served by `GET /api/v0/previews/part`, macros are never opened, and the import's warnings are
-counted in the `X-Quark-Import-Warnings` response header. The app does not call this route in v0.70.0: tapping a
-PowerPoint file in Files still opens the generic viewer.
+counted in the `X-Quark-Import-Warnings` response header. The read-only viewer at `/presentation/<path>` uses this
+route, and so do previews of a PowerPoint file's versions.
+
+**Phone layout.** Below 600 pixels wide the editor uses the phone layout. Between 600 and 860 pixels, **Version
+history** is in the **Format** menu.
 
 **Export.** `GET /api/v0/files/export/pptx` streams the download. It carries the aspect ratio, shapes, lines, text and
 formatting, pictures, groups, rotation, stacking order, backgrounds, speaker notes, and fade, push, wipe and zoom

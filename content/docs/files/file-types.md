@@ -39,25 +39,26 @@ Nothing on the details page converts the file. It stays on your drive as it is.
 | Audio                   | `.mp3`, `.m4a`, `.flac`, `.wav`      | Opens the audio player                       |
 | 3D models               | `.stl`, `.obj`, `.ply`, `.3mf`       | Opens the 3D viewer                          |
 | G-code                  | `.gcode`, `.gco`, `.g`               | Opens the toolpath, one layer at a time      |
-| CSV and Excel           | `.csv`, `.xlsx`, `.xlsm`             | Offers to convert it to a Quark sheet        |
+| PowerPoint              | `.pptx`, `.pptm`, `.ppsx`            | Opens a read-only presentation viewer        |
+| Excel                   | `.xlsx`, `.xlsm`                     | Opens a read-only workbook viewer            |
+| CSV                     | `.csv`                               | Offers to convert it to a Quark sheet        |
 | Archives                | `.zip`, `.tar`, `.gz`, `.7z`, `.rar` | Opens like a folder                          |
-| Everything else         | `.pptx`, `.epub`, `.xls`, `.ods`     | Details page with **Download**               |
+| Everything else         | `.epub`, `.xls`, `.ods`, `.odp`      | Details page with **Download**               |
 
 Quark decides by the extension, not by what is inside the file. A photo opened from Files can also step through the
 other pictures in that folder. See [A photo opened from Files](/docs/files#a-photo-opened-from-files).
 
 ## What does not open in Quark
 
-Older `.xls` workbooks, OpenDocument spreadsheets and presentations (`.ods`, `.odp`), older `.doc` Word files, EPUB
-books, and any kind not listed above don't open inside Quark. Tapping one shows its name and type, with **Download**
-and, on the phone apps, **Open with…**.
+Older Office files (`.doc`, `.xls`, `.ppt`), OpenDocument spreadsheets and presentations (`.ods`, `.odp`), Office
+templates, EPUB books, and any kind not listed above don't open inside Quark. Tapping one shows its name and type, with
+**Download** and, on the phone apps, **Open with…**.
 
-Word documents (`.docx`) do open now, to read. See [Word documents](#word-documents).
+For an `.ods` or `.odp` file, or a newer Office template such as `.dotx`, that page also shows what the file says about
+itself, such as its title, author, and dates. See [Document properties](#document-properties).
 
-A PowerPoint file (`.pptx`, `.pptm`, or `.ppsx`) lands on that same details page when you tap it. Its menu also has
-**Open as presentation**, which makes a Quark slideshow beside the file and opens it. The PowerPoint file is left
-where it was. You can do the same from **Slides** with **Import PowerPoint**. Pictures that import copies out for the
-slideshow stay out of [Photos](/docs/photos).
+Newer Word, PowerPoint, and Excel files do open, to read. See [Word documents](#word-documents),
+[PowerPoint presentations](#powerpoint-presentations), and [Excel workbooks](#excel-workbooks).
 
 Quark slideshows (`.qslide`) open in the Slides editor. Slides is part of the app. There is no switch to turn it off.
 
@@ -126,6 +127,35 @@ What to expect:
 
 Older `.doc` files are not read. They get the details page with **Download**.
 
+### PowerPoint presentations
+
+Tapping a `.pptx`, `.pptm`, or `.ppsx` file opens it to read, one slide at a time. Step through it with the previous and
+next buttons. On a wide window there is also a strip of small slides to pick from. **Speaker notes** shows or hides the
+notes.
+
+- **Present** fills the window, starting from the slide you are on.
+- **Open as Quark slides** saves a copy beside the original that you can edit in [Slides](/docs/slides), and opens it.
+  The PowerPoint file is not changed. If the copy couldn't hold everything, Quark lists what was left out first.
+- **Properties** shows details about the file. See [Document properties](#document-properties).
+- **Download** saves the original file.
+
+If Quark can't draw something in the file, a notice at the top says "Some parts of this presentation could not be
+shown." Macros never run.
+
+The file's menu in Files also has **Open as presentation**, which makes the same editable copy without opening the
+viewer first. You can do it from **Slides** too, with **Import PowerPoint**. Pictures copied out for the slideshow stay
+out of [Photos](/docs/photos).
+
+OpenDocument presentations (`.odp`) are labeled as presentations in Files, but Quark can't show their slides yet. They
+get the details page. So do older `.ppt` files. To use one in Quark, save it as `.pptx` in the app that made it.
+
+### Document properties
+
+**Properties**, the **(i)** button at the top of the Word, PowerPoint, Excel, and Markdown viewers, shows what a file
+says about itself: its title, author, subject, when it was created and changed, and the app that made it. It also
+counts words, slides, or sheets. Details the file doesn't have are left out. A Markdown file shows only its word and
+character counts.
+
 ### Spell check
 
 On the iPhone and Android apps, the text editor underlines misspellings in `.txt`, `.md`, `.markdown`, and `.rst`
@@ -133,13 +163,28 @@ files. Code, `.log`, and `.env` files are not checked. In a browser, nothing is 
 
 ## Spreadsheets from elsewhere
 
-Tapping a `.csv`, `.xlsx`, or `.xlsm` file asks **Convert to .qsheet?** Choose **Convert** and Quark makes a new Quark
-spreadsheet with the same name next to the original, then opens it. The original file is not changed or deleted.
+### Excel workbooks
 
-- If a `.qsheet` with that name is already there, an Excel workbook asks first: **Open existing** or **Replace**.
-- A CSV does not ask. Converting it again replaces the `.qsheet` of the same name, including any edits you made to it.
+Tapping an `.xlsx` or `.xlsm` file opens it to read. Switch sheets with the tabs, and select a cell to see all of it.
+You can copy cells, but you can't change them. A formula shows the last result Excel saved. Macros never run.
 
-Older `.xls` workbooks are not converted. They get the details page with **Download**.
+To edit the workbook, tap **Open as Quark sheet**. Quark makes a Quark spreadsheet with the same name next to the
+original and opens it in [Sheets](/docs/sheets). The original file is not changed. If a `.qsheet` with that name is
+already there, choose **Open existing**, **Replace**, or **Cancel**. [Sheets](/docs/sheets#from-excel) lists what comes
+across.
+
+**Properties** and **Download** are in the top bar too.
+
+Older `.xls` workbooks and OpenDocument spreadsheets (`.ods`) can't be read or converted. They get the details page with
+**Download**.
+
+### CSV files
+
+Tapping a `.csv` file asks **Convert to .qsheet?** Choose **Convert** and Quark makes a new Quark spreadsheet with the
+same name next to the original, then opens it. The original file is not changed or deleted.
+
+A CSV does not ask about a spreadsheet that is already there. Converting it again replaces the `.qsheet` of the same
+name, including any edits you made to it.
 
 ## Photos and pictures
 
@@ -314,12 +359,11 @@ The new file holds the same encoding, so it won't play there either.
 
 ## If something goes wrong
 
-- **I tapped an office file and only saw Download.** Quark opens `.docx`, `.docm`, `.odt`, and `.rtf` to read. Older
-  `.doc` and `.xls` files, and OpenDocument spreadsheets and presentations, don't open in the app. Use **Download** or
-  **Open with…**.
+- **I tapped an office file and only saw Download.** Older `.doc`, `.xls`, and `.ppt` files, and OpenDocument
+  spreadsheets and presentations (`.ods`, `.odp`), don't open in the app. Use **Download** or **Open with…**.
 - **I can't type in a Word document.** The viewer is read-only. Tap **Open as Quark doc** to get a copy you can edit.
-- **A PowerPoint didn't open in Slides.** Tap is the details page. Use **Open as presentation** on the file's menu, or
-  **Import PowerPoint** on the Slides page.
+- **I can't edit a PowerPoint or Excel file.** Those viewers are read-only too. Tap **Open as Quark slides** or **Open as
+  Quark sheet**. If the button isn't there, your account doesn't have Slides or Sheets. Ask an admin.
 - **A Markdown alert looks like a quote.** The marker has to be `> [!NOTE]` (or Tip, Important, Warning, Caution) at
   the start of the quote. Other quote styles stay quotes.
 - **A diagram in a Markdown file shows as code.** Quark couldn't draw it and says why under the block: "Couldn't draw
@@ -343,13 +387,14 @@ The new file holds the same encoding, so it won't play there either.
 
 ## Nerd Notes
 
-Checked against quark v0.70.0.
+The Office file sections were checked against quark v0.72.0, and the rest against v0.70.0.
 
 **Routing.** The client extension table is `lib/utils/file_kind.dart`. The server's `fileType` is a hint for older
 clients and is not what picks a viewer. `viewerRouteFor` in `lib/router.dart` sends Markdown to `/markdown/…`, source
-and plain text to `/code/…`, 3D models to `/model/…`, and Word-like documents to `/document/…`. `.qdoc`, `.qsheet`,
-and `.qslide` open their editors. `slideshow` (`.pptx`, `.ppt`), `epub`, `xlsx`, `csv`, and `generic` use the details
-page (`usesGenericFileViewer`). CSV and Excel are offered a conversion before that page when you tap them in Files.
+and plain text to `/code/…`, 3D models to `/model/…`, Word-like documents to `/document/…`, PowerPoint files to
+`/presentation/…`, and Excel workbooks to `/workbook/…`. `.qdoc`, `.qsheet`, and `.qslide` open their editors. `epub`,
+`csv`, `generic`, and `.odp` use the details page at `/view/…`. A CSV is offered a conversion before that page when you
+tap it in Files.
 
 **Document viewer.** `documentViewerExtensions` in `lib/utils/document_viewer_files.dart` is `.docx`, `.docm`,
 `.odt`, and `.rtf`. All four map to `FileKind.docx`. `DocumentViewerPage` reads
@@ -361,11 +406,17 @@ Quark doc** calls `POST /api/v0/files/convert/document?filePath=`, which writes 
 `path` and any `warnings`, such as `1 table flattened to text`. A `.qdoc` of that name already there is a 409 unless
 `overwrite` is asked for.
 
-**Not wired up.** Server-side readers for OpenDocument spreadsheets and presentations (`.ods`, `.odp`) and older
-`.xls` are not called by a viewer. `.odp` import lives in `pkg/util/odputil` and nothing in the app calls it. Those
-files stay on the details page. Do not describe them as opening in Quark. PowerPoint import is on screen:
-`SlidesService.powerPointExtensions` is `.pptx`, `.pptm`, and `.ppsx`, and the file menu entry is **Open as
-presentation**.
+**Presentation and workbook viewers.** `GET /api/v0/previews/slides` and `GET /api/v0/previews/sheet` convert the file
+to `.qslide` or `.qsheet` JSON and store nothing. **Open as Quark slides** calls `POST /api/v0/files/import/pptx`, and
+**Open as Quark sheet** calls `POST /api/v0/files/convert/xlsx`. Both buttons are hidden when the account doesn't have
+Slides or Sheets.
+
+**Document properties.** `GET /api/v0/previews/properties?filePath=` reads only the file's metadata entry, for the
+extensions in `lib/utils/document_properties_files.dart`. The viewers replace the saved counts with their own, and the
+sheet then says "Counts from this preview." Markdown counts are worked out in the app, with no request.
+
+**No viewer yet.** The Quark has no reader for the contents of `.ods`, `.odp`, `.doc`, `.xls`, or `.ppt`. An `.odp` is
+classed as a presentation, but `/previews/slides` doesn't accept it, so it opens the details page with its properties.
 
 **Slides.** Migration `035_drop_slides_feature_flag` removed the old admin switch. `.qslide` always opens in the editor.
 
