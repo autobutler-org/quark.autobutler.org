@@ -428,7 +428,8 @@ The kinds, by group (`pkg/util/eventbus/eventbus.go`):
   `public_settings_changed`, `hostname_changed`
 - **Chat:** `chat_channel_changed`, `chat_key_needed`, `chat_key_granted`, `chat_message_created`,
   `chat_message_deleted`, `chat_message_edited`, `chat_reaction_changed`, `chat_read_marker_changed`, `chat_typing`,
-  and `chat_branch_changed` (a reply in a message's side conversation was posted or deleted)
+  `chat_presence_changed`, `chat_branch_changed` (a reply in a message's side conversation was posted or deleted), and
+  `chat_saved_changed` (your own saved list changed)
 - **Chat polls:** `chat_poll_answer_changed` (someone answered a poll that shows names, or changed their answer),
   `chat_poll_answers_changed` (an anonymous poll's answers changed; it carries no answer, so fetch again), and
   `chat_poll_closed` (the author closed a poll; a poll that closes on its timer sends nothing)
@@ -450,7 +451,7 @@ The rules (`FilterEvent` in `pkg/util/accessutil/accessutil.go`):
 
 - Being an admin adds nobody to these: chat messages, edits, reactions, side-conversation replies, poll events, and
   typing go only to the people in that channel. Key requests and grants go only to the members they concern. Every
-  event about a direct message goes only to the people in it. A read marker, `vault_changed`, `feed_changed`,
+  event about a direct message goes only to the people in it. A read marker, `chat_saved_changed`, `vault_changed`, `feed_changed`,
   `photo_tags_changed`, and `upload_session_changed` go only to the account they belong to. Admins hear every other
   event.
 - Everyone else hears an event about a path only when they can read that path. Trash changes, account and settings

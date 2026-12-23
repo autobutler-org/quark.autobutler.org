@@ -77,6 +77,42 @@ safe, and delete it when you are done with it.
 
 ---
 
+## Chat
+
+[Chat](/docs/chat) messages and the files in them are locked on your device before they are sent. Your Quark stores them
+without being able to read them. It can still see who is in a channel, who sent a message, and when.
+[What stays private](/docs/chat#what-stays-private) has the full list.
+
+Three things are worth knowing:
+
+- **You can check who you are talking to.** Compare a safety number with the other person, face to face or on a call. That
+  proves nobody swapped their key. If a key changes later, Quark warns you and stops sharing keys with that person until
+  you check. See
+  [Check that you are talking to the right person](/docs/chat#check-that-you-are-talking-to-the-right-person).
+- **Old messages can delete themselves.** A channel can delete messages after a number of days you pick. It can't reach
+  a backup you already made, or a copy someone kept. See [Auto-delete messages](/docs/chat#auto-delete-messages).
+- **Anyone using your signed-in phone or computer can read your chat.** Keep a screen lock on.
+
+---
+
+## App logs
+
+The phone and desktop apps keep a small log on your own device: when the app started, and problems it ran into. It helps
+someone work out what went wrong. The web app keeps none.
+
+**Nothing is sent on its own,** not even after a crash. To share the log:
+
+1. Open **Settings → About** and tap **View app logs**.
+2. Read what is in it. **Show exactly what's in them** lists every line.
+3. Tap **Send to support**, **Save to a file**, or **Copy**. **Send to support** opens your device's share menu, and you
+   send it yourself with your own email or messaging app. On Linux, use one of the other two.
+
+Before anything is written, and again before you share it, Quark takes out passwords, sign-in codes, file and folder
+names, and quoted text such as messages. The address of your Quark stays in. The cleanup works by recognizing what
+these things look like, so it could miss something unusual. Look through the lines before you send them.
+
+---
+
 ## The 3-2-1 backup rule
 
 Quark stores your files. Quark is also a physical box, and boxes fail, flood, and get stolen.
@@ -197,6 +233,7 @@ Knowing the limits helps you decide what to store and how.
 ## Related
 
 - [Vault](/docs/vault): your saved logins
+- [Chat](/docs/chat): messages, safety numbers, and what stays private
 - [Storage and Backups](/docs/system/storage-and-backups): backup drives and snapshot backups
 - [Remote Access](/docs/settings/remote-access): reaching Quark away from home
 - [Accounts and Sharing](/docs/users): admins, members, and turning accounts off
@@ -226,6 +263,15 @@ yet"}`.
 - Exports (`quark_vault.json`, `quark_vault.csv`) are written in the app, in plaintext.
 - A snapshot backup stores the vault and chat inside one PostgreSQL dump, `postgres_backup.dump`, in the backup
   drive's encrypted restic repository, with a `.mac` that binds the dump to the Quark that wrote it.
+
+**Chat.** Checked against quark v0.72.0. Channel keys are sealed with X-Wing (X25519 and ML-KEM-768), and each device pins
+the public keys it has seen. [Chat's Nerd Notes](/docs/chat#nerd-notes) has the details.
+
+**App logs.** Checked against quark v0.72.0 (`lib/utils/app_log.dart`). The log is at most 1 MiB: one 512 KiB file and the
+one rotated out before it. `redactLogText` runs when an entry is written and again in `AppLog.readForSharing()`, the
+only text the app hands out. It replaces credentials with `[redacted]`, quoted text with `"[text]"`, folder paths with
+`[path]`, file names with a known extension with `[file]`, and a URL's path after `/api/v0/<area>` with `/[path]`. A
+secret with no label, quotes or known extension is not recognized. The shared file is `quark-app-logs.txt`.
 
 **The calendar link.** `GET /api/v0/calendar/ical/url` returns a link to `GET /api/v0/calendar/ical` that carries the
 caller's own session token as `?token=`. The other calendar app presents it on every fetch, which keeps that session

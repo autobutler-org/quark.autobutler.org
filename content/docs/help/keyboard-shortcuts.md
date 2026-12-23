@@ -246,10 +246,15 @@ In Week and Day view, focus an event with Tab, then:
 | ----------- | --------------------------------- |
 | Enter       | Send the message, on any keyboard |
 | Shift+Enter | Start a new line                  |
+| Ctrl+B      | Make the selected words bold      |
+| Ctrl+I      | Make the selected words italic    |
+
+On a Mac, use Cmd in place of Ctrl.
 
 On a phone's on-screen keyboard, the Enter key is a send button.
 
 Type `@` to mention someone. A list of names appears: ↑ ↓ move through it, Tab or Enter picks a name, and Esc closes it.
+Type `:` and two letters of an emoji's name for the same kind of list.
 
 ---
 
@@ -268,7 +273,7 @@ as at v0.69.0. The other sections were last checked against v0.56.2.
   Find and replace is `lib/widgets/slides/find/slide_find_shortcuts.dart`; presenting is
   `lib/widgets/slides/present/slide_present_shortcuts.dart`.
 - Chat: `packages/quark_widgets/lib/src/chat/quark_message_composer.dart`. Since quark #3340, a hardware Enter sends on
-  every platform, and the on-screen keyboard's action is Send.
+  every platform, and the on-screen keyboard's action is Send. Chat was last checked against v0.72.0.
 - Calendar: `packages/quark_widgets/lib/src/calendar/calendar_time_grid/time_grid_event_mover.dart`.
 - Docs text keys: `lib/utils/editor_shortcuts.dart`. Sheets: `packages/data_table/lib/src/data_sheet/`. The 3D viewer:
   `packages/quark_widgets/lib/src/model_viewer/quark_model_viewer.dart`.

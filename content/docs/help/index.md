@@ -432,8 +432,10 @@ The vault does not live on a plug-in drive, and it does not wait for one. Reconn
 [support@autobutler.org](mailto:support@autobutler.org)
 
 Include your Quark's version and your app's version.
-[Versions](/docs/settings/versions#see-which-version-you-run) shows where both live. In the phone apps, **Settings →
-About → Copy app logs** copies this device's app log so you can paste it into the report. Nothing is sent on its own.
+[Versions](/docs/settings/versions#see-which-version-you-run) shows where both live. In the phone and desktop
+apps, **Settings → About → View app logs** shows this device's app log and lets you send, save or copy it. Passwords, file
+names and messages are taken out first, and nothing is sent on its own. See
+[App logs](/docs/help/security-guide#app-logs).
 
 ## Related
 
