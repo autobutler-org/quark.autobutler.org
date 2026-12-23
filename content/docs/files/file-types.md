@@ -143,22 +143,21 @@ Older `.xls` workbooks are not converted. They get the details page with **Downl
 
 ## Photos and pictures
 
-JPEG, PNG, GIF, WebP, HEIC, HEIF, BMP, TIFF, and raw camera files open in the image viewer. SVG drawings open in
-their own viewer.
+JPEG, PNG, GIF, WebP, HEIC, HEIF, AVIF, JPEG XL, BMP, TIFF, and raw camera files open in the image viewer. SVG drawings
+open in their own viewer.
 
 - **BMP, TIFF, and raw camera files** are turned into a JPEG by your Quark for viewing. The original file is not
   changed. Every common raw format counts, including `.cr2`, `.cr3`, `.nef`, `.arw`, `.dng`, `.orf`, `.rw2`, `.raf`,
   `.pef`, and `.x3f`. For a raw file, Quark shows the preview picture the camera saved inside it.
-- **HEIC and HEIF** (the iPhone's format) are not converted by your Quark. The viewer shows a screen-sized preview
-  that a phone, tablet, or browser that can read HEIC made and stored. A HEIC that no such app has opened yet may
-  show nothing in a desktop app or another browser. The original is untouched, and **Download** still saves it.
-- **AVIF** opens in the viewer. Your Quark makes its thumbnail.
-- **JPEG XL** (`.jxl`) is listed as a picture, but Quark does not draw it. The tile reads **No preview on this
-  device**. The viewer shows the picture where your device can, and otherwise says "This photo can't be shown here.
-  You can still download it."
-- **Thumbnails in the file list.** JPEG, PNG, GIF, WebP, TIFF, BMP, AVIF, and raw camera files get a small picture.
-  A HEIC gets one once an app has made it. JPEG XL keeps a plain icon. A tile that has no preview says why. See
-  [Photos](/docs/photos#if-something-goes-wrong).
+- **HEIC and HEIF** (the iPhone's format) are shown from a screen-sized copy your Quark makes, so they open in any app or
+  browser. The original is untouched, and **Download** still saves it.
+- **AVIF and JPEG XL** (`.avif`, `.jxl`) open in the viewer. Your Quark makes the thumbnail, and a JPEG to show.
+- A JPEG XL over 24 megapixels, or over 64 MB, is too large for your Quark to read. The viewer shows it where your device
+  can, and otherwise says "This photo can't be shown here. You can still download it."
+- **HDR photos** show brighter highlights on an HDR screen in the iPhone and Android apps and in some browsers. See
+  [A photo's menu and the viewer](/docs/photos#a-photos-menu-and-the-viewer).
+- **Thumbnails in the file list.** Every format above gets a small picture, except SVG. A tile that has no preview says
+  why. See [Photos](/docs/photos#if-something-goes-wrong).
 - A very large TIFF, such as a big scan, still opens. The viewer shows it at 4096 pixels on its long side.
   **Download** saves the full-size original.
 
@@ -302,8 +301,8 @@ The new file holds the same encoding, so it won't play there either.
   instead." The desktop apps always show the code, with no note.
 - **A picture in a Markdown file is a button.** It is hosted on the web. Tap **Load remote image** if you want it.
   Quark waits so that opening the file does not contact that site on its own.
-- **A HEIC photo shows nothing.** No app that can read HEIC has made its preview yet. Open it once in the iPhone or
-  Android app, or in Safari, or download it.
+- **A HEIC photo shows nothing.** Your Quark couldn't read it. It may be damaged, animated, or too large. Open it once in
+  the iPhone or Android app, or in Safari, or download it.
 - **A 3D model shows a note instead of the model.** It is over 64 MB, too detailed, or too slow to open. **Download**
   still works.
 
@@ -371,11 +370,12 @@ previews use.
 
 **Pictures.** `rawImageExtensions` in `file_kind.dart` mirrors the server's RAW list: `.raw`, `.cr2`, `.cr3`, `.nef`,
 `.nrw`, `.arw`, `.srf`, `.sr2`, `.orf`, `.rw2`, `.pef`, `.dng`, `.raf`, `.rwl`, `.x3f`, `.3fr`, `.iiq`, `.erf`,
-`.mrw`, `.srw`, `.kdc`, `.dcr`, and `.mos`. `serverConvertedImageExtensions` (TIFF, BMP, and every RAW) are asked for
-with `?format=jpeg`. A RAW is served from the JPEG preview embedded in it. `heicImageExtensions` are shown from the
-stored thumbnail and screen-sized preview, `GET /api/v0/thumbnails/<path>`, which is a 404 with
-`"clientRender": true` until an app uploads one. `format=jpeg` on a HEIC returns the HEIC. AVIF is decoded on the
-Quark. `undecodedImageExtensions` is `.jxl`. G-code (`.gcode`, `.gco`, `.g`) opens `/gcode/…`.
+`.mrw`, `.srw`, `.kdc`, `.dcr`, and `.mos`. `serverConvertedImageExtensions` (TIFF, BMP, AVIF, JPEG XL, and every RAW)
+are asked for with `?format=jpeg`. A RAW is served from the JPEG preview embedded in it. `heicImageExtensions` are shown
+from the screen-sized preview the Quark makes with libheif, `GET /api/v0/thumbnails/<path>?size=preview`. It is a 404 with
+`"clientRender": true` when the Quark can't decode the file and no app has uploaded one. `format=jpeg` on a HEIC returns
+the HEIC. A JPEG XL is decoded up to 24 megapixels and 64 MiB. HEIC, JPEG XL, and HDR were checked against quark v0.72.0.
+G-code (`.gcode`, `.gco`, `.g`) opens `/gcode/…`.
 `thumbnailImageExtensions` are the ones that get a file-list thumbnail. Stepping through a folder is
 `FileKind.image` only, so SVG does not step.
 
