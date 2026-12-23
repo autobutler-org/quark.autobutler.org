@@ -1,6 +1,6 @@
 ---
 title: Settings Reference
-description: Every Settings tab and card, the admin-only controls, and what Delete account and Reset this Quark erase
+description: Every section of Settings, the admin-only controls, and what Delete account and Reset this Quark erase
 navigation:
   title: Settings Reference
   order: 1
@@ -8,21 +8,36 @@ navigation:
 
 # Settings Reference
 
-Settings is where you make Quark look and behave the way you like. You also manage your account and your sessions
-there, and turn remote access on or off. Admins look after updates and the household's shared choices there too.
+Settings is where you make Quark look and behave the way you like, and where you manage your account and your sessions.
+For admins, it's also where the whole Quark is looked after: the people on it, its drives and backups, its health,
+remote access and updates.
 
-This page goes through each tab in order. Items marked **admins only** don't appear for other accounts. If someone
+This page goes through each section in order. Items marked **admins only** don't appear for other accounts. If someone
 tries one anyway, Quark refuses.
 
 Not sure whether you are an admin? See [Accounts and Sharing](/docs/users).
 
 ## How to use it
 
-1. Open **Settings** from the app drawer.
-2. Pick a tab along the top: **General**, **Account**, **Network**, **Updates** or **About**.
+1. Open **Settings** from the app drawer. You see one list of sections.
+2. Pick a section. On a phone it opens on its own page, with a back button to the list. On a wide window the list stays
+   on the left and the section opens beside it.
 3. Make your change. Most settings save the moment you change them. There is no Save button to look for.
 
-Each tab has its own link, so you can bookmark one or send it to someone in your household.
+The list has three groups:
+
+- **For you**: [General](#general) and [Account](#account).
+- **This Quark**: [People, Storage and backups, Health, and Jobs](#people-storage-health-and-jobs),
+  [Network and remote access](#network), and [Updates and maintenance](#maintenance).
+- **Help**: [About](#about).
+
+Changes under **This Quark** apply to the whole household, so those sections are admins only. The one exception is
+**Jobs**, which everyone has. If you're not an admin, it's the only row you see in that group.
+
+Each section has its own link, so you can bookmark one or send it to someone in your household.
+
+There used to be separate **System** and **Users** pages, and for a short while one called **Quark Admin**. All of it
+is in Settings now. Old links and bookmarks still open the right section.
 
 ---
 
@@ -38,10 +53,17 @@ Each tab has its own link, so you can bookmark one or send it to someone in your
 - **Theme color**: pick a swatch, or drag the hue slider for a color of your own. It belongs to your account on this
   Quark, so it follows you to your other devices. **Use this Quark's default** goes back to the household color.
 - **This Quark's default**: admins only. The theme color for everyone who hasn't picked their own.
-- **Calendar opens on**: whether [Calendar](/docs/calendar) opens on **Day**, **Week**, **Month** or **Upcoming**.
-  Saved on this device only.
-- **Notifications**: admins only. One switch for each backup reminder: **No backup yet** and **Backup out of date**.
-  Turning one off affects only you. Other admins still get it.
+- **Calendar opens on**: which view [Calendar](/docs/calendar) starts in, such as **Week** or **Month**. **Automatic**
+  shows a list on a phone. Saved on this device only.
+- **Remind me before new events**: the reminder a new calendar event starts with, one choice for events with a time and
+  one for all-day events. **Also remind me about everyone else's events** adds the rest of the household's.
+- **Morning summary** and **Calendar alerts**: in the iPhone and Android apps only. An alert each morning with what's on
+  that day, and an alert on this phone when a calendar reminder is due.
+- **Calendar color**: the color your events are drawn in. An admin can pick a color for each account.
+- **Notifications**: a switch for each thing the bell can tell you about. Everyone has **New feed articles**, **Calendar
+  reminders** and **Quiet hours**, which silences new feed notifications between the times you set. Admins also have
+  **No backup yet**, **Backup out of date**, **Camera card connected**, **Backup failed its check** and **Only one
+  admin**. Turning one off affects only you. Other admins still get it.
 - **Photos on this device**: in the phone and desktop apps, not in a web browser. Photos you open are kept on the
   device, so they open quickly and without a connection. See [Photos kept on a device](#photos-kept-on-a-device) below.
 - **Albums kept on this device**: in the phone and desktop apps. The albums you chose to keep for looking at with no
@@ -52,17 +74,31 @@ Each tab has its own link, so you can bookmark one or send it to someone in your
   details**. Also covered [below](#photo-downloads-and-photo-details).
 - **Folders in Photos**: which folders [Photos](/docs/photos) shows for your account. See
   [Folders in Photos](#folders-in-photos) below.
-- **Photo map**: **Show photos on a map**, and whether the map uses this Quark's own tiles, OpenStreetMap, or a tile
-  server of your own. The choice belongs to your account. An admin can also set the default for everyone, and whether
-  OpenStreetMap is offered. See [Photos](/docs/photos#locations-and-trips).
-- **Show photos from this day in earlier years**: the **Looking back** row in Photos.
+- **Looking back**: **Show photos from this day in earlier years**, a row at the top of Photos.
+- **Shared library**: admins only. One family photo library that everyone, or the people you choose, can add to. Each
+  person's other photos stay private.
+- **Phone backup**: in the iPhone and Android apps only. Backs up the photos on this phone to your Quark.
+- **Music volume leveling**: keeps songs at about the same loudness: **Off**, **Each song**, **Each album** or
+  **Automatic**. Saved on this device only.
+- **Equalizer**: turns the bass, middle and treble of your music up or down on this device.
 - **Auto-refresh interval**: how often pages that update themselves, like Health and the drive list, check for new
   numbers. It starts at 15 seconds. You can pick anything from 10 seconds to 5 minutes, or **Disabled**. It belongs to
   your account, like the theme.
 - **Demo mode**: Photos shows built-in sample photos and albums instead of your library. The samples come with the app,
   so nothing is fetched from your Quark. Your real files are not affected.
-- **Storage devices**: a shortcut to your drives, on the **Storage** tab of the [System](/docs/system) page. That tab
-  is for admins. Anyone else who taps it lands in Files with "Only an admin can open that page."
+- **Photo map**: **Show photos on a map**, and whether the map uses this Quark's own tiles, OpenStreetMap, or a tile
+  server of your own. The choice belongs to your account. An admin can also set the default for everyone, and whether
+  OpenStreetMap is offered. See [Photos](/docs/photos#locations-and-trips).
+- **Import from cloud provider**: a guided import of a download from Google, iCloud, OneDrive and others. See
+  [Google Takeout](/docs/files/google-takeout).
+- **Storage devices**: a shortcut to your drives, in the **Storage and backups** section. That section is for admins.
+  Anyone else who taps it sees "Only an admin can open that page."
+- **Import from Google Drive**: copies your Google Drive files onto the Quark, once. Later changes in Google Drive don't
+  follow.
+- **This device**: in the apps, not in a web browser. **Remote access on this phone** pauses remote access for this
+  phone alone. Pause it **For 1 hour**, **Until I'm back on home Wi‑Fi**, or **Until I turn it back on**. On a Linux
+  computer it reads **Remote access on this computer**. The Mac and Windows apps say "Remote access isn't available in
+  the desktop app yet. At home, Quark works as usual." in its place.
 
 A new account starts with a copy of the settings of the admin who made or approved it: theme, theme color and
 auto-refresh interval. After that the account keeps its own, and the admin's later changes don't reach it.
@@ -141,68 +177,123 @@ folders** and no folder added yet, every folder still shows.
 From top to bottom:
 
 - **Profile**: your profile picture. See [Accounts and Sharing](/docs/users#profile-picture).
+- **Quark opens on**: the app you land in after signing in. See [below](#choose-the-app-quark-opens-on).
+- **Pinned apps**: the apps you want at the top of the drawer. See [below](#pin-apps-to-the-top-of-the-drawer).
+- **Two-factor authentication**: off to start. When it's on, signing in with your password also asks for a 6-digit code
+  from an authenticator app on your phone. Tap **Set up** to turn it on, or **Disable** to turn it off.
+- **Connect a phone**: in a web browser only. It shows a code that your phone's camera scans to sign in to the app as
+  you, with nothing to type. Show it only to your own phone. The code works once, and only for two minutes.
 - **Change password**: type your current password, then the new one twice. A new password needs at least 8
   characters. You stay signed in on this device. Every other place your account is signed in is signed out, and has to
   sign in again with the new password. If your [vault](/docs/vault) opens with your current password, it opens with
   the new one from then on.
+- **New recovery phrase**: makes a new phrase and stops the old one working. Use it if you lost the phrase you wrote
+  down. Replace any copy you put away somewhere safe.
 - **Sign out**.
 - **Sessions**: every place your account is signed in. Sign out one of them, or tap **Sign out everywhere else**.
-- **Users and groups**: admins only. A shortcut to the Users page. Everyone else sees **Accounts are managed by an
-  admin** here instead.
-- **Account and data**: set apart at the bottom. It opens a page with **Delete account**, explained
-  [below](#delete-account-vs-reset-this-quark). **Reset this Quark** is not here. It is on the **Updates** tab, under
-  **Maintenance**.
+- **Users and groups**: admins only. A shortcut to the **People** section. Everyone else sees **Accounts are managed by
+  an admin** here instead.
+- **Account and data**: set apart at the bottom. It opens a page with **Import from cloud provider** and **Delete
+  account**, explained [below](#delete-account-vs-reset-this-quark). **Reset this Quark** is not here. It is at the
+  bottom of **Updates and maintenance**.
+
+### Choose the app Quark opens on
+
+Quark opens on Files unless you say otherwise. If you mostly use Chat or Photos, you can land there instead.
+
+1. Go to **Settings → Account** and find **Quark opens on**.
+2. Pick an app. The list has only the apps your account can open.
+
+**Automatic** opens the first app you have, in the drawer's order. The choice belongs to your account, so it follows you
+to your other devices. A link to a photo or a file still opens where it points.
+
+If an admin later turns that app off for you, Quark opens on the first app you do have. Your choice comes back if the
+app does.
+
+### Pin apps to the top of the drawer
+
+With no pins, the drawer lists every app you have. Pin a few, and it shows only the app Quark opens on, then your pinned
+apps. Everything else moves under **More apps**.
+
+1. Go to **Settings → Account** and find **Pinned apps**.
+2. Turn on the switch beside each app you want at the top.
+3. To change the order, drag an app or use its up and down arrows.
+
+On a computer, you can also right-click an app in the drawer and choose **Put first in the menu** or **Remove from the
+top**.
+
+Pins belong to your account and follow you to your other devices. Turn them all off to get the full list back.
+
+---
+
+## People, Storage, Health and Jobs
+
+These sections have pages of their own:
+
+- **People**: admins only. Add accounts, answer requests, choose which apps each person can open, and manage groups. See
+  [Accounts and Sharing](/docs/users).
+- **Storage and backups**: admins only. Your drives, and how well your files are protected. See
+  [Storage and Backups](/docs/system/storage-and-backups).
+- **Health**: admins only. How hard the Quark is working, and which features it has the software for. See
+  [System](/docs/system#health).
+- **Jobs**: everyone. Uploads and other long-running work. See [System](/docs/system#jobs).
 
 ---
 
 ## Network
 
-- **Remote access**: lets your household use Quark away from home, the same way you do on your WiFi. It's off until an
-  admin turns it on here. An admin taps **Set up remote access**, then **Turn on remote access**. It takes about 30
-  seconds. An admin can **Turn off** remote access again at any time, and that applies to everyone in the household.
-  Everyone else sees whether it's on, and a note to ask an admin. See [Remote Access](/docs/settings/remote-access).
-- **This phone**: in the iOS and Android apps only. **Remote access on this phone** pauses remote access for this phone
-  alone. Pause it **For 1 hour**, **Until I'm back on home Wi‑Fi**, or **Until I turn it back on**. The desktop app
-  says "Remote access isn't available in the desktop app yet. At home, Quark works as usual." in its place.
-- **Connected devices**: the browsers and apps that have talked to this Quark, such as "Chrome on macOS" or "Quark
-  app", with when each was last active. Admins can **Remove from this list**. That only tidies the list. It doesn't
-  sign the device out, and the device shows up again the next time it connects. To sign a device out, use **Sessions**
-  on the Account tab.
-- **Device name**: admins only. The name your Quark goes by on your home network, such as `quark.local`. Not shown on a
-  Quark that can't be renamed.
-- **SSH access**: admins only. A command-line login to the Quark, for people comfortable with a terminal. It's off
-  until an admin turns it on. Most households never need it. See [SSH Access](/docs/settings/ssh).
+Admins only. In the list it's called **Network and remote access**.
 
-Admins also see a folded **Where things live** card at the top of this tab. It says where people, sharing, connected
-clients, disks and passwords are each managed, with a link to each page.
+- **Connect a device**: your Quark's home address, a code to scan with a phone's camera, and the same link to copy to a
+  computer. It also shows the **Quark ID**. If a device ever shows a different ID for your Quark, don't sign in there.
+  **Copy a note for your household** copies the address and the ID as a short message you can send.
+- **Remote access**: lets your household use Quark away from home, the same way you do on your WiFi. It's off until an
+  admin turns it on here. Tap **Set up remote access**, then **Turn on remote access**. It takes about 30 seconds. You
+  can turn it off again at any time with the **Your Quark** switch, and that applies to everyone in the household. See
+  [Remote Access](/docs/settings/remote-access).
+- **Custom domain**: part of remote access. If you own a web address, you can use a name like `home.example.com` for
+  your Quark. It works only on devices that already have remote access. It does not put your Quark on the public
+  internet.
+- **Connected devices**: the browsers and apps that have talked to this Quark, such as "Chrome on macOS" or "Quark app",
+  with when each was last active. **Remove from this list** only tidies the list. It doesn't sign the device out, and
+  the device shows up again the next time it connects. To sign a device out, use **Sessions** in the Account section.
+- **Device name**: the name your Quark goes by on your home network, such as `quark.local`. Not shown on a Quark that
+  can't be renamed.
+- **SSH access**: a command-line login to the Quark, for people comfortable with a terminal. It's off until an admin
+  turns it on. Most households never need it. See [SSH Access](/docs/settings/ssh).
+
+To pause remote access on one phone, use **This device** in the [General](#general) section. Everyone can do that.
 
 ---
 
-## Updates
+## Maintenance
+
+Admins only. In the list it's called **Updates and maintenance**.
+
+### Updates
 
 - **Quark version (installed)**: the version your Quark is running, with **What's in this release**.
-- The tab says **OS and Quark updates are managed by NixOS.** There is no **Start update** button.
+- **Automatic updates**: opens a page where you turn automatic updates on or off, pick a quiet time, and check for an
+  update.
 
 More on versions and release notes: [Versions and release notes](/docs/settings/versions).
 
-### Maintenance
-
-Admins only. Below the version card, the **Maintenance** group holds these, in this order. Other accounts don't see
-the group at all.
+### Keep it running
 
 - **Restart Quark**: turns Quark off and back on. See [Restart Quark](#restart-quark) below.
 - **Music library**: **Rescan music library** looks through every drive for music again. Use it if a song is missing
   from [Music](/docs/music). Quark queues the scan, and Music lists what it finds when the scan is done.
 - **Offline map**: download or remove the map **Locations** draws. Pick a **Region** and tap **Download map**. The
   region is chosen by name, never from where photos were taken.
-- **Reset this Quark**: the last entry, in its own red box. It erases what you tick. Read
-  [Delete account vs Reset this Quark](#delete-account-vs-reset-this-quark) before you use it.
+
+**Reset this Quark** is the last entry, in its own red box. It erases what you tick. Read
+[Delete account vs Reset this Quark](#delete-account-vs-reset-this-quark) before you use it.
 
 ### Restart Quark
 
-Admins only. **Restart Quark** turns Quark off and back on, "if something is not working the way it should." Tap it,
-then **Restart** to confirm. Quark is unavailable for a few seconds, and anything in progress, like an upload, stops.
-The section says **Restarting…**, then **Quark is back.**
+**Restart Quark** turns Quark off and back on, "if something is not working the way it should." Tap it, then **Restart**
+to confirm. Quark is unavailable for a few seconds, and anything in progress, like an upload, stops. The section says
+**Restarting…**, then **Quark is back.**
 
 If Quark hasn't come back after about a minute and a half, it says "Quark didn't come back after restarting. Check
 that it's running on the device, then reload this page."
@@ -210,34 +301,36 @@ that it's running on the device, then reload this page."
 It only shows on a Quark that something will start again, such as a container set up for it. Anywhere else the button
 isn't there.
 
----
+### When Beta features appears
 
-## About
-
-- The app's version.
-- **Help & Support**: **Visit support page** and **Report an issue**. In the iOS and Android apps it also has **Copy
-  app logs**, which copies this device's app log so you can paste it into a bug report. Nothing is sent anywhere.
-- **Terms of Service**.
-- **API Explorer**: "Browse and call this Quark's API as yourself." Any account can open it. It is for the curious: it
-  lists the requests your Quark answers, and lets you try one. It acts as you, with your permissions. A request that
-  changes something really changes it, so the page asks you to confirm first. Most people never need it.
-- **Software Bill of Materials**: every building block Quark is made from, with its version.
-
-### When a Features tab appears
-
-Sometimes Quark ships a feature in beta. While it does, admins get a sixth tab, **Features**, with a switch to turn
-each beta on or off for the whole household. Right now nothing is in beta, so the tab doesn't appear.
+Sometimes Quark ships a feature in beta. While it does, this section also has **Beta features**, with a switch to turn
+each beta on or off for the whole household. Right now nothing is in beta, so it doesn't appear.
 
 Turning a beta off hides it from everyone, but its data is kept. Turning it back on brings everything back. A beta
 switch hides a feature; it doesn't lock data away.
 
 ---
 
+## About
+
+- The app's version.
+- **Help & Support**: **Visit support page** and **Report an issue**. In the phone and desktop apps it also has **View
+  app logs**, which shows this device's app log so you can send it to support, save it or copy it. Nothing is sent
+  unless you send it.
+- **Terms of Service** and **Privacy Policy**.
+- **API Explorer**: "Browse and call this Quark's API as yourself." Any account can open it. It is for the curious: it
+  lists the requests your Quark answers, and lets you try one. It acts as you, with your permissions. A request that
+  changes something really changes it, so the page asks you to confirm first. Most people never need it.
+- **Data & Attributions**: credit for the lens database Photos uses.
+- **Software Bill of Materials**: every building block Quark is made from, with its version.
+
+---
+
 ## Delete account vs Reset this Quark
 
-They live in different places, because they do very different things. **Delete account** is on **Settings → Account →
-Account and data**, and removes one account. **Reset this Quark** is on **Settings → Updates**, under **Maintenance**,
-and can wipe the whole Quark. Read the confirmations carefully.
+They live in different places, because they do very different things. **Delete account** is in **Settings → Account →
+Account and data**, and removes one account. **Reset this Quark** is at the bottom of **Settings → Updates and
+maintenance**, and can wipe the whole Quark. Read the confirmations carefully.
 
 ### Delete account
 
@@ -251,12 +344,12 @@ everywhere. It can't be undone.
 - **The last admin can't leave others stranded.** If you are the only admin and other accounts exist, Quark says:
   "This Quark needs at least one admin. Make someone else an admin first."
 
-To remove someone else's account, an admin uses the Users page instead. See
+To remove someone else's account, an admin uses **Settings → People** instead. See
 [Accounts and Sharing](/docs/users#turning-off-and-removing-accounts).
 
 ### Reset this Quark
 
-Admins only. Open **Settings → Updates**, scroll to **Maintenance**, and tap **Reset this Quark**.
+Admins only. Open **Settings → Updates and maintenance**, scroll to the bottom, and tap **Reset this Quark**.
 
 With **Accounts and settings** ticked, it returns the Quark to first-time setup and every account goes, yours
 included. Untick that box and every account stays, and the Quark does not go back to setup. It can't be undone.
@@ -286,28 +379,43 @@ whichever boxes you ticked.
 
 ## Related
 
-- [Accounts and Sharing](/docs/users): admins, members, sharing, and the Users page
+- [Accounts and Sharing](/docs/users): admins, members, app access, and sharing
 - [Remote Access](/docs/settings/remote-access): using Quark away from home
 - [SSH Access](/docs/settings/ssh): the admin's command-line login
 - [Versions and release notes](/docs/settings/versions): which version you run and what changed
-- [System](/docs/system): Health, Storage and Jobs
+- [System](/docs/system): Health, Storage and Jobs in detail
 - [Vault](/docs/vault): your own saved logins
 
 ## Nerd Notes
 
-**Tab addresses.** Each tab has its own route: `/settings/general`, `/settings/account`, `/settings/network`,
-`/settings/updates`, `/settings/about`, and `/settings/features` while a beta exists. A link to `/settings/features`
-with no beta registered opens General. **Account and data** is `/settings/account-and-data`. The API Explorer is
-`/settings/api-explorer`; it needs sign-in and is not admin-only. The **Maintenance** group, **Reset this Quark**
-included, is part of `/settings/updates` (since v0.61.1).
+Checked against quark v0.72.0.
 
-**Where each setting lives.** High contrast, left-handed mode, the Calendar default view, demo mode, the photo cache
-size and the list of kept albums are stored by the app on the device. Your theme, theme color, auto-refresh interval,
-the Docs editor's auto-save and dark page, your photo download choices, your Photos folders and your disabled
-notification types are stored on the Quark, per account, behind `GET` / `PUT /api/v0/settings/me`. A new account, made
-or approved by an admin, starts with a one-time copy of that admin's theme, theme color, interval and Docs editor
-choices; after that it keeps its own. An account the Quark has no settings for yet uploads the first signed-in device's
-values. The household default color is stored on the Quark.
+**Section addresses.** Each section has its own route: `/settings/general`, `/settings/account`, `/settings/people`,
+`/settings/storage`, `/settings/health`, `/settings/jobs`, `/settings/network`, `/settings/maintenance` and
+`/settings/about`. A bare `/settings` is the list on a phone and opens General on a wide window. An unknown section goes
+to the list. **Account and data** is `/settings/account-and-data`, **Automatic updates** is
+`/settings/maintenance/updates`, and the API Explorer is `/settings/api-explorer`; it needs sign-in and is not
+admin-only.
+
+**Old addresses.** `/settings/updates` and `/settings/features` open `/settings/maintenance`. `/users` opens
+`/settings/people`. `/health`, `/devices` and `/jobs` open Health, Storage and Jobs. `/system/<tab>` and `/admin/<tab>`
+open the same section under `/settings`, and a bare `/system` or `/admin` opens Health (`adminAliases` in
+`lib/router.dart`).
+
+**Who can open a section.** `adminRoutes` in `lib/router.dart` holds People, Storage, Health, Network and Maintenance. A
+member who opens one is sent to the app they land on, with "Only an admin can open that page."
+
+**Opening app and pins.** Both are saved per account with `PUT /api/v0/users/me/landing-app`, which takes `landingApp`,
+`pinnedApps` or both. A field left out keeps its value; `null` clears it. Every app named has to be one the account can
+open. Whether **More apps** is open is kept on the device.
+
+**Where each setting lives.** High contrast, left-handed mode, the Calendar default view, demo mode, music leveling, the
+equalizer, phone backup, the photo cache size and the list of kept albums are stored by the app on the device. Your
+theme, theme color, auto-refresh interval, the Docs editor's auto-save and dark page, your photo download choices, your
+Photos folders and your disabled notification types are stored on the Quark, per account, behind `GET` /
+`PUT /api/v0/settings/me`. A new account, made or approved by an admin, starts with a one-time copy of that admin's
+theme, theme color, interval and Docs editor choices; after that it keeps its own. An account the Quark has no settings
+for yet uploads the first signed-in device's values. The household default color is stored on the Quark.
 
 **Fields of `/api/v0/settings/me`.** A `PUT` replaces the settings whole, so a field left out goes back to "never
 chosen". A value out of range is a `400`.
@@ -324,6 +432,9 @@ chosen". A value out of range is a `400`.
 | `removeDownloadCamera`                 | never chosen means off                                      |
 | `photoFolders`                         | `mode` (`exclude` or `include`) and up to 100 `folders`     |
 
+The same document holds `notificationQuietHours`, `newEventReminders`, `calendarColor`, `calendarRemindEveryone` and
+`lookBackEnabled`.
+
 `photoMapEnabled`, `photoMapTiles` and `photoMapCustomTileUrl` are the **Photo map** choices. They belong to the
 account.
 
@@ -339,11 +450,11 @@ dropped. Kept albums have no limit and are never trimmed (`lib/utils/photo_disk_
 **Rescan music library.** `POST /api/v0/music/rescan` (admin) answers `202` with a `music_rescan` job.
 `GET /api/v0/music/status` reports `trackCount` and, while a scan runs, `scanJobId`.
 
-**API Explorer.** Its list of routes ships inside the app (`lib/generated/api_explorer_registry.g.dart`). It is generated
-from the OpenAPI document plus the `/// api:` tags on the app's services. Requests go out as the signed-in account: the
-bearer token in the apps, the session cookie on the web. Anything but a `GET` asks to confirm. A response is cut off at
-64 KiB or 10 seconds and marked truncated, so a download or `/api/v0/events` can't hang the page. It adds no access: a
-member gets a member's `403`s.
+**API Explorer.** Its list of routes ships inside the app (`lib/generated/api_explorer_registry.g.dart`). It is
+generated from the OpenAPI document plus the `/// api:` tags on the app's services. Requests go out as the signed-in
+account: the bearer token in the apps, the session cookie on the web. Anything but a `GET` asks to confirm. A response
+is cut off at 64 KiB or 10 seconds and marked truncated, so a download or `/api/v0/events` can't hang the page. It adds
+no access: a member gets a member's `403`s.
 
 **Names tried when adding a Quark.** A name ending in `.local`, `.lan`, `.home` or `.localdomain`, or with no dot at
 all, is stripped to its base and also tried as `<base>.local`, `<base>.lan` and the bare `<base>`. That covers routers
@@ -354,8 +465,8 @@ tried as typed only.
 transaction it re-wraps the account's chat identity and vault key under the new password, and signs out every other
 session of the account. The session that made the change stays signed in. This has been the behavior since v0.53.0.
 
-**Features.** `GET /api/v0/settings/features` lists the registered beta flags; `PUT /api/v0/settings/features/:key`
-flips one (admin only). In v0.70.0 the registry is empty, so the tab is hidden.
+**Beta features.** `GET /api/v0/settings/features` lists the registered beta flags; `PUT /api/v0/settings/features/:key`
+flips one (admin only). In v0.72.0 the registry is empty, so **Beta features** is hidden.
 
 **Delete account and reset.** Both are `DELETE /api/v0/auth/account`, with the password's auth key in the JSON body,
 never the URL. Delete account sends `account=true` and nothing else. Reset sends `database`, `files` and `devices`
@@ -364,8 +475,8 @@ deleting an account deletes its vault; a `database` reset drops and re-creates t
 included. `devices=true` reaches only the Quark data directory on drives attached at the time. A reset holds the
 database write lock while it runs, then every Quark instance on that install restarts within a few seconds.
 
-**SSH.** Keys and a password are managed under `/api/v0/ssh/*`; the login user is always `quark`, root can't sign in
-over SSH, and an SSH password needs at least 12 characters. [SSH Access](/docs/settings/ssh) has the commands.
+**SSH.** Keys are managed under `/api/v0/ssh/*`. The login user is always `quark`, and root can't sign in over SSH.
+[SSH Access](/docs/settings/ssh) has the commands.
 
 **Other endpoints.**
 
@@ -377,6 +488,9 @@ over SSH, and an SSH password needs at least 12 characters. [SSH Access](/docs/s
 | Sessions                         | `GET /api/v0/auth/sessions`, `DELETE /api/v0/auth/sessions[/:id]`         |
 | Connected devices                | `GET /api/v0/devices`, `DELETE /api/v0/devices/:id` (admin)               |
 | Remote access                    | `GET` / `POST` / `DELETE /api/v0/settings/remote-access` (changes: admin) |
+| Custom domain (admin)            | `GET` / `PUT` / `DELETE /api/v0/settings/custom-domain`                   |
+| Quark ID                         | `GET /api/v0/identity`                                                    |
+| Two-factor authentication        | `GET /api/v0/auth/totp`, `POST /api/v0/auth/totp/{setup,verify,disable}`  |
 | Device name (admin)              | `GET` / `PUT /api/v0/hostname`                                            |
 | Installed version                | `GET /api/v0/version`                                                     |
 | Restart Quark (admin)            | `GET` / `POST /api/v0/admin/restart`                                      |
