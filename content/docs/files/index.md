@@ -383,12 +383,12 @@ Deleting a file to Trash keeps its history. Restore the file and the history com
 Checked against quark v0.70.0.
 
 **Uploads.** `POST /api/v0/files/upload/<folder>?keepBoth=true` takes a multipart field named `files`. `serial` names
-the drive. A name already in use is a 409 unless `overwrite` or `keepBoth` says what to do. Error bodies carry
-`landed`, the paths saved before the batch failed: `{"error":"vfs: conflict","landed":[]}`. A retry should resend
-only the rest. The app does that itself. A large file goes through a resumable session,
-`POST /api/v0/files/upload-session`, which takes an optional `sha256` (64 lowercase hex characters) and refuses the
-file if the bytes don't match. A resumed upload sends the same file to the same folder. The **Upload** chip's `3/10`
-count is the client upload queue.
+the drive. A name already in use is a 409 unless `overwrite` or `keepBoth` says what to do. A batch that stops partway
+answers with `landed`, the paths saved before it stopped: `{"error":"vfs: conflict","landed":[]}`. A retry should
+resend only the rest. The app does that itself. A request refused up front, such as one for a folder you can't write
+to, has no `landed`. A large file goes through a resumable session, `POST /api/v0/files/upload-session`, which takes an
+optional `sha256` (64 lowercase hex characters) and refuses the file if the bytes don't match. A resumed upload sends
+the same file to the same folder. The **Upload** chip's `3/10` count is the client upload queue.
 
 **Uploads on Jobs.** `GET /api/v0/files/upload-sessions` returns the caller's own sessions: those in flight, oldest
 first, then those that ended in the last 24 hours, newest first, at most 50. Sessions live in memory, so a restart

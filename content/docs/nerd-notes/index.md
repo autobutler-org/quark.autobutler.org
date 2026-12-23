@@ -306,9 +306,9 @@ A name that's already taken is a `409`, unless you pass `overwrite=true` to repl
 { "error": "no files in upload; send each file as a multipart part named files", "landed": [] }
 ```
 
-Every upload error carries `landed`: the paths saved before the batch stopped. A `409` for a taken name is
-`{"error":"vfs: conflict","landed":[…]}`. When a multi-file upload fails partway, resend only the files `landed`
-doesn't list.
+A batch that stops partway answers with `landed`: the paths saved before it stopped. A `409` for a taken name is
+`{"error":"vfs: conflict","landed":[…]}`. Resend only the files `landed` doesn't list. A request refused up front,
+such as one for a folder you can't write to, has no `landed`, and nothing was saved.
 
 A body that also contains a `files` part answers `200`, and only the `files` parts are saved. A `files` part with
 empty contents still counts: a new empty file is a file. Add more `-F files=@…` parts to send several files at once.
