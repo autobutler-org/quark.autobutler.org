@@ -1,6 +1,6 @@
 ---
 title: Users and sharing
-description: Who can do what on your Quark, where each person's files live, and how you share with each other
+description: Who can do what on your Quark, which apps each person can open, where each person's files live, and how you share with each other
 navigation:
   title: Users and sharing
   order: 1
@@ -11,17 +11,21 @@ navigation:
 Everyone in your household can have their own account on the same Quark. Each person gets their own files, their own
 password, and their own vault.
 
-This page is who can do what, where those files live, and how you share with each other.
+This page is who can do what, which apps each person can open, where their files live, and how you share with each
+other.
+
+Admins manage accounts, app access and groups in **Settings → People**.
 
 A share is between accounts on your Quark. It is not a public link. A spare screen can be signed in by scanning a
 square with a phone that is already signed in. See [On a spare screen](/docs/photos#on-a-spare-screen).
 
-Away from home is a separate switch. Remote access stays off until an admin turns it on in **Settings → Network**. An
+Away from home is a separate switch. Remote access stays off until an admin turns it on in **Settings → Network and
+remote access**. An
 admin can turn it off again. On your home Wi-Fi, Quark works the same either way.
 
 ## How to use it
 
-![The Users page. Accounts tab with a Requests section, the Allow account requests switch, and the list of accounts with an Add user button.](/assets/docs/users.webp)
+![The People section of Settings, with the account request and photo frame switches, an Add user button, the Default apps row, and two accounts. One of them has its own apps: Photos, Calendar and Chat.](/assets/docs/users.webp)
 
 ### Share a file or folder
 
@@ -41,25 +45,40 @@ Account requests are on unless an admin has turned them off.
 2. Choose a username and a password, and type the password again.
 3. Tap **Send request**.
 
-The page then says **Request sent**. An admin has to approve it on the Users page before that person can sign in.
+The page then says **Request sent**. An admin has to approve it in **Settings → People** before that person can sign in.
 
 Until then, signing in says "Your account request hasn't been approved yet. Ask an admin of this Quark."
+
+When an admin taps **Approve**, Quark asks which apps the new account can open and which one it **Opens on**.
 
 ### Add someone
 
 An admin can make the account directly, with no request.
 
-1. Open **Users** from the app drawer. It opens on **Accounts**.
+1. Open **Settings → People**.
 2. Tap **Add user**.
 3. Choose a username and type a starting password twice.
-4. Tap **Add user**.
+4. Leave the apps as they are, or turn off the ones this person doesn't need. **Opens on** picks the app they land in.
+5. Tap **Add user**.
 
 Their home folder is ready at the same time. The first time they sign in, Quark shows a recovery phrase. You do not see
 that phrase. They should write it down. The [Security Guide](/docs/help/security-guide) says where to keep it.
 
+### Choose which apps someone can open
+
+Not everyone needs every app. An admin can give an account only Photos and Chat, for example.
+
+1. Open **Settings → People**.
+2. Open the menu on that person's row and choose **Edit apps**.
+3. Turn apps on or off. Pick the app they land in under **Opens on**.
+4. Save.
+
+The change takes effect right away. Nobody has to sign out. See [App access](#app-access) for what each switch covers,
+and for how to change the apps every account starts with.
+
 ### Make a folder for a few people
 
-1. Open **Users**, then the **Groups** tab.
+1. Open **Settings → People** and scroll to **Groups**.
 2. Tap **New group**, type a name, and tap **Create**.
 3. Choose **Members**, and add the accounts that should use the folder.
 
@@ -72,34 +91,43 @@ added to. The group cannot be renamed, deleted, or have its members changed.
 
 Only an admin can do this. It is off until you do, and it is for the whole household.
 
-1. Open **Settings → Network**.
+1. Open **Settings → Network and remote access**.
 2. On **Remote access**, tap **Set up remote access**.
 3. Tap **Turn on remote access**.
 
-It takes about 30 seconds. You can turn it off again with **Turn off**. Quark asks first, because devices away from
-home lose access. At home, nothing changes.
+It takes about 30 seconds. To turn it off again, use the **Your Quark** switch. Quark asks first, because devices away
+from home lose access. At home, nothing changes.
 
-Everyone else sees whether remote access is on, and a note to ask an admin. In the iOS and Android apps, **Remote
-access on this phone** pauses it for that phone alone. The [Settings Reference](/docs/settings#network) has the pause
-choices.
+In the iOS and Android apps, anyone can pause it for their own phone alone, with **Remote access on this phone** under
+**Settings → General**. The [Settings Reference](/docs/settings#general) has the pause choices.
 
 ## Admins and members
 
 Every account is either an **admin** or a **member**. The account made during setup is the first admin.
 
-An admin uses **Make admin** on the Users page to give someone admin, or **Remove admin** to take it back. The change
-takes effect right away. Nobody has to sign out. A Quark always keeps at least one admin. If you try to remove the last
-one, Quark says "This Quark needs at least one admin. Make someone else an admin first."
+In **Settings → People**, an admin uses **Make admin** on a person's row to give them admin, or **Remove admin** to take
+it back. **Make admin** says what an admin can do and asks you to confirm. The change takes effect right away. Nobody
+has to sign out. A Quark always keeps at least one admin. If you try to remove the last one, Quark says "This Quark
+needs at least one admin. Make someone else an admin first."
+
+It's worth having two admins. If the only one loses their password and recovery phrase, nobody can look after the Quark.
+When there is only one admin, and another account has been around for a week or more, the bell suggests naming a second
+adult.
 
 ### What everyone can do
+
+These assume the account has the app in question. See [App access](#app-access).
 
 - Use their own home folder, their groups' folders, and anything shared with them
 - Share what they own
 - Open their own vault. See [Vault](/docs/vault)
-- Open **Jobs** from the jobs badge in the top bar, to watch their own uploads and the jobs they started on files
-  they can still open. The rest of **System** is for admins.
+- Open **Settings → Jobs**, or tap the jobs badge in the top bar, to watch their own uploads and the jobs they started
+  on files they can still open
 - Use Chat, including direct messages. See [Chat](/docs/chat)
 - Change their own password, profile picture, and theme color
+- Turn on two-factor authentication for their own account
+- Choose the app Quark opens on, and pin apps to the top of the drawer. See
+  [Settings](/docs/settings#choose-the-app-quark-opens-on)
 - See where they are signed in, and sign a session out
 - Delete their own account
 
@@ -107,25 +135,22 @@ one, Quark says "This Quark needs at least one admin. Make someone else an admin
 
 - Open every folder in Files, including other people's homes. Files opens at the top for an admin, with an **All
   files** shortcut.
-- Use the **Users** page: add accounts, approve requests, turn accounts off, delete them, and manage groups
-- Open **System** from the app drawer, with its **Health** and **Storage** tabs. A member has no **System** row in
-  the drawer. A link to Health or Storage sends a member to Files, with "Only an admin can open that page."
-- On **System → Storage**, use a drive's buttons: **Mount**, **Set Role**, **Back up onto this drive**, **Schedule**,
-  **Verify**, **Restore chat**, **Restore files**, and **Eject**. See
-  [Storage and Backups](/docs/system/storage-and-backups).
-- See everyone's jobs on **System → Jobs**
-- In Settings, turn on [SSH access](/docs/settings/ssh), and set the **Device name**. Admins can also
-  **Restart Quark** from **Settings → Updates**, on a Quark that can start itself again. An admin can download the
-  offline photo map there too.
+- Use **Settings → People**: add accounts, approve requests, choose who can open which apps, turn accounts off, delete
+  them, and manage groups
+- Open **Health**, **Storage and backups**, **Network and remote access**, and **Updates and maintenance** in Settings.
+  A member doesn't see those rows. A link to one of them takes a member to the app they land on, with "Only an admin can
+  open that page."
+- In **Settings → Storage and backups**, use a drive's buttons, such as **Set Role**, **Restore files** and **Eject**.
+  See [Storage and Backups](/docs/system/storage-and-backups).
+- See everyone's jobs in **Settings → Jobs**
+- Turn remote access on or off for the household, tidy the list of **Connected devices**, set the **Device name**, and
+  turn on [SSH access](/docs/settings/ssh)
+- Update the Quark, **Restart Quark**, and download the offline photo map, all in **Settings → Updates and
+  maintenance**
 - Set **This Quark's default** theme color
-- Get backup reminders under the bell, when the Quark has never been backed up or the last backup is old. The switches
-  are **No backup yet** and **Backup out of date**, under **Settings → General → Notifications**. Turning one off
-  affects only that admin.
-- On **Settings → Network**, remove a row from **Connected devices**. That only tidies the list. It does not sign the
-  device out, and the device shows up again the next time it connects. To sign a device out, use **Sessions** on the
-  Account tab.
-- Turn remote access on or off in **Settings → Network**
-- **Reset this Quark**, under **Settings → Updates → Maintenance**
+- Get reminders under the bell about backups, camera cards, and having only one admin. Each has a switch under
+  **Settings → General → Notifications**. Turning one off affects only that admin.
+- **Reset this Quark**, at the bottom of **Settings → Updates and maintenance**
 - In Chat, see private channels they are not in. Those are listed apart, under **Other channels**, with the name and
   the topic. An admin can rename one, change its members, or delete it. Opening it shows the members and the settings.
   It does not show the messages.
@@ -134,18 +159,49 @@ one, Quark says "This Quark needs at least one admin. Make someone else an admin
 - Bring Chat back from a backup drive with **Restore chat**, when chat on the Quark is empty. See
   [Chat backups](/docs/chat#backups).
 
-A member who opens a Users link lands on Files. Quark refuses those requests from a member either way. In Settings, a
+Quark itself refuses a member's request to manage accounts, whatever the app shows. Under **Settings → Account**, a
 member sees "Accounts are managed by an admin" where an admin sees **Users and groups**.
 
 An admin cannot open another person's vault. An admin also cannot read Chat messages in a channel they are not in.
 Direct messages go further. An admin who is not in a direct message does not see it listed and cannot open or change
 it.
 
-At the top of the Users page, an admin has a folded **Where things live** card. It names the things an admin looks
-after: people, who can access what, connected clients, disks, and passwords. Each has one line and a link to the page
-that manages it. The same card is on **Settings → Network** and **System → Storage**.
+## App access
 
-Settings has no **Features** tab right now. Nothing is in beta, so there is no switch there to turn a feature off.
+An admin decides which apps each account can open. Out of the box, every account can open all of them, and updating to
+a version with this feature takes nothing away from anyone.
+
+There are nine switches: **Files**, **Photos**, **Calendar**, **Docs**, **Sheets**, **Slides**, **Books**, **Chat** and
+**Vault**. The others follow along:
+
+- **Music** comes with **Files**.
+- **Videos** comes with **Files** or **Photos**.
+- **Feeds** comes with any app.
+- **Settings** is always there. An admin always reaches every section of it, even with no apps turned on.
+
+### Default apps
+
+**Default apps** is the row at the top of the list of people. It's what every account opens unless you give it apps of
+its own.
+
+Change it, and every account that follows it changes at once. Accounts with their own apps stay as they are.
+
+Each person's row says which it is: **Default apps**, or **Own apps** and their names. To put someone back on the
+default, open the menu on their row and choose **Use default apps**.
+
+### What the person sees
+
+An app that's turned off is gone from their drawer. If they follow a link to it, they land on the app Quark opens on
+for them, with "Your account doesn't have access to that app."
+
+Turning an app off deletes nothing. Turn it back on and everything is where it was.
+
+Some things cross between apps. An account with Chat but not Files can't save a chat file onto the Quark, for example.
+
+### The app someone lands in
+
+**Opens on** sets the app a person sees first. They can change it themselves under **Settings → Account → Quark opens
+on**, from the apps they have. If you later turn that app off, they land in the first app they still have.
 
 ## Homes and group folders
 
@@ -231,8 +287,8 @@ Setup, **Add user**, and account requests all ask for the password twice, so a t
 
 ## Turning off and removing accounts
 
-These live in the actions menu on each row of the Users page. Your own row is marked **You** and has no actions. You
-change your own account from Settings. Quark tells an admin who tries anyway to use Settings.
+These live in the menu on each person's row in **Settings → People**. Your own row is marked **You**, and its menu only
+changes your apps. For everything else about your own account, use **Settings → Account**.
 
 The same menu has **Message** on any account that can sign in. It opens a
 [direct message](/docs/chat#message-one-person) with that person.
@@ -255,15 +311,15 @@ it up next can open them.
 The last admin cannot leave other accounts without an admin. Quark says "This Quark needs at least one admin. Make
 someone else an admin first."
 
-**Reset this Quark** is different. It is admin-only, and it lives under **Settings → Updates → Maintenance**. With
-**Accounts and settings** ticked, which is how it starts, every account goes with it and the Quark returns to
+**Reset this Quark** is different. It is admin-only, and it's at the bottom of **Settings → Updates and maintenance**.
+With **Accounts and settings** ticked, which is how it starts, every account goes with it and the Quark returns to
 first-time setup. Untick that box and every account stays and can still sign in. Read the confirmation before you tap
 it. See [Delete account vs Reset this Quark](/docs/settings#delete-account-vs-reset-this-quark).
 
 ### Groups
 
-On the **Groups** tab, an admin can make a **New group**, **Rename** it, change its **Members**, or **Delete** it. The
-**everyone** group is listed first, reads **Every account**, and has no actions.
+Under **Groups** in **Settings → People**, an admin can make a **New group**, **Rename** it, change its **Members**, or
+**Delete** it. The **everyone** group is listed first, reads **Every account**, and has no actions.
 
 Two groups cannot share a name, even when the capitals differ. Renaming a group renames its folder, and what was
 shared with the group stays shared.
@@ -293,28 +349,37 @@ Deleting an account deletes its picture.
 ## If something goes wrong
 
 **The new account cannot sign in yet.** If the request is still waiting, Quark says "Your account request hasn't been
-approved yet. Ask an admin of this Quark." An admin approves or denies it under **Requests** on the Users page.
+approved yet. Ask an admin of this Quark." An admin approves or denies it under **Requests** in
+**Settings → People**.
 
 **Signing in says the account is turned off.** An admin used **Disable**. **Enable** on that row lets them in again.
 Their files are still there.
 
-**You cannot leave the Quark with no admin.** Make someone else an admin first. Your own row on Users has no menu, on
-purpose.
+**You cannot leave the Quark with no admin.** Make someone else an admin first. The menu on your own row can't change
+that, on purpose.
 
 **The share sheet will not let you change access.** Quark says "Only the owner or an admin can change sharing." Ask an
 owner, or an admin.
 
-**You opened Users and landed on Files.** That account is a member. Ask an admin in the house.
+**You followed a link and landed somewhere else.** "Only an admin can open that page" means your account is a member.
+"Your account doesn't have access to that app" means an admin has turned that app off for you. Ask an admin in the
+house.
+
+**An app is missing from the drawer.** If you have pinned apps, look under **More apps** first. If it isn't there, an
+admin has turned it off for your account.
 
 **You forgot your password.** Use **Forgot password?** and your recovery phrase. An admin cannot pick a new password
 for you.
 
 ## Good to know
 
-- Every account has a vault, admin or not. You see only yours. It opens with the password you already sign in with.
-  There is no second password, and there is no vault shared by the household.
-- **Allow account requests** is on by default. An admin can turn it off on the Users page. The sign-in page then stops
-  offering a request. Requests already waiting can still be approved or denied.
+- Every account has a vault, admin or not, unless an admin turns the Vault app off for it. You see only yours. It opens
+  with the password you already sign in with. There is no second password, and there is no vault shared by the
+  household.
+- **Allow account requests** is on by default. An admin can turn it off in **Settings → People**. The sign-in page then
+  stops offering a request. Requests already waiting can still be approved or denied.
+- **Let several people use one photo frame** is off by default. It's in the same place. Turn it on, and a frame on the
+  wall can hold more than one account, so people can switch between them on it.
 - **Approve** creates the account and its home folder. **Deny** creates nothing, and the username is free again right
   away.
 - **Recent decisions** lists the last 100 approvals and denials, and which admin made each one. Before any decision it
@@ -324,26 +389,38 @@ for you.
 - A username is up to 32 characters: lowercase letters, numbers, dots, dashes, or underscores, and it starts with a
   letter or a number. Nobody can take the name `everyone`, because `@everyone` in Chat means the whole channel.
 - **Sessions**, **Connected devices**, and drives are three different lists. Sessions are the places your account is
-  signed in. Connected devices is the browsers and apps an admin can tidy. Drives are on **System → Storage**.
+  signed in. Connected devices is the browsers and apps an admin can tidy. Drives are in **Settings → Storage and
+  backups**.
 
 ## Related
 
 - [Vault](/docs/vault): your own saved logins
 - [Security Guide](/docs/help/security-guide): your password, your recovery phrase, and remote access
-- [Settings Reference](/docs/settings): every Settings tab, Delete account, and Reset this Quark
-- [System](/docs/system): Health, Storage, and Jobs
+- [Settings Reference](/docs/settings): every section of Settings, Delete account, and Reset this Quark
+- [System](/docs/system): Health, Storage and Jobs
 - [Getting Started](/docs/start/getting-started): the first evening with a new Quark
 
 ## Nerd Notes
 
-Last checked in full against quark v0.56.2. Re-checked against v0.70.0: the admin gate on System, where **Reset this
-Quark** and **Restart Quark** live, the Storage buttons, the **Message** action, the reserved username, the
+Last checked in full against quark v0.56.2. Re-checked against v0.72.0: app access, the admin gate in Settings, where
+**Reset this Quark** and **Restart Quark** live, the Storage buttons, the **Message** action, the reserved username, the
 self-action rule, what **Delete** removes, profile picture formats, session lifetimes, and the Chat paragraphs.
 
-**System is gated in the app.** `adminRoutes` in `lib/router.dart` holds `/users`, `/system/health` and
-`/system/storage`; a member is sent to Files with "Only an admin can open that page." `/system/jobs` stays open to
-every account. The drawer offers **System** only to an admin (`lib/widgets/layout/app_drawer.dart`). This is an app
-gate: the health and storage status routes still answer a member.
+**Admin sections are gated in the app.** `adminRoutes` in `lib/router.dart` holds the People, Storage, Health, Network
+and Maintenance sections of `/settings`. A member who opens one is sent to their opening app with "Only an admin can
+open that page." `/settings/jobs` stays open to every account. This is an app gate: the health and storage status routes
+still answer a member. Older `/users`, `/system` and `/admin` links open the matching section.
+
+**App access is enforced by the server.** Each app's routes sit behind a `RequireApp` check, so an account without the
+app is refused there too, not only hidden from it in the drawer. Grants are rows in `user_app_grants`, and
+`users.apps_customized` says whether an account has its own list or follows the default. Saving a list equal to the
+default keeps the account following it.
+
+- `GET` and `PUT /api/v0/admin/apps/default`: the default list
+- `PUT /api/v0/admin/users/:username/apps`: give an account its own apps
+- `DELETE /api/v0/admin/users/:username/apps`: go back to the default
+- `PUT /api/v0/admin/approve/:username`: takes `apps` and `landingApp`
+- `PUT /api/v0/users/me/landing-app`: the person's own opening app and pins
 
 **Where files live.** On the internal drive, a home is `users/<username>` and a group's folder is
 `groups/<group name>`. The built-in group is `groups/everyone`. Members land on their home. Admins land at the drive
@@ -360,12 +437,13 @@ home folder or a group's folder is refused (`refuseHomeRoot` in `internal/server
 hides **Move/Rename** and **Delete** on those folders, and hides **Share…** on `users` and `groups`
 (`lib/widgets/file_browser/file_browser_view/file_menu.dart`).
 
-**Accounts.** These routes are admin-only. A member gets 403, and opening `/users` sends them to Files.
+**Accounts.** These routes are admin-only. A member gets 403.
 
 - `GET` and `POST /api/v0/admin/users`, and `DELETE /api/v0/admin/users/:username`
 - `PUT /api/v0/admin/promote/:username`, and the same shape for `demote`, `disable`, `enable`, `approve`, and `deny`
 - `GET /api/v0/admin/account-requests/history`, the last 100 decisions (`requestlogutil.MaxEntries`)
 - `PUT /api/v0/settings/access-requests`, the **Allow account requests** switch, on by default
+- `PUT /api/v0/settings/shared-screens`, the **Let several people use one photo frame** switch, off by default
 - Groups: `GET` and `POST /api/v0/admin/groups`, `PUT` and `DELETE /api/v0/admin/groups/:id`, and `PUT` and
   `DELETE /api/v0/admin/groups/:id/members/:userId`
 
@@ -377,8 +455,8 @@ everyone in a chat channel" (`ErrReservedUsername`). An account that already has
 
 **Disable** and **Delete** on the caller's own account are refused with "use Settings to change your own account"
 (`ErrSelfAction`). Promote and demote have no such check: the API lets an admin demote themselves while another active
-admin exists. The app offers no actions on your own row. Demoting, disabling or deleting the last active admin is
-409, shown as "This Quark needs at least one admin. Make someone else an admin first."
+admin exists. The app offers only the app choices on your own row. Demoting, disabling or deleting the last active admin
+is 409, shown as "This Quark needs at least one admin. Make someone else an admin first."
 
 **Delete.** `DELETE /api/v0/admin/users/:username` hands owned paths to the admin who deleted the account, then
 deletes that account's sessions, chat keys, vault items, vault key, and profile picture. Its answers to anonymous
@@ -408,26 +486,25 @@ smaller one." `GET /api/v0/users/:id/avatar` serves the picture to any signed-in
 home.
 
 **Chat and betas.** No beta flag is registered, so `GET /api/v0/settings/features` returns an empty list
-(`TestListFeatures_EmptyForAnyUser`). The **Features** tab is hidden while that list is empty. Chat is a normal
-drawer item. An admin's channel list uses `GET /api/v0/chat/channels?all=1`. Channels they are not in come back with
-an empty permission set. Admin may rename, change members, or delete, and is not given the right to read messages by
-being an admin (`pkg/util/chatutil/helpers.go`). A direct message is left out of `?all=1`, and an admin outside it gets
-404 on every route. In an anonymous channel, an admin and any holder of `manage_members` are served the account
-beside each pseudonym, and may rename any alias with `PUT /api/v0/chat/channels/:id/members/alias`. The
-`mention_everyone` channel permission is why the username `everyone` is reserved. The **Message** row action calls
+(`TestListFeatures_EmptyForAnyUser`). **Beta features** is hidden while that list is empty. Chat is a normal drawer
+item, shown to every account that has it. An admin's channel list uses `GET /api/v0/chat/channels?all=1`. Channels they
+are not in come back with an empty permission set. Admin may rename, change members, or delete, and is not given the
+right to read messages by being an admin (`pkg/util/chatutil/helpers.go`). A direct message is left out of `?all=1`, and
+an admin outside it gets 404 on every route. In an anonymous channel, an admin and any holder of `manage_members` are
+served the account beside each pseudonym, and may rename any alias with `PUT /api/v0/chat/channels/:id/members/alias`.
+The `mention_everyone` channel permission is why the username `everyone` is reserved. The **Message** row action calls
 `POST /api/v0/chat/dms`. Chat restore is `POST /api/v0/storage/devices/snapshot-backup/restore-chat`, admin-only; see
 [Chat](/docs/chat#nerd-notes).
 
-**Maintenance.** Admins get a **Maintenance** group at the end of **Settings → Updates**
-(`lib/widgets/settings/settings_updates_tab.dart`). It holds **Restart Quark**, **Rescan music library**,
-**Offline map**, and **Reset this Quark**. Restart renders only where the Quark can do it. Restart is
+**Maintenance.** **Settings → Updates and maintenance** holds **Restart Quark**, **Rescan music library**, **Offline
+map**, and **Reset this Quark**. Restart renders only where the Quark can do it. Restart is
 `GET` / `POST /api/v0/admin/restart`, admin-only.
 
 **Remote access.** Off until an admin turns it on. `GET /api/v0/settings/remote-access` is the card's state. `POST`
 turns it on and `DELETE` turns it off. Both changes are admin-only. The buttons are **Set up remote access** and
 **Turn on remote access** (`RemoteAccessPanel` and `RemoteAccessSetupView`). The card says about 30 seconds. Members
-see the state and a line that an admin turns it on. The phone pause is a separate switch,
+don't see this section. The phone pause is a separate switch,
 **Remote access on this phone**, and it does not turn the household's remote access off.
 
-**Drawer.** **Users** is offered only when the account is an admin (`lib/widgets/layout/app_drawer.dart`). **Vault**
-is offered to every account.
+**Drawer.** The drawer lists the apps an account has, then **Settings**. **Vault** is one of the nine apps, and is on by
+default.
