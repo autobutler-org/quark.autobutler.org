@@ -537,9 +537,9 @@ sends both parameters on every single-file download. JPEG, PNG, and WebP are str
 `Range` requests still work. The response header `X-Quark-Metadata-Removed` is `true` when metadata was removed and
 `false` when the type can't be stripped yet (HEIC, TIFF, RAW, video). A zip ends with `location-not-removed.txt`
 instead. A photo whose metadata can't be read is left out of a zip, and that file says so. `format=jpeg` converts
-camera RAW and other images the Quark decodes. HEIC and HEIF are served as they are, because the Quark has no HEIC
-decoder. The **Most compatible (JPEG)** download is converted on the client (`lib/services/photo_jpeg_download.dart`),
-under the account setting `photoDownloadFormat`.
+camera RAW and other images the Quark decodes. HEIC and HEIF are served as they are: the Quark decodes them for
+thumbnails and previews, not for downloads. The **Most compatible (JPEG)** download is converted on the client
+(`lib/services/photo_jpeg_download.dart`), under the account setting `photoDownloadFormat`.
 
 **Phone downloads.** `downloadDestinationFor` in `lib/services/download_destination.dart` sends `.jpg`, `.jpeg`,
 `.png`, `.gif`, `.heic`, `.heif`, `.webp`, `.tif`, `.tiff`, `.bmp`, and `.dng` to the photo library as images, and
