@@ -34,22 +34,25 @@ Nothing on the details page converts the file. It stays on your drive as it is.
 | Code, config, and logs  | `.json`, `.yaml`, `.py`, `.log`      | Opens a read-only code viewer, with **Edit** |
 | Word, OpenDocument, RTF | `.docx`, `.docm`, `.odt`, `.rtf`     | Opens a read-only document viewer            |
 | Pictures                | `.jpg`, `.png`, `.heic`, `.svg`      | Opens the image viewer                       |
-| PDF                     | `.pdf`                               | Opens the PDF viewer                         |
+| PDF                     | `.pdf`                               | Opens the PDF reader                         |
+| E-books                 | `.epub`, `.mobi`, `.azw3`, `.fb2`    | Opens the book reader                        |
+| Comics                  | `.cbz`, `.cbr`, `.cb7`, `.cbt`       | Opens the comic reader                       |
+| Audiobooks              | `.m4b`                               | Opens the audiobook player                   |
 | Video                   | `.mp4`, `.mov`, `.mkv`, `.webm`      | Opens the video player                       |
 | Audio                   | `.mp3`, `.m4a`, `.flac`, `.wav`      | Opens the audio player                       |
 | 3D models               | `.stl`, `.obj`, `.ply`, `.3mf`       | Opens the 3D viewer                          |
 | G-code                  | `.gcode`, `.gco`, `.g`               | Opens the toolpath, one layer at a time      |
 | CSV and Excel           | `.csv`, `.xlsx`, `.xlsm`             | Offers to convert it to a Quark sheet        |
 | Archives                | `.zip`, `.tar`, `.gz`, `.7z`, `.rar` | Opens like a folder                          |
-| Everything else         | `.pptx`, `.epub`, `.xls`, `.ods`     | Details page with **Download**               |
+| Everything else         | `.pptx`, `.xls`, `.ods`              | Details page with **Download**               |
 
 Quark decides by the extension, not by what is inside the file. A photo opened from Files can also step through the
 other pictures in that folder. See [A photo opened from Files](/docs/files#a-photo-opened-from-files).
 
 ## What does not open in Quark
 
-Older `.xls` workbooks, OpenDocument spreadsheets and presentations (`.ods`, `.odp`), older `.doc` Word files, EPUB
-books, and any kind not listed above don't open inside Quark. Tapping one shows its name and type, with **Download**
+Older `.xls` workbooks, OpenDocument spreadsheets and presentations (`.ods`, `.odp`), older `.doc` Word files, and
+any kind not listed above don't open inside Quark. Tapping one shows its name and type, with **Download**
 and, on the phone apps, **Open with…**.
 
 Word documents (`.docx`) do open now, to read. See [Word documents](#word-documents).
@@ -166,15 +169,29 @@ For albums and favorites, see [Photos](/docs/photos).
 
 ## PDF
 
-A PDF opens inside Quark. In a desktop browser, it uses the browser's own PDF viewer, with its zoom, search, and
-printing. In the phone apps, and in phone browsers without a PDF viewer, Quark shows the pages in a column you can
-scroll and zoom. **Download** sits in the top bar, and the phone apps also have **Open with…**.
+A PDF opens in Quark's own reader, in a browser and in the phone apps. It opens at the page where you stopped, on any
+device you sign in to. You can read one page, two pages, or a scrolling column, search it, and add bookmarks,
+highlights, and notes. The file itself isn't changed.
+
+**More** has **Download**. The phone apps also have **Open with…**. A browser that can show PDFs itself also has
+**Open in the browser's viewer**, for printing or filling in a form. A PDF inside an archive only downloads.
+
+[Reading a PDF](/docs/books#reading-a-pdf) has the rest.
 
 ### Books
 
-**Books**, in the app menu, lists every PDF and EPUB you can open, whatever folder or drive it is on. A PDF opens in
-the PDF viewer. An EPUB gets the details page with **Download**, because Quark has no EPUB reader.
-[Books](/docs/books) has the rest.
+E-books, comics, and audiobooks open in readers of their own:
+
+- **E-books** (`.epub`, `.mobi`, `.azw3`, `.azw`, `.fb2`, `.fb2.zip`, `.fbz`) open in the book reader.
+- **Comics** (`.cbz`, `.cbr`, `.cb7`, `.cbt`) open in the comic reader.
+- **Audiobooks** (`.m4b`) open in the audiobook player.
+- **Plain text** (`.txt`) opens as text. To read a long one like a book, choose **Read as a book** in its menu.
+
+A book locked by the store that sold it doesn't open. Quark says so and offers **Download**. So does a picture book with
+a fixed page design.
+
+**Books**, in the app menu, gathers all of these except plain text, whatever folder or drive they are on. See
+[Books](/docs/books).
 
 ## 3D models
 
@@ -304,6 +321,8 @@ The new file holds the same encoding, so it won't play there either.
   Quark waits so that opening the file does not contact that site on its own.
 - **A HEIC photo shows nothing.** No app that can read HEIC has made its preview yet. Open it once in the iPhone or
   Android app, or in Safari, or download it.
+- **A PDF says "Couldn't open the file."** Quark v0.72.0 has a fault that can stop PDFs from opening in a web browser.
+  Tap **More**, then **Download**, or open it in the phone app.
 - **A 3D model shows a note instead of the model.** It is over 64 MB, too detailed, or too slow to open. **Download**
   still works.
 
@@ -311,19 +330,22 @@ The new file holds the same encoding, so it won't play there either.
 
 - [Files](/docs/files): uploads, downloads, archives, search, and Trash
 - [Photos](/docs/photos): albums, favorites, and a slideshow on a spare screen
-- [Books](/docs/books): every PDF and EPUB, in one list
+- [Books](/docs/books): your e-books, PDFs, comics, and audiobooks
 - [Music](/docs/music): your songs by album, artist, and genre
 - [Getting Started](/docs/start/getting-started): the first hour with Quark
 
 ## Nerd Notes
 
-Checked against quark v0.70.0.
+Checked against quark v0.70.0. Books, comics, audiobooks, and PDFs were checked at v0.72.0.
 
 **Routing.** The client extension table is `lib/utils/file_kind.dart`. The server's `fileType` is a hint for older
 clients and is not what picks a viewer. `viewerRouteFor` in `lib/router.dart` sends Markdown to `/markdown/…`, source
 and plain text to `/code/…`, 3D models to `/model/…`, and Word-like documents to `/document/…`. `.qdoc`, `.qsheet`,
-and `.qslide` open their editors. `slideshow` (`.pptx`, `.ppt`), `epub`, `xlsx`, `csv`, and `generic` use the details
+and `.qslide` open their editors. `slideshow` (`.pptx`, `.ppt`), `xlsx`, `csv`, and `generic` use the details
 page (`usesGenericFileViewer`). CSV and Excel are offered a conversion before that page when you tap them in Files.
+
+**Books and PDFs.** `FileKind.epub` (which covers Kindle and FictionBook files) and `FileKind.cbz` (every comic format)
+go to `/read/…`, and `.m4b` to `/listen/…`. A PDF stays at `/view/…`. See [Books](/docs/books#nerd-notes).
 
 **Document viewer.** `documentViewerExtensions` in `lib/utils/document_viewer_files.dart` is `.docx`, `.docm`,
 `.odt`, and `.rtf`. All four map to `FileKind.docx`. `DocumentViewerPage` reads

@@ -252,8 +252,9 @@ Photos shows your images organized by time. See [Photos](/docs/photos) for brows
 
 ## Calendar and Books
 
-**Calendar** is one shared calendar for the whole household. **Books** gathers every PDF and EPUB on your Quark into
-one list, whatever folder it's in. Both are in the app drawer. See [Calendar](/docs/calendar) and [Books](/docs/books).
+**Calendar** is one shared calendar for the whole household. **Books** gathers the e-books, PDFs, comics, and audiobooks
+on your Quark, whatever folder they're in, and opens them to read or play. Both are in the app drawer. See
+[Calendar](/docs/calendar) and [Books](/docs/books).
 
 **Music** is in the app drawer too, next to Photos. It gathers the audio files already on your Quark into **Songs**,
 **Albums**, **Artists** and **Genres**, with a search box. See [Music](/docs/music).

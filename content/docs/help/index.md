@@ -443,7 +443,7 @@ About → Copy app logs** copies this device's app log so you can paste it into 
 - [Files](/docs/files): uploads, names that clash, and large files
 - [Trash](/docs/trash): putting a file back, and freeing space
 - [Calendar](/docs/calendar): the household calendar
-- [Books](/docs/books): the PDFs and EPUBs on your Quark
+- [Books](/docs/books): the e-books, PDFs, comics, and audiobooks on your Quark
 - [Chat](/docs/chat): channels and unlocking messages
 - [Keyboard shortcuts](/docs/help/keyboard-shortcuts)
 - [Accessibility](/docs/help/accessibility)
