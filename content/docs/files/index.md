@@ -138,6 +138,44 @@ Hover over a tag, or press and hold it, to see the drive's name.
 
 The **(i)** button beside the toggle, labeled **About these views**, explains all of this inside the app.
 
+## Tree view
+
+On a window at least 900 pixels wide, the view switch in the top bar has a third choice beside **List** and **Grid**:
+**Tree**. If you don't see the switch, look in the **Views** menu. Phones and narrow windows don't have it.
+
+Your folders are on the left and the file you pick opens on the right, so you can look through a folder without going
+back and forth.
+
+- Click a folder to open it in place. **Collapse all folders** closes them all again.
+- Click a file to see it on the right. Quark documents, spreadsheets, and slideshows open ready to edit there.
+- Drag the line between the two sides to change their widths. **Hide file tree** gives the file the whole space, and
+  **Show file tree** brings the folders back.
+- **Open in full page** opens the file on its own page.
+- With more than one drive, each row has a colored dot for every drive it is on. The colors match the drive tags in
+  the other views.
+
+You can also use the keyboard. Press Tab until the tree is outlined, then use the up and down arrows to move. The right
+arrow opens a folder and the left arrow closes it. Enter opens a file, and Shift+F10 opens its menu.
+
+If you make the window narrower, Files goes back to a list or grid. Quark remembers your choice of view on each device.
+
+## Tags
+
+Tags are your own labels for files and folders, such as "taxes" or "to read". Only you see them. Other people don't,
+even on a file you share with them, and neither does an admin. Tagging doesn't change the file.
+
+**To tag something**, open its menu and choose **Tags**, then type a name under **Add a tag**. Quark suggests tags you
+already have. To tag several things at once, tap **Select**, tick them, and tap **Tags** in the bar above the list.
+
+**To find tagged things**, tap the **Tags** shortcut near **My files** and **Trash**, and choose one or more tags. You
+see the files and folders that have all the tags you chose, from every folder and every drive in view.
+
+**To rename or remove a tag**, open that same **Tags** shortcut and tap **Manage tags**. Removing a tag takes it off
+everything that has it. Your files stay as they are.
+
+Tags stay on when you rename or move a file. [Photos](/docs/photos) uses the same set of tags. You can't tag things
+inside an archive.
+
 ## A photo opened from Files
 
 A picture you open from Files can step through the other pictures in that same folder.
@@ -177,8 +215,8 @@ On a computer, or in a web browser, **Download** uses the ordinary save dialog.
 
 If your Quark is already zipping other folders, it may turn a folder download away. Try again in a moment.
 
-There is no download for several files at once in Files yet. **Select** in the Files top bar offers **Move selected**
-and **Delete selected**. To get a lot of files in one go, download the folder they are in.
+There is no download for several files at once in Files yet. **Select** in the Files top bar offers **Tags**, **Move
+selected**, and **Delete selected**. To get a lot of files in one go, download the folder they are in.
 
 ### Photos you download
 
@@ -322,32 +360,74 @@ When a Quark document (`.qdoc`), spreadsheet (`.qsheet`), or slideshow (`.qslide
 what it held before. It saves at most one of these every 10 minutes per file, and skips a copy that is identical to
 the last one. Uploading or moving another file over one of these does the same, so a replace can be undone.
 
-Other kinds of file, such as photos, PDFs, and text files, don't get these automatic copies. **Version history** can
-still appear on their menu when they sit on the internal drive. Open it and there is nothing saved there yet.
+Other kinds of file, such as photos, PDFs, text files, and Word or Excel files, don't get these automatic copies. You
+can still save a version of one yourself. See [Naming a version](#naming-a-version).
 
 ### Looking back
 
-On a Quark document, spreadsheet, or slideshow on the internal drive, open the file's menu and choose **Version
-history**. A sheet lists versions newest first, with when each was saved, whether it is **Automatic** or **Named**,
-its size, and who saved it: "You", another person's username, or "System".
+Open the menu of a file on the internal drive and choose **Version history**. A sheet lists versions newest first, with
+when each was saved, its name or **Automatic**, its size, and who saved it: "You", another person's username, or
+"System". A line above the list says how much space this file's versions use. In [Slides](/docs/slides#editing), you can
+open the same sheet from the editor.
 
-**Preview** opens a version read-only, so nothing can be saved over by accident. Pictures, SVGs, and text, code, or CSV
-files preview. Other kinds say "A preview isn't available for this kind of file." A version over 25 MB says "This
-version is too large to preview." You can still restore either.
+**Preview** opens a version read-only, so nothing can be saved over by accident. It works for:
+
+- Quark documents, spreadsheets, and slideshows
+- Word, OpenDocument text, and rich text files (`.docx`, `.docm`, `.odt`, `.rtf`)
+- PowerPoint files (`.pptx`, `.pptm`, `.ppsx`) and Excel workbooks (`.xlsx`, `.xlsm`)
+- PDFs, videos, most pictures, and text, code, or CSV files
+
+Other kinds say "A preview isn't available for this kind of file." A version over 25 MB says "This version is too large
+to preview." Videos and Office files have no such limit. You can still restore a version you can't preview.
+
+### Comparing versions
+
+**Compare** on a version shows what is different between it and the file as it is now. To compare two saved versions
+with each other, tap **Compare two versions**, tick two, and tap **Compare**. The earlier one comes first.
+
+- **Text, documents, spreadsheets, and presentations** show line by line what changed. Lines that are gone are marked
+  `−` and lines that were added are marked `+`. This covers Quark's own files and the Office files listed above. It
+  compares the words, not the pictures or formatting.
+- **Pictures and PDFs** are shown side by side, or one above the other on a phone.
+- **Videos** can't be compared.
+
+Anything over 5 MB says "This file is too large to compare." Office files don't have that limit.
+
+### Naming a version
+
+Tap **Name current version** to keep a copy of the file as it is right now, under a name you choose, such as "Final
+draft". This works for any kind of file on the internal drive. Quark never removes a named version on its own while the
+file exists.
+
+**Delete** appears on named versions only. It removes that version for good and leaves the file alone.
 
 ### Restoring
 
 **Restore** asks you to confirm. Before it puts the old version back, Quark saves what the file holds now as a version
 called "Before restore". Changed your mind? Restore that one.
 
+### How long a folder keeps versions
+
+Quark trims old automatic versions on its own. Unless you change it, it keeps the newest 50 of each file, for up to 90
+days. You can choose differently for each folder:
+
+1. Open the folder's menu and choose **Version history**. The sheet says how much space the versions in that folder use.
+2. Under **Keep up to**, pick how many automatic versions to keep per file, from 5 to 200.
+3. Under **Keep each for**, pick how long, from 7 days to 5 years.
+4. Read the line that says what your choice removes, then save. If anything would be removed, Quark asks you to confirm
+   first. Removed versions can't be brought back.
+
+The choice covers the files directly in that folder, not the folders inside it. Named versions and each file's newest
+version are always kept. You need permission to change the folder.
+
+**System → Storage** shows how much space versions use on the whole drive, under **Versions**.
+
 ### Limits
 
-- **Internal drive only.** Version history isn't offered on folders, files on a USB drive, files inside an archive, or
-  anything in Trash.
-- **Quark trims old automatic versions on its own.** It keeps the newest 50 of a file, none older than 90 days, and no
-  more than 256 MB of versions per file. There is no setting to change that yet.
-- **No side-by-side compare** yet, and no screen showing how much space versions use. They do count toward your
-  drive's used space.
+- **Internal drive only.** Version history isn't offered on files or folders on a USB drive, anything inside an
+  archive, or anything in Trash.
+- **256 MB of versions per file**, whatever the folder's setting. When named versions fill that, Quark asks you to
+  delete one.
 - **It is not a backup.** Versions live on the same drive as the file. If that drive fails, both go. Keep a copy of
   what matters on a second drive. See the [Security Guide](/docs/help/security-guide).
 
@@ -365,7 +445,9 @@ Deleting a file to Trash keeps its history. Restore the file and the history com
 - **A photo won't step to the next one.** The folder list didn't load, or the neighbors aren't pictures in that same
   folder. Open the picture from [Photos](/docs/photos) if you want the library's order instead.
 - **Version history is empty.** Automatic copies are kept for Quark documents, spreadsheets, and slideshows. A photo or
-  a PDF won't have them. A file on a USB drive doesn't offer the menu.
+  a PDF has only the versions you name yourself. A file on a USB drive doesn't offer the menu.
+- **I can't find Tree view.** It needs a window at least 900 pixels wide. Make the window wider, or use **List** or
+  **Grid**.
 
 ## Related
 
@@ -380,7 +462,7 @@ Deleting a file to Trash keeps its history. Restore the file and the history com
 
 ## Nerd Notes
 
-Checked against quark v0.70.0.
+Tree view, tags, and version history were checked against quark v0.72.0, and the rest against v0.70.0.
 
 **Uploads.** `POST /api/v0/files/upload/<folder>?keepBoth=true` takes a multipart field named `files`. `serial` names
 the drive. A name already in use is a 409 unless `overwrite` or `keepBoth` says what to do. A batch that stops partway
@@ -439,9 +521,25 @@ unless the dialog is canceled.
 **Archives.** `DefaultArchiveLimits` in `pkg/util/fileutil/archive.go`: 100,000 entries, 10 GiB per entry, 256 GiB
 total, depth 128. Password-protected archives are refused. The extension list mirrors `file_kind.dart`.
 
+**Tree view.** Tree shows at 900 pixels and up (`QuarkSplitView.collapseBreakpoint`). The view mode is stored per
+device. Folders load as they are opened. The pane on the right is `EmbeddedFileViewer`: a `.qdoc`, `.qsheet`, or
+`.qslide` opens its editor there only when the account has that app, and otherwise gets the details page.
+
+**Tags.** Tags are rows in PostgreSQL, in the same store as photo tags, and are never written into the file. A name is
+1 to 64 characters, and an account can have 1,000 tags. Choosing several tags matches items that carry all of them.
+
+| Route                                        | What it does                                                  |
+| -------------------------------------------- | ------------------------------------------------------------- |
+| `GET /api/v0/files/tags`                     | Lists your tags with how many items carry each                |
+| `POST /api/v0/files/tags`                    | Creates a tag. Body `{"name": …}`                             |
+| `PATCH` and `DELETE /api/v0/files/tags/<id>` | Renames a tag, or removes it from everything                  |
+| `POST /api/v0/files/tags/apply`              | Adds and removes tags on up to 1,000 items                    |
+| `GET /api/v0/files/tags/item?relPath=<path>` | Lists your tags on one file or folder. `serial` names a drive |
+| `GET /api/v0/files/by-tag`                   | Lists the files and folders that carry every tag asked for    |
+
 **Versions.** Automatic snapshots run only for `.qdoc`, `.qsheet`, and `.qslide` (`IsVersioned` in
-`pkg/util/fileversionutil/fileversionutil.go`), including the upload `BeforeSave` hook. The menu still offers
-**Version history** for any non-directory file on the internal drive (empty serial), outside an archive.
+`internal/versions/store.go`), whenever something replaces the file. The menu offers **Version history** for any file or
+folder on the internal drive (empty serial), outside an archive. On a folder it opens the retention settings.
 
 | Route                                            | What it does                                              |
 | ------------------------------------------------ | --------------------------------------------------------- |
@@ -450,10 +548,17 @@ total, depth 128. Password-protected archives are refused. The extension list mi
 | `GET /api/v0/versions/<id>/content?path=<file>`  | Streams one version's content                             |
 | `POST /api/v0/versions/<id>/restore?path=<file>` | Restores it. Answers `{restored, backup}`                 |
 | `DELETE /api/v0/versions/<id>?path=<file>`       | Deletes a named version. Retention removes automatic ones |
+| `GET /api/v0/versions/retention`                 | A folder's retention, and the space its versions use      |
+| `GET /api/v0/versions/retention/preview`         | What a change would remove                                |
+| `PUT /api/v0/versions/retention`                 | Saves it and queues a `version-retention` job             |
 
 `POST /api/v0/versions` makes a named version unless `kind` says otherwise, and a named version needs a `label` of up
 to 100 characters. Without one the answer is 400 `fileversionutil: invalid label`. Content identical to the newest
 version isn't copied again: the answer has `created: false`. Restore without `?path=` is 400
-`fileversionutil: invalid path`. Retention is 50 automatic versions, 90 days, and 256 MiB per file, with at most one
-automatic snapshot every 10 minutes. Preview refuses kinds without a viewer, and anything over 25 MB
-(`FileVersionsSheet.maxPreviewBytes`). Stores live beside the file, so they are not a second copy.
+`fileversionutil: invalid path`. Retention defaults to 50 automatic versions and 90 days, with at most one automatic
+snapshot every 10 minutes. A folder can set 1 to 200 versions and 1 to 1825 days, stored in
+`.quark-versions/.quark-version-policy.json` beside its files. The 256 MiB cap per file is fixed. Preview refuses kinds
+without a viewer, and anything over 25 MB (`FileVersionsSheet.maxPreviewBytes`). Compare stops at 5 MB a side
+(`maxCompareBytes`). Office files are exempt from both, because the Quark reads the version itself: the
+`/api/v0/previews/*` routes take a `version` id. A video version streams with `Range` support. Stores live beside the
+file, so they are not a second copy.

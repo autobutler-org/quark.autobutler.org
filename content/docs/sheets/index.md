@@ -206,11 +206,12 @@ These act on the tab you are looking at, except the Excel export.
 
 ## Bring a spreadsheet into Quark
 
-Open a `.csv`, `.xlsx`, or `.xlsm` file in Files and Quark asks **Convert to .qsheet?** Click **Convert**. Quark
-makes a new spreadsheet with the same name beside the original and opens it in Sheets. The original file is not
+Quark makes a new spreadsheet with the same name beside the original and opens it in Sheets. The original file is not
 changed or deleted.
 
 ### From CSV
+
+Open a `.csv` file in Files and Quark asks **Convert to .qsheet?** Click **Convert**.
 
 The CSV becomes a spreadsheet with one tab. The conversion runs on the phone or computer you are using, so a very
 large CSV is limited by that device's memory.
@@ -218,6 +219,9 @@ large CSV is limited by that device's memory.
 If a spreadsheet with that name is already in the folder, converting a CSV replaces it without asking.
 
 ### From Excel
+
+Open an `.xlsx` or `.xlsm` file in Files and it opens to read, with its sheets as tabs. You can look around and copy
+cells, but not change them. To edit it, click **Open as Quark sheet** in the top bar.
 
 Your Quark converts the workbook itself. If a spreadsheet with that name is already there, Quark asks: **Open
 existing**, **Replace** with a fresh conversion, or **Cancel**.
@@ -259,6 +263,9 @@ convert as above.
 A spreadsheet is an ordinary file in Files. You can move it, rename it, share it with another account from its
 **Share…** menu, delete it to Trash, and restore it, like any other file. Its contents are included in the Docs,
 Sheets and Slides search.
+
+Quark keeps earlier versions of a spreadsheet on the internal drive. Open the file's menu in Files and choose **Version
+history** to preview, compare, name, or restore one. See [Version history](/docs/files#version-history).
 
 ---
 
@@ -302,10 +309,14 @@ size limits above.
 - **Typing on a cell.** Any printable key replaces the cell's text with the typed character, and F2 opens the cell
   with its text kept (`packages/data_table/lib/src/data_sheet/keyboard_shortcuts.md`).
 - **Auto-save.** A fixed 2-second debounce after each change, with no off switch.
-- **Narrow screens.** Below 600 pixels wide, the formatting row becomes the single **Format** menu.
+- **Narrow screens.** Below 600 pixels wide, both toolbars become one row under the grid that scrolls sideways, shown
+  only while a cell is selected (`lib/widgets/spreadsheet_editor/sheet_tab_view.dart`).
 - **Excel export.** `GET /api/v0/files/export/xlsx` streams the `.qsheet` back as an `.xlsx`, one worksheet per tab.
   Formulas are written as their text, because the server has no formula engine to supply the cached results Excel
   expects. It only reads; nothing is written beside the sheet.
+- **Excel viewer.** The read-only viewer is at `/workbook/` followed by the path. It draws what
+  `GET /api/v0/previews/sheet` returns, which is stored nowhere. **Open as Quark sheet** is hidden when the account
+  doesn't have Sheets.
 - **Excel import.** `POST /api/v0/files/convert/xlsx` writes a sibling `.qsheet` and leaves the workbook alone. It
   answers 409 when a `.qsheet` of that name exists and `overwrite` was not set. With `overwrite` on the internal drive,
   the old sheet is saved to its version history first. The limits are in `pkg/util/xlsxutil`: 64 sheets, 100,000 rows,
