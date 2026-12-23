@@ -201,11 +201,15 @@ A collection is an album that fills itself from rules. No file moves.
 
 1. Tap the **+** beside **Albums** and choose **New collection**.
 2. Pick **Screenshots** or **Documents** for a ready-made set, or name your own and set rules: file names, folders,
-   dates, **File types**, favorites, or your tags.
+   dates, **File types**, favorites, your tags, or **Size and shape**.
 3. Tap **Create**.
 
 A collection checks its rules every time you open it, so a new photo that matches is already there. Rules read only
 what Quark already knows about a file, such as its name, folder and date. Nothing looks at what the picture shows.
+
+**Size and shape** sets the smallest or largest width and height in pixels, and a shape: **Tall phone screen**, **Wide
+phone screen**, **Square**, **Portrait 3:4**, or **Landscape 4:3**. A photo that has just arrived joins once Quark has
+read its size.
 
 - Remove a photo from a collection and it stays out. **Edit rules** lists the photos you took out, each with **Put
   back**.
@@ -294,20 +298,43 @@ details panel to resize it.
 The viewer's **More options** menu adds **Slideshow**, the editing tools, **Export…**, and **Save to phone** in the
 phone apps.
 
-A photo with an **HDR** badge was taken in HDR. In a web browser on an HDR screen it shows with brighter highlights,
-and tapping the badge switches between HDR and the ordinary look. Everywhere else the badge only marks the photo.
+A photo with an **HDR** badge was taken in HDR. On an HDR screen it shows with brighter highlights, and tapping the
+badge switches between HDR and the ordinary look. That works in:
+
+- the iPhone app, on iOS 17 or later
+- the Android app, on Android 14 or later
+- a web browser that can draw HDR photos, such as Chrome
+
+An HDR photo saved as HEIC shows in HDR only in the iPhone app. Everywhere else, and in the desktop apps, the badge
+only marks the photo.
 
 HEIC and raw camera files open in the viewer too. The original stays as it was.
 
 - A raw camera file is shown from the preview picture the camera saved inside it.
-- A HEIC is shown from a screen-sized preview that a phone, tablet, or browser that can read HEIC made and stored.
-  Until such an app has opened that photo, a desktop app or another browser may show nothing for it. It still
-  downloads as itself.
-- An AVIF opens in the viewer. Your Quark makes its thumbnail. A JPEG XL picture is listed, but Quark does not draw
-  it.
+- A HEIC is shown from a screen-sized copy your Quark makes, so it opens in any app or browser. It still downloads as
+  itself.
+- An AVIF or a JPEG XL (`.jxl`) opens in the viewer. Your Quark makes its thumbnail and a JPEG to show. A JPEG XL over
+  24 megapixels is the exception. See [Limits](#limits).
 
 A picture you open from Files, rather than from this library, steps through that folder by name. See
 [A photo opened from Files](/docs/files#a-photo-opened-from-files).
+
+### Sending a photo to someone outside your Quark
+
+**Send a copy** hands a photo to another app on your device, such as Messages or email. It is in the iPhone, Android,
+Mac, and Windows apps. A web browser and the Linux app don't have it.
+
+1. Open the photo and tap **Share**. Or select one photo and choose **Share…**.
+2. Under **Outside this Quark**, tap **Send a copy**.
+3. Pick an app in your device's share menu, and send.
+
+The copy is theirs to keep. You can't take it back. Your download settings apply, so the location is
+removed first unless you turned that off. See [Location in downloaded photos](#location-in-downloaded-photos). When
+Quark can't remove it, as with a HEIC or a raw file, it asks before sending the photo with its location. **Cancel** sends
+nothing.
+
+The rest of the share sheet gives another account on your Quark access to the photo. Quark can't make a link that
+someone outside your home can open.
 
 ### Downloading and saving to a phone
 
@@ -379,10 +406,13 @@ The editing tools are in the viewer's **More options** menu.
 
 - **Adjust light and color** has sliders for highlights, shadows, whites, blacks, local contrast, vibrance and
   tint, plus **Levels**, **Curves**, and **Color by hue**. **Color by hue** picks one color, then **Hue**,
-  **Saturation** and **Luminance** for that color only. **Auto** sets the levels from the photo. **Copy edits** and
-  **Paste edits** carry those adjustments to another photo. A selection can use **Paste edits** too.
-- **Markup** draws on the photo with **Pen**, **Highlighter**, **Arrow**, **Rectangle**, **Ellipse** and **Eraser**.
-- **Fix perspective and lens** straightens a building that leans, and corrects lines that a wide lens bowed.
+  **Saturation** and **Luminance** for that color only. **Auto** sets the levels from the photo.
+  - **Detail** has **Clarity**, **Sharpening**, and two noise sliders: **Luminance noise** for grainy dark areas, and
+    **Color noise** for colored blotches.
+  - **Effects** has **Vignette**, which darkens or lightens the corners, and **Grain**, which adds film grain.
+- **Markup** draws on the photo, adds text, and signs it. See [Markup](#markup).
+- **Fix perspective and lens** straightens a building that leans, and corrects lines that a wide lens bowed. See
+  [Lens correction](#lens-correction).
 - **Retouch** hides part of a photo with **Blur** or **Pixelate**, fixes **Red eye**, and covers a spot with
   **Clone** or **Heal**.
 
@@ -397,11 +427,52 @@ Whites, with Cancel, Save as copy and Save at the bottom.](/assets/docs/photos-e
 original** saves it. The edited photo stays in its albums and stays a favorite.
 
 - Editing works on JPEG and PNG photos in a folder you can change. Another format, such as WebP, offers only **Save
-  as copy**, which is written as a JPEG. A HEIC or raw camera photo can't be edited yet.
+  as copy**, which is written as a JPEG. **Adjust light and color** can open a HEIC and save a copy. **Retouch** and
+  **Markup** can't open a HEIC, AVIF, or JPEG XL. No tool edits a raw camera photo.
 - Blurring or pixelating changes the saved picture itself. Share the photo as it looks after you save.
 - **Save as preset** keeps your light and color settings under a name. Presets belong to your account. To use one on
   many photos, select them and choose **Apply preset**, then **Save over photos** or **Save as copies**. The work
   shows under **Jobs**, and each photo can still be reverted on its own.
+
+### Copying edits to other photos
+
+**Copy edits** and **Paste edits** carry light and color changes from one photo to others.
+
+1. In **Adjust light and color**, tap **Copy edits**. For a photo you already saved, open it and choose
+   **More options → Copy edits**. You don't have to open the editor.
+2. Open another photo's editor and tap **Paste edits**. Or select several photos and choose **Paste edits**.
+
+The viewer offers **Copy edits** only when one save of light and color changes is all that was done to the photo. It isn't
+there after a second edit, or on a photo made with **Save as copy**.
+
+### Markup
+
+- **Pen** and **Highlighter** draw freehand. With a stylus that senses pressure, such as an Apple Pencil or a Samsung
+  S Pen, a light touch draws a thinner line.
+- **Arrow**, **Rectangle** and **Ellipse** point at something or outline it.
+- **Text** places a text box. Tap the photo, type, and tap **Done**. Tap the box to change it, or drag it to move it.
+- **Signature** asks you to sign once, then keeps the signature with your account. Tap the photo to place it, or drag
+  to size it. It is there on your other devices too, and no other account sees it. **Change signature** replaces it.
+  Photos you already signed keep the old one.
+- **Eraser** removes a whole mark.
+
+To change marks later, open the saved photo and choose **Markup** again. The marks you saved are still separate, so you
+can erase one or add more. Erase them all and save, and the photo is back as it was. That works when
+you used **Save** and markup is the only edit on the photo. On a copy, or a photo changed with another editing tool
+before or after, the marks are drawn in for good.
+
+### Lens correction
+
+A wide lens can bow straight lines and darken the corners. When Quark knows the camera and lens that took the photo,
+it corrects both for you.
+
+1. Open the photo, choose **More options → Fix perspective and lens**, and tap **Lens**.
+2. **Automatic lens correction** is already on, with the name of the lens under it. Switch it off to use the
+   **Distortion** and **Dark corners** sliders yourself.
+3. Tap **Save** or **Save as copy**. Nothing changes in the photo until you do.
+
+With no switch there, Quark has no profile for that lens, or the photo doesn't say which lens took it. The sliders still
+work. The profiles are stored on your Quark, so nothing is looked up online.
 
 ### Collage and animated GIF
 
@@ -412,7 +483,7 @@ original** saves it. The edited photo stays in its albums and stays a favorite.
 3. Tap **Save**.
 
 The new picture is saved beside the first photo and shows up in Photos. The photos it was made from are not
-changed. Videos in the selection are left out, and so is a photo Quark can't open, such as a HEIC.
+changed. Videos in the selection are left out, and so is a photo Quark can't open, such as a damaged file.
 
 ### Export as a new file
 
@@ -425,7 +496,7 @@ changed. Videos in the selection are left out, and so is a photo Quark can't ope
 4. Tap **Export**.
 
 The original is never changed, and an export never makes a photo larger than it is. With several photos selected,
-**Export…** does the same for each and runs under **Jobs**. A HEIC or raw camera photo can't be exported this way
+**Export…** does the same for each and runs under **Jobs**. A raw camera photo can't be exported this way
 yet. This is separate from [exporting albums or the library](#exporting-albums-or-the-library).
 
 ## Tags and filters
@@ -481,8 +552,7 @@ On All photos, tap **Duplicates**. Quark groups copies as **Identical copies** (
 If a copy you delete was a favorite, or was in an album, the copy you keep takes its place there. The confirmation
 says what moves where.
 
-A copy added outside Quark shows up once its thumbnail loads, or after your Quark restarts. A HEIC can be matched as
-a similar photo only after an app that can read HEIC has made its preview. Your Quark can't read HEIC itself.
+A copy added outside Quark shows up once its thumbnail loads, or after your Quark restarts.
 
 ### While Quark is still reading photos
 
@@ -548,7 +618,7 @@ An album you chose to keep is separate and is never trimmed. See
 
 ## On a spare screen
 
-A photo frame, a tablet, or any spare screen with a web browser can play one of your albums as a slideshow. The page
+A photo frame, a tablet, or any spare screen with a web browser can play your albums as a slideshow. The page
 is small, so a modest screen can run it. Use a browser the screen already has. You do not change the screen's own
 software.
 
@@ -560,39 +630,81 @@ another house will not open it.
 3. Sign in. The screen shows a square. On a phone that is already signed in to Quark, point the camera at the square,
    open the link, and tap **Sign in the screen**. Or tap **Use a username and password instead** on the screen. On a
    small screen, signing in with a password can take about ten seconds. The page says so while it works. A screen
-   signed in from a phone can show photos and nothing else.
-4. Choose an album. The list is yours alone, and **Favorites** is one of the choices. Each row shows how many photos
-   it holds.
-5. The screen shows each photo whole, never cropped. It shuffles them, and moves on about every 15 seconds.
+   signed in from a phone can't open your documents, or change or delete anything.
+4. Tap one album or several, so each shows a tick, then tap **Play**. The list is yours alone, and **Favorites** is one
+   of the choices. Each row shows how many photos it holds.
+5. The screen shows each photo whole, never cropped. It mixes the albums together, shows a photo that is in two of them
+   only once, and moves on about every 15 seconds.
 
-Tap the picture to open a menu: **Albums**, **Full screen**, **Sign out**, and **Close**. The menu closes itself
-after a few seconds.
+Tap the picture to open a menu. The menu closes itself after a few seconds. It has:
 
-The next time you open the page, it starts the album you last picked, as long as you are still signed in. Sign-in
+- **Albums**, to change what plays.
+- **Now playing**. See [What you're playing](#what-youre-playing).
+- **Show clock** and **Hide clock**, for the time and date in the corner over the photos.
+- **Full screen** or **Leave full screen**, and **How to leave**, which explains how to get out of the slideshow.
+- **Sign out** and **Close**.
+
+The next time you open the page, it starts the albums you last picked, as long as you are still signed in. Sign-in
 lasts the way it does in the rest of Quark. It ends after 30 days without use, and after 90 days no matter what. The
-page remembers your username and the album. It does not save your password.
+page remembers your choices. It does not save your password.
 
 Sign in as the person whose albums should be on that screen. Anyone who can reach the screen sees that account's
 albums. Tap **Sign out** when you are done if other people use the screen.
 
-Photos arrive as copies sized for a screen, so a slow frame can keep up. Raw camera files are shown as ordinary JPEG
-pictures. A HEIC is shown from its screen-sized preview, and is skipped if no app that can read HEIC has made one
-yet. Videos
-in the album are skipped. If an album has nothing it can show, the page says so.
+Photos arrive as copies sized for a screen, so a slow frame can keep up. Raw camera, HEIC, AVIF, and JPEG XL photos show
+like any other. Videos in the album are skipped. If the albums have nothing the frame can show, the page says so.
 
 If the screen can't reach your Quark, it keeps the picture it has, says so, and tries again. If the sign-in has
 ended, it goes back to the sign-in form.
 
 If the screen is set to reduce motion, photos change without a fade. The page uses Quark's dark look.
 
+### Changing the album takes your phone
+
+Once photos are playing, **Albums**, **Now playing**, and **Sign out** ask for a phone first. That way a child or a
+guest who taps the picture can't change what is on the screen.
+
+1. The screen shows a square. Point the camera of the phone that signed the screen in at it. An admin's phone works too.
+2. Open the link and tap **Unlock the screen**.
+
+Anyone else's phone changes nothing. If nobody scans the square for five minutes, the photos come back. Leaving full
+screen never needs a phone.
+
+### The clock and night hours
+
+From 10 at night to 7 in the morning the photos go dark, and a dim clock shows in the middle of the screen. Tap the
+screen to bring the photos back for five minutes. To change the hours, or keep photos on all night, see the address
+options in the [Nerd Notes](#nerd-notes).
+
+### What you're playing
+
+**Now playing** shows the song playing in Quark on your phone, with its cover, title, artist, and album. **Pause** and
+**Next** on the screen control the phone. The Quark app has to be open and playing.
+
+Those buttons don't ask for a phone, so anyone in front of the screen can pause or skip. **Albums** takes you back to
+the photos.
+
+### Several people on one frame
+
+A frame normally keeps one person. When someone else signs it in from their phone, the first person is signed out. An
+admin can change that:
+
+1. Go to **Settings → People** and turn on **Let several people use one photo frame**.
+2. On the frame, tap the picture, then **Someone else**, then **Add someone**. The new person signs in from their phone.
+3. To switch, tap **Someone else** and pick a name.
+
+The frame shows one person's albums at a time, never a mix, and remembers each person's choice. Switching asks for no
+password, so anyone in front of the frame can show the albums of anyone signed in to it. **Sign out** signs out only the
+person showing. If the admin turns the setting off, the frame keeps the person it was showing and signs out the rest.
+
 ## Limits
 
 - Your Quark won't decode an image over 64 megapixels, such as a very large stitched panorama. That photo has no
   thumbnail. The original still downloads as it is. Most large TIFF files are the exception: Quark makes a smaller
   copy to show. An ordinary phone panorama is well under the limit.
-- Your Quark does not decode HEIC pictures. A HEIC shows from a screen-sized preview an app that can read HEIC made.
-  Your Quark does decode AVIF. JPEG XL shows only where your phone or browser can draw it. Otherwise Quark says
-  **This photo can't be shown here. You can still download it.**
+- Your Quark won't decode a JPEG XL over 24 megapixels, or a JPEG XL or HEIC file over 64 MB. A big JPEG XL still shows
+  where your phone or browser can draw it. Otherwise Quark says **This photo can't be shown here. You can still download
+  it.**
 - Search matches file names, captions, and your own tags. It does not look at what is in the picture.
 - You can't share an album with another account.
 
@@ -611,8 +723,13 @@ Other snags:
 - **The library looks empty.** There are no images you can open. Upload one, or check Files.
 - **Some photos are missing from the library.** Look for **Some folders are not shown in Photos.** under the bar and
   tap **Change**. Check that no **Filter** chip is on. A stack also folds several photos into one tile.
-- **A HEIC photo is blank on my computer.** Open it once in an app or browser that can read HEIC, such as the iPhone
-  or Android app, or Safari. That makes the screen-sized preview the other apps show.
+- **A HEIC photo is blank on my computer.** Your Quark couldn't read it. It may be damaged, animated, or too large. Open
+  it once in an app or browser that can read HEIC, such as the iPhone or Android app, or Safari. That makes the
+  screen-sized preview the other apps show.
+- **There is no Send a copy.** It isn't offered in a web browser or in the Linux app. Use **Download**, then attach the
+  file yourself.
+- **The frame wants a phone and I don't have mine.** An admin's phone works too. Or wait five minutes and the photos come
+  back.
 - **A picture from a slideshow is missing.** It lives in the folder next to the slideshow. Photos leaves that folder
   out on purpose.
 - **A downloaded photo has lost its location.** That is the default. Use **Download with location**, or change
@@ -645,7 +762,8 @@ Other snags:
 ## Nerd Notes
 
 Checked against quark `v0.70.0`: labels and behavior from the tag's `docs/user-journeys/photos.md` and the app
-source. The API reference is `/openapi.json`.
+source. Editing, markup, lens correction, HDR, HEIC, JPEG XL, **Send a copy**, size and shape rules, and the frame were
+checked the same way against `v0.72.0`. The API reference is `/openapi.json`.
 
 **Library.** `GET /api/v0/photos` lists one page. `q` matches the file name, a caption, or one of the caller's tags,
 case-insensitive, and `total` is the
@@ -676,16 +794,22 @@ for an immutable, year-long cache answer. Without a current `v` the answer is `n
 `ThumbnailIssue` in `quark_thumbnail_unavailable.dart` maps to the short labels **No preview on this device**,
 **Couldn't read this file**, **No preview**, and **Couldn't load preview**.
 
-**HEIC.** The Quark has no HEIC decoder. `GET /api/v0/files/download?...&format=jpeg` on a HEIC returns the HEIC.
-Its thumbnail and screen-sized preview are JPEGs that a client rendered and uploaded with
-`PUT /api/v0/thumbnails/<path>`. Until then the thumbnail is a 404 with `"clientRender": true`, and the photo has no
-perceptual hash for **Similar photos**. **Download as JPEG** converts on the device (`photo_jpeg_download.dart`).
+**HEIC.** The Quark decodes HEIC with libheif, one file at a time, for the thumbnail and the screen-sized preview
+(`internal/photos/heic.go`). The Docker and NixOS images carry libheif. Without it, a slower built-in decoder is used,
+which stops at 16 megapixels. Image sequences and files over 64 MiB are refused. When the Quark can't decode one, it
+serves a JPEG that a client rendered and uploaded with `PUT /api/v0/thumbnails/<path>`. Until there is one, the
+thumbnail is a 404 with `"clientRender": true`. `GET /api/v0/files/download?...&format=jpeg` on a HEIC still returns the
+HEIC. **Download as JPEG** converts on the device (`photo_jpeg_download.dart`).
 The account's choice is `photoDownloadFormat` (`original` or `compatible`) on `/api/v0/settings/me`.
 
 **Other formats.** Every camera RAW extension in `rawImageMIMETypes` (`pkg/util/storageutil/storageutil.go`) is a
 photo. The Quark reads the JPEG preview embedded in the RAW. `dcraw`, then `exiftool`, are a fallback for a RAW with
-no preview it can find. AVIF is decoded on the Quark (`internal/photos/avif.go`). JPEG XL is listed but not decoded
-(`undecodedImageExtensions` is `.jxl`).
+no preview it can find. AVIF is decoded on the Quark (`internal/photos/avif.go`), and so is JPEG XL
+(`internal/photos/jxl.go`), up to 24,000,000 pixels (`MaxJXLDecodePixels`) and 64 MiB. A larger JPEG XL gets a 422, and
+the viewer falls back to the original file.
+
+**HDR.** The viewer hands a photo with a gain map (Ultra HDR, Apple's, or ISO 21496-1) to the platform's own image view
+(`HdrPhotoLayer`): `UIImageView` on iOS 17+, `ImageView` on Android 14+, and an `<img>` on the web. Thumbnails stay SDR.
 
 **Decode cap.** `photoutil.MaxDecodePixels` is 64,000,000 and `MaxDecodeBytes` is 256 MiB. A large TIFF is read from
 a smaller copy instead, except TIFFs with JPEG compression, separate color planes, CMYK, or floating-point samples.
@@ -708,10 +832,11 @@ camera tags are blanked in place in JPEG, PNG and WebP, so the length is unchang
 `X-Quark-Metadata-Removed: true`. Other types go out as stored. A zip names them in `location-not-removed.txt`.
 
 **Albums.** `GET /api/v0/albums` creates the account's Favorites album on first use. A collection is an album with
-`rules`: `POST /api/v0/albums`, `PUT /api/v0/albums/{id}/rules`, `GET`/`DELETE /api/v0/albums/{id}/exclusions`,
-and `POST /api/v0/albums/{id}/convert`. An empty rule set is a 400. `PUT`/`DELETE /api/v0/albums/{id}/auto-add`
-sets or removes a fill rule. Items it adds carry `autoAdded: true`. **Recently deleted** reads
-`GET /api/v0/trash/photos`.
+`rules`: `POST /api/v0/albums`, `PUT /api/v0/albums/{id}/rules`, `GET`/`DELETE /api/v0/albums/{id}/exclusions`, and
+`POST /api/v0/albums/{id}/convert`. An empty rule set is a 400. The size and shape rule is `dimensions`: `minWidth`,
+`maxWidth`, `minHeight`, `maxHeight`, `aspect` (width over height) and `aspectTolerance`.
+`PUT`/`DELETE /api/v0/albums/{id}/auto-add` sets or removes a fill rule. Items it adds carry `autoAdded: true`.
+**Recently deleted** reads `GET /api/v0/trash/photos`.
 
 **Album and library export.** `POST /api/v0/albums/exports` with `{albumIds, library, deviceSerial, folder}` answers
 202 with a `jobId`. `GET /api/v0/albums/exports/{jobId}` returns the summary, with up to 500 failures listed. The
@@ -729,13 +854,19 @@ binary (nearest populated place within 100 km). No place name is looked up over 
 paired clip.
 
 **Editing.** `POST /api/v0/photos/edit/adjust`, `/edit/geometry` and `/edit/retouch` render on the Quark, each with
-`mode=replace` or `mode=copy`. `/adjust/preview` and `/geometry/preview` return the preview JPEG, and
-`/adjust/batch` queues the **Apply preset** job. `POST /api/v0/photos/edit` accepts an image a client rendered.
-A replaced photo's original is kept in a hidden `.quark-originals/` folder beside it, left out of listings, search
-and zips. `POST /api/v0/photos/edit/revert` restores it. Presets are `/api/v0/photos/presets`.
-`POST /api/v0/photos/collage` and `/animation` write `<first> collage.jpg` (4096 px long edge) and
-`<first> animation.gif` (1080 px). `GET`/`POST /api/v0/photos/export` takes `format` (`jpeg` or `png`), `longEdge`,
-`quality` (default 90) and `metadata` (`keep`, `remove-location`, or `remove-location-camera`).
+`mode=replace` or `mode=copy`. `/edit/markup` renders marks the same way. `/adjust/preview` and `/geometry/preview`
+return the preview JPEG, and `/adjust/batch` queues the **Apply preset** job. `POST /api/v0/photos/edit` accepts an
+image a client rendered. A replaced photo's original is kept in a hidden `.quark-originals/` folder beside it, left out
+of listings, search and zips. `POST /api/v0/photos/edit/revert` restores it. A `<name>.json` beside that original keeps
+the marks of a markup save, or the adjustments of a light and color save, while that is the only edit on the photo.
+That is what reopening **Markup** and the viewer's **Copy edits** read (`editAdjustments` on
+`GET /api/v0/photos/metadata`). The signature is `GET`/`PUT`/`DELETE /api/v0/photos/markup/signature`, kept in a hidden
+file in the account's home. Lens profiles come from the [lensfun](https://lensfun.github.io/) database (CC BY-SA 3.0),
+shipped beside the binary and matched on the photo's camera, lens and focal length. The match is `lensProfile` on the
+same metadata route. Presets are `/api/v0/photos/presets`. `POST /api/v0/photos/collage` and `/animation` write
+`<first> collage.jpg` (4096 px long edge) and `<first> animation.gif` (1080 px). `GET`/`POST /api/v0/photos/export`
+takes `format` (`jpeg` or `png`), `longEdge`, `quality` (default 90) and `metadata` (`keep`, `remove-location`, or
+`remove-location-camera`).
 
 **Duplicates and storage.** `POST /api/v0/photos/duplicates/merge` moves favorites, album memberships and rotation
 to the kept copy, then trashes the other. `GET /api/v0/photos/storage` returns `drives`, `trash`, and for an admin
@@ -771,23 +902,26 @@ options, read by `frame.js`:
 
 | Option     | Values                              | Default   |
 | ---------- | ----------------------------------- | --------- |
-| `album`    | Numeric album id                    | Last pick |
+| `album`    | Album ids, split by commas          | Last pick |
 | `interval` | Seconds, any integer greater than 0 | 15        |
 | `order`    | `shuffle`, `newest`, or `oldest`    | `shuffle` |
+| `night`    | Dark hours, like `23-6`, or `off`   | `22-7`    |
 
 `newest` asks `?sort=taken&order=desc`. `oldest` asks `?sort=taken&order=asc`. Shuffle randomizes that list in the
 page. Photos matching `.jpg`, `.jpeg`, `.png`, `.webp`, `.bmp`, or `.avif` are asked for as
-`/api/v0/thumbnails/<path>?size=preview`, then as the file itself. A `.gif` is always the file itself. `.dng`,
-`.cr2`, `.cr3`, `.nef`, `.arw`, `.orf`, `.rw2`, and `.raf` are requested with `format=jpeg`. `.heic` and `.heif`
-load `/api/v0/thumbnails/<path>?size=lg` and are skipped when there is none. Anything else, including video, is
+`/api/v0/thumbnails/<path>?size=preview`, then as the file itself. A `.gif` is always the file itself. `.dng`, `.cr2`,
+`.cr3`, `.nef`, `.arw`, `.orf`, `.rw2`, `.raf`, and `.jxl` go the same way, with `format=jpeg` on the file. `.heic` and
+`.heif` try `?size=preview`, then `?size=lg`, and are skipped when there is neither. Anything else, including video, is
 skipped.
 
-The page stores `{ username, album }` in `localStorage` under `quarkFrame`. It does not store the password. The
-session cookie is the app's: 30 days, sliding, capped at 90 days from creation (`sessionDuration`,
-`SessionMaxLifetime` in `pkg/util/authutil/service.go`). The album list reloads about every 10 minutes. A failed
-load retries about every 30 seconds. The on-screen menu hides after about 10 seconds.
-`prefers-reduced-motion: reduce` drops the cross-fade. A legacy account that has not signed in from the app yet is
-told to do that first.
+The page stores its choices in `localStorage` under `quarkFrame`: the username, each person's albums, whether the clock
+shows, and the limited session of each person who signed in by phone. It does not store the password. An unlock is a
+`POST /api/v0/auth/display-sign-in` with `unlock: true`, which only the same account or an admin can approve. Sharing a
+frame is `PUT /api/v0/settings/shared-screens`. A password sign-in uses the app's session cookie: 30 days, sliding,
+capped at 90 days from creation (`sessionDuration`, `SessionMaxLifetime` in `pkg/util/authutil/service.go`). The album
+list reloads about every 10 minutes. A failed load retries about every 30 seconds. The on-screen menu hides after about
+10 seconds. `prefers-reduced-motion: reduce` drops the cross-fade. A legacy account that has not signed in from the app
+yet is told to do that first.
 
 **Downloads.** Same rules as Files: pictures and a short list of video extensions go to the platform photo library
 on iOS and Android. See [Files](/docs/files#nerd-notes).
