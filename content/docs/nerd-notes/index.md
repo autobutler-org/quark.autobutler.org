@@ -34,7 +34,8 @@ These notes match Quark 0.70.0.
 - [File Types](/docs/files/file-types#nerd-notes): which files open inside Quark
 - [Google Takeout Guide](/docs/files/google-takeout#nerd-notes): bringing a Google export onto Quark
 - [Photos](/docs/photos#nerd-notes): the picture library, and playing an album on a spare screen
-- [Music](/docs/music): the songs already on your drives, in one library
+- [Music](/docs/music#nerd-notes): the songs already on your drives, in one library
+- [Videos](/docs/videos#nerd-notes): the films and shows in your Movies and TV folders
 - [Calendar](/docs/calendar): one shared calendar for the household
 - [Docs](/docs/docs#nerd-notes): writing documents on your Quark
 - [Sheets](/docs/sheets#nerd-notes): spreadsheets
