@@ -46,6 +46,19 @@ reads out. Quark's tests check that, and check that each one can be pressed.
   the item, so you hear it once.
 - In Files, the column you sorted by says which way it sorts: "Sorted ascending" or "Sorted descending".
 
+### Books
+
+The [book reader](/docs/books#reading-a-book) works with a screen reader:
+
+- Opening a book reads out its title, the chapter, and how far through you are.
+- Each paragraph is one item, and headings are marked, so you can move by chapter and section.
+- Moving past the last item on a page turns the page. **Next page** and **Previous page** are actions too.
+- Pictures read out their description when the book has one. Footnotes and links say what they are.
+- The buttons stay on screen, so nothing is hidden behind a tap in the middle of the page.
+
+The reader also has its own text size, up to very large print, boldness, fonts, spacing, page colors, and a reading
+ruler, all under **Aa**. See [Making it comfortable](/docs/books#making-it-comfortable).
+
 ## Touch targets
 
 Quark's buttons and other controls answer taps across at least 48 by 48 points, even when they look smaller. The
@@ -87,6 +100,7 @@ When your device asks for less motion, Quark uses less. That covers your browser
 - In a presentation, slide transitions become a quick fade with no movement.
 - In a photo slideshow, and on a photo frame, photos change at once with no fade.
 - In Photos, switching between days, months, and years swaps the view without the zoom.
+- In a book or a PDF, pages change at once with no slide. Hands-free scrolling moves a line at a time.
 
 ## Color is not the only signal
 
@@ -119,7 +133,11 @@ Tell us what you were doing, on which device, and what got in the way:
 
 Checked against quark `main` at `c0f4eefc` (v0.56.2 plus one test-only commit). At v0.69.0 the two switches, the
 focus ring widths, the web screen reader guard, and the slideshow and Photos reduced-motion lines were checked. The
-rest was not.
+rest was not. The Books section was read from the v0.72.0 code and its test descriptions, not tried with a screen
+reader.
+
+**Book reader.** Page semantics are in `QuarkBookView` and `BookPagedView` in `packages/quark_widgets`, with the
+announcements in `BookReaderPage`. In a browser they need **Enable accessibility** pressed first, as below.
 
 **Large text.** The 200% helpers set a 2.0 text scale at 360×640 and 1280×800 and fail on clipped text
 (`test/support/text_scale.dart`, `packages/quark_widgets/test/support/pump.dart`, `expectNoClippedText`). Page tests use
