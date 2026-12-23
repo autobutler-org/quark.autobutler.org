@@ -229,6 +229,47 @@ An admin cannot see your password, and there is no button for an admin to choose
 
 Setup, **Add user**, and account requests all ask for the password twice, so a typo cannot lock you out.
 
+## Two-factor sign-in
+
+Two-factor sign-in asks for a 6-digit code from an authenticator app after your password. It is off until you turn it
+on, and it covers only your own account. An admin cannot turn it on or off for someone else.
+
+You need an authenticator app on your phone, and your recovery phrase written down.
+
+### Turn it on
+
+1. Open **Settings → Account** and find the **Two-factor authentication** card. Tap **Set up**.
+2. Type your current password and tap **Continue**.
+3. Scan the square with your authenticator app. If you can't scan it, type the **Manual setup key** into the app
+   instead.
+4. Type the 6-digit code the app shows, and tap **Verify**.
+
+The card now says **Enabled**. Devices that are already signed in stay signed in.
+
+### Sign in with it
+
+Type your username and password as usual. Quark then asks for the code. Type it and tap **Verify and sign in**.
+
+Each code works once. If Quark says "That authenticator code is invalid or expired. Try the next code.", wait for your
+app to show a new one. If every code is refused, check that the clock on your phone is right. Too many wrong codes pause
+sign-in for a while, the same as wrong passwords.
+
+A phone you add with **Connect a phone**, or a spare screen you approve from your phone, is not asked for a code.
+
+### Turn it off
+
+On the same card, tap **Disable**. Type your password and a current code, then tap **Disable** again.
+
+### If you lose your authenticator
+
+On the code screen, tap **Lost authenticator? Use recovery phrase**. Type your username and recovery phrase, and choose
+a new password. This turns two-factor sign-in off and signs you out everywhere else. Then set it up again with your new
+phone.
+
+Without the authenticator and without the phrase, you cannot sign in, and an admin cannot do it for you. If a device is
+still signed in, open **Settings → Account** there and tap **New recovery phrase** first. That needs only your password.
+Then use the new phrase.
+
 ## Turning off and removing accounts
 
 These live in the actions menu on each row of the Users page. Your own row is marked **You** and has no actions. You
@@ -397,6 +438,21 @@ characters. Sessions last 30 days from last use and end 90 days after they were 
 `DELETE /api/v0/auth/sessions/:id` signs one out. `DELETE /api/v0/auth/sessions` is **Sign out everywhere else**.
 **Disable** ends that account's sessions. There is no admin route that sets another account's password. Recovery is
 `POST /api/v0/auth/recover`. `PUT /api/v0/auth/recovery-key` replaces the phrase.
+
+**Two-factor sign-in.** Checked against v0.72.0, and in Quark since v0.71.0. Codes are RFC 6238 TOTP: SHA-1, 6 digits,
+30 seconds, with one step of clock drift allowed either way (`pkg/util/totputil`). A step is used up once a code from it
+is accepted.
+
+- `GET /api/v0/auth/totp` says whether it is on. It never returns the secret.
+- `POST /api/v0/auth/totp/setup` takes the auth key as `password` and returns the secret and its `otpauth://` address
+  once. It is 409 when two-factor is already on.
+- `POST /api/v0/auth/totp/verify` takes the first `code` and turns it on.
+- `POST /api/v0/auth/totp/disable` takes `password` and `code`.
+
+`POST /api/v0/auth/login` without a `totpCode` answers 401 with `"code": "totp_required"` and makes no session. A wrong
+or reused code is 401 `invalid_totp_code` and counts toward the lockout. HTTP Basic is refused for the account while
+two-factor is on, so a script needs a session token. `POST /api/v0/auth/recover` removes it. The secret is stored in
+`user_totp`, sealed with AES-256-GCM under a key the Quark holds.
 
 **Profile pictures.** `PUT /api/v0/users/me/avatar` accepts JPEG, PNG, WebP, GIF, BMP or TIFF, up to 10 MiB
 (`avatarutil.MaxUploadBytes`). A HEIC upload is a `400` "the upload is not a supported image": the Quark has no HEIC

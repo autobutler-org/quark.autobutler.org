@@ -44,7 +44,12 @@ describe("vault docs page", () => {
     expect(prose).toContain("anyone who has the file can read");
   });
 
-  it("records the v0.56.2 vault mechanics in Nerd Notes", () => {
+  it("covers passkeys and what an export does with them", () => {
+    expect(prose).toContain("### Passkeys");
+    expect(prose).toContain("Only the JSON file includes passkeys");
+  });
+
+  it("records the vault mechanics in Nerd Notes", () => {
     const notes = page.slice(nerdAt);
     expect(notes).toContain("038_drop_household_vault");
     expect(notes).toContain("XChaCha20-Poly1305");
@@ -54,6 +59,8 @@ describe("vault docs page", () => {
     expect(notes).toContain("password is required");
     expect(notes).toContain("quark_vault.json");
     expect(notes).toContain("quark_vault.csv");
-    expect(notes).toContain("vault_items_backup.db");
+    expect(notes).toContain("postgres_backup.dump");
+    expect(notes).toContain("matchMode");
+    expect(notes).toContain("If-Match");
   });
 });

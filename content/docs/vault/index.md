@@ -31,14 +31,17 @@ vault. On a wider screen they sit in a row above the list.
 1. Open **Vault** from the app drawer.
 2. The first time, the page says **Set up your vault**. Type the password you sign in with.
 3. To keep this vault if you forget that password, type your account recovery phrase in **Recovery phrase (optional)**.
-   Quark does not check the phrase. A mistyped one is accepted, and it will not open the vault later. Leave the field
-   empty if you do not have the phrase in front of you.
+   Leave the field empty if you do not have the phrase in front of you. You can add it later.
 4. Tap **Set up vault**.
 
 You land on an empty list that says **No passwords yet**.
 
 If the password is not the one you sign in with, Quark says "That isn't your account password. The vault opens with the
-password you sign in with." Nothing is set up.
+password you sign in with." Nothing is set up. If the phrase is wrong, Quark says "That isn't your account's recovery
+phrase. Nothing was changed."
+
+If you left the phrase out, the open vault says **No recovery phrase backup.** Tap **Add recovery phrase**, type your
+password and the phrase, and tap **Save**. The note goes away.
 
 ### Open it later
 
@@ -75,13 +78,24 @@ Open a login to read it. The password stays hidden until you tap **Show password
 Quark does not type these into other websites for you. Copy what you need from the login.
 
 A two-factor secret is stored with the login. The details say **Two-factor** is **Set up**. Quark does not show the
-changing codes. Keep using the authenticator app that does.
+changing codes. Keep using the authenticator app that does. This is for your logins on other websites. To have Quark
+itself ask for a code when you sign in, see [Two-factor sign-in](/docs/users#two-factor-sign-in).
 
 Tap **Edit entry** to change a login, or **Delete entry** to remove it. Deleting asks first. The login is removed from
 your vault on every device, and this cannot be undone.
 
 Each login in the list also has a ⋮ menu with **Copy password**, **Copy username**, **Edit** and **Delete**, so you
 can copy a password without opening the login.
+
+### Passkeys
+
+A passkey is a way to sign in to a website without typing a password. The vault can hold one, by itself or together
+with a login. The Quark app does not make passkeys, and it does not sign you in to websites with them. Today one gets
+into your vault when you import a Quark JSON export that has it.
+
+A login with a passkey shows a **Passkey** badge in the list. Open it to see the website it is for, listed as **Relying
+party**, the account name, and the day it was made. The secret part is never shown. You can still edit the login's name,
+notes, and other fields. The passkey stays as it was.
 
 ### Folders and search
 
@@ -90,7 +104,8 @@ that folder, or **All** to see every login.
 
 With a folder selected, **Delete folder** removes the folder on every device and keeps the logins, filed in no folder.
 
-The search box reads **Search the vault**. It matches the name, the site, or the username. A search that finds nothing
+The search box reads **Search the vault**. It matches the name, the site, or the username, and a passkey's website and
+account name. A search that finds nothing
 says **No matching entries**. The search stays on your device.
 
 The **Folder** field shows up on a login once you have at least one folder.
@@ -109,14 +124,15 @@ A login already in the vault, with the same name and the same site, is skipped. 
 overwritten. Quark tells you how many it added, how many it skipped, and how many it left out. A file over 10 MB is
 refused.
 
-Tap **Export**, then **Export as JSON** or **Export as CSV**.
+Tap **Export**, then **Export as JSON** or **Export as CSV**. Only the JSON file includes passkeys. A CSV leaves them
+out without saying so.
 
 An export is an ordinary file. It is not locked, and anyone who has the file can read every login in it. Keep it
 somewhere safe, and delete it when you are done with it.
 
 A backup onto a backup drive copies every account's vault too, still locked. A vault in that copy stays locked under
 that account's password at the time of the backup, and its recovery phrase if it had one. Nobody sets a separate
-password for the backup. See
+password for the backup. An admin can bring the vaults back with **Restore vaults** on the backup drive. See
 [Storage and Backups](/docs/system/storage-and-backups).
 
 ## If something goes wrong
@@ -127,11 +143,10 @@ password still opens it, and from then on it opens with the new password.
 **You forgot your password.** On the sign-in screen, tap **Forgot password?** and use your recovery phrase to choose a
 new one.
 
-- If you typed that phrase when you set the vault up, the vault comes with you. Unlock it with the new password. The
-  same is true when your account was given a new recovery phrase later, while the old password still opened the vault.
-- If you skipped the phrase, the vault does not come with you. You can sign in, and the old vault stays locked. Tap
-  **Start over** to delete it and set up a fresh one. Until your account is given a new recovery phrase, that is the
-  way through a forgotten password.
+- If you typed that phrase when you set the vault up, or added it later, the vault comes with you. Unlock it with the
+  new password. The same is true when you made a new recovery phrase while the old password still opened the vault.
+- If the vault never had the phrase, it does not come with you. You can sign in, and the old vault stays locked. Tap
+  **Start over** to delete it and set up a fresh one.
 
 **The password you sign in with no longer opens the vault.** On the locked page, tap **Start over**. The dialog is
 titled **Delete your vault?** and it says:
@@ -166,7 +181,7 @@ There is no admin recovery. The logins stay locked on your Quark.
 
 ## Nerd Notes
 
-Checked against quark v0.69.0. The vault's model and crypto are the same as in v0.56.2.
+Checked against quark v0.72.0. The vault's crypto is the same as in v0.56.2.
 
 The household vault, one master password shared by every account, is gone. Migration `038_drop_household_vault` drops
 it. Migration `037_per_account_vault` is the model below. There is no master password.
@@ -175,7 +190,7 @@ it. Migration `037_per_account_vault` is the model below. There is no master pas
 `lib/services/account_crypto.dart`). The Quark stores that key only wrapped, in `vault_keys`, and stores each item as
 ciphertext in `vault_items`. Both tables are in the main database. The vault does not sit on a storage device, and it
 does not wait for a drive. An entry and a folder are both items. The name, URL, username, password, notes, two-factor
-secret, and folder are inside the ciphertext. No column describes the contents.
+secret, passkey, match mode, and folder are inside the ciphertext. No column describes the contents.
 
 **How a password opens it.** One Argon2id run over the login password and the account's auth salt is split with
 HKDF-SHA256. The info `vault-wrap` is the key that wraps the vault key. The recovery phrase uses `recovery-vault-wrap`.
@@ -183,10 +198,10 @@ Each item is XChaCha20-Poly1305 under the vault key, with a fresh nonce. The pas
 the password's auth key, and the Quark checks it before storing anything, so the wrap is always under the login
 password. A wrong unlock password fails on the device and sends nothing.
 
-A phrase typed at setup is not checked against the account. A mistyped one is stored and never opens the vault. A vault
-set up with the phrase field empty has no phrase wrap. It gains one when the account is next given a recovery phrase
-(`PUT /api/v0/auth/recovery-key`) and the login password still opens the key. Until then, `POST /api/v0/auth/recover`
-cannot carry the vault.
+A phrase typed at setup is checked against the account's stored recovery key before anything is written. A vault set up
+with the phrase field empty has no phrase wrap. It gains one from **Add recovery phrase**, or when the account is next
+given a recovery phrase (`PUT /api/v0/auth/recovery-key`) and the login password still opens the key. Until then,
+`POST /api/v0/auth/recover` cannot carry the vault.
 
 **A password change does not copy a weaker wrap.** `lib/services/auth_service.dart` opens the key with the current
 password and sends it back wrapped under the new one. The Argon2id cost is the stored cost raised to
@@ -194,6 +209,17 @@ password and sends it back wrapped under the new one. The Argon2id cost is the s
 kept as stored. The items are not rewritten. If the current password does not open the key, no new wrap is sent, and
 the vault stays under the password it was made with. The same re-wrap is `vaultKey` on `PUT /api/v0/auth/password`,
 `PUT /api/v0/auth/recovery-key`, and `POST /api/v0/auth/recover`.
+
+**Passkeys.** A passkey is an optional `passkey` object in an entry's plaintext (since v0.71.0): the relying party ID,
+the credential ID, the user handle, and the private key as PKCS#8. The Quark never sees a relying party ID, so it cannot
+tell which sites you have passkeys for. The app keeps the object when you edit the entry, and shows the relying party,
+user, algorithm, creation date, and a **Synced** badge. It has no way to create a passkey or answer a site's request for
+one. The format is in quark's `docs/architecture/vault-passkeys.md`.
+
+**Match mode.** An entry can carry a `matchMode`, which tells a browser extension which pages the login belongs to
+(since v0.71.0). It is `baseDomain` (the default: same registrable domain), `host`, `origin` (scheme, host, and port),
+`startsWith`, or `never`. The app has no control for it. It keeps the value when you edit the entry, and neither export
+format includes it.
 
 **Who can read a row.** Every query in `sql/queries/vault.sql` is scoped to the caller's `user_id`. Another account's
 item reads as not found, for an admin too. `vault_changed` goes only to that account's sessions.
@@ -217,10 +243,12 @@ path can answer 200 with the web app's HTML, so check `Content-Type` before trus
 - `GET /api/v0/vault/key` returns the wrapped key. No vault yet is 404 with
   `{"error":"this account has no vault yet"}`.
 - `PUT /api/v0/vault/key` stores the first key. The body carries the auth key as `password`, plus the wraps. A wrong
-  auth key is 403, a raw password is 426, and an account that already has a vault is 409. Nothing is stored on 403
-  or 426.
+  auth key is 403, a raw password is 426, and an account that already has a vault is 409. An optional `recoveryKey` is
+  checked against the account's, and a wrong one is 403. Nothing is stored on 403 or 426.
 - `GET /api/v0/vault/items` returns that account's ciphertext. An account with no items gets `[]`.
-- `POST /api/v0/vault/items` and `GET`, `PUT`, and `DELETE /api/v0/vault/items/:id` are one ciphertext item.
+- `POST /api/v0/vault/items` and `GET`, `PUT`, and `DELETE /api/v0/vault/items/:id` are one ciphertext item. `GET`,
+  `POST`, and `PUT` answer with an `ETag`. A `PUT` with an `If-Match` that no longer matches is 412 and changes nothing,
+  so two devices cannot silently overwrite each other. Without `If-Match`, a `PUT` replaces the item (since v0.71.0).
 - `DELETE /api/v0/vault` is **Start over**. The body must include `password` (the auth key). A wrong key, or a JSON
   body with no `password`, is 403 `incorrect password` and nothing is deleted. No body, or a body that is not JSON, is
   400 `password is required`. A raw password is 426, and a body over 1 KiB is 413. The right key answers 204, and so
@@ -230,7 +258,7 @@ path can answer 200 with the web app's HTML, so check `Content-Type` before trus
 - `POST /api/v0/vault/unlock` and `POST /api/v0/vault/import-backup` are gone.
 
 **Import and export.** The app writes the export from the unlocked vault. It is plaintext. JSON is `quark_vault.json`,
-with `entries` and `folders`. CSV is `quark_vault.csv`, with the header
+with `entries` and `folders`, and includes each passkey with its private key. CSV is `quark_vault.csv`, with the header
 `name,url,username,password,notes,totp_secret,folder`. Import recognizes JSON by its first character, Bitwarden and
 Proton Pass by their CSV headers, and any other CSV, including Google Password Manager, by its column names. A file
 over 10 MiB (`VaultConfig.maxImportBytes` in `lib/utils/vault_config.dart`) is refused. The app's own sentence says
@@ -238,8 +266,7 @@ over 10 MiB (`VaultConfig.maxImportBytes` in `lib/utils/vault_config.dart`) is r
 left out, not as errors. A generic CSV does not take a two-factor column. Bitwarden and Proton Pass do. The details
 view shows **Set up** for a stored seed and does not derive codes.
 
-**Backups.** A snapshot copies `vault_keys` and `vault_items` as they are into `vault_items_backup.db` and asks for no
-password (`ExportVault`). Since v0.59.0 the file sits in that backup's dated folder, with a `vault_items_backup.db.mac`
-beside it that binds it to the Quark that wrote it. On PostgreSQL no such file is written, and the vault is in the
-operator's database backups. An older `vault_backup.db`, the household vault, is not read. Nothing in the vault
+**Backups.** A snapshot holds `vault_keys` and `vault_items` as they are, inside the PostgreSQL dump
+`postgres_backup.dump`, and asks for no vault password. A `.mac` beside the dump binds it to the Quark that wrote it. An
+older `vault_backup.db`, the household vault, is not read. Nothing in the vault
 routes checks where the request came from, so remote access reaches the same vault once the account is signed in.

@@ -186,6 +186,12 @@ you picked the wrong one.
 Too many wrong passwords in a row. Quark pauses sign-in for a while, and the pause gets longer each time. Wait, then
 try again. A right password during the pause is refused too.
 
+#### "That authenticator code is invalid or expired. Try the next code."
+
+Your account asks for a 6-digit code when you sign in. Each code works once, and only for a short time. Wait for your
+authenticator app to show a new one. If every code is refused, check that your phone's clock is right. If you no longer
+have the app, see [If you lose your authenticator](/docs/users#if-you-lose-your-authenticator).
+
 #### "Your account request hasn't been approved yet. Ask an admin of this Quark."
 
 You asked for an account, and no admin has approved it. An admin does that under **Requests** on the **Users** page.
@@ -399,8 +405,8 @@ with. There is no second password, and there is no vault shared by the household
 
 **The password is not the one you sign in with.** On **Set up your vault**, Quark says "That isn't your account
 password. The vault opens with the password you sign in with." Nothing is set up. If you want the vault to survive a
-forgotten password, type your recovery phrase in **Recovery phrase (optional)** before you tap **Set up vault**. Quark
-does not check that phrase. A mistyped one is accepted, and it will not open the vault later.
+forgotten password, type your recovery phrase in **Recovery phrase (optional)** before you tap **Set up vault**. A
+mistyped phrase is refused with "That isn't your account's recovery phrase. Nothing was changed."
 
 **The vault is locked and the password is wrong.** Quark says "That password doesn't unlock your vault." The list
 stays hidden. The check happens on your device.
@@ -408,10 +414,10 @@ stays hidden. The check happens on your device.
 **You forgot the password you sign in with.** On the sign-in screen, tap **Forgot password?** and use your recovery
 phrase to choose a new one.
 
-- If you typed that phrase when you set the vault up, the vault comes with you. Unlock it with the new password. The
-  same is true when your account was given a new recovery phrase later, while the old password still opened the vault.
-- If you skipped the phrase, you can sign in, and the old vault stays locked. Tap **Start over** to delete it and set
-  up a fresh one.
+- If you typed that phrase when you set the vault up, or added it later, the vault comes with you. Unlock it with the
+  new password. The same is true when you made a new recovery phrase while the old password still opened the vault.
+- If the vault never had the phrase, you can sign in, and the old vault stays locked. Tap **Start over** to delete it
+  and set up a fresh one.
 
 **The password you sign in with no longer opens the vault.** On the locked page, tap **Start over**. The dialog is
 titled **Delete your vault?** Type the password you sign in with now, then tap **Delete vault**. **Cancel** leaves the
@@ -470,7 +476,8 @@ server's `TooManyAttemptsError` ("too many failed sign-in attempts, try again la
 After five wrong tries from one address against one account (`DefaultPairThreshold`), the next try is HTTP 429. The
 wait starts at 30 seconds and doubles, up to 15 minutes (`DefaultBaseLockout`, `DefaultMaxLockout` in
 `pkg/util/ratelimitutil/ratelimitutil.go`). A right password during the wait is refused. An unknown username gets the
-same "Invalid username or password." sentence (`invalidCredentials`).
+same "Invalid username or password." sentence (`invalidCredentials`). The authenticator sentence is
+`Errors.invalidTotpCode`, and a wrong code counts toward the same lockout (checked against v0.72.0).
 
 **Sessions.** `sessionDuration` is 30 days from last use. `SessionMaxLifetime` is 90 days from creation
 (`pkg/util/authutil/service.go`).
