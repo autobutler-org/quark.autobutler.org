@@ -252,10 +252,9 @@ hex characters). A session lasts 30 days without use, and at most 90 days from s
 
 Every route sits under `/api/v0/`. The `v0` is part of the path, so keep it in your scripts. The full parameter list
 for every route is in the OpenAPI document at `/openapi.json` on your Quark. `/swagger` redirects to `/docs`. The
-same reference is in the app, under
-**Settings → About → API Explorer**: browse every route, and try one signed in as yourself, with your own
-permissions. Anything other than a `GET` asks before it is sent, because it really changes things. This page
-covers what the OpenAPI document can't show, plus the routes that have no feature page of their own.
+same reference is in the app, under **Settings → About → API Explorer**: browse every route, and try one signed in as
+yourself, with your own permissions. Anything other than a `GET` asks before it is sent, because it really changes
+things. This page covers what the OpenAPI document can't show, plus the routes that have no feature page of their own.
 
 **Document previews** (v0.56.0, slides in v0.58.0) are read-only, and none of them is admin-only. Each one
 needs read access on the file and writes nothing:
@@ -574,6 +573,11 @@ make help           # list all targets
 
 The OpenAPI document is at `http://localhost:8080/openapi.json` when the backend is running locally. `/swagger`
 redirects to `/docs`.
+
+The app's API Explorer reads a generated list, `lib/generated/api_explorer_registry.g.dart`. After you change a route or
+a service that calls one, run `make generate/frontend/api-explorer` and commit the result. A method in `lib/services/`
+that calls the Quark needs an `/// api:` tag, such as `/// api: GET /api/v0/version`. Without one, generation fails and
+names the file and line.
 
 ### Source
 
