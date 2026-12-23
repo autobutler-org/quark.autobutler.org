@@ -174,8 +174,8 @@ What the image expects:
   empty. A numeric `999` is fine where a platform needs one.
 - **A restart policy.** When an admin uses **Restart Quark**, Quark exits, so it needs `unless-stopped` or `always`
   to come back. `QUARK_RESTART_SUPERVISED=1` tells Quark that something will start it again, which shows
-  **Restart Quark** in **Settings → Updates**. The image can't see its own restart policy, so it doesn't set this.
-  Without a restart policy, leave it unset, or that button stops Quark for good.
+  **Restart Quark** in **Settings → Updates and maintenance**. The image can't see its own restart policy, so it doesn't
+  set this. Without a restart policy, leave it unset, or that button stops Quark for good.
 
 The image already sets `PORT=8080`, `QUARK_INSECURE=true` and `GIN_MODE=release`. A basic install also needs
 `QUARK_DATABASE_URL`. These are the ones you might add:
@@ -504,15 +504,14 @@ the wrapped key and the ciphertext, so it can't read a vault, and an admin can't
 change re-wraps the key. There is no admin recovery: lose both the password and the phrase and that vault is gone.
 **Start over** deletes it so you can make a new one. [Vault](/docs/vault#nerd-notes) has the routes and the wraps.
 
-**Remote access.** It is off until an admin turns it on in **Settings → Network**. It has been in release builds
-since 0.55.0. Since 0.55.1, a stored flag whose enrollment never finished is not shown as on
-(`DeriveAccessState` in `internal/settings/remote.go`). It works in the iPhone and Android apps. In a web
-browser, Quark still works only on your home WiFi. While it is on, the server talks to a networking service on
-the host through its local API. The phone apps still use their own bridge. When an admin turns it on, the Quark asks
-AutoButler's provisioning service at `quark.ts.autobutler.org` for a single-use key. The in-process reverse proxy is
-gone. Your files are not uploaded to AutoButler.
-[Remote Access](/docs/settings/remote-access#nerd-notes) has what leaves the box, the phone pairing route, and the
-API.
+**Remote access.** It is off until an admin turns it on in **Settings → Network and remote access**. It has been in
+release builds since 0.55.0. Since 0.55.1, a stored flag whose enrollment never finished is not shown as on
+(`DeriveAccessState` in `internal/settings/remote.go`). It works in the iPhone and Android apps. In a web browser, Quark
+still works only on your home WiFi. While it is on, the server talks to a networking service on the host through its
+local API. The phone apps still use their own bridge. When an admin turns it on, the Quark asks AutoButler's
+provisioning service at `quark.ts.autobutler.org` for a single-use key. The in-process reverse proxy is gone. Your files
+are not uploaded to AutoButler. [Remote Access](/docs/settings/remote-access#nerd-notes) has what leaves the box, the
+phone pairing route, and the API.
 
 **Updates.** **Settings → Updates** shows the installed version and says **OS and Quark updates are managed by
 NixOS.** v0.70.0 has no in-app **Start update**, no `POST /api/v0/version/update`, and no repair route. This page

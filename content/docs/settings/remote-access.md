@@ -1,6 +1,6 @@
 ---
 title: Remote Access
-description: Use Quark away from home, the same way you do on your WiFi, once an admin turns it on in Settings → Network
+description: Use Quark away from home, the same way you do on your WiFi, once an admin turns it on in Settings
 navigation:
   title: Remote Access
   order: 2
@@ -23,7 +23,7 @@ At home, the app still talks to your Quark directly. Remote access is only used 
 
 ### Turn it on (admins)
 
-1. Open **Settings → Network**.
+1. Open **Settings → Network and remote access**.
 2. On the **Remote access** card, tap **Set up remote access**.
 3. Read the sheet, then tap **Turn on remote access**. **Not now** leaves it off.
 4. Wait about 30 seconds. The sheet ticks off **Preparing a private connection** and **Connecting your Quark**, then
@@ -38,7 +38,7 @@ Remote access works in the iPhone and Android apps.
 
 1. Set up each phone on your home WiFi. After remote access is on, open the Quark app on that phone while you are at
    home, and sign in.
-2. Check **Settings → Network → This phone**. If setup isn't finished, the line under **Remote access on this phone**
+2. Check **Settings → General → This device**. If setup isn't finished, the line under **Remote access on this phone**
    says why.
 3. Away from home, open the app as usual.
 
@@ -50,17 +50,18 @@ in again at home to set it up again.
 
 In a web browser, Quark still works only on your home WiFi.
 
-The desktop app doesn't have remote access yet. **Settings → Network** says so, and at home it works as usual.
+The Mac and Windows apps don't have remote access yet. **Settings → General → This device** says so, and at home they
+work as usual.
 
 ### Pause it on one phone
 
-In the iPhone and Android apps, **Settings → Network** has a **This phone** section. **Remote access on this phone**
+In the iPhone and Android apps, **Settings → General** has a **This device** section. **Remote access on this phone**
 pauses remote access for that phone alone. Pick **For 1 hour**, **Until I'm back on home Wi‑Fi**, or **Until I turn it
 back on**. Everyone else keeps remote access.
 
 ### Turn it off (admins)
 
-1. Open **Settings → Network**.
+1. Open **Settings → Network and remote access**.
 2. Turn off the **Your Quark** switch on the **Remote access** card.
 3. Quark asks **Turn off remote access for everyone?** Tap **Turn off** to confirm, or **Cancel** to keep it on.
 
@@ -69,9 +70,8 @@ so turning it back on later brings them straight back.
 
 ## Who can change it
 
-Everyone who is signed in sees the same card and whether remote access is on. Only an admin can change it. If you are
-not an admin, the card says "An admin turns this on for the whole household. Ask an admin of your Quark to turn it
-on." Once it is on, the card says "Only admins can change this. It affects everyone in your household."
+Only an admin can turn remote access on or off, and only admins see **Network and remote access** in Settings. If you
+are not an admin, ask an admin of your Quark. You can still pause it on your own phone.
 
 Remote access does not skip signing in. Everyone still signs in with their own account, just as at home.
 
@@ -86,10 +86,10 @@ from home yet." Then:
 
 Still stuck? Tap **Get help**, or see [Help](/docs/help). An admin can also tap **Turn off**.
 
-**The app doesn't reach Quark away from home.** Check that remote access shows **On** in **Settings → Network**. Check
-that **Remote access on this phone** isn't paused. If you haven't opened the app at home since remote access was turned
-on, or since you last signed in, do that. If it still doesn't connect, turn **Remote access on this phone** off and
-on, then reopen the app at home.
+**The app doesn't reach Quark away from home.** Ask an admin to check that remote access shows **On** in **Settings →
+Network and remote access**. Check that **Remote access on this phone** isn't paused. If you haven't opened the app at
+home since remote access was turned on, or since you last signed in, do that. If it still doesn't connect, turn **Remote
+access on this phone** off and on, then reopen the app at home.
 
 **The phone shows a message about remote access.** These are the ones you may see, and what each means:
 
@@ -114,7 +114,7 @@ the app cannot reach your Quark at all. See [Connecting](/docs/start/connecting#
 
 - [How It Works](/docs/start/how-it-works): why Quark keeps your files at home
 - [Connecting](/docs/start/connecting): finding your Quark on your home WiFi
-- [Settings Reference](/docs/settings#network): everything else on the Network tab
+- [Settings Reference](/docs/settings#network): everything else in **Network and remote access**
 - [Security Guide](/docs/help/security-guide#remote-access): when to leave remote access off
 
 ## Nerd Notes

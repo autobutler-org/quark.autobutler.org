@@ -165,8 +165,8 @@ shortcut list is
 [`docs/slides-keyboard-shortcuts.md`](https://github.com/autobutler-org/quark/blob/main/docs/slides-keyboard-shortcuts.md).
 
 **Not a beta any more.** Slides left beta in v0.54.0 (quark #3368, #2869). The beta flag registry
-(`pkg/util/featureflagutil/registry.go`) is empty, so there is no admin switch and no **Features** tab in Settings. A
-flag stored from the beta does not hide Slides, and **Open as presentation** is always offered.
+(`pkg/util/featureflagutil/registry.go`) is empty, so there is no admin switch and no **Beta features** group in
+Settings. A flag stored from the beta does not hide Slides, and **Open as presentation** is always offered.
 
 **Files.** A presentation is a `.qslide` file. A new one is `<name>.qslide` at the root for an admin, or in the member's
 home folder, and opens at `/slides/<path>` with one 16:9 title slide. Autosave fires about two seconds after the last

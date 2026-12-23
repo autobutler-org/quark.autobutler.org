@@ -27,8 +27,8 @@ By default, Quark works on your home network. Devices on your WiFi talk to Quark
 the drive you plugged in.
 
 Away from home, you can reach the same box with remote access. It stays off until an admin turns it on in **Settings →
-Network**, and your files still live on your drive. We do not hold a copy. See [How It Works](/docs/start/how-it-works)
-for the plain-English version.
+Network and remote access**, and your files still live on your drive. We do not hold a copy. See [How It
+Works](/docs/start/how-it-works) for the plain-English version.
 
 On its own, opening Quark does not look up new versions. **Settings → Updates** shows the installed version and says
 OS and Quark updates are managed by NixOS. While remote access is on, Quark also stays in touch with our service that
