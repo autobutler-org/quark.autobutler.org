@@ -83,8 +83,9 @@ describe("FeatureGrid", () => {
     expect(bodyOf("Chat")).not.toMatch(/admin can turn chat off/i);
     expect(bodyOf("Calendar")).not.toMatch(/phone alerts|\.ics|import/i);
     expect(bodyOf("Calendar")).not.toMatch(/admin can turn it off/i);
-    expect(bodyOf("Books")).toMatch(/PDF and EPUB/i);
-    expect(bodyOf("Books")).toMatch(/built-in storage/i);
+    expect(bodyOf("Books")).toMatch(/e-books, PDFs, and comics/i);
+    expect(bodyOf("Books")).toMatch(/audiobooks/i);
+    expect(bodyOf("Books")).not.toMatch(/built-in storage/i);
     expect(bodyOf("Search")).toMatch(/documents, spreadsheets, and presentations/i);
     expect(bodyOf("Trash")).toMatch(/30 days/i);
   });
