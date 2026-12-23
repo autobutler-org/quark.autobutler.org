@@ -35,6 +35,7 @@ export const docsNav: readonly DocsGroup[] = [
       { slug: "sheets", title: "Sheets" },
       { slug: "slides", title: "Slides" },
       { slug: "books", title: "Books" },
+      { slug: "feeds", title: "Feeds" },
       { slug: "chat", title: "Chat" },
       { slug: "vault", title: "Vault" },
     ],
