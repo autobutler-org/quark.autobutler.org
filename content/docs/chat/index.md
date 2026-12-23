@@ -9,12 +9,17 @@ navigation:
 # Chat
 
 Chat lets the people on your Quark message each other. Talk in a shared channel, such as one for the whole family, or
-message one person on their own. You can send files and photos, run a quick poll, and branch off a side conversation.
+message one person on their own. You can send files, photos and stickers, run a quick poll, and branch off a side
+conversation.
 
 Each message is locked on your phone or computer before it is sent. Your Quark stores the locked copy. It cannot read
 what you wrote. Only the people in the channel can. Files you attach are locked the same way.
 
 Chat is part of every Quark. There is nothing to turn on.
+
+**Updating from before v0.72.0?** That update changed how chat keys are locked, and it cleared the messages, polls and
+files already in Chat. Your channels, direct messages and members stay. See
+[Your older messages are gone](/docs/chat#your-older-messages-are-gone).
 
 ## How to use it
 
@@ -31,7 +36,7 @@ Your message shows up straight away. Messages from others arrive while you watch
 
 ### Start a new channel
 
-1. In Chat, tap **New channel** in the top bar.
+1. In Chat, tap **New channel** in the top bar. On a phone, tap **+** over the channel list first.
 2. Give it a name and, if you like, a topic.
 3. Choose who can see it. **Private** means only the people you add. That is the default. **Everyone** means every
    account on this Quark can read and post in it.
@@ -43,7 +48,7 @@ Two channels can't share a name, even with different capital letters.
 
 ### Message one person
 
-1. In Chat, tap **Message someone** in the top bar.
+1. In Chat, tap **Message someone** in the top bar. On a phone, tap **+** over the channel list first.
 2. Pick one person, or a few. You can pick up to 15 other people.
 3. Tap **Message**.
 
@@ -57,7 +62,8 @@ in a person's menu on the Users page.
 A direct message is not a channel:
 
 - It has no name, and nobody can leave it or delete it.
-- The people in it never change. Its only setting is **Add people**, and that starts a new conversation with everyone
+- The people in it never change. Its settings are **Add people** and
+  [**Auto-delete messages**](/docs/chat#auto-delete-messages). **Add people** starts a new conversation with everyone
   plus the newcomer. The new conversation begins with a line such as "ada started this conversation by adding people
   to an earlier one. Messages from before stay there." The newcomer never reads the earlier messages.
 - An admin who is not in it does not see it in Chat and can't open it.
@@ -84,6 +90,19 @@ and size. See [Attachments](/docs/chat#attachments) for opening and saving them.
 
 ![A photo sent in a channel. The picture shows in the conversation with its file name and size, and Save
 to device and Save to my files buttons under it.](/assets/docs/chat-photo-attachment.webp){width="1600" height="1013"}
+
+### Add an emoji or a sticker
+
+1. Tap **Emoji** beside the message box.
+2. On the **Emoji** tab, search or scroll, and pick one. It goes in where you were typing.
+3. For a sticker, tap the **Stickers** tab and pick a picture. It is sent straight away, as its own message. Anything you
+   had typed stays in the box.
+
+You can also type a colon and a name. `:tada:` turns into 🎉. After a colon and two letters, a list of matches appears.
+A message of one, two or three emoji and nothing else shows them large.
+
+The stickers come with the app, grouped as **Greetings**, **Reactions**, **Family**, **Food** and **Pets**. Showing one
+fetches nothing from the internet. You can't add your own.
 
 ### Ask a question with a poll
 
@@ -115,8 +134,9 @@ On a wide window you can drag the edge of the channel list or the member list to
 channels** and **Hide members**, beside the channel's name, fold a list away. **Show channels** and **Show members**
 bring it back. Quark remembers this on that device.
 
-The channel list has your channels first, then **Direct messages**. An admin also has **Other channels**: private
-channels they are not in.
+The channel list has your channels first, then **Direct messages**. Under each name is the start of its newest message,
+with the time it was sent. Your device unlocks that line itself. While chat is locked, you see only the time.
+An admin also has **Other channels**: private channels they are not in.
 
 When there is something new, the **Chat** row in the drawer shows a dot. In the channel list, a channel with unread
 messages is in bold, with a count beside it. If one of those messages mentions you, an "@" and a number show beside
@@ -131,13 +151,26 @@ Each message has a menu.
 - **On a phone or tablet**, press and hold the message. It lifts off the page with a row of six common emoji and
   **More emoji** above it, and the actions below it. There is no three-dot button.
 
-The menu has **Copy text**, **Reply**, **Start side conversation**, **Add reaction**, **Edit** on your own messages
-and, if you are allowed, **Delete**. A Viewer gets no **Reply** and no **Add reaction**.
+The menu has **Copy text**, **Reply**, **Forward**, **Save**, **Start side conversation**, **Add reaction**, **Edit** on
+your own messages and, if you are allowed, **Delete**. A Viewer gets no **Reply** and no **Add reaction**. A sticker has
+no **Copy text**, **Forward** or **Edit**.
 
 **Reply.** **Reply** quotes the message above yours. A strip over the box says "Replying to" and the person's name.
 Tap the quote in the sent message to jump to the original. If the original was deleted, the quote reads "Original
 message unavailable". A reply stays in the channel. For a separate thread, use a
 [side conversation](/docs/chat#side-conversations).
+
+If a message keeps getting quoted, Quark may suggest a side conversation. After about three replies that trace back to
+the same message, a card over the box asks "Move these replies to a side conversation?" Tap **Start side
+conversation**, or **Not now**. Your device notices this by itself. Your Quark can't see who is quoting what.
+
+**Forward.** **Forward** sends a copy of a message, with its files, to another channel or direct message. Pick where it
+goes from the list. The copy is from you and is marked "Forwarded". It does not say who wrote the original or where it
+came from, so mention that yourself if it matters. Changing or deleting the original does not change the copy. A poll
+or a sticker can't be forwarded.
+
+**Save.** **Save** puts a message on your own list, so you can find it again. See
+[Saved messages](/docs/chat#saved-messages).
 
 **Edit.** **Edit** puts your message back in the box under a strip that says "Editing message". Change it and send.
 The message then shows "(edited)". Its reactions and attached files stay. Quark keeps no earlier version, on the Quark
@@ -170,6 +203,43 @@ A few limits:
   That is separate from a channel's [slow mode](/docs/chat#slow-mode).
 
 If a message can't be sent, a row above the box says so, with **Retry** and **Discard**.
+
+### Formatting
+
+You can format a message by typing a few marks around the words. This is called Markdown.
+
+| Type this                         | To get                                      |
+| --------------------------------- | ------------------------------------------- |
+| `**bold**`                        | Bold                                        |
+| `*italic*` or `_italic_`          | Italic                                      |
+| `~~gone~~`                        | Crossed out                                 |
+| `> words`                         | A quote                                     |
+| `- item` or `1. item`             | A list                                      |
+| `[label](https://example.com)`    | A link with a label                         |
+| `` `code` ``                      | Text shown exactly as typed                 |
+| A line of ` ``` ` above and below | A box of exact text, with a **Copy** button |
+
+On a computer, select some words and press Ctrl+B for bold or Ctrl+I for italic. On a Mac, use Cmd.
+
+Headings, tables and pictures written in Markdown stay as you typed them. To send a picture, attach it. **Copy text** and
+**Edit** give you the message as it was typed, marks included. To show a mark as it is, put a backslash before it, as in
+`\*this\*`.
+
+### Saved messages
+
+Saving keeps a private list of messages you want to find again, such as an address or a recipe.
+
+1. Open the menu on a message and choose **Save**.
+2. To see your list, tap **Saved messages** in the top bar.
+3. Tap a message in the list to go to it in its conversation.
+
+To take one off, open its menu and choose **Remove from saved**.
+
+- Only you see your list. Other members don't, and neither does an admin.
+- The list follows your account to every device you sign in on.
+- It points at the message. It does not keep a copy. If the message is deleted, by hand or by auto-delete, it leaves your
+  list too.
+- If you leave a channel or are removed, what you saved there comes off your list. Joining again does not bring it back.
 
 ### Attachments
 
@@ -291,11 +361,12 @@ Everyone in a direct message has the Member role. That can't be changed.
 Tap the gear beside the channel's name. What you see depends on your role:
 
 - **Edit name and topic**. The same window has **Slow mode** and **New members see earlier messages**.
+- **Auto-delete messages**: have old messages deleted on their own
 - **Members**: add people or groups, change their role, or remove them
 - **Leave channel**
 - **Delete channel for everyone**: type the channel's name to confirm. Its messages are gone for everyone.
 
-`general` can't be left or deleted. A direct message has only **Add people**.
+`general` can't be left or deleted. A direct message has only **Add people** and **Auto-delete messages**.
 
 ### Slow mode
 
@@ -315,6 +386,28 @@ the box until you can send it.
 - Admins, people who manage the channel, and people who can delete messages are exempt. That means Moderators and
   Owners.
 - A direct message has no slow mode.
+
+### Auto-delete messages
+
+A channel can delete its messages once they reach a certain age. An Owner, or an admin, sets it. In a direct message,
+anyone in it can. Every channel starts with this off.
+
+1. Tap the gear beside the channel's name, then **Auto-delete messages**.
+2. Choose **After 7 days**, **After 30 days**, **After 90 days**, or **Custom** for any number of days from 1 to 3650.
+3. Tap **Save**.
+4. If this will delete messages sooner than before, Quark asks first. Read the warning, then tap **Yes, delete older
+   messages**.
+
+**This includes messages already in the channel, for everyone, and it can't be undone.** Photos, files, polls and
+reactions go with them.
+
+- Everyone sees a line under the channel's name, such as "Messages here are deleted after 30 days". The conversation also
+  records who changed it.
+- Your Quark does the deleting, about once an hour, even when nobody has the app open.
+- Age counts from when a message was sent. Editing it does not keep it longer.
+- It can't reach copies kept elsewhere. A backup made earlier still has the messages, and so does anything someone saved,
+  forwarded to another channel, or took a screenshot of.
+- To stop, choose **Off: keep messages**. That does not bring anything back.
 
 ### New members and earlier messages
 
@@ -380,7 +473,44 @@ What an anonymous channel does not hide:
 You may wait a little longer for an anonymous channel to open after you are added. Your own app has to be opened
 after you were added, before a member can share the key with you.
 
+## Check that you are talking to the right person
+
+Your Quark hands out the keys that lock messages to each person. If someone tampered with the Quark, it could hand out a
+false one. You can rule that out by comparing a **safety number** with the other person.
+
+1. In a channel or direct message you share, open the member list.
+2. Tap the shield beside their name, **Verify identity key**.
+3. Ask them to do the same for you. You should both see the same 60 digits.
+4. Compare the digits in person or on a phone call. Don't compare them in Chat.
+5. If they match, tap **Mark verified**. If they don't match, don't tap it, and tell whoever looks after your Quark.
+
+- **You don't have to do this to use Chat.** Your device remembers each person's key the first time it sees it, and warns
+  you if it changes later. Comparing numbers also covers that first time.
+- **It counts for one device.** Verifying someone on your phone does not verify them on your laptop.
+- **Remove verification** in the same window undoes it.
+- An anonymous channel has no shield, because it would give away who is behind an alias.
+
+**"bob's identity key changed."** Your device was given a different key for that person than the one it remembers. It
+stops sharing this channel's keys with them, and stops accepting keys from them, until you check. There can be an
+ordinary reason, but don't assume it. Tap **Review key**, compare the new number with them, and tap **Re-verify identity**
+only if it matches.
+
 ## What you might see
+
+### Your older messages are gone
+
+Quark v0.72.0 changed how chat keys are locked, so that a copy of your Quark's data taken today can't be opened years
+from now by a quantum computer. Messages locked the old way could not be carried over. The first time your Quark starts
+on v0.72.0 or later, it clears every earlier message, poll, reaction and file in Chat. Channels, direct messages and
+the people in them stay.
+
+There is no way to bring those messages back in the app, and a chat backup from before the update does not hold keys the
+new version can open. A file you had already saved out of Chat is not affected.
+
+Everyone needs to update their app too. Until someone does, checking their identity key says "Ask bob to update the Quark
+app. Until then you can't verify them or share encrypted chats with them."
+
+### Messages and notices
 
 **"Unlock your messages."** This appears on the web only, after you reload the browser tab. Type your account
 password, the one you sign in with. There is no separate chat password. A wrong password changes nothing, and chat
@@ -425,6 +555,7 @@ These are locked on your device, so your Quark stores only scrambled data:
 - who you mention in a message
 - an attached file: what is in it, its name, what kind of file it is, and its preview
 - a poll's question, its options, and every answer
+- formatting, emoji, which sticker you sent, and that a message was forwarded
 
 What you search for never leaves your device at all.
 
@@ -444,6 +575,8 @@ These are not locked. Your Quark, and anyone who controls it, can see them:
   [How private a poll is](/docs/chat#how-private-a-poll-is).
 - that someone is typing in a channel, and when. Quark keeps no record of it.
 - how far each person has read in each channel and each side conversation
+- which messages you saved, and when
+- a channel's auto-delete setting
 - channel names and topics, and a channel's slow mode and earlier-messages settings. Admins can see the names and
   topics of private channels they are not in.
 
@@ -464,12 +597,14 @@ back from a backup drive with **Restore chat** on **System → Storage**.
 
 - Chat has to be empty: no messages, and no channel other than `general`. A Quark whose chat already has messages or
   channels refuses the restore and changes nothing. There is no merge.
-- The backup does not hold accounts. An admin makes everyone's account first, with the same usernames. Someone whose
-  account is missing can't be added by restoring a second time.
+- It only goes back onto the accounts the backup was taken from. If an account was renamed since, made again in a
+  different order, or is still waiting for approval, the restore is refused and nothing changes. The same goes for a
+  group that a channel is shared with, if it was renamed or made again.
+- If someone's account was deleted since, Quark names them. Their messages come back with no author.
 - Each person then unlocks chat with the password they had when the backup was made.
-- Restore reads only a backup this same Quark made, and only one made by a version of Quark that stores chat the same
-  way. After an update, an older chat backup may be refused. Make a new backup after you update.
-- The chat copy holds the messages. It does not hold the files attached to them.
+- Restore reads only a backup this same Quark made. Messages in a backup from before v0.72.0 can't be opened any more, so
+  make a new backup after you update.
+- The chat copy holds the messages. It does not hold the files attached to them, or anyone's saved messages list.
 - After a restore, everything shows as unread.
 
 See [Storage and Backups](/docs/system/storage-and-backups).
@@ -480,8 +615,10 @@ Chat is honest about what it can't protect against yet:
 
 - **In a browser, your Quark serves the app.** The code that locks your messages comes from the Quark it is meant to
   protect you from. The phone and desktop apps don't have this gap.
-- **Nobody checks people's keys yet.** Your Quark hands out everyone's keys, and nothing double-checks them. A Quark
-  that someone had tampered with could slip in a key of its own and read what follows.
+- **Keys are only as sure as your check.** Your Quark hands out everyone's keys. Your device notices if one changes
+  later, but a tampered Quark could give you a false key the very first time. Only
+  [comparing safety numbers](/docs/chat#check-that-you-are-talking-to-the-right-person) rules that out, and it can't be
+  done in an anonymous channel.
 - **A signed-in device can read chat.** The apps keep your keys open while you are signed in. Anyone who can use your
   signed-in phone or computer can read your messages.
 - **Nothing proves who wrote a message.** A tampered Quark could replay or reorder messages in a channel, or put a
@@ -494,35 +631,49 @@ Chat is honest about what it can't protect against yet:
 - [Users](/docs/users): accounts and groups you can add to a channel
 - [Files](/docs/files): where **Save to my files** and a saved poll export end up
 - [Storage and Backups](/docs/system/storage-and-backups): backing up your Quark, and **Restore chat**
-- [Keyboard Shortcuts](/docs/help/keyboard-shortcuts#chat): Enter, Shift+Enter and mentions
+- [Keyboard Shortcuts](/docs/help/keyboard-shortcuts#chat): sending, bold and italic, mentions and emoji
 - [Security Guide](/docs/help/security-guide): passwords, backups, and limits
 
 ## Nerd Notes
 
-Checked against quark v0.70.0. Quark's own write-up is
-[`docs/chat-security.md`](https://github.com/autobutler-org/quark/blob/v0.70.0/docs/chat-security.md); the user
+Checked against quark v0.72.0, by reading its source and docs. Quark's own write-up is
+[`docs/chat-security.md`](https://github.com/autobutler-org/quark/blob/v0.72.0/docs/chat-security.md); the user
 journeys are
-[`docs/user-journeys/chat.md`](https://github.com/autobutler-org/quark/blob/v0.70.0/docs/user-journeys/chat.md). Where
+[`docs/user-journeys/chat.md`](https://github.com/autobutler-org/quark/blob/v0.72.0/docs/user-journeys/chat.md). Where
 this page and `chat-security.md` differ, `chat-security.md` is right.
 
 **Not a beta any more.** Chat left beta in v0.54.0 (quark #3327). The beta flag registry
 (`pkg/util/featureflagutil/registry.go`) is empty, so there is no admin switch for chat and no **Features** tab in
 Settings. `GET /api/v0/settings/features` returns `{"features":[]}`.
 
-**Keys.** Each account has an X25519 keypair, for receiving channel keys, and an Ed25519 keypair, for signing key
-grants and channel events. Both are made in the app, never on the Quark. Their seeds leave the device only wrapped,
-under a key derived from the login password and again under one derived from the recovery phrase. One Argon2id run
-over the password and the account's auth salt is split with HKDF-SHA256: the Quark is sent only the `authKey` half,
-and the wrapping keys stay on the device. The vault is wrapped by the same scheme, per account, with no master
-password. All of it runs on libsodium in the app.
+**Keys.** Each account has an X-Wing keypair, the hybrid of X25519 and ML-KEM-768, for receiving channel keys, and an
+Ed25519 keypair, for signing key grants and channel events. An X25519 public key is still published beside them. All
+are made in the app, never on the Quark, and the X-Wing seed is derived from the X25519 one. The two stored seeds
+leave the device only wrapped, under a key derived from the login password and again under one derived from the
+recovery phrase. One Argon2id run over the password and the account's auth salt is split with HKDF-SHA256: the Quark
+is sent only the `authKey` half, and the wrapping keys stay on the device. The vault is wrapped by the same scheme,
+per account, with no master password. All of it runs on libsodium in the app.
 
 **Channels and messages.** Each channel has a versioned XChaCha20-Poly1305 key. A member holds a version through a key
-grant: the key sealed to their X25519 key (`crypto_box_seal`) and signed by the granter. Messages and reactions are
-XChaCha20-Poly1305 under the current key, with a random 24-byte nonce, stored as `nonce || ciphertext`. A message is at
-most 16 KiB once encrypted; a larger one gets 413. A reaction is padded so every one is the same 104 bytes. When anyone
-without `read_messages` still holds the current key, the Quark sets `rotationNeeded` and the next member online makes a
-new version. A nonce is unique per channel and key version, so re-posting a ciphertext is a 409. The additional data
-binds the channel id and key version, not the author or the message id, and there are no per-message signatures.
+grant: the key sealed to their X-Wing key, always 1168 bytes, and signed by the granter (quark #5244). Messages and
+reactions are XChaCha20-Poly1305 under the current key, with a random 24-byte nonce, stored as `nonce || ciphertext`.
+A message is at most 16 KiB once encrypted; a larger one gets 413. A reaction is padded so every one is the same 104
+bytes. When anyone without `read_messages` still holds the current key, the Quark sets `rotationNeeded` and the next
+member online makes a new version. A nonce is unique per channel and key version, so re-posting a ciphertext is a 409.
+The additional data binds the channel id and key version, not the author or the message id, and there are no
+per-message signatures.
+
+**The v0.72.0 reset.** Migration `107_chat_kem_grants` deletes every channel key version, and with it the messages,
+reactions, polls, attachment rows and saves sealed under them. Channels, direct messages and members stay, and each
+starts again at key version 1. A daily sweep removes the leftover files in `chat-attachments/`. A backup from before holds
+only the old 80-byte grants, which the app no longer reads. An account without an X-Wing key gets one the next time an
+updated app unlocks its identity, and is not granted channel keys until then.
+
+**Identity verification.** The safety number is 60 digits taken from a BLAKE2b-512 hash of both accounts' ids and public
+keys (`ChatCrypto.safetyNumber`), so both sides compute the same one. `ChatIdentityTrustStore` pins each member's X25519,
+X-Wing and Ed25519 keys on the device, per Quark and account, on first sight; **Mark verified** marks the pin verified.
+Pins are never uploaded. On a mismatch the app keeps the old pin and refuses to seal or accept channel keys with that
+member until they are verified again. Anonymous channels are left out, and there is no key transparency log.
 
 **Permissions.** A role is a preset over nine permissions: `read_messages`, `send_messages`, `add_reactions`,
 `attach_files`, `mention_everyone`, `delete_messages`, `manage_reactions`, `manage_channel` and `manage_members`.
@@ -534,6 +685,23 @@ and sets `edited_at`; no earlier version is kept. It is allowed for the author a
 A poll or a deleted message is a 409. A quote-reply carries the quoted id inside its ciphertext (`replyTo`), so the
 Quark can't tell it from any other message. `POST /api/v0/chat/channels/:id/typing` (no body, 204, needs
 `send_messages`) sends `chat_typing` to the channel's other readers. It is never stored or logged.
+
+**Formatting, emoji, stickers and forwards.** All of these live inside the message ciphertext, with no endpoint or table.
+The app formats Markdown when it draws a message, and never loads a Markdown image. Emoji travel as plain Unicode. A
+sticker message names a pack and an id (`sticker: {pack, id, name}`), and the art ships in the app. A forward is a new
+message with `"forwarded": true` and no trace of the source. Each forwarded file is decrypted on the device and sealed
+again under a fresh key and id. Forwarding needs `send_messages` in the destination, and `attach_files` when the message
+has files. The side-conversation suggestion (`lib/utils/chat_branch_suggestion.dart`) is worked out in memory from
+decrypted messages.
+
+**Auto-delete.** `PUT /api/v0/chat/channels/:id/retention` takes `{days}`, 1 to 3650, or 0 for off. It needs
+`manage_channel` or an admin; in a direct message, any member of it and nobody else. Members read it as
+`retentionDays`. A change records a signed `retention_set` event. An hourly job deletes each message past its period
+the way `DELETE /api/v0/chat/messages/:id` does: the ciphertext is wiped, the row stays as a tombstone, and the
+attachments, reactions and poll go. It is not secure erasure of the disk.
+
+**Saved messages.** The Quark stores a row per save naming the message and the time, never the text. The routes serve only
+the caller's own list, and `chat_saved_changed` goes only to the caller's own sessions.
 
 **Side conversations.** A reply names its root in the clear (`rootId` on the post, `root_id` on the row) and is sealed
 with additional data `"quark-chat-msg-v2" || channelId || keyVersion || rootId`, so the Quark can't move it to another
@@ -571,14 +739,15 @@ outside one gets 404 on every route, it is left out of `GET /api/v0/chat/channel
 **Add people** opens a new direct message and sets `forked`.
 
 **Anonymous channels.** Created with `anonymous: true`; the flag never changes. Each account gets a per-channel
-pseudonym (a random negative id) and an alias in `chat_channel_pseudonyms`. A member without `manage_members` is served
-pseudonyms and aliases only. An admin, and a holder of `manage_members`, get the account beside `pseudonymId` and
-`alias`, and may rename any alias with `PUT /api/v0/chat/channels/:id/members/alias`; every member may rename their
-own. Message authors, reactions, poll answers, grants and events carry the pseudonym for every viewer. The app derives a
-separate X25519 and Ed25519 pair per anonymous channel from the account's seeds and the channel id (HKDF-SHA256) and
-publishes the public halves with `PUT /api/v0/chat/channels/:id/keys/me`, so members can't link a pseudonym to an
-account through public keys. The Quark holds the pseudonym's row beside its account, and a database or a backup carries
-that table. The full list of what this does not hide is in `chat-security.md`, "What it does not hide".
+pseudonym (a random negative id) and an alias in `chat_channel_pseudonyms`. A member without `manage_members` is
+served pseudonyms and aliases only. An admin, and a holder of `manage_members`, get the account beside `pseudonymId`
+and `alias`, and may rename any alias with `PUT /api/v0/chat/channels/:id/members/alias`; every member may rename
+their own. Message authors, reactions, poll answers, grants and events carry the pseudonym for every viewer. The app
+derives a separate X-Wing, X25519 and Ed25519 set per anonymous channel from the account's seeds and the channel id
+(HKDF-SHA256) and publishes the public halves with `PUT /api/v0/chat/channels/:id/keys/me`, so members can't link a
+pseudonym to an account through public keys. The Quark holds the pseudonym's row beside its account, and a database or
+a backup carries that table. The full list of what this does not hide is in `chat-security.md`, "What it does not
+hide".
 
 **Slow mode and hidden history.** `PATCH /api/v0/chat/channels/:id` takes `slowModeSeconds` (0 to 21600) and
 `hideHistory`; both need `manage_channel` or an admin. A post sooner than the limit after the caller's previous one in
@@ -606,10 +775,11 @@ Over that is a 429. The limits live in memory and reset when the Quark restarts.
 - `GET` / `POST /api/v0/chat/channels` (`?all=1` for an admin's full list; create takes `anonymous`), and `PATCH` /
   `DELETE /api/v0/chat/channels/:id`
 - `GET` / `PUT` / `DELETE /api/v0/chat/channels/:id/members`, and `PUT /api/v0/chat/channels/:id/members/alias`
+- `PUT /api/v0/chat/channels/:id/retention`
 - `POST /api/v0/chat/dms`
 - `GET` / `PUT /api/v0/chat/keys/me` and `GET /api/v0/chat/keys/:userId`
 - `GET` / `POST /api/v0/chat/channels/:id/keys`, `GET .../keys/pending`, `POST .../keys/grants`,
-  `DELETE .../keys/grants/:version` (a recipient rejecting their own grant), and `PUT .../keys/me` (anonymous
+  `DELETE .../keys/grants/:version?format=2` (a recipient rejecting their own grant), and `PUT .../keys/me` (anonymous
   channels)
 - `POST /api/v0/chat/channels/:id/keys/regenerate` (admin, and the admin must hold `read_messages`; another member
   gets 403). It makes the next key version even when `rotationNeeded` is false, and shares the key-version rate limit.
@@ -617,6 +787,7 @@ Over that is a 429. The limits live in memory and reset when the Quark restarts.
 - `GET` / `POST /api/v0/chat/channels/:id/messages` (`?before=<id>&limit=50`, or `?after=<id>`; a post takes `rootId`
   and `poll`)
 - `PUT` / `DELETE /api/v0/chat/messages/:id`
+- `PUT` / `DELETE /api/v0/chat/messages/:id/saved`, and `GET /api/v0/chat/saved` (`?before=<save id>&limit=50`)
 - `GET /api/v0/chat/messages/:id/replies`, `GET /api/v0/chat/channels/:id/branches`
 - `POST /api/v0/chat/messages/:id/reactions` and `DELETE /api/v0/chat/reactions/:id`
 - `PUT /api/v0/chat/messages/:id/answer`, `GET /api/v0/chat/messages/:id/answers`,
@@ -630,10 +801,12 @@ repository, with a `.mac` that binds the dump to this Quark. Chat tables in that
 and the poll voter key in `secrets/` are not copied, and neither are the ciphertext files under `chat-attachments`.
 `POST /api/v0/storage/devices/snapshot-backup/restore-chat` (admin, body `{deviceSerial, run, password}`, where
 `password` is the admin's auth key) restores chat from that dump into an empty chat only: a chat with messages or
-channels other than `general` gets 409. Accounts are matched by username. A backup another Quark wrote, one changed
+channels other than `general` gets 409. An account matches only with the same id and username; any other clash, or a
+matched account still pending approval, refuses the whole restore with 409. A backup another Quark wrote, one changed
 since, or one with no `.mac` is refused.
 
-**Known gaps** (from `docs/chat-security.md`, "What it doesn't protect against"): public keys are not verified out of
-band; the web app's crypto code is served by the Quark; a compromised Quark can claim an account is `legacy` once to
-get its raw password at that sign-in; phrases made before #2783 are six words (48 bits); and the native apps keep the
+**Known gaps** (from `docs/chat-security.md`, "What it doesn't protect against"): a public key
+swapped before first contact is caught only by comparing safety numbers; the web app's crypto code is served by the
+Quark; to a device that has never signed in to an account there, a compromised Quark can claim the account is `legacy`
+and get its raw password once; phrases made before #2783 are six words (48 bits); and the native apps keep the
 unwrapped seeds in the platform keystore while signed in.

@@ -215,8 +215,9 @@ isn't there.
 ## About
 
 - The app's version.
-- **Help & Support**: **Visit support page** and **Report an issue**. In the iOS and Android apps it also has **Copy
-  app logs**, which copies this device's app log so you can paste it into a bug report. Nothing is sent anywhere.
+- **Help & Support**: **Visit support page** and **Report an issue**. The phone and desktop apps also have
+  **View app logs**, which shows this device's app log and lets you send, save or copy it. Nothing is sent until you
+  choose. See [App logs](/docs/help/security-guide#app-logs).
 - **Terms of Service**.
 - **API Explorer**: "Browse and call this Quark's API as yourself." Any account can open it. It is for the curious: it
   lists the requests your Quark answers, and lets you try one. It acts as you, with your permissions. A request that
