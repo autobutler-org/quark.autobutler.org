@@ -22,6 +22,7 @@ describe("docsNav", () => {
       "Files",
       "Photos",
       "Music",
+      "Videos",
       "Calendar",
       "Docs",
       "Sheets",

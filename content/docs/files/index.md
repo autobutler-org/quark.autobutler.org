@@ -123,6 +123,32 @@ New files show up on every open phone and computer without a refresh. If you upl
 your phone too. If something you uploaded is missing, check the **Upload** chip first. Refreshing the page is the
 fallback.
 
+## Voice memos
+
+You can record a voice memo straight into the folder you have open.
+
+1. Open the folder you want it in.
+2. On a wide screen, tap **Record** in the top bar. On a phone, tap **Create**, then **Record a voice memo**.
+3. Allow the microphone if your phone or browser asks. Recording starts right away, and a clock shows the time so far.
+4. Tap **Stop and save**. **Discard** throws the recording away, and so does closing the panel.
+
+The memo is named with the date and time, like `Voice memo 2026-12-16 14-05-09.m4a`. Tap it to play it. From the player
+you can rename it or trim the ends: see [Audio and recordings](/docs/files/file-types#audio-and-recordings).
+
+Recording works in the iPhone and Android apps and in a web browser. The Linux app doesn't offer it.
+
+If Quark says it can't hear you yet, the microphone is blocked. On a phone, open the phone's Settings, find Quark, and
+turn on **Microphone**. In a browser, click the microphone or lock symbol next to the web address and choose
+**Allow**. Then tap **Try again**.
+
+## Videos
+
+Tap a video to play it. Quark remembers where you stopped, and videos you are part way through show in a **Continue
+watching** row at the top of Files. Only you see your row.
+
+Put films in a folder named **Movies** and shows in a folder named **TV**, and they also appear on the
+[Videos](/docs/videos) page, with posters and seasons.
+
 ## Unified and Per-device views
 
 With more than one drive, Files can show them two ways. The **Unified** / **Per-device** chip in the top bar switches
@@ -372,6 +398,7 @@ Deleting a file to Trash keeps its history. Restore the file and the history com
 - [Getting Started](/docs/start/getting-started): the Files basics
 - [File types](/docs/files/file-types): which kinds of file open in Quark
 - [Photos](/docs/photos): uploading and browsing pictures
+- [Videos](/docs/videos): the films and shows in your Movies and TV folders
 - [Music](/docs/music): the songs among your files, by album, artist, and genre
 - [Books](/docs/books): every PDF and EPUB, in one list
 - [Trash](/docs/trash): putting a deleted file back
@@ -389,6 +416,10 @@ resend only the rest. The app does that itself. A request refused up front, such
 to, has no `landed`. A large file goes through a resumable session, `POST /api/v0/files/upload-session`, which takes an
 optional `sha256` (64 lowercase hex characters) and refuses the file if the bytes don't match. A resumed upload sends
 the same file to the same folder. The **Upload** chip's `3/10` count is the client upload queue.
+
+**Voice memos.** Saved through the ordinary upload route with `keepBoth=true`. The phone apps record mono AAC in an
+`.m4a`, about 30 MB an hour. A browser records mono 16 kHz WAV, about 115 MB an hour, because a browser's own WebM
+recordings can't be trimmed. Checked against quark v0.72.0.
 
 **Uploads on Jobs.** `GET /api/v0/files/upload-sessions` returns the caller's own sessions: those in flight, oldest
 first, then those that ended in the last 24 hours, newest first, at most 50. Sessions live in memory, so a restart

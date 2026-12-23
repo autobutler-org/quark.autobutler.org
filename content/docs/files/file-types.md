@@ -229,10 +229,9 @@ A model too big for the viewer keeps the plain file icon. 3MF and glTF models sh
 ### Playing
 
 Videos open in the video player, and audio files in the audio player. Both have a **Playback speed** menu, from 0.5x to
-2.0x. With a keyboard, **Space** plays and pauses a video, the left and right arrow keys skip back and forward 10
-seconds, and **?** lists the shortcuts. The audio player has **Download** in its top bar. To save a video that is
-playing, use **Download** on its file menu in Files. If a video won't play, the player offers **Download** there
-instead.
+2.0x. In the video player, **Space** plays and pauses, the left and right arrow keys skip back and forward 10 seconds,
+and `?` lists the shortcuts. The audio player has **Download** in its top bar. To save a video that is playing, use
+**Download** on its file menu in Files. If a video won't play, the player offers **Download** there instead.
 
 Quark doesn't change the file to play it. Your browser or phone plays it as it is, so a format it can't play won't
 play in Quark either:
@@ -245,16 +244,38 @@ play in Quark either:
   can't play."
 - Audio that won't play says "Unable to play this audio file. The format may not be supported by this browser."
 
-In the video player, **Space** plays and pauses, and the left and right arrow keys skip back and forward 10 seconds.
-Press `?` for the list.
-
 A download from one of these viewers says **Downloaded** and the file's name. On a phone, a picture or a supported
 video goes to Apple Photos or the gallery. See [Downloading](/docs/files#downloading).
 
 Quark remembers where you stopped in a video and opens it there next time. A video you stopped near the end counts as
 watched and starts from the beginning. **More options** (the three-dot button) has **Mark as watched** and **Mark as
 unwatched**. Your place is your own: someone else opening the same video starts at the beginning. Moving or renaming a
-video starts it over.
+video starts it over. Videos you are part way through are listed under **Continue watching** at the top of Files.
+
+The player also has **Subtitles**, and **Chapters** when a video has them. Films and shows in folders named **Movies**
+and **TV** get a page of their own, with posters and seasons. [Videos](/docs/videos) covers all of that.
+
+### Audio and recordings
+
+The audio player keeps playing when you close it. A small bar at the bottom of the app has pause, next, and stop.
+**Queue** shows what plays next, and **Lyrics** shows a song's words when it has them. [Music](/docs/music) covers both.
+
+A recording shows its waveform in place of the plain progress bar, with louder parts drawn taller. Tap or drag along it
+to jump. WAV, M4A, and Opus files get one the first time a device that can measure them opens the file, and your Quark
+keeps it for next time. Any other file keeps the plain bar.
+
+**More options** (the three-dot button) has two tools for tidying a recording:
+
+- **Rename…** changes the name and keeps the ending, such as `.m4a`. A name already used in that folder is refused.
+- **Trim…** shows a bar with two handles. Drag them to the start and end you want, then tap **Save Clip**. The clip is
+  a new file beside the recording, named like `memo_trimmed.m4a`. The original is not changed. **Cancel** leaves trim
+  mode.
+
+Trimming works on M4A and WAV files, which is what a [voice memo](/docs/files#voice-memos) is saved as. For a file it
+can't cut, Quark says "Your Quark can't trim this recording. It may be damaged, or in a format it can't cut."
+
+Audio of 20 minutes or more, and any `.m4b` audiobook, gets extra controls: skip back 15 seconds or forward 30, a sleep
+timer, bookmarks, and speeds up to 3x. It also picks up where you stopped.
 
 ### Video tools
 
@@ -275,7 +296,11 @@ Quark can't trim. Download it to edit it on your computer."
 video's file menu in Files, as **Convert video**. Quark offers only the containers that can hold that video as it is.
 The new file gets the same name with the new extension, like `holiday.mp4` next to `holiday.mkv`.
 
-A conversion runs in the background. Quark says **Conversion started**, and **View** takes you to **System → Jobs**,
+Some containers can't hold everything a video carries. If the one you pick would lose something, such as subtitles or
+chapters, the **Convert video** box says so before you start, like "This version won't keep the subtitles." You can pick
+another format, or tap **Convert** anyway. The original keeps everything.
+
+A conversion runs in the background. Quark says **Conversion started**, and **View** takes you to **Settings → Jobs**,
 where you can follow it.
 
 ### What Convert can and can't fix
@@ -312,7 +337,8 @@ The new file holds the same encoding, so it won't play there either.
 - [Files](/docs/files): uploads, downloads, archives, search, and Trash
 - [Photos](/docs/photos): albums, favorites, and a slideshow on a spare screen
 - [Books](/docs/books): every PDF and EPUB, in one list
-- [Music](/docs/music): your songs by album, artist, and genre
+- [Videos](/docs/videos): your films and shows, with posters, subtitles, and chapters
+- [Music](/docs/music): your songs, albums, playlists, and the play queue
 - [Getting Started](/docs/start/getting-started): the first hour with Quark
 
 ## Nerd Notes
@@ -382,4 +408,14 @@ Quark. `undecodedImageExtensions` is `.jxl`. G-code (`.gcode`, `.gco`, `.g`) ope
 **Video.** Keys are handled in `lib/widgets/video_viewer/video_surface_with_controls.dart` (`_handleKey`, a
 10-second `_skip`). The `/api/v0/videos/*` routes answer 422 with a `reason` of `unsupported_format`, `damaged`,
 `fragmented`, or `cannot_trim`, which the app turns into the sentences in `lib/utils/error_text.dart`. Resume and
-watched state are `GET` and `PUT /api/v0/playback`, and `PUT /api/v0/playback/watched`.
+watched state are `GET` and `PUT /api/v0/playback`, and `PUT /api/v0/playback/watched`. Each entry of
+`GET /api/v0/videos/transcode/formats` may carry `drops`, `dropWarning`, and `keptSummary`, which name what that
+container would lose: subtitles, extra audio or video tracks, chapters, timecode, rotation, or file details. Checked
+against quark v0.72.0.
+
+**Audio.** The waveform is at most 1024 peaks, measured by the app and stored with
+`PUT /api/v0/thumbnails/<path>`, then read with `?size=peaks`. The Quark decodes no audio. A WAV is measured up to
+200 MiB, and an `.m4a` or `.opus` up to 32 MiB (15 minutes in a browser) with the device's own decoder. The Linux app
+measures WAV only. Someone who can't write the file sees a waveform but doesn't store one. **Trim…** queues the same
+`POST /api/v0/videos/trim` job as a video. `.m4a`, `.m4b`, and `.wav` keep their extension, and a WAV is cut by its
+samples. Checked against quark v0.72.0.
