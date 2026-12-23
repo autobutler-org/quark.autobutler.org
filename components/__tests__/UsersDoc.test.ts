@@ -9,7 +9,7 @@ import { describe, expect, it } from "vitest";
 const root = fileURLToPath(new URL("../..", import.meta.url));
 const page = readFileSync(join(root, "content/docs/users/index.md"), "utf8");
 const nerdAt = page.indexOf("\n## Nerd Notes\n");
-const prose = nerdAt === -1 ? page : page.slice(0, nerdAt);
+const prose = (nerdAt === -1 ? page : page.slice(0, nerdAt)).replace(/\s+/g, " ");
 
 describe("users and sharing docs page", () => {
   it("opens in plain language and keeps technical detail under Nerd Notes", () => {
@@ -32,6 +32,8 @@ describe("users and sharing docs page", () => {
     expect(prose).not.toContain("turn betas on and off");
     expect(prose).not.toContain("other sessions stay signed in");
     expect(prose).not.toContain("Your other sessions stay signed in");
+    expect(prose).not.toContain("Where things live");
+    expect(prose).not.toContain("Users page");
     expect(page.toLowerCase()).not.toContain("tailscale");
     expect(page.toLowerCase()).not.toContain("coming soon");
   });
@@ -45,7 +47,8 @@ describe("users and sharing docs page", () => {
       "There is no second password, and there is no vault shared by the household."
     );
     expect(prose).toContain("An admin cannot open another person's vault.");
-    expect(prose).toContain("Nothing is in beta");
+    expect(prose).toContain("Settings → People");
+    expect(prose).toContain("Your account doesn't have access to that app.");
     expect(prose).toContain("Need an account? Request one");
     expect(prose).toContain(
       "This Quark needs at least one admin. Make someone else an admin first."
