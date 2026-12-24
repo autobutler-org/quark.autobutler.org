@@ -279,6 +279,10 @@ If your vault opens with your current password, it opens with the new one from t
 You can sign other devices out without changing the password. Open **Settings → Account → Sessions**. The one you are
 using is marked **This session**. Sign out one row, or tap **Sign out everywhere else**.
 
+A photo frame or spare screen you signed in from your phone is in this list too. It can show your photos and your own
+calendar events, and it can pause or skip the music you are playing. It can't open your documents, change or delete
+anything, or sign in another screen. To stop it, sign out its row.
+
 An admin cannot see your password, and there is no button for an admin to choose a new one. If you forget yours, tap
 **Forgot password?** on the sign-in screen and use your recovery phrase. See the
 [Security Guide](/docs/help/security-guide).
@@ -516,6 +520,14 @@ characters. Sessions last 30 days from last use and end 90 days after they were 
 `DELETE /api/v0/auth/sessions/:id` signs one out. `DELETE /api/v0/auth/sessions` is **Sign out everywhere else**.
 **Disable** ends that account's sessions. There is no admin route that sets another account's password. Recovery is
 `POST /api/v0/auth/recover`. `PUT /api/v0/auth/recovery-key` replaces the phrase.
+
+**Screens signed in from a phone.** Checked against quark v0.73.0. The screen calls `POST /api/v0/auth/display-sign-in`
+and shows the code as a QR code, which works once and for five minutes. The phone approves it with
+`POST /api/v0/auth/display-sign-in/approve`, and the screen collects its token with
+`POST /api/v0/auth/display-sign-in/claim`. The token is a display session. It works only on routes marked
+`WithDisplayAccess`: albums and their items, thumbnails, photo downloads, the caller's calendar events, now playing and
+its controls, and sign-out. Every other route that needs a sign-in answers it 403. Disabling the account or changing its
+password ends it.
 
 **Two-factor sign-in.** Checked against v0.72.0, and in Quark since v0.71.0. Codes are RFC 6238 TOTP: SHA-1, 6 digits,
 30 seconds, with one step of clock drift allowed either way (`pkg/util/totputil`). A step is used up once a code from it
