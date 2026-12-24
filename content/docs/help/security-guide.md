@@ -16,10 +16,11 @@ None of it is scary. You have already done most of it for other important things
 ## The short version
 
 1. Keep your Quark password and your recovery phrase written down, with your important papers.
-2. Copy the things you can't replace to a backup drive, and keep one copy out of the house.
-3. Use WPA2 or WPA3 on your WiFi.
-4. Turn on remote access only if your household needs it.
-5. Tell someone you trust how to get in if you can't.
+2. Turn on two-factor sign-in if you want a stolen password to be useless on its own.
+3. Copy the things you can't replace to a backup drive, and keep one copy out of the house.
+4. Use WPA2 or WPA3 on your WiFi.
+5. Turn on remote access only if your household needs it.
+6. Tell someone you trust how to get in if you can't.
 
 The rest of this page explains each one.
 
@@ -34,6 +35,10 @@ a **recovery phrase**: a list of words that lets you set a new password if you f
 Nobody else can reset your password for you, an admin included. So the phrase matters. Write it on paper and keep it
 somewhere safe.
 
+If you lose the paper, or someone else has seen it, make a new phrase while you can still sign in. Open **Settings →
+Account**, tap **New recovery phrase**, type your password, and tap **Make phrase**. The old phrase stops working, so
+replace every copy of it.
+
 A good password is:
 
 - Long enough to be a phrase rather than a word
@@ -45,6 +50,22 @@ A good password is:
 Be sensible rather than paranoid. Quark sits in your house, so the realistic risk is not a stranger with a powerful
 computer. It is you forgetting the password. A phrase you will remember, written on a card in your desk drawer, beats a
 thirty-character monster you lose in a week.
+
+### Two-factor sign-in
+
+You can have Quark ask for a second thing when you sign in: a 6-digit code from an authenticator app on your phone.
+Then someone who learns your password still can't sign in with it. It is off until you turn it on, and each person
+chooses for their own account. [Two-factor sign-in](/docs/users#two-factor-sign-in) has the steps.
+
+Know these three things first:
+
+- **Your recovery phrase gets past it.** Resetting your password with the phrase also turns two-factor sign-in off.
+  That is how you get back in after losing your phone. It also means anyone holding the phrase can get in, so guard
+  the paper as carefully as the password.
+- **It covers typing your password.** Devices that are already signed in stay signed in. A phone or a spare screen you
+  sign in by scanning a square is not asked for a code, because a device that is already signed in vouches for it.
+- **It does not lock your files or your vault.** The vault still opens with your password alone, on a device that is
+  signed in.
 
 ---
 
@@ -66,14 +87,34 @@ To keep your vault safe through a forgotten password:
 2. On **Set up your vault**, type your password, and your recovery phrase into **Recovery phrase (optional)**.
 3. Tap **Set up vault**.
 
-If you skipped the phrase, your vault picks it up the next time your account is given a new recovery phrase. Until then,
-a forgotten password means a fresh vault.
+Quark checks the phrase before it sets anything up, so a mistyped one is caught right away.
+
+If you skipped the phrase, the vault says **No recovery phrase backup.** while it is open. Tap **Add recovery phrase**
+there. Until you do, a forgotten password means a fresh vault.
 
 Changing your password under **Settings → Account → Change password** keeps your vault. It opens with the new password
 from then on.
 
-One more thing. **Export** saves a copy of your vault as a normal file that anyone can read. Keep that file somewhere
-safe, and delete it when you are done with it.
+One more thing. **Export** saves a copy of your vault as a normal file that anyone can read. If a login has a passkey,
+**Export as JSON** includes the passkey's secret key too. Keep that file somewhere safe, and delete it when you are
+done with it.
+
+---
+
+## The privacy policy in the app
+
+Quark has its privacy policy built in. Open **Settings → About** and tap **Privacy Policy**. You don't have to be signed
+in to read it. The **Terms of Service** page links to it as well, under **Privacy Policy & Security Disclosures**.
+
+Four buttons at the top jump to a part of the page:
+
+- **Overview**: what is stored on your Quark, and what is stored on your phone or computer
+- **Permissions**: each permission the phone apps can ask for, what it is for, and when it is used
+- **Security**: what an admin can see and what a member can see, and the limits of the chat and vault locks
+- **External**: optional features that can contact something other than your Quark
+
+Two settings link straight to the part that explains them. **How Quark uses photo permissions** is with the phone
+backup settings, and **Remote access privacy & security** is on the **Remote access** card.
 
 ---
 
@@ -177,6 +218,7 @@ Handle it like any other important document:
 
 1. Write down your Quark username, password, and recovery phrase. Each person in your house should do the same for
    their own account.
+   If you use two-factor sign-in, the recovery phrase is what gets them in without your phone.
 2. Store them where your will is stored: a fireproof box, a safe deposit box, or with the attorney who holds the will.
 3. Tell one person you trust that Quark exists, what is on it, and where those papers are.
 
@@ -188,7 +230,8 @@ This is not morbid. It is the same reason you leave a spare key with a neighbor.
 
 ## If you think someone got in
 
-Quark has no API keys or app passwords to hunt down. Getting in means a username and password. There are two
+Quark has no API keys or app passwords to hunt down. Getting in means a username and password, plus a code if you
+turned on [two-factor sign-in](/docs/users#two-factor-sign-in), or a username and recovery phrase. There are two
 exceptions.
 
 - [SSH access](/docs/settings/ssh): if an admin turned it on, anyone holding an allowed key can get in too. Turn it off
@@ -203,12 +246,14 @@ Then:
    **Sign out everywhere else**. See [Where am I signed in?](/docs/start/getting-started#where-am-i-signed-in).
 2. Change your password under **Settings → Account → Change password**. This also signs out every other device on your
    account.
-3. If you are an admin, turn off any account you do not trust with **Disable** in **Settings → People**. That person is
+3. If someone may have seen your recovery phrase, tap **New recovery phrase** on the same page. The old one stops
+   working.
+4. If you are an admin, turn off any account you do not trust with **Disable** in **Settings → People**. That person is
    signed out everywhere. See [Turning off and removing accounts](/docs/users#turning-off-and-removing-accounts).
-4. If remote access is on and you are not sure how they got in, turn it off in **Settings → Network and remote access**
+5. If remote access is on and you are not sure how they got in, turn it off in **Settings → Network and remote access**
    for now.
-5. Change your WiFi password if your network was the likely way in.
-6. Look through your files for odd deletions, unfamiliar folders, or changes you did not make.
+6. Change your WiFi password if your network was the likely way in.
+7. Look through your files for odd deletions, unfamiliar folders, or changes you did not make.
 
 If things look badly wrong, unplug Quark from your router. Nothing reaches it while it is off the network, and that buys
 you time to work out what happened.
@@ -253,13 +298,26 @@ vault key, and `chat-wrap` wraps the chat identity. The recovery phrase works th
 `recovery-vault-wrap` and `recovery-wrap`. The Quark stores the auth key as a SHA-256 hash and compares in constant
 time. A body carrying a raw `password` gets **426**. See quark's `docs/auth.md` and `lib/services/account_crypto.dart`.
 
+**Two-factor sign-in.** Since quark v0.71.0, an account can require an RFC 6238 code at `POST /api/v0/auth/login`. The
+Quark holds the TOTP secret, because it has to check the code. It is sealed with AES-256-GCM under a key derived from a
+secret on the same Quark, so it does not protect against someone who has the whole Quark. It is a check at sign-in and
+takes no part in the vault's or chat's encryption. `POST /api/v0/auth/recover` deletes it in the transaction that resets
+the password. [Users](/docs/users#nerd-notes) has the routes.
+
+**A new recovery phrase.** Since v0.72.0 any signed-in account can make one from **Settings → Account**
+(`PUT /api/v0/auth/recovery-key`). The vault and chat keys are wrapped under the new phrase in the same change. Before
+that, the app offered it only to an account whose phrase was short.
+
+**The privacy page.** `/privacy` (`lib/pages/privacy_page.dart`, since v0.71.0) opens with no session, and before a Quark
+is added. `/privacy?section=overview`, `permissions`, `security` and `external` jump to a part.
+
 **The vault.** Each account has a random vault key, made in the app. It is stored on the Quark wrapped with
 XChaCha20-Poly1305 under the `vault-wrap` key, and also under `recovery-vault-wrap` when the phrase was typed at setup or
 the account has had a new phrase since. Entries and folders are `vault_items` rows of ciphertext; the name, URL,
-username, password, notes, two-factor secret and folder all live inside it. Every query in `sql/queries/vault.sql` is
-scoped to the caller's `user_id`, so an admin's request cannot reach another account's rows. The old household vault and
-its master password are gone (`038_drop_household_vault`). The setup screen checks the typed password against the auth
-key before it stores anything. It does not check the phrase, so a mistyped phrase is accepted and never opens the vault.
+username, password, notes, two-factor secret, passkey and folder all live inside it. Every query in
+`sql/queries/vault.sql` is scoped to the caller's `user_id`, so an admin's request cannot reach another account's rows.
+The old household vault and its master password are gone (`038_drop_household_vault`). Setup checks the typed password
+against the auth key, and the phrase, when there is one, against the account's recovery key, before it stores anything.
 
 - `GET`/`PUT /api/v0/vault/key`: the wrapped key. An account with no vault gets `404 {"error":"this account has no vault
 yet"}`.
