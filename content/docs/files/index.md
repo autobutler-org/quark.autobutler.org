@@ -256,16 +256,16 @@ location from the copy you download. The picture looks the same, and it keeps it
 - It does not work yet for HEIC, TIFF, raw camera files, or videos. Those download with their location still inside.
   Quark tells you: "Location could not be removed from this file type." A zip that holds any of them ends with a
   short text file, `location-not-removed.txt`, that lists them.
-- The switch is your own, in **Settings → General**, under **Photo details in downloads**: **Remove location from
-  photos I download**. It is on unless you turn it off. **Also remove camera details** is off unless you turn it on.
-  Both follow your account to every device.
+- The switch is your own, in **Settings → Apps and notifications**, under **Photo details in downloads**: **Remove
+  location from photos I download**. It is on unless you turn it off. **Also remove camera details** is off unless you
+  turn it on. Both follow your account to every device.
 - Your Quark still knows where the photo was taken. Only the downloaded copy loses it.
 
-**iPhone photos (HEIC).** **Settings → General → Photo downloads** decides what **Download** saves for a HEIC photo.
-**Original** is the default and saves the HEIC file as it is. **Most compatible (JPEG)** saves a full-size JPEG that
-opens anywhere. Your phone or browser does the converting, so this choice shows in the iPhone and Android apps and in
-a web browser, not in the desktop apps. A browser that can't read HEIC saves the original and says so. A folder zip
-always holds the HEIC files as stored.
+**iPhone photos (HEIC).** **Settings → Apps and notifications → Photo downloads** decides what **Download** saves for a
+HEIC photo. **Original** is the default and saves the HEIC file as it is. **Most compatible (JPEG)** saves a full-size
+JPEG that opens anywhere. Your phone or browser does the converting, so this choice shows in the iPhone and Android apps
+and in a web browser, not in the desktop apps. A browser that can't read HEIC saves the original and says so. A folder
+zip always holds the HEIC files as stored.
 
 [Photos](/docs/photos) has more download choices for a single photo.
 

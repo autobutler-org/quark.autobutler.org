@@ -272,7 +272,7 @@ To be direct about the limits:
   could be read by whoever is holding it. A vault export you saved is ordinary too.
 - It does not keep your photos only on the Quark. The phone and desktop apps keep copies of photos you have opened,
   so they open quickly. Signing out on that device removes them, and so does **Clear cached photos** under
-  **Settings → General**. Keep a screen lock on your phone.
+  **Settings → This device**. Keep a screen lock on your phone.
 - It does not protect your vault or chat from an app that has been tampered with. Both stay locked only as long as the
   app you type your password into is honest. In a web browser, that app comes from your Quark, so someone who controls
   the Quark itself could change it. The phone and desktop apps don't come from your Quark.

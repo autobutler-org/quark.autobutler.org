@@ -63,7 +63,7 @@ The songs after the one you tapped play next, in the order they were listed. The
 - **No gaps.** In the iPhone, Android, and Linux apps, songs that run into each other on an album play without a gap. In
   a web browser there is still a short one.
 
-Two settings shape the sound. Both are in **Settings → General**, and both apply to the device you are on.
+Two settings shape the sound. Both are in **Settings → Apps and notifications**, and both apply to the device you are on.
 
 - **Music volume leveling** keeps one song from being much louder than the next. It works for songs that have loudness
   values saved inside them by a tagging app. It starts **Off**.

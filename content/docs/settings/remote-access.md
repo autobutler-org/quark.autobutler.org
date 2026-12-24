@@ -38,7 +38,7 @@ Remote access works in the iPhone and Android apps.
 
 1. Set up each phone on your home WiFi. After remote access is on, open the Quark app on that phone while you are at
    home, and sign in.
-2. Check **Settings → General → This device**. If setup isn't finished, the line under **Remote access on this phone**
+2. Check **Settings → This device**. If setup isn't finished, the line under **Remote access on this phone**
    says why.
 3. Away from home, open the app as usual.
 
@@ -50,12 +50,12 @@ in again at home to set it up again.
 
 In a web browser, Quark still works only on your home WiFi.
 
-The Mac and Windows apps don't have remote access yet. **Settings → General → This device** says so, and at home they
+The Mac and Windows apps don't have remote access yet. **Settings → This device** says so, and at home they
 work as usual.
 
 ### Pause it on one phone
 
-In the iPhone and Android apps, **Settings → General** has a **This device** section. **Remote access on this phone**
+In the iPhone and Android apps, **Settings → This device** has **Remote access on this phone**. It
 pauses remote access for that phone alone. Pick **For 1 hour**, **Until I'm back on home Wi‑Fi**, or **Until I turn it
 back on**. Everyone else keeps remote access.
 

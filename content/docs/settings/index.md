@@ -26,7 +26,8 @@ Not sure whether you are an admin? See [Accounts and Sharing](/docs/users).
 
 The list has three groups:
 
-- **For you**: [General](#general) and [Account](#account).
+- **For you**: [Appearance](#appearance), [This device](#this-device),
+  [Apps and notifications](#apps-and-notifications), and [Account](#account).
 - **This Quark**: [People, Storage and backups, Health, and Jobs](#people-storage-health-and-jobs),
   [Network and remote access](#network), and [Updates and maintenance](#maintenance).
 - **Help**: [About](#about).
@@ -34,17 +35,23 @@ The list has three groups:
 Changes under **This Quark** apply to the whole household, so those sections are admins only. The one exception is
 **Jobs**, which everyone has. If you're not an admin, it's the only row you see in that group.
 
+Not sure where a setting is? Type a word such as "theme" or "backup" in **Find a setting…** at the top of the list. The
+results say which section each setting is in. Tap one to open that section.
+
+The list also shows how things are right now. The card at the top has your name, and a line such as **Your Quark is
+working well**. Rows say things like **3 people** or **Up to date**, and a badge marks what needs an admin, such as an
+account request that is waiting.
+
 Each section has its own link, so you can bookmark one or send it to someone in your household.
 
 There used to be separate **System** and **Users** pages, and for a short while one called **Quark Admin**. All of it
-is in Settings now. Old links and bookmarks still open the right section.
+is in Settings now. The section called **General** is now three: **Appearance**, **This device**, and **Apps and
+notifications**. Old links and bookmarks still work.
 
 ---
 
-## General
+## Appearance
 
-- **Backend hosts**: the Quarks this app knows about. Add one, edit it, remove it, or tap one to switch to it. See
-  [Adding a Quark by name](#adding-a-quark-by-name) below.
 - **Theme**: **System**, **Light** or **Dark**. It belongs to your account, so it follows you to your other devices.
 - **High contrast**: stronger colors and bolder outlines, so text and buttons are easier to see. Saved on this device
   only.
@@ -53,55 +60,31 @@ is in Settings now. Old links and bookmarks still open the right section.
 - **Theme color**: pick a swatch, or drag the hue slider for a color of your own. It belongs to your account on this
   Quark, so it follows you to your other devices. **Use this Quark's default** goes back to the household color.
 - **This Quark's default**: admins only. The theme color for everyone who hasn't picked their own.
-- **Calendar opens on**: which view [Calendar](/docs/calendar) starts in, such as **Week** or **Month**. **Automatic**
-  shows a list on a phone. Saved on this device only.
-- **Remind me before new events**: the reminder a new calendar event starts with, one choice for events with a time and
-  one for all-day events. **Also remind me about everyone else's events** adds the rest of the household's.
-- **Morning summary** and **Calendar alerts**: in the iPhone and Android apps only. An alert each morning with what's on
-  that day, and an alert on this phone when a calendar reminder is due.
-- **Calendar color**: the color your events are drawn in. An admin can pick a color for each account.
-- **Notifications**: a switch for each thing the bell can tell you about. Everyone has **New feed articles**, **Calendar
-  reminders** and **Quiet hours**, which silences new feed notifications between the times you set. Admins also have
-  **No backup yet**, **Backup out of date**, **Camera card connected**, **Backup failed its check** and **Only one
-  admin**. Turning one off affects only you. Other admins still get it.
+
+A new account starts with a copy of the settings of the admin who made or approved it: theme, theme color and
+auto-refresh interval. After that the account keeps its own, and the admin's later changes don't reach it.
+
+---
+
+## This device
+
+- **Backend hosts**: the Quarks this app knows about. Add one, edit it, remove it, or tap one to switch to it. See
+  [Adding a Quark by name](#adding-a-quark-by-name) below.
+- **Phone backup**: in the iPhone and Android apps only. Backs up the photos on this phone to your Quark.
 - **Photos on this device**: in the phone and desktop apps, not in a web browser. Photos you open are kept on the
   device, so they open quickly and without a connection. See [Photos kept on a device](#photos-kept-on-a-device) below.
 - **Albums kept on this device**: in the phone and desktop apps. The albums you chose to keep for looking at with no
   connection, each with **Remove**. Also covered [below](#photos-kept-on-a-device).
-- **Photo downloads**: **Original** or **Most compatible (JPEG)**. It decides what **Download** saves for an iPhone
-  HEIC photo. See [Photo downloads and photo details](#photo-downloads-and-photo-details) below.
-- **Photo details in downloads**: two switches, **Remove location from photos I download** and **Also remove camera
-  details**. Also covered [below](#photo-downloads-and-photo-details).
-- **Folders in Photos**: which folders [Photos](/docs/photos) shows for your account. See
-  [Folders in Photos](#folders-in-photos) below.
-- **Looking back**: **Show photos from this day in earlier years**, a row at the top of Photos.
-- **Shared library**: admins only. One family photo library that everyone, or the people you choose, can add to. Each
-  person's other photos stay private.
-- **Phone backup**: in the iPhone and Android apps only. Backs up the photos on this phone to your Quark.
-- **Music volume leveling**: keeps songs at about the same loudness: **Off**, **Each song**, **Each album** or
-  **Automatic**. Saved on this device only.
-- **Equalizer**: turns the bass, middle and treble of your music up or down on this device.
 - **Auto-refresh interval**: how often pages that update themselves, like Health and the drive list, check for new
   numbers. It starts at 15 seconds. You can pick anything from 10 seconds to 5 minutes, or **Disabled**. It belongs to
   your account, like the theme.
 - **Demo mode**: Photos shows built-in sample photos and albums instead of your library. The samples come with the app,
   so nothing is fetched from your Quark. Your real files are not affected.
-- **Photo map**: **Show photos on a map**, and whether the map uses this Quark's own tiles, OpenStreetMap, or a tile
-  server of your own. The choice belongs to your account. An admin can also set the default for everyone, and whether
-  OpenStreetMap is offered. See [Photos](/docs/photos#locations-and-trips).
-- **Import from cloud provider**: a guided import of a download from Google, iCloud, OneDrive and others. See
-  [Google Takeout](/docs/files/google-takeout).
-- **Storage devices**: a shortcut to your drives, in the **Storage and backups** section. That section is for admins.
-  Anyone else who taps it sees "Only an admin can open that page."
-- **Import from Google Drive**: copies your Google Drive files onto the Quark, once. Later changes in Google Drive don't
-  follow.
 - **This device**: in the apps, not in a web browser. **Remote access on this phone** pauses remote access for this
   phone alone. Pause it **For 1 hour**, **Until I'm back on home Wi‑Fi**, or **Until I turn it back on**. On a Linux
   computer it reads **Remote access on this computer**. The Mac and Windows apps say "Remote access isn't available in
-  the desktop app yet. At home, Quark works as usual." in its place.
-
-A new account starts with a copy of the settings of the admin who made or approved it: theme, theme color and
-auto-refresh interval. After that the account keeps its own, and the admin's later changes don't reach it.
+  the desktop app yet. At home, Quark works as usual." in its place. On
+  a phone, **Details for support** has a connection test and a report you can copy if you ask us for help.
 
 ### Adding a Quark by name
 
@@ -133,6 +116,45 @@ A web browser doesn't have this card. It uses the browser's own storage instead.
 originals**, its size, and its status, such as **Ready offline** or **Waiting for Wi-Fi**. To keep an album, open its
 menu in Photos and choose **Keep on this device**. **Remove** stops keeping it and frees the space. Kept albums don't
 count against the size limit above.
+
+---
+
+## Apps and notifications
+
+- **Notifications**: a switch for each thing the bell can tell you about. Everyone has **New feed articles**, **Calendar
+  reminders** and **Quiet hours**, which silences new feed notifications between the times you set. Admins also have
+  **No backup yet**, **Backup out of date**, **Camera card connected**, **Backup failed its check** and **Only one
+  admin**. Turning one off affects only you. Other admins still get it.
+- **Calendar opens on**: which view [Calendar](/docs/calendar) starts in, such as **Week** or **Month**. **Automatic**
+  shows a list on a phone. Saved on this device only.
+- **Remind me before new events**: the reminder a new calendar event starts with, one choice for events with a time and
+  one for all-day events. **Also remind me about everyone else's events** adds the rest of the household's.
+- **Morning summary**: in the iPhone and Android apps only. An alert each morning with what's on that day.
+- **Calendar color**: the color your events are drawn in. An admin can pick a color for each account.
+- **Calendar alerts**: in the iPhone and Android apps only. An alert on this phone when a calendar reminder is due.
+- **Chat alerts**: in the iPhone and Android apps, if your account has [Chat](/docs/chat). An alert on this phone when a
+  message arrives, but only while Quark is open. **Do Not Disturb** stops them all.
+- **Photo downloads**: **Original** or **Most compatible (JPEG)**. It decides what **Download** saves for an iPhone
+  HEIC photo. See [Photo downloads and photo details](#photo-downloads-and-photo-details) below.
+- **Photo details in downloads**: two switches, **Remove location from photos I download** and **Also remove camera
+  details**. Also covered [below](#photo-downloads-and-photo-details).
+- **Folders in Photos**: which folders [Photos](/docs/photos) shows for your account. See
+  [Folders in Photos](#folders-in-photos) below.
+- **Looking back**: **Show photos from this day in earlier years**, a row at the top of Photos.
+- **Shared library**: admins only. One family photo library that everyone, or the people you choose, can add to. Each
+  person's other photos stay private.
+- **Photo map**: **Show photos on a map**, and whether the map uses this Quark's own tiles, OpenStreetMap, or a tile
+  server of your own. The choice belongs to your account. An admin can also set the default for everyone, and whether
+  OpenStreetMap is offered. See [Photos](/docs/photos#locations-and-trips).
+- **Music volume leveling**: keeps songs at about the same loudness: **Off**, **Each song**, **Each album** or
+  **Automatic**. Saved on this device only.
+- **Equalizer**: turns the bass, middle and treble of your music up or down on this device.
+- **Import from cloud provider**: a guided import of a download from Google, iCloud, OneDrive and others. See
+  [Google Takeout](/docs/files/google-takeout).
+- **Storage devices**: a shortcut to your drives, in the **Storage and backups** section. That section is for admins.
+  Anyone else who taps it sees "Only an admin can open that page."
+- **Import from Google Drive**: copies your Google Drive files onto the Quark, once. Later changes in Google Drive don't
+  follow.
 
 ### Photo downloads and photo details
 
@@ -262,7 +284,7 @@ Admins only. In the list it's called **Network and remote access**.
 - **SSH access**: a command-line login to the Quark, for people comfortable with a terminal. It's off until an admin
   turns it on. Most households never need it. See [SSH Access](/docs/settings/ssh).
 
-To pause remote access on one phone, use **This device** in the [General](#general) section. Everyone can do that.
+To pause remote access on one phone, use the [This device](#this-device) section. Everyone can do that.
 
 ---
 
@@ -390,12 +412,17 @@ whichever boxes you ticked.
 
 Checked against quark v0.72.0.
 
-**Section addresses.** Each section has its own route: `/settings/general`, `/settings/account`, `/settings/people`,
-`/settings/storage`, `/settings/health`, `/settings/jobs`, `/settings/network`, `/settings/maintenance` and
-`/settings/about`. A bare `/settings` is the list on a phone and opens General on a wide window. An unknown section goes
-to the list. **Account and data** is `/settings/account-and-data`, **Automatic updates** is
+**Section addresses.** Checked against quark v0.73.0. Each section has its own route: `/settings/appearance`,
+`/settings/device`, `/settings/apps`, `/settings/account`, `/settings/people`, `/settings/storage`, `/settings/health`,
+`/settings/jobs`, `/settings/network`, `/settings/maintenance` and `/settings/about`. A bare `/settings` is the list on
+a phone and opens Appearance on a wide window. `/settings/general` opens `/settings/device`. An unknown section goes to
+the list. **Account and data** is `/settings/account-and-data`, **Automatic updates** is
 `/settings/maintenance/updates`, and the API Explorer is `/settings/api-explorer`; it needs sign-in and is not
 admin-only.
+
+**The live rows.** `GET /api/v0/settings/summary` (since v0.73.0) feeds the card and the rows in one request. Every
+signed-in account gets `healthy`, `alerts`, `diskFreeBytes` and `diskTotalBytes`. An admin also gets `pendingRequests`,
+`activeUsers`, `protectionLevel`, `updateState` and `stagedVersion`.
 
 **Old addresses.** `/settings/updates` and `/settings/features` open `/settings/maintenance`. `/users` opens
 `/settings/people`. `/health`, `/devices` and `/jobs` open Health, Storage and Jobs. `/system/<tab>` and `/admin/<tab>`
