@@ -43,12 +43,11 @@ To have Quark do this for you from now on, see [Back up on a schedule](#back-up-
 
 ## What Storage and backups shows
 
-At the very top is a collapsed **Where things live** card. Open it for a short map of where Quark keeps people, folder
-access, connected clients, disks and passwords.
+The page starts with how protected your files are. A card for each drive follows.
 
 ### How protected your files are
 
-![The Storage tab. A bar at the top reads Unprotected, Basic or Protected, and the Built-in storage card below it shows how full the drive is and a Not backed up tag.](/assets/docs/storage.webp)
+![Settings, Storage and backups. A bar at the top reads Unprotected, Basic or Protected, and the Built-in storage card below it shows how full the drive is and a Not backed up tag.](/assets/docs/storage.webp)
 
 A card at the top gives your files one of three levels:
 
