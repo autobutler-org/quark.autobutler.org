@@ -44,6 +44,7 @@ export const masthead = {
   links: [
     { label: "Docs", href: "/docs" },
     { label: "Support", href: "/support" },
+    { label: "About", href: "/about" },
     { label: "Source", href: repoUrl },
     { label: "AutoButler", href: orgSiteUrl },
   ] as readonly Link[],
@@ -429,6 +430,209 @@ export const signup = {
   },
 } as const;
 
+/** A block of `/about` prose: a heading, a paragraph, and an optional link after it. */
+export interface AboutItem {
+  readonly name: string;
+  readonly body: string;
+  readonly link?: Link;
+}
+
+/** One row of the `/about` key facts. With `href`, the value is a link. */
+export interface AboutFact extends Fact {
+  readonly href?: string;
+}
+
+/** A feature's landing-page text plus what it means for the household, so the two pages can't disagree. */
+const featureWithOutcome = (name: string, outcome: string): AboutItem => {
+  const feature = features.items.find((item) => item.name === name);
+  if (!feature) throw new Error(`No feature named "${name}" in features.items`);
+  return { name, body: `${feature.body} ${outcome}` };
+};
+
+const supportEmail = "support@autobutler.org";
+
+/**
+ * The product's About page. The company's own story lives at
+ * autobutler.org/about; this page links there instead of repeating it.
+ */
+export const about = {
+  heading: "About Quark",
+  definition:
+    "Quark is a home personal cloud that stores photos, files, and documents on hardware you own, " +
+    "for households who do not want to rent that from a subscription provider.",
+  does: {
+    eyebrow: "01 — The product",
+    heading: "What Quark does",
+    items: [
+      featureWithOutcome("Files", "Everyone in the house can find things in one place."),
+      featureWithOutcome("Photos", "Your originals stay with you, at full quality."),
+      featureWithOutcome("Documents", "You can write a letter without an outside account."),
+      featureWithOutcome("Spreadsheets", "The household budget stays on your own hardware."),
+      featureWithOutcome(
+        "Vault",
+        "You have one safe place for the passwords you would otherwise reuse."
+      ),
+      featureWithOutcome("Accounts and sharing", "You share what you choose to share."),
+      featureWithOutcome("Remote access", "You can look something up while you are out."),
+      featureWithOutcome("System", "You can see a drive filling up before it is full."),
+    ] as readonly AboutItem[],
+  },
+  different: {
+    eyebrow: "02 — The difference",
+    heading: "What makes Quark different",
+    items: [
+      {
+        name: "You buy it once",
+        body: "There is no subscription. You buy the hardware, and it is yours to keep using.",
+      },
+      {
+        name: "Your files stay in the house",
+        body:
+          "They sit on Quark's built-in storage or on a drive you plug in. Unplug the Quark and " +
+          "they are off the network.",
+      },
+      {
+        name: "No analytics and no tracking",
+        body:
+          "Quark has no analytics or tracking, and we don't receive your files. If an admin turns " +
+          "on remote access, your Quark stays in touch with our service that connects your phones " +
+          "to it.",
+        link: { label: "What Quark contacts", href: "/docs/help/security-guide" },
+      },
+      {
+        name: "The source is public",
+        body: "All of the code is open source under the MIT-0 license, so anyone can inspect it.",
+        link: { label: "Read the code", href: repoUrl },
+      },
+      {
+        name: "No venture capital",
+        body: "Customers fund the work, not investors. Customers are who we answer to.",
+      },
+    ] as readonly AboutItem[],
+  },
+  audience: {
+    eyebrow: "03 — The people",
+    heading: "Who uses Quark",
+    intro: "Quark is not on general sale yet, so this is who we are building it for.",
+    items: [
+      "Households who want to replace a rented photo and file account with a box on the home network.",
+      "People setting this up for parents who will not maintain a storage server themselves.",
+      "Anyone who wants documents and a password vault on hardware they can walk over to.",
+    ] as readonly string[],
+  },
+  team: {
+    eyebrow: "04 — The makers",
+    heading: "The team behind Quark",
+    body:
+      "We are AutoButler, founded by Brandon Apol and James Orson. Quark began as a way for " +
+      "Brandon's parents to keep their data private without a complicated storage project or " +
+      "another subscription.",
+    links: [
+      { label: "More about AutoButler", href: `${orgSiteUrl}/about` },
+      { label: "Brandon on GitHub", href: "https://github.com/brandonapol" },
+    ] as readonly Link[],
+  },
+  works: {
+    eyebrow: "05 — Setup and help",
+    heading: "How Quark works",
+    /** The same three steps as the landing page. */
+    steps: howItWorks.steps,
+    helpHeading: "Getting help",
+    helpBody: "Start with the docs. If you are still stuck, ask us.",
+    helpLinks: [
+      { label: "Read the docs", href: "/docs" },
+      { label: "Support page", href: "/support" },
+      { label: "GitHub issues", href: `${repoUrl}/issues` },
+      { label: supportEmail, href: `mailto:${supportEmail}` },
+    ] as readonly Link[],
+    availabilityHeading: "Getting a Quark",
+    availabilityBody: signup.intro,
+    availabilityLink: { label: signup.heading, href: "/signup" } as Link,
+  },
+  facts: {
+    eyebrow: "06 — At a glance",
+    heading: "Key facts",
+    rows: [
+      { label: "Product name", value: "Quark" },
+      { label: "Maker", value: "AutoButler", href: orgSiteUrl },
+      { label: "Type", value: "Self-hosted personal cloud (hardware and software)" },
+      { label: "Founders", value: "Brandon Apol, James Orson" },
+      { label: "Website", value: "quark.autobutler.org", href: "https://quark.autobutler.org" },
+      {
+        label: "Core offering",
+        value: "Home cloud for files, photos, documents, spreadsheets, and passwords",
+      },
+      { label: "Pricing", value: "Hardware purchased once. No subscription." },
+      { label: "Contract terms", value: "None" },
+      { label: "License", value: "MIT-0", href: `${repoUrl}/blob/main/LICENSE` },
+      { label: "Source", value: "github.com/autobutler-org/quark", href: repoUrl },
+      { label: "Contact", value: supportEmail, href: `mailto:${supportEmail}` },
+      { label: "Availability", value: signup.launch.badge, href: "/signup" },
+      { label: "Alternative to", value: "Subscription cloud storage" },
+    ] as readonly AboutFact[],
+  },
+  faq: {
+    eyebrow: "07 — Questions",
+    heading: "Frequently asked questions",
+    items: [
+      {
+        name: "What is Quark?",
+        body:
+          "A small box that plugs into your router and gives your household its own cloud. You " +
+          "open it in an app or a web browser.",
+      },
+      {
+        name: "Do I need a subscription?",
+        body: "No. You buy the hardware once.",
+      },
+      {
+        name: "Where do my files live?",
+        body:
+          "In your home, on Quark's built-in storage or a USB drive you plug in. They are ordinary " +
+          "files in ordinary folders.",
+      },
+      {
+        name: "What hardware do I need?",
+        body:
+          "The Quark, a free ethernet port on your router, and a phone or computer. A USB drive is " +
+          "optional, for more room or for backups.",
+        link: { label: "Getting Started", href: "/docs/start/getting-started" },
+      },
+      {
+        name: "Is it open source?",
+        body: "Yes, under the MIT-0 license.",
+        link: { label: "See the source on GitHub", href: repoUrl },
+      },
+      {
+        name: "Does Quark back up my phone photos automatically?",
+        body:
+          "Not unless you turn it on. Phone backup is a setting in the iPhone and Android apps, " +
+          "and it starts switched off. You can also pick photos and upload them yourself.",
+      },
+      {
+        name: "What happens to my Quark if AutoButler goes away?",
+        body:
+          "Your files stay on your storage, and Quark keeps working at home. Remote access depends " +
+          "on a server we run, so it would stop.",
+        link: {
+          label: "If AutoButler Disappears",
+          href: "/docs/help/if-autobutler-disappears",
+        },
+      },
+      {
+        name: "How do I get one?",
+        body: signup.launch.body,
+        link: { label: signup.heading, href: "/signup" },
+      },
+      {
+        name: "Who builds it?",
+        body: "AutoButler, the company Brandon Apol and James Orson founded.",
+        link: { label: "About the company", href: `${orgSiteUrl}/about` },
+      },
+    ] as readonly AboutItem[],
+  },
+} as const;
+
 export const docsIndex = {
   heading: "Documentation",
   lede: "Everything you need to set up, use, and understand Quark.",
@@ -470,6 +674,7 @@ export const footer = {
   links: [
     { label: "Docs", href: "/docs" },
     { label: "Support", href: "/support" },
+    { label: "About", href: "/about" },
     { label: "GitHub", href: repoUrl },
     { label: "Contributing", href: `${repoUrl}/blob/main/CONTRIBUTING.md` },
     { label: "autobutler.org", href: orgSiteUrl },

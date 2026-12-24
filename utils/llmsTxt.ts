@@ -1,4 +1,4 @@
-import { hero, orgSiteUrl, signup, support } from "../data/copy";
+import { about, hero, orgSiteUrl, signup, support } from "../data/copy";
 
 /**
  * `/llms.txt` (https://llmstxt.org): a short Markdown map of the site for AI
@@ -45,6 +45,7 @@ export const llmsTxt = (docs: readonly LlmsDoc[]): string => {
     "## Start here",
     "",
     link("Home", "/", hero.subhead),
+    link(about.heading, "/about", about.definition),
     ...keyDocs,
     link(support.heading, "/support", support.helpIntro),
     link(signup.heading, "/signup", signup.intro),

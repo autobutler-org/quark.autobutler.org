@@ -13,7 +13,7 @@ import { fileURLToPath } from "node:url";
 
 import { describe, expect, it } from "vitest";
 
-import { hero, manifesto, signup } from "../../data/copy";
+import { about, hero, manifesto, signup } from "../../data/copy";
 
 const out = fileURLToPath(new URL("../../.output/public", import.meta.url));
 const built = existsSync(join(out, "index.html"));
@@ -66,6 +66,14 @@ describe("generated site", () => {
       expect(page).toContain(signup.heading);
       expect(page).toContain(signup.intro);
       expect(page).toContain(signup.launch.body);
+    });
+
+    it("states the definition and key facts on /about without JavaScript", () => {
+      const page = text(read("about/index.html"));
+      expect(page).toContain(about.definition);
+      for (const row of about.facts.rows) {
+        expect(page).toContain(row.value);
+      }
     });
 
     it("gives every doc a TechArticle, breadcrumbs and an Updated date", () => {

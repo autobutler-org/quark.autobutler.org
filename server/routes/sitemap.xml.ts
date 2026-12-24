@@ -3,7 +3,7 @@ import { queryCollection } from "@nuxt/content/server";
 import { sitemapXml } from "~/utils/sitemap";
 
 // Keep in sync with the non-docs pages under pages/.
-const PAGES = ["/", "/docs", "/signup", "/support"] as const;
+const PAGES = ["/", "/about", "/docs", "/signup", "/support"] as const;
 
 export default defineEventHandler(async (event) => {
   const docs = await queryCollection(event, "docs").select("path", "modified").all();
