@@ -13,8 +13,8 @@ here. You open a file to look at it, add files from the phone or computer you ar
 back if you save over it.
 
 You can use Files at home in a web browser, and in the iPhone and Android apps. Away from home, those phone apps reach
-your files once an admin turns on remote access in **Settings → Network**. A web browser still works only on your home
-WiFi. A large upload is fastest at home.
+your files once an admin turns on remote access in **Settings → Network and remote access**. A web browser still works
+only on your home WiFi. A large upload is fastest at home.
 
 Which kinds of file open inside Quark is covered in [File types](/docs/files/file-types).
 
@@ -79,7 +79,8 @@ says why:
 - "No default storage device is connected." No default drive is set, or it is unplugged.
 
 The sheet starts on the drive you picked last time. Closing it uploads nothing. A drive that is plugged in but not
-switched on is listed as unavailable, with a note to mount it under **System → Storage**.
+switched on is listed as unavailable, with a note to mount it. An admin does that in **Settings → Storage and
+backups**.
 
 ### When the name is already taken
 
@@ -107,7 +108,7 @@ again and Quark picks up where it stopped instead of starting over.
 While an upload runs, the **Upload** chip shows how many files are done out of the total, such as `3/10`. Its menu then
 offers **Show progress** and **Cancel upload**.
 
-**Show progress** opens the **Jobs** tab. It lists your uploads from every phone and computer you are signed in on,
+**Show progress** opens **Settings → Jobs**. It lists your uploads from every phone and computer you are signed in on,
 each with how much has been sent, the speed, and the time left. You can cancel an upload there too, even one that
 another of your devices started. An upload that has sent nothing for a while is marked **Stalled**. Finished uploads
 stay on the list for a day. See [System](/docs/system).
@@ -446,7 +447,7 @@ days. You can choose differently for each folder:
 The choice covers the files directly in that folder, not the folders inside it. Named versions and each file's newest
 version are always kept. You need permission to change the folder.
 
-**System → Storage** shows how much space versions use on the whole drive, under **Versions**.
+**Settings → Storage and backups** shows how much space versions use on the whole drive, under **Versions**.
 
 ### Limits
 
@@ -461,8 +462,8 @@ Deleting a file to Trash keeps its history. Restore the file and the history com
 
 ## If something goes wrong
 
-- **The file I uploaded isn't there.** Look at the **Upload** chip, or tap **Show progress** to see the upload on the
-  **Jobs** tab. A name clash offers **Keep both**, **Replace**, or **Cancel**. A large file that stopped can be
+- **The file I uploaded isn't there.** Look at the **Upload** chip, or tap **Show progress** to see the upload in
+  **Settings → Jobs**. A name clash offers **Keep both**, **Replace**, or **Cancel**. A large file that stopped can be
   continued by uploading the same file to the same folder again. If you have more than one drive, look on the
   **Default Storage** drive, or on the drive you picked.
 - **A photo I downloaded has no location.** That is the default. See [Photos you download](#photos-you-download).

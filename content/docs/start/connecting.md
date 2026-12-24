@@ -51,8 +51,8 @@ Your Quark's address is **`https://<name>.local`**, where `<name>` is the device
 changed it, so for most people the address is **`https://quark.local`**.
 
 You can pick the name on the last step of setup, under **Name this Quark**. An admin can change it later under
-**Settings → Network → Device name**. A name uses lowercase letters, numbers or hyphens. The field shows the address the
-Quark is on, for example "On your network as quark.local".
+**Settings → Network and remote access → Device name**. A name uses lowercase letters, numbers or hyphens. The field
+shows the address the Quark is on, for example "On your network as quark.local".
 
 If another device on your network already has the name, your Quark takes a different one, and the field tells you
 which. A second Quark is a common reason, for example `quark-2.local`.

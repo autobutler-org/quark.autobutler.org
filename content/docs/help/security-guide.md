@@ -121,7 +121,7 @@ Quark stores your files. Quark is also a physical box, and boxes fail, flood, an
 - **2** different kinds of storage, like Quark's drive plus a USB backup drive
 - **1** copy that is not in the same building
 
-Quark tells you how you are doing. Open **System** from the app drawer and pick the **Storage** tab. A card at the top
+Quark tells you how you are doing. An admin can open **Settings → Storage and backups**, where a card at the top
 rates your files **Unprotected**, **Basic**, or **Protected**, and tells you the next step.
 
 An admin backs up onto a [backup drive](/docs/system/storage-and-backups) in the app, by hand or on a daily, weekly or
@@ -154,7 +154,7 @@ Quark is built for your home network. It does not need the internet to do its jo
 ### Remote access
 
 [Remote access](/docs/settings/remote-access) lets your household reach Quark when you are away from home. It is off
-until an admin turns it on in **Settings → Network**, and an admin can turn it off again at any time.
+until an admin turns it on in **Settings → Network and remote access**, and an admin can turn it off again at any time.
 
 Remote access is a private connection between your Quark and your own devices. It does not open anything on your
 router, and your files are not copied to us. Quark's own sign-in still checks every visit.
@@ -198,9 +198,10 @@ Then:
    **Sign out everywhere else**. See [Where am I signed in?](/docs/start/getting-started#where-am-i-signed-in).
 2. Change your password under **Settings → Account → Change password**. This also signs out every other device on your
    account.
-3. If you are an admin, turn off any account you do not trust with **Disable** on the **Users** page. That person is
+3. If you are an admin, turn off any account you do not trust with **Disable** in **Settings → People**. That person is
    signed out everywhere. See [Turning off and removing accounts](/docs/users#turning-off-and-removing-accounts).
-4. If remote access is on and you are not sure how they got in, turn it off in **Settings → Network** for now.
+4. If remote access is on and you are not sure how they got in, turn it off in **Settings → Network and remote access**
+   for now.
 5. Change your WiFi password if your network was the likely way in.
 6. Look through your files for odd deletions, unfamiliar folders, or changes you did not make.
 
@@ -301,4 +302,4 @@ metric upload. The server talks to a networking service on the host and does not
 unless `QUARK_TRUSTED_PROXIES` names another proxy. A photo map set to OpenStreetMap, or to a tile server you name,
 fetches map tiles for the area on screen. The default map uses the offline tiles stored on the Quark.
 
-**Backups.** The **Storage** tab's protection card reads `GET /api/v0/storage/protection`.
+**Backups.** The protection card in **Settings → Storage and backups** reads `GET /api/v0/storage/protection`.

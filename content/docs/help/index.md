@@ -15,8 +15,8 @@ section is how to reach a person.
 
 1. Find the heading that matches what you see.
 2. Try the steps in order.
-3. Still stuck? Note your Quark's version under **Settings → Updates**, and your app's version under **Settings →
-   About**. Then use [Get in touch](#get-in-touch).
+3. Still stuck? Note your app's version under **Settings → About**. An admin can find your Quark's version under
+   **Settings → Updates and maintenance**. Then use [Get in touch](#get-in-touch).
 
 ## If Quark will not open
 
@@ -47,13 +47,12 @@ browser, about once a year when Quark replaces the certificate, and on an addres
 
 Remote access is how you open Quark when you are not on your home WiFi. It stays off until an admin turns it on.
 
-1. Open **Settings → Network**.
-2. On the **Remote access** card, an admin taps **Set up remote access**.
+1. An admin opens **Settings → Network and remote access**.
+2. On the **Remote access** card, tap **Set up remote access**.
 3. In the sheet, tap **Turn on remote access**. **Not now** leaves it off. It takes about 30 seconds.
 4. The card shows **Connecting…**, then **On**, with the line **Reachable away from home**.
 
-Everyone who is signed in sees the same card. Only an admin can change it. If you are not an admin, the card says to
-ask an admin of your Quark.
+Only admins see that section. If you are not an admin, ask an admin of your Quark to turn it on.
 
 To turn it off, an admin uses the switch, or **Turn off** when it could not connect. Quark asks **Turn off remote
 access for everyone?** Devices that are away from home lose access. At home, Quark keeps working. Confirm with **Turn
@@ -159,12 +158,12 @@ need, or **Empty trash**. See [Trash still uses space](/docs/trash#trash-still-u
 
 ### I'm having performance issues
 
-Ask an admin to open **System** from the app menu. It opens on **Health**, which only admins can see. A bar that
+Ask an admin to open **Settings → Health**, which only admins can see. A bar that
 has turned orange or red is running high. A short spike while a photo uploads is normal. A temperature bar near the
 top of its scale means the Quark needs more air around it.
 
-If something just seems stuck, an admin can restart the Quark: **Settings → Updates**, then **Restart Quark** under
-**Maintenance**. Quark is away for a few seconds, and anything in progress, such as an upload, stops.
+If something just seems stuck, an admin can restart the Quark: open **Settings → Updates and maintenance**, then tap
+**Restart Quark**. Quark is away for a few seconds, and anything in progress, such as an upload, stops.
 
 If a bar stays red, include what Health shows when you [get in touch](#get-in-touch).
 [System](/docs/system#when-a-bar-turns-orange-or-red) explains each reading.
@@ -188,7 +187,7 @@ try again. A right password during the pause is refused too.
 
 #### "Your account request hasn't been approved yet. Ask an admin of this Quark."
 
-You asked for an account, and no admin has approved it. An admin does that under **Requests** on the **Users** page.
+You asked for an account, and no admin has approved it. An admin does that under **Requests** in **Settings → People**.
 
 #### "This account is turned off. Ask an admin of this Quark."
 
@@ -200,8 +199,8 @@ Sign in again. A session ends after 30 days without use, and after 90 days no ma
 
 #### "This Quark needs an update before this app can sign in to it. Update the Quark, then try again."
 
-Your app is newer than your Quark. Update the Quark first, under **Settings → Updates**. The other way around reads
-"This version of the app is too old for this Quark. Update the app to continue." Update the app.
+Your app is newer than your Quark. Update the Quark first, under **Settings → Updates and maintenance**. The other way
+around reads "This version of the app is too old for this Quark. Update the app to continue." Update the app.
 
 #### "Sign out and sign in again, then try this again."
 
@@ -321,9 +320,9 @@ The file is on a drive that is not plugged in right now. Plug the drive back int
 
 #### "Quark can't reach this drive until it restarts."
 
-This shows on a drive's card on **System → Storage**. The drive was plugged in after Quark started, and Quark can't use
-it until it starts again. An admin can tap **Restart Quark** on **Settings → Updates**, if it is there. If not, ask
-whoever set up your Quark to restart it.
+This shows on a drive's card in **Settings → Storage and backups**. The drive was plugged in after Quark started, and
+Quark can't use it until it starts again. An admin can tap **Restart Quark** in **Settings → Updates and maintenance**,
+if it is there. If not, ask whoever set up your Quark to restart it.
 
 #### "That job can't be retried."
 
@@ -335,14 +334,15 @@ already. Start the task again from the file.
 
 #### "Only an admin can open that page."
 
-You opened a page only an admin can use. Those pages are **Users**, and **Health** and **Storage** on the System page.
-Quark sends you to **Files** and shows this message. **Jobs** is open to everyone.
+You opened a page only an admin can use. Those pages are five sections of Settings: **People**, **Storage and
+backups**, **Health**, **Network and remote access**, and **Updates and maintenance**. Quark sends you to the app you
+normally start in and shows this message. **Settings → Jobs** is open to everyone.
 
 **Vault** is not one of those pages. Every account can open its own.
 
-There is no Features tab on screen. Right now nothing is in beta, so Calendar, Books, Chat, and the rest are in the
-app menu. A bookmark to the old Features address still sends anyone who is not an admin to **Files**. An admin who
-opens that address lands on **General**.
+Right now nothing is in beta, so Calendar, Books, Chat, and the rest are in the app menu. A bookmark to the old System,
+Users or Features pages still works for an admin, and opens the matching section of Settings. Anyone else gets this
+message.
 
 #### "Quark didn't come back after restarting."
 
@@ -477,13 +477,13 @@ same "Invalid username or password." sentence (`invalidCredentials`).
 **Sessions.** `sessionDuration` is 30 days from last use. `SessionMaxLifetime` is 90 days from creation
 (`pkg/util/authutil/service.go`).
 
-**Admin gate.** `adminRoutes` in `lib/router.dart` is `/users`, `/settings/features`, `/system/health` and
-`/system/storage`, and the paths under them. Anyone else is sent to Files,
-and a snackbar shows `Errors.adminOnly`. Vault is not in that set. The feature-flag registry in
+**Admin gate.** `adminRoutes` in `lib/router.dart` is `/settings/health`, `/settings/people`, `/settings/storage`,
+`/settings/network` and `/settings/maintenance`, and the paths under them (checked against v0.72.0). The old `/users`,
+`/system` and `/settings/features` paths redirect into those. Anyone else is sent to their landing page, and a snackbar
+shows `Errors.adminOnly`. Vault is not in that set. The feature-flag registry in
 `pkg/util/featureflagutil/registry.go` is empty. Chat, calendar, and slides have left beta
-(`TestEnabled_RetiredFlagsAreOff`). The Features tab renders only while that list is non-empty
-(`showFeatures` in `lib/pages/settings_page.dart`). An admin who opens `/settings/features` with an empty registry
-lands on General.
+(`TestEnabled_RetiredFlagsAreOff`). The **Beta features** group renders only while that list is non-empty
+(`lib/widgets/system/maintenance_tab.dart`). `/settings/features` redirects to `/settings/maintenance`.
 
 **Vault.** One vault per account. The household vault is gone (`038_drop_household_vault`). Keys and items are rows in
 the main database, not a file on a storage drive, which is why there is no disconnected-drive state. Setup, unlock,

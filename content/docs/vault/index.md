@@ -17,7 +17,7 @@ and nobody else, an admin included, can open it through Quark. [Good to know](#g
 rests on.
 
 You can open the vault whenever you are signed in. At home, that is your own WiFi. Away from home, it is the same vault
-over remote access, once an admin has turned that on in **Settings → Network**.
+over remote access, once an admin has turned that on in **Settings → Network and remote access**.
 
 ## How to use it
 

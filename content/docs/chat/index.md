@@ -57,7 +57,7 @@ people in it, with a person icon where a channel has a `#`. The same people alwa
 next time you message them Quark opens it again.
 
 There are two shortcuts. Tap **Message** on a person in a channel's member list. An admin can also choose **Message**
-in a person's menu on the Users page.
+in a person's menu in **Settings → People**.
 
 A direct message is not a channel:
 
@@ -593,7 +593,7 @@ it, and can't change it.
 ### Backups
 
 A backup of your Quark copies chat as it is stored, still locked. If chat on a Quark is empty, an admin can bring it
-back from a backup drive with **Restore chat** on **System → Storage**.
+back from a backup drive with **Restore chat** in **Settings → Storage and backups**.
 
 - Chat has to be empty: no messages, and no channel other than `general`. A Quark whose chat already has messages or
   channels refuses the restore and changes nothing. There is no merge.
@@ -643,8 +643,8 @@ journeys are
 this page and `chat-security.md` differ, `chat-security.md` is right.
 
 **Not a beta any more.** Chat left beta in v0.54.0 (quark #3327). The beta flag registry
-(`pkg/util/featureflagutil/registry.go`) is empty, so there is no admin switch for chat and no **Features** tab in
-Settings. `GET /api/v0/settings/features` returns `{"features":[]}`.
+(`pkg/util/featureflagutil/registry.go`) is empty, so there is no admin switch for chat and no **Beta features** group
+in Settings. `GET /api/v0/settings/features` returns `{"features":[]}`.
 
 **Keys.** Each account has an X-Wing keypair, the hybrid of X25519 and ML-KEM-768, for receiving channel keys, and an
 Ed25519 keypair, for signing key grants and channel events. An X25519 public key is still published beside them. All

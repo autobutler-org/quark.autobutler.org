@@ -60,7 +60,7 @@ Steps:
     until you dismiss it.
 
 The account you create here is the owner. It is the first admin: the account that manages the Quark. Everyone else in
-the house gets their own account, which an admin adds from **Settings → Account → Users and groups**.
+the house gets their own account, which an admin adds from **Settings → People**.
 
 The terms come up once per Quark. Connect to a different Quark and you are asked again.
 
@@ -104,7 +104,7 @@ Quark keeps you signed in on that device. A sign-in lasts about a month if you s
 most. After that, Quark asks you to sign in again.
 
 Quark works on your home network by default. To reach it when you're away from home, an admin can turn on
-[remote access](/docs/settings/remote-access) in **Settings → Network**. It stays off until they do.
+[remote access](/docs/settings/remote-access) in **Settings → Network and remote access**. It stays off until they do.
 
 ---
 
@@ -234,8 +234,8 @@ Quark can manage several storage devices (hard drives, USB drives) connected to 
   drive for one upload, use **Choose device**. If no default drive is switched on, an **Upload to device** sheet asks
   where the files should go. [Files](/docs/files#uploading) has the details.
 
-For admins, the drives are listed on the **Storage** tab of the **System** page. Each drive shows a health word, from
-**Healthy** to **Replace soon**. A card at the top of the tab says how well protected your files are: **Unprotected**,
+For admins, the drives are listed in **Settings → Storage and backups**. Each drive shows a health word, from
+**Healthy** to **Replace soon**. A card at the top says how well protected your files are: **Unprotected**,
 **Basic**, or **Protected**, depending on how many backup drives hold a recent copy. It also suggests your next step.
 An admin can also put a backup drive on a schedule, so Quark backs up by itself.
 
@@ -279,11 +279,10 @@ steps, and the [Security Guide](/docs/help/security-guide#the-vault) for what ha
 
 ## Health
 
-Health is a tab on the **System** page, and it is for admins. An admin opens **System** from the app drawer. It has
-three tabs: **Health**, **Storage**, and **Jobs**. Other accounts have no **System** row in the drawer. They can still
-open **Jobs**, from the jobs badge, to follow their own uploads and jobs.
+Health is a section of Settings, and it is for admins. An admin opens **Settings → Health**. Other accounts don't see it
+in the list. They still have **Settings → Jobs**, where they follow their own uploads and jobs.
 
-The Health tab shows how Quark is doing:
+Health shows how Quark is doing:
 
 - **CPU**: how busy the processor is
 - **Memory**: how much memory is in use
@@ -298,28 +297,29 @@ explains each reading and its limits.
 
 ## Settings
 
-Settings is split into tabs. Everyone sees **General**, **Account**, **Network**, **Updates**, and **About**.
+Settings is one list of sections. Everyone sees **General**, **Account**, **Jobs**, and **About**. Admins also see
+**People**, **Storage and backups**, **Health**, **Network and remote access**, and **Updates and maintenance**.
 
 - **General**: which Quark the app connects to, the theme, your photo download choices, which folders Photos shows,
   and a link to your drives
 - **Account**: **Change password**, **Sign out**, and a list of your **Sessions**, where you can sign out a session you
   no longer use
-- **Network**: remote access and connected devices. Admins also see the Quark's device name and SSH access.
-- **Updates**: the installed version. The tab says **OS and Quark updates are managed by NixOS.** Admins also get a
-  **Maintenance** group: **Restart Quark**, **Music library**, **Offline map**, and **Reset this Quark**.
+- **Network and remote access**: remote access, connected devices, the Quark's device name, and SSH access
+- **Updates and maintenance**: the installed version, **Restart Quark**, **Music library**, **Offline map**, and **Reset
+  this Quark**
 - **About**: Help & Support, the terms, the API Explorer, and the list of software Quark is built from
 
-Admins also see a **Features** tab, but only while Quark has a beta feature to try. The current release has none, so
-the tab doesn't show.
+**Updates and maintenance** also has a **Beta features** group, but only while Quark has a beta feature to try. The
+current release has none, so the group doesn't show.
 
 **Change password** asks for your current password, then the new one twice. You stay signed in on the device you're
 using, and every other session is signed out. Your vault keeps working with the new password.
 
 Deleting your account and resetting the Quark are kept apart, so neither is a stray tap away:
 
-- **Delete account**: behind the **Account and data** row at the bottom of the **Account** tab. It removes your login
+- **Delete account**: behind the **Account and data** row at the bottom of **Settings → Account**. It removes your login
   from this Quark (separate from wiping the box). Your files stay on the Quark.
-- **Reset this Quark**: admins only, the last entry under **Maintenance** on the **Updates** tab. Erases what you
+- **Reset this Quark**: admins only, the last entry in **Settings → Updates and maintenance**. Erases what you
   tick. With **Accounts and settings** ticked, which is how it starts, every account goes and the Quark goes back to
   first-time setup. Untick it and the accounts stay.
 
@@ -338,7 +338,7 @@ day-to-day use at home.
 ### Remote access
 
 Remote access lets your household reach Quark when you're away from home. It is off until an admin turns it on in
-**Settings → Network**, and an admin can turn it off again at any time. Everyone signed in can see whether it's on.
+**Settings → Network and remote access**, and an admin can turn it off again at any time.
 See [Remote Access](/docs/settings/remote-access).
 
 ---
@@ -364,7 +364,7 @@ or browser name to look for.
 - [Connecting](/docs/start/connecting): finding your Quark, the phone apps, and the certificate
 - [How It Works](/docs/start/how-it-works): local-first, explained plainly
 - [Accounts and Sharing](/docs/users): admins and members, homes, groups, and sharing
-- [Settings Reference](/docs/settings): every Settings tab, and what Delete account and Reset erase
+- [Settings Reference](/docs/settings): every section of Settings, and what Delete account and Reset erase
 - [System](/docs/system): what Health's readings and limits mean, and what Jobs shows
 - [Storage and Backups](/docs/system/storage-and-backups): drive health, protection, and backups
 - [Security Guide](/docs/help/security-guide): passwords, backups, and limits
@@ -399,7 +399,7 @@ Paths are relative to `/api/v0`, and every call except setup needs `Authorizatio
 ### Settings
 
 - `GET /settings/features` lists the beta flags. The registry is empty on this release, so it returns
-  `{"features":[]}` and the app hides the Features tab.
+  `{"features":[]}` and the app hides the **Beta features** group.
 - `GET /version` is the installed version. v0.70.0 has no `GET /version/available` and no `POST /version/update`.
   **Settings → Updates** shows the installed version and says OS and Quark updates are managed by NixOS.
 - `GET /settings/remote-access` returns `{"enabled":false,"connected":false}` until an admin turns it on with
@@ -409,7 +409,7 @@ Paths are relative to `/api/v0`, and every call except setup needs `Authorizatio
 
 - `GET /storage/protection` returns the protection `level` (`unprotected`, `basic`, `protected`). A backup counts for
   30 days. Details in [Storage and Backups](/docs/system/storage-and-backups#nerd-notes).
-- `GET /health` feeds the Health tab. Since v0.61.1 the app shows Health and Storage to admins only. That is a gate in
-  the app: `GET /health` itself still answers any signed-in account.
+- `GET /health` feeds **Settings → Health**. Since v0.61.1 the app shows Health and Storage to admins only. That is a
+  gate in the app: `GET /health` itself still answers any signed-in account.
 - Trash keeps items for 30 days before the sweep removes them. `GET /trash` lists them, and `POST /trash/restore`,
   `POST /trash/delete` and `POST /trash/empty` act on them.

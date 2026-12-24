@@ -8,21 +8,21 @@ navigation:
 
 # Storage and Backups
 
-Quark keeps your files on drives you can hold in your hand. The **Storage** tab shows each drive, how full it is, and
-how healthy it looks. It also tells you how well protected your files are.
+Quark keeps your files on drives you can hold in your hand. **Settings → Storage and backups** shows each drive, how
+full it is, and how healthy it looks. It also tells you how well protected your files are.
 
 A backup is a second copy of everything, on a separate drive. If the first drive fails, the copy is still there. This
 page shows you how to make one, how to check it, and how to get files back from it.
 
 ## How to use it
 
-The **Storage** tab is for admins. If you are not an admin, there is no **System** row in your app menu, and Quark
+**Storage and backups** is for admins. If you are not an admin, it isn't in your Settings list, and a link to it
 says "Only an admin can open that page." Ask an admin in your household to look after the drives and the backups.
 
 To see your drives:
 
-1. Open **System** from the app menu.
-2. Pick the **Storage** tab.
+1. Open **Settings** from the app menu.
+2. Pick **Storage and backups**.
 
 Only admins see the buttons that change things: **Mount**, **Set Role** and **Eject** on a drive, and on a backup
 drive **Back up onto this drive**, **Schedule**, **Verify**, **Restore files**, **Restore vaults** and **Restore
@@ -41,7 +41,7 @@ keep it somewhere else.
 
 To have Quark do this for you from now on, see [Back up on a schedule](#back-up-on-a-schedule).
 
-## What the Storage tab shows
+## What Storage and backups shows
 
 At the very top is a collapsed **Where things live** card. Open it for a short map of where Quark keeps people, folder
 access, connected clients, disks and passwords.
@@ -50,7 +50,7 @@ access, connected clients, disks and passwords.
 
 ![The Storage tab. A bar at the top reads Unprotected, Basic or Protected, and the Built-in storage card below it shows how full the drive is and a Not backed up tag.](/assets/docs/storage.webp)
 
-A card at the top of the tab gives your files one of three levels:
+A card at the top gives your files one of three levels:
 
 - **Unprotected**: at least one drive that holds files has no recent backup. One broken drive could take them.
 - **Basic**: every drive that holds files has a recent copy on one backup drive.
@@ -83,7 +83,7 @@ when a copy doesn't count.
 A backup drive's card says what it holds, such as "Holds copies of Built-in storage, Photos. Newest Nov 2.", or "No
 copies yet." It also lists the backups on the drive. See [What a backup keeps](#what-a-backup-keeps).
 
-If nothing is attached, the tab says **No storage devices detected.**
+If nothing is attached, the page says **No storage devices detected.**
 
 ### Drive health
 
@@ -140,7 +140,7 @@ Built-in storage, Photos", then "Copying Built-in storage onto Backup A · 42%" 
 The Quark does the work, not your phone or computer. You can close the app, and the backup keeps going. Only one backup
 can run onto a drive at a time. While any backup runs, the other buttons on every drive's card are switched off.
 
-A backup is also listed on **System → Jobs**, where you can **Cancel** it, or **Retry** one that failed.
+A backup is also listed in **Settings → Jobs**, where you can **Cancel** it, or **Retry** one that failed.
 
 ### Back up on a schedule
 
@@ -175,7 +175,7 @@ Guide](/docs/help/security-guide) explains the 3-2-1 rule this is part of.
 
 ## What a backup keeps
 
-Every backup is its own dated copy. The Storage tab lists each one by the day and time it started, such as
+Every backup is its own dated copy. **Storage and backups** lists each one by the day and time it started, such as
 **2026-11-08 07.10**. A backup holds the files from each drive you chose, plus Quark's own records: accounts'
 albums, the vault, and chat, stored as Quark keeps them.
 
@@ -245,7 +245,7 @@ If a drive the files came from is gone, tick **Put the files of a drive that is 
 Its files then land in a folder on the storage inside your Quark. Leave the box clear, and those files stay on the
 backup drive.
 
-The restore runs as a job. Follow it on **System → Jobs**.
+The restore runs as a job. Follow it in **Settings → Jobs**.
 
 A backup made by this version is not a folder of ordinary files. Use **Restore files** on the backup drive's card.
 A backup made by an older Quark may still be ordinary folders. See
@@ -289,7 +289,7 @@ Things to know:
 
 ### Before you reset your Quark
 
-**Reset this Quark** is under **Settings → Updates**, in the **Maintenance** group. It has an option called **Quark
+**Reset this Quark** is at the bottom of **Settings → Updates and maintenance**. It has an option called **Quark
 data on attached drives**. It is off unless you turn it on. When it's on, the reset erases Quark's folder on every
 drive plugged in at that moment, a backup drive included. Eject and unplug your backup drive before you reset.
 
@@ -299,8 +299,8 @@ Quark notices a drive when you plug it in and sets it up on its own. You don't n
 drive is listed but not ready, an admin can press **Mount** on its card to try again.
 
 A camera card, or a camera plugged in so it looks like a drive, can be imported by an admin. The bell says **Camera
-card connected**. Open **System → Storage** and tap **Import photos** on the card. Quark copies the photos and
-videos into a folder, skips any it already holds, and writes **Import summary.txt**. The card is not written to.
+card connected**. Open **Settings → Storage and backups** and tap **Import photos** on the card. Quark copies the photos
+and videos into a folder, skips any it already holds, and writes **Import summary.txt**. The card is not written to.
 Tick **Eject the card when done** if you want it ejected when the import finishes.
 
 Most drives come formatted as exFAT, FAT32 or NTFS. Quark can use all three, including a drive that was formatted on
@@ -346,14 +346,14 @@ Uploads and new folders go to the **Default Storage** drive without asking. Quar
 
 - **"I plugged in my drive and my old files aren't there."** Quark only shows its own folder on a drive. Your old files
   are still there, outside that folder. Upload or copy them in.
-- **"My drive doesn't show up."** Wait a few seconds, then refresh the **Storage** tab. If the card is there but the
+- **"My drive doesn't show up."** Wait a few seconds, then refresh **Storage and backups**. If the card is there but the
   drive isn't ready, an admin can press **Mount**. If there's no card at all, try another USB port or cable.
 - **"Mount doesn't work."** Quark may have found nothing on the drive that it can read. Format the drive as exFAT on
   a computer, then plug it in again.
 - **"The card says Quark can't reach this drive until it restarts."** The card has no **Mount** button when it says
-  this. Use **Restart Quark** under **Settings → Updates**. If you run Quark in a container yourself, see
+  this. Use **Restart Quark** in **Settings → Updates and maintenance**. If you run Quark in a container yourself, see
   [Self-Hosting](/docs/nerd-notes/self-hosting).
-- **"I don't see System, or the Storage tab."** They are for admins only.
+- **"I don't see Storage and backups in Settings."** It is for admins only.
 - **"I don't see Back up onto this drive."** It appears only on a drive with the **Backup drive** role.
 - **"My protection level dropped."** Your last backup is probably more than 30 days old, the backup drive now reads
   **Replace soon**, or a backup was deleted. Back up again, or onto a healthier drive.
@@ -362,11 +362,11 @@ Uploads and new folders go to the **Default Storage** drive without asking. Quar
 - **"A drive says Unknown."** Quark couldn't read its health. The drive may still work, but don't count on it as your
   only copy.
 - **"The card says Quark can't reach this drive until it restarts."** An admin can choose **Restart Quark** in
-  **Settings → Updates**, then mount the drive.
+  **Settings → Updates and maintenance**, then mount the drive.
 
 ## Related
 
-- [System](/docs/system): the other System tabs, Health and Jobs
+- [System](/docs/system): Health and Jobs, two more sections of Settings
 - [How It Works](/docs/start/how-it-works): why your files live on the drive and not in the box
 - [Security Guide](/docs/help/security-guide): the 3-2-1 backup rule
 - [Getting Started](/docs/start/getting-started): day-to-day use of Files and Trash
@@ -487,7 +487,7 @@ worn-out SSD give `replace-soon`.
 ### Endpoints
 
 All paths are under `/api/v0/storage`. Built-in storage is the serial `""`, as a source and as a target. The app shows
-the Storage tab to admins only, but the three read routes still answer any signed-in account.
+**Storage and backups** to admins only, but the three read routes still answer any signed-in account.
 
 | Method and path                                 | Who      | Notes                                                |
 | ----------------------------------------------- | -------- | ---------------------------------------------------- |

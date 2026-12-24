@@ -17,8 +17,8 @@ Photo or motion photo counts as one photo, with its short clip inside it. In the
 photo** lets you scrub the frames and pick the still the photo shows. The original still and video stay as they were.
 
 You use Photos at home in a web browser, and in the iPhone and Android apps. Away from home, those phone apps reach
-your library once an admin turns on remote access in **Settings → Network**. A web browser still works only on your
-home WiFi. A big upload goes fastest at home.
+your library once an admin turns on remote access in **Settings → Network and remote access**. A web browser still works
+only on your home WiFi. A big upload goes fastest at home.
 
 Migrating from Google? See the [Google Takeout guide](/docs/files/google-takeout). A zip whose name starts with
 `takeout-` has **Import into Photos** on its menu. That import keeps the dates and albums from the export.
@@ -252,7 +252,8 @@ photos to someone on a USB stick, or to move them to another program.
    **Tools** on a phone).
 2. Choose **Albums I choose** and tick the albums, or **The whole photo library**.
 3. Under **Where it goes**, pick a drive, tap **Choose folder**, open a folder, and tap **Save here**.
-4. Tap **Export**. You can close the dialog and follow the export under **Jobs** in [System](/docs/system).
+4. Tap **Export**. You can close the dialog and follow the export in **Settings → Jobs**. See
+   [System](/docs/system#jobs).
 
 - Each album becomes a folder, with a sub-album's folder inside its parent's. A photo in several albums is copied
   into each. A library export also has a **Not in an album** folder.
@@ -581,9 +582,9 @@ reads that place from the photo when the photo arrives. A photo with no place is
 
 The map uses the offline map stored on your Quark, unless you choose another map in
 **Settings → General → Photo map**. An admin downloads or removes that offline map under
-**Settings → Updates → Offline map**. Until a map is downloaded, Locations shows the photos on a blank background.
-Turning the photo map off hides **Locations** and **Trips**, and no map tile is fetched. The choice belongs to your
-account.
+**Settings → Updates and maintenance → Offline map**. Until a map is downloaded, Locations shows the photos on a blank
+background. Turning the photo map off hides **Locations** and **Trips**, and no map tile is fetched. The choice belongs
+to your account.
 
 **Trips** groups photos taken away from home. Until home is set, the page asks whether the place most of your photos
 were taken is home. You can name a trip, hide it, or **Save as album**. No file moves.

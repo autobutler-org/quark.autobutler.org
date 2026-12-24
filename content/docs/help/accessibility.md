@@ -32,7 +32,7 @@ Quark follows the text size you set on your phone or computer. Pages are built t
 instead of cutting words off.
 
 Quark's tests set text to 200% on a small phone screen and on a desktop window, and fail if any text is cut off. They
-cover sign-in, Settings, System, Users, Trash, Vault, Books, Slides (the list, the editor and the presenter), and parts
+cover sign-in, Settings, Trash, Vault, Books, Slides (the list, the editor and the presenter), and parts
 of Files, Calendar and Chat.
 
 ## Screen readers
@@ -63,7 +63,7 @@ ruler, all under **Aa**. See [Making it comfortable](/docs/books#making-it-comfo
 
 Quark's buttons and other controls answer taps across at least 48 by 48 points, even when they look smaller. The
 buttons in the top bar look compact, but the area you can tap is the full size. Tests check this for Quark's shared
-parts and for pages including sign-in, Files, Photos, Settings, Users, Vault, System and Trash.
+parts and for pages including sign-in, Files, Photos, Settings, Vault and Trash.
 
 On a touchscreen, calendar events get the same 48-point target, however short the event. In Week view, where
 overlapping events are too narrow to tap one by one, the group becomes one target that opens the Day view, where each

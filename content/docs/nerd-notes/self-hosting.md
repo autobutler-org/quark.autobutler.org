@@ -120,8 +120,8 @@ Accounts and the rest of the database live in PostgreSQL. The image sets `PORT=8
 `docker run --rm -e QUARK_DATABASE_URL=... ghcr.io/autobutler-org/quark:latest version`.
 
 The image does not set `QUARK_RESTART_SUPERVISED`, because it can't see the container's restart policy. Set it to
-`1` (or `true`) beside `--restart`, and admins get **Restart Quark** in **Settings → Updates**. Without a restart
-policy, leave it unset, or that button stops Quark for good.
+`1` (or `true`) beside `--restart`, and admins get **Restart Quark** in **Settings → Updates and maintenance**. Without
+a restart policy, leave it unset, or that button stops Quark for good.
 
 A basic install needs `QUARK_DATABASE_URL`. These are the ones you might add:
 
