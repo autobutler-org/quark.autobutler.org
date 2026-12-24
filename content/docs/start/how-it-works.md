@@ -103,6 +103,6 @@ Checked against quark v0.70.0.
 - On a plugged-in drive, Quark's files sit in `quark/data/files/` on that drive. Anything outside it is not listed until
   you bring it in.
 - While remote access is on, the server talks to a networking service on the host. It does not run a network node inside
-  the Quark binary. Quark's sign-in still checks every request. The product's `docs/architecture/system-context.md` at
+  the Quark binary. Quark's sign-in still guards the API. The product's `docs/architecture/system-context.md` at
   this tag still describes the older embedded node. [Remote Access](/docs/settings/remote-access#nerd-notes) lists what
   leaves the box while it is on.

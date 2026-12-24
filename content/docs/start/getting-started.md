@@ -189,7 +189,8 @@ you can:
 
 - **Download**: save a copy to the device you are using
 - **Move/Rename**: one entry for both. Change the name, or move it somewhere else
-- **Share…**: give another account on this Quark access
+- **Share…**: give another account on this Quark access, or make a link for someone with no account. See
+  [Users and sharing](/docs/users#sharing-without-an-account)
 - **Version history**: earlier versions of a document, spreadsheet, or presentation, to preview or restore (files on
   the internal drive only; see [Files](/docs/files#version-history))
 - **Delete**: send it to Trash

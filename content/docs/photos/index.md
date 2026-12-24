@@ -334,8 +334,9 @@ removed first unless you turned that off. See [Location in downloaded photos](#l
 Quark can't remove it, as with a HEIC or a raw file, it asks before sending the photo with its location. **Cancel** sends
 nothing.
 
-The rest of the share sheet gives another account on your Quark access to the photo. Quark can't make a link that
-someone outside your home can open.
+The rest of the share sheet gives another account on your Quark access to the photo, or makes a link that opens without
+an account. That link works on your home network, so it isn't a way to send a photo to someone in another house. See
+[Sharing without an account](/docs/users#sharing-without-an-account).
 
 ### Downloading and saving to a phone
 
@@ -376,7 +377,8 @@ saves. The photo on your Quark is never changed, and Quark still knows where it 
 - A photo's menu offers **Download with location** for one download. It reads **Download without location** while
   the setting is off.
 - **Save to phone** puts the stored file on your phone, location included.
-- **Share…** gives another account access to the same file. Nothing is copied, so nothing is removed.
+- **Share…** gives another account access to the same file. Nothing is copied, so nothing is removed. A share link made
+  there is different: it removes the location from JPEG, PNG and WebP photos, whatever your settings say.
 
 ### Live Photos, motion photos and clips
 

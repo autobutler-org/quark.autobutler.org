@@ -191,6 +191,10 @@ From top to bottom:
   down. Replace any copy you put away somewhere safe.
 - **Sign out**.
 - **Sessions**: every place your account is signed in. Sign out one of them, or tap **Sign out everywhere else**.
+- **Share links**: the links you made that open a file or folder without signing in. Each shows when it expires, whether
+  it has a password, and how many times it was opened. **Extend** gives it more time, and **Remove** stops it at once.
+  Admins see everyone's links. You make a link from **Share…** on the file or folder. A folder published as a website
+  isn't listed here. See [Sharing without an account](/docs/users#sharing-without-an-account).
 - **Users and groups**: admins only. A shortcut to the **People** section. Everyone else sees **Accounts are managed by
   an admin** here instead.
 - **Account and data**: set apart at the bottom. It opens a page with **Import from cloud provider** and **Delete

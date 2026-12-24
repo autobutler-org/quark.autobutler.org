@@ -137,7 +137,8 @@ use their own bridge.
   and each turns it off before its node starts (`packages/tailnet_flutter/cmd/tsnetbridge/bridge.go`). The server
   does not embed that library. When a direct connection is not possible, traffic can pass through third-party relay
   servers. Those servers see IP addresses and cannot read the traffic.
-- Quark's sign-in still guards every request. Your files are not uploaded to AutoButler. The pairing answer names
+- Quark's sign-in still guards the API. [Share links and published folders](/docs/users#sharing-without-an-account)
+  are the exception, and they skip it at home too. Your files are not uploaded to AutoButler. The pairing answer names
   the Quark as `http://<private-network-address>:80`.
 
 None of this happens while remote access is off.
