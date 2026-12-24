@@ -19,7 +19,7 @@ At home, the app still talks to your Quark directly. Remote access is only used 
 
 ## How to use it
 
-![Settings, Network tab. The Remote access card reads Off and has a Set up remote access button.](/assets/docs/network.webp)
+![Settings, Network and remote access. The Remote access card reads Off and has a Set up remote access button.](/assets/docs/network.webp)
 
 ### Turn it on (admins)
 
