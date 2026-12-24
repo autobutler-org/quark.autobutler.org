@@ -235,8 +235,8 @@ export const features = {
     {
       name: "Books",
       body:
-        "Find the PDF and EPUB files on Quark's built-in storage in one place, then open " +
-        "them in the file viewer.",
+        "Read your e-books, PDFs, and comics, and listen to your audiobooks, from any folder " +
+        "or drive on your Quark. It keeps your place in each one.",
     },
     {
       name: "Vault",
