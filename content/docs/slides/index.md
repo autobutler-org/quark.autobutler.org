@@ -52,9 +52,6 @@ The Slides page lists every presentation you can open, newest first.
 - **Search** finds presentation names straight away. After a short pause it also finds words inside slides and speaker
   notes, listed under **Content matches**.
 - Tap a presentation to open it. You can also open one straight from Files.
-- Each presentation's menu has **Rename**, **Share**, and **Delete**. **Delete** asks first, then moves the
-  presentation to [Trash](/docs/trash). A member sees **Delete** only on presentations in their own home folder. An
-  admin sees it on every one.
 - An admin's new presentation goes at the top of the Quark. A member's goes in their own folder.
 - Each row has a menu with **Rename**, **Share** and **Delete**. You can also right-click the row.
 - **Delete** asks **Move to Trash?** first, then moves the presentation to [Trash](/docs/trash), where you can restore

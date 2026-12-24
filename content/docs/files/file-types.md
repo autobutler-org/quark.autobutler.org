@@ -256,8 +256,8 @@ Under the model, a strip of numbers tells you about it:
   With **File units** chosen, the line ends "if in mm", because Quark is assuming millimeters.
 
 STL, OBJ, and PLY files get a small picture in the Files list and grid. The app draws it the first time the model is
-opened or its tile comes up, so a new file shows a plain icon at first. 3MF and glTF files, models over the size
-caps, and models inside an archive keep the icon.
+opened or its tile comes up, so a new file shows a plain icon at first. Saving that picture takes permission to change
+the file. 3MF and glTF files, models over the size caps, and models inside an archive keep the icon.
 
 A model over 64 MB, with more than 2 million triangles, or that takes too long to open, shows its details and
 **Download** instead. The note says why: too big, too detailed, or too slow to open. The file itself is unchanged.
@@ -271,19 +271,6 @@ A `.gcode`, `.gco`, or `.g` file opens as a toolpath, seen from above. The viewe
 whole print shows. **Layer below** and **Layer above**, or the layer slider, move one layer at a time. The line under
 the view reads like **Layer 12 of 80 · Z 2.40 mm**. **Travel moves** shows or hides the moves where the nozzle
 travels without printing. A very large file shows its lower layers and says it was cut short. The file is not changed.
-
-Under the model, the viewer shows its size along each side, its surface area, and its volume. If the model has gaps in
-its surface, the volume says so, because it is then only an estimate. A model file does not record whether it is in
-millimeters or inches, so the numbers start without a unit. The **Units** chip picks **File units**, **Millimeters**,
-or **Inches**. It only labels the numbers. It doesn't convert them.
-
-The **Bed** chip checks whether the model fits on a 3D printer: **Prusa MINI**, **Creality Ender-3**, **Prusa MK4**, or
-**Bambu Lab X1 / P1**. It checks the model standing the way the file has it, and turned a quarter on the bed if that
-helps. In file units, it reads the numbers as millimeters and says "if in mm".
-
-STL, OBJ, and PLY models get a picture in the Files list and grid. The app draws it the first time someone opens the
-model, or when its tile first comes up empty, and stores it on your Quark. That takes permission to change the file.
-A model too big for the viewer keeps the plain file icon. 3MF and glTF models show the icon too.
 
 ## Video and audio
 
