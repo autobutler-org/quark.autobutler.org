@@ -525,19 +525,20 @@ Kubernetes Deployment), or a restart leaves it stopped. Releases are published f
 The data directory is `/var/lib/quark/data`, on a device and in the container alike. In the container it sits inside
 the `quark-data` volume.
 
-| What                                    | Where                                                         |
-| --------------------------------------- | ------------------------------------------------------------- |
-| Your files, and each person's home      | `files/` in the data directory; `quark/data/files/` on drives |
-| Trash                                   | `trash/` beside `files/`, on the same drive                   |
-| Accounts, sharing, albums, jobs, search | The PostgreSQL database named by `QUARK_DATABASE_URL`         |
-| Settings, sessions, favorites           | The same database                                             |
-| Each account's vault, as ciphertext     | The same database                                             |
-| HTTPS certificate and key               | `certs/` in the data directory                                |
-| The key behind anonymous poll answers   | `secrets/` in the data directory; never in a backup or bundle |
-| Chat attachments, as ciphertext         | `chat-attachments/` in the data directory, beside `files/`    |
-| Originals of photos you edited          | A hidden `.quark-originals/` folder beside each edited photo  |
-| Uploads in progress                     | `tmp/upload-sessions/`, emptied on every start                |
-| Logs                                    | The systemd journal (`journalctl -u quark`), or `docker logs` |
+| What                                    | Where                                                           |
+| --------------------------------------- | --------------------------------------------------------------- |
+| Your files, and each person's home      | `files/` in the data directory; `quark/data/files/` on drives   |
+| Trash                                   | `trash/` beside `files/`, on the same drive                     |
+| Accounts, sharing, albums, jobs, search | The PostgreSQL database named by `QUARK_DATABASE_URL`           |
+| Settings, sessions, favorites           | The same database                                               |
+| Each account's vault, as ciphertext     | The same database                                               |
+| HTTPS certificate and key               | `certs/` in the data directory                                  |
+| The key that opens your backup drives   | `restic.key` in the data directory; never in a backup or bundle |
+| The key behind anonymous poll answers   | `secrets/` in the data directory; never in a backup or bundle   |
+| Chat attachments, as ciphertext         | `chat-attachments/` in the data directory, beside `files/`      |
+| Originals of photos you edited          | A hidden `.quark-originals/` folder beside each edited photo    |
+| Uploads in progress                     | `tmp/upload-sessions/`, emptied on every start                  |
+| Logs                                    | The systemd journal (`journalctl -u quark`), or `docker logs`   |
 
 If the power goes out, an upload still in progress is lost and has to be started again, but it never shows up as a
 broken file. One that finished just before the cut is either there, whole, or not there. A vault change is either

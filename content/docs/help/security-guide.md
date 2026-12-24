@@ -169,6 +169,11 @@ An admin backs up onto a [backup drive](/docs/system/storage-and-backups) in the
 monthly schedule. A backup drive at home is still not the copy out of the house. That one is up to you. A drive at a
 relative's house that you swap every so often is enough.
 
+Know this limit first. A backup drive is locked with a key that stays inside your Quark. That keeps a lost drive
+private, but it also means the drive can't be opened if the Quark is gone and nobody saved the key. Keep an ordinary
+copy of the files you can't replace, out of the house, as well. See
+[Only the Quark that made a backup can open it](/docs/system/storage-and-backups#only-the-quark-that-made-a-backup-can-open-it).
+
 There is no backup plan that can save you from _no backup at all._
 
 ---
@@ -374,4 +379,6 @@ for a check. A container never runs this: it is updated by pulling a new image.
 [Versions](/docs/settings/versions#nerd-notes) has the signature and rollback details. Checked against the quark v0.72.0
 source.
 
-**Backups.** The protection card in **Settings → Storage and backups** reads `GET /api/v0/storage/protection`.
+**Backups.** The protection card in **Settings → Storage and backups** reads `GET /api/v0/storage/protection`. The key
+to every backup drive is `restic.key` in the Quark's data directory. It is not on the drive, in a snapshot, or in a
+bundle. [The backup key](/docs/system/storage-and-backups#the-backup-key) says how to save it.

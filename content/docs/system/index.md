@@ -112,7 +112,8 @@ Health refreshes itself every 15 seconds, but only while it's on screen. To chan
   restore from one, and eject the drive.
 
 The buttons that change things are admins only: **Mount**, **Set Role**, **Eject**, and on a backup drive **Back up
-onto this drive**, **Schedule**, **Verify**, **Restore files**, **Restore vaults** and **Restore chat**.
+onto this drive**, **Schedule**, **Verify**, **Restore files**, **Restore vaults**, **Restore chat** and **Restore
+albums and favorites**.
 
 [Storage and Backups](/docs/system/storage-and-backups) explains every part of this section, and walks you through
 making a backup.
