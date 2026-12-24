@@ -273,8 +273,8 @@ Admins only. In the list it's called **Updates and maintenance**.
 ### Updates
 
 - **Quark version (installed)**: the version your Quark is running, with **What's in this release**.
-- **Automatic updates**: opens a page where you turn automatic updates on or off, pick a quiet time, and check for an
-  update.
+- **Automatic updates**: on a Quark device, have Quark download new versions overnight, pick a quiet time, or check for
+  one now. It is off until an admin turns it on.
 
 More on versions and release notes: [Versions and release notes](/docs/settings/versions).
 

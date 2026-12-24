@@ -148,8 +148,13 @@ Quark is built for your home network. It does not need the internet to do its jo
 
 - Password-protect your WiFi with WPA2 or WPA3.
 - Do not hand your WiFi password to people you do not trust.
-- On its own, opening Quark does not look up new versions. **Settings → Updates** shows the installed version and says
-  OS and Quark updates are managed by NixOS. The code is public if you want to check.
+- Opening Quark does not look up new versions. A Quark device looks for updates only if an admin turns on **Automatic
+  updates** or taps **Check for updates**. Automatic updates are off until then.
+- An update is downloaded from our release server, which uses an outside content delivery network (CDN). Like any
+  download, it shows that network your home's internet address. The request names the kind of device you have. It does
+  not include your files, your account, or anyone's name.
+- Keep Quark up to date. Updates bring security fixes. [Versions](/docs/settings/versions#turn-on-automatic-updates)
+  shows how. The code is public if you want to check any of this.
 
 ### Remote access
 
@@ -293,13 +298,22 @@ the account in the same transaction (since quark v0.53.0). An admin's **Disable*
 starts at 30 seconds and doubles with each further miss, up to 15 minutes. HTTP Basic shares the same lockout.
 
 **Outbound contact.** The web app's drawing engine and its fallback fonts are served by the Quark itself
-(`web/flutter_bootstrap.js`). Opening Quark does not fetch them from Google. **Settings → Updates** shows the
-installed version and does not look up newer releases. Remote access, while it is on, contacts its provisioning and
+(`web/flutter_bootstrap.js`). Opening the web app does not fetch them from Google or another CDN. That covers the web app
+only, not device updates, which are described next. Remote access, while it is on, contacts its provisioning and
 coordination service and can use third-party relay servers when a direct connection is not possible. Those relays
 see IP addresses and cannot read the traffic. The phone apps turn off the networking library's diagnostic log and
 metric upload. The server talks to a networking service on the host and does not run its own node.
 [Remote Access](/docs/settings/remote-access) has the details. `X-Forwarded-For` is trusted only from loopback
 unless `QUARK_TRUSTED_PROXIES` names another proxy. A photo map set to OpenStreetMap, or to a tile server you name,
 fetches map tiles for the area on screen. The default map uses the offline tiles stored on the Quark.
+
+**Device updates.** On a Quark device, a scheduled or manual update check fetches a signed manifest and signed system
+files from `quark.releases.autobutler.org`, which is served by DigitalOcean's Spaces CDN. The manifest's address names the
+board, such as `odroidn2`. The update script adds no account, device ID or file details to its requests
+(`nix/modules/ota.nix`). DigitalOcean can see the IP address, the time, and which files were requested. Automatic updates
+are off by default (`GetAutoUpdate` in `pkg/util/settingsutil`), and with them off nothing is fetched until an admin asks
+for a check. A container never runs this: it is updated by pulling a new image.
+[Versions](/docs/settings/versions#nerd-notes) has the signature and rollback details. Checked against the quark v0.72.0
+source.
 
 **Backups.** The protection card in **Settings → Storage and backups** reads `GET /api/v0/storage/protection`.

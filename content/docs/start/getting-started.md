@@ -305,8 +305,8 @@ Settings is one list of sections. Everyone sees **General**, **Account**, **Jobs
 - **Account**: **Change password**, **Sign out**, and a list of your **Sessions**, where you can sign out a session you
   no longer use
 - **Network and remote access**: remote access, connected devices, the Quark's device name, and SSH access
-- **Updates and maintenance**: the installed version, **Restart Quark**, **Music library**, **Offline map**, and **Reset
-  this Quark**
+- **Updates and maintenance**: the installed version, **Automatic updates** on a Quark device, **Restart Quark**,
+  **Music library**, **Offline map**, and **Reset this Quark**
 - **About**: Help & Support, the terms, the API Explorer, and the list of software Quark is built from
 
 **Updates and maintenance** also has a **Beta features** group, but only while Quark has a beta feature to try. The
@@ -328,9 +328,9 @@ the device. Read the confirmations carefully.
 
 ### Updates
 
-**Settings → Updates** shows the version your Quark is running, and **What's in this release**. The tab says
-**OS and Quark updates are managed by NixOS.** There is no **Start update** button, and Quark does not install a new
-version from that screen. [Versions](/docs/settings/versions) has more.
+A Quark device can download new versions by itself. That is off until an admin turns on **Automatic updates**, under
+**Settings → Updates and maintenance**. [Versions](/docs/settings/versions) shows how to turn it on, and how to finish an
+update.
 
 Optional features you choose to use, such as remote access or an import you start yourself, are separate from
 day-to-day use at home.
@@ -400,8 +400,8 @@ Paths are relative to `/api/v0`, and every call except setup needs `Authorizatio
 
 - `GET /settings/features` lists the beta flags. The registry is empty on this release, so it returns
   `{"features":[]}` and the app hides the **Beta features** group.
-- `GET /version` is the installed version. v0.70.0 has no `GET /version/available` and no `POST /version/update`.
-  **Settings → Updates** shows the installed version and says OS and Quark updates are managed by NixOS.
+- `GET /version` is the installed version. On a Quark device, `GET /updates/status` (admin only) says whether automatic
+  updates are on and whether one is waiting. [Versions](/docs/settings/versions#nerd-notes) has the rest.
 - `GET /settings/remote-access` returns `{"enabled":false,"connected":false}` until an admin turns it on with
   `POST /settings/remote-access`. `DELETE /settings/remote-access` turns it off. Both are admin only.
 

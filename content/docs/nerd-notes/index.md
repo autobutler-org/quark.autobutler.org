@@ -106,8 +106,8 @@ There is no AI in Quark. The binary and the apps carry no models, and nothing ca
 
 ### On a Quark device
 
-A Quark device runs `quark serve`. v0.70.0 no longer ships `quark install`. The Updates tab says OS and Quark updates
-are managed by NixOS. It serves HTTPS on `:443` with
+A Quark device runs `quark serve` on a NixOS image, and gets signed updates of the whole system when an admin asks for
+them ([Versions](/docs/settings/versions#nerd-notes)). It serves HTTPS on `:443` with
 a self-signed certificate it generates on first boot. To serve your own certificate instead, give `quark serve`
 `--tls-cert` and `--tls-key` (or `QUARK_TLS_CERT` and `QUARK_TLS_KEY`). Open `https://quark.local` (or your
 hostname) and expect a certificate warning. [Getting Started](/docs/start/getting-started) explains why.
@@ -513,9 +513,9 @@ provisioning service at `quark.ts.autobutler.org` for a single-use key. The in-p
 are not uploaded to AutoButler. [Remote Access](/docs/settings/remote-access#nerd-notes) has what leaves the box, the
 phone pairing route, and the API.
 
-**Updates.** **Settings → Updates** shows the installed version and says **OS and Quark updates are managed by
-NixOS.** v0.70.0 has no in-app **Start update**, no `POST /api/v0/version/update`, and no repair route. This page
-does not describe a NixOS update procedure. **Restart Quark**, under **Maintenance**, exits without changing the
+**Updates.** A Quark device downloads a signed system update when an admin turns on **Automatic updates** or taps
+**Check for updates**, and starts it at the next boot of the device. [Versions](/docs/settings/versions#nerd-notes) has
+the units, the routes and the rollback. A container is updated by its image. **Restart Quark** exits without changing the
 binary (`GET` and `POST /api/v0/admin/restart`, admin only). It shows only where something will start Quark again,
 such as a container with `QUARK_RESTART_SUPERVISED=1`. Run a container with `--restart unless-stopped` (or under a
 Kubernetes Deployment), or a restart leaves it stopped. Releases are published for Linux on `arm64` and `x86_64`.
