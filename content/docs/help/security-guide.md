@@ -186,7 +186,7 @@ This is not morbid. It is the same reason you leave a spare key with a neighbor.
 Quark has no API keys or app passwords to hunt down. Getting in means a username and password. There are two
 exceptions.
 
-- [SSH access](/docs/settings/ssh): if an admin turned it on, its keys and password are a way in too. Turn it off
+- [SSH access](/docs/settings/ssh): if an admin turned it on, anyone holding an allowed key can get in too. Turn it off
   and remove any key you do not recognize.
 - A calendar link. If you copied the link under **Sync** in [Calendar](/docs/calendar) into another calendar app,
   that link works like being signed in on the device you copied it from, and anyone holding it can read the

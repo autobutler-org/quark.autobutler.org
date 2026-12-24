@@ -18,48 +18,47 @@ machine. Remote access does not include it. [Remote Access](/docs/settings/remot
 
 Treat SSH access like handing someone the keys to the Quark.
 
-- **One account.** The sign-in is the `quark` account. The root account cannot sign in this way, and its password stays
-  locked.
+- **One account, by key only.** The sign-in is the `quark` account, and it takes an SSH key. There is no password to set
+  or guess. The root account cannot sign in this way.
 - **The same account Quark runs as.** Whoever signs in can read the files Quark keeps, for every account. Each account
   has its own vault. That vault opens with the password the account uses to sign in. This sign-in does not open it.
-- **A few actions as root.** The account can mount and unmount drives, turn this sign-in on and off, set its own
-  password, rename the Quark, and read drive health. Those are the root actions, and the list stops there.
+- **A few actions on the machine.** The account can mount and unmount drives, turn this sign-in on and off, rename the
+  Quark, read drive health, and start an update.
 - **Your home network.** Remote access does not carry this sign-in. Leave it on the network the Quark is already on.
-  The port and the firewall rule are in Nerd Notes.
 
 ## How to use it
 
 1. Open **Settings → Network** and scroll to **SSH access**. It sits below **Connected devices**, and below **Device
    name** when that is shown. Only admins see it.
-2. Turn on the **SSH access** switch. Quark asks you to confirm. The warning says that anyone on your network with an
-   allowed key, or the password if you set one, can sign in and run commands, and that the firewall will open. Choose
-   **Turn on**.
-3. Give it a way in. Either one works, and you can use both.
-   - Under **Allowed keys**, choose **Add key** and paste a public key. Never paste a private key. Each key is listed
-     with its fingerprint. An empty list names the kind of file to copy from.
-   - Under **Login password**, choose **Set password**. Type it twice. It needs at least 12 characters. The page says
-     Quark does not store it, so keep a copy somewhere you can find.
-4. From a computer on the same network, sign in as `quark`. Nerd Notes has the command, including what to use if you
-   renamed the Quark.
-5. Turn the switch off when you are done. That stops the sign-in and closes the firewall opening. Your keys and the
-   password stay where they are.
+2. Under **Allowed keys**, choose **Add key** and paste a public key. Never paste a private key. The key is listed with
+   its fingerprint. An empty list names the kind of file to copy from.
+3. Turn on the **SSH access** switch. Quark asks you to confirm. The warning says that anyone on your network with an
+   allowed key can sign in and run commands. Choose **Turn on**.
+4. From a computer on the same network that has the matching private key, sign in as `quark`. Nerd Notes has the
+   command, including what to use if you renamed the Quark.
+5. Turn the switch off when you are done. Your keys stay on the list for next time.
 
-To take a key away, choose **Remove key** next to it. Quark asks **Remove key?**. Choose **Remove**. To drop the
-password and leave keys as the only way in, choose **Clear password**. You can do either whether the switch is on or
-off.
+It takes both a key and the switch. A key with the switch off lets nobody in, and so does the switch with no key.
+
+To take a key away, choose **Remove key** next to it. Quark asks **Remove key?**. Choose **Remove**. You can do that
+whether the switch is on or off.
+
+If you used a login password on an older version, add a key instead. The page no longer has a password to set.
 
 ## If something goes wrong
 
-In place of the switch, **SSH access** can say it can't be managed. The message names what to run on the Quark. The
-exact sentences are in Nerd Notes. In short, one of these is true:
+In place of the switch, **SSH access** can say it can't be managed. The exact sentences are in Nerd Notes. In short, one
+of these is true:
 
 - The Quark is not running Linux.
-- Quark is not running as its installed service.
-- The SSH server is not installed.
-- Quark's helper for this setting is missing.
-- The `quark` account cannot sign in yet.
+- Quark is not running as a system service.
+- The `quark` account is not allowed to sign in on that machine.
+- Quark is set up to run as several copies at once, so whoever runs the servers manages access to them.
 
-On a container, expect one of those messages. Use your container platform's own shell instead.
+In a container, expect one of those messages. Use your container platform's own shell instead.
+
+If the switch is on and your computer is refused, check that the key on the list matches the one your computer is using.
+There is no password to fall back on.
 
 ## Related
 
@@ -71,44 +70,46 @@ On a container, expect one of those messages. Use your container platform's own 
 
 ## Nerd Notes
 
-Checked against quark v0.70.0: the switch, the dialogs, the unavailable messages in `lib/utils/error_text.dart`, and
-the routes. The installer notes from earlier versions no longer match this release.
+Checked against the quark v0.72.0 source: the switch, the dialogs, the unavailable messages in
+`lib/utils/error_text.dart`, the routes in `internal/system/ssh.go`, and the device image in
+`nix/modules/appliance.nix`.
 
 **The switch and the warning.** The switch title is **SSH access**. The subtitle is "Sign in to this Quark as quark
 over SSH, on port 22". The dialog title is **Turn on SSH access?** and the message is:
 
-> Anyone on your network with an allowed key, or the password if you set one, can sign in to this Quark as quark and
-> run commands on it. Port 22 opens in the firewall. Turn it off when you are done.
+> Anyone on your network with an allowed key can sign in to this Quark as quark and run commands on it. Turn it off
+> when you are done.
 
 The confirm button is **Turn on**.
 
 **How you sign in.** From a computer that can reach the Quark, run `ssh quark@quark.local`. If an admin renamed the
-Quark under **Device name**, use that hostname. sshd listens on port 22 on the machine's interfaces. Remote access
-proxies the Quark app to the local web port. It does not forward port 22, and it does not open a port on your router
-(`startProxyLocked` in `pkg/util/remoteutil/helpers.go`). Do not forward port 22 yourself.
+Quark under **Device name**, use that hostname. sshd listens on port 22. The access rules on AutoButler's coordination
+server do not let remote access reach that port, and Quark does not open a port on your router. Do not forward port 22
+yourself.
 
-**Keys.** Paste one OpenSSH public key, such as the contents of `~/.ssh/id_ed25519.pub`. The empty list says "No keys
-yet. Add a public key, such as the contents of id_ed25519.pub." Options such as `command=` are dropped. Keys are stored
-at `/var/lib/quark/.ssh/authorized_keys`. Each row shows the key type, the SHA256 fingerprint, and the comment.
-**Remove key** is the row's button. The dialog names that key's fingerprint and says it will no longer be able to
-sign in.
+**Keys only.** On a Quark device, sshd runs with `PasswordAuthentication` and `KbdInteractiveAuthentication` off,
+`PermitRootLogin no`, and `AllowUsers quark`. The image sets no password for `quark` or `root`, so a keyboard and
+monitor give no way in either.
 
-**Password.** At least 12 characters (`MinPasswordLength`), no control characters, and at most 1024. The helper pipes
-it to `chpasswd` for the `quark` account. Quark does not store it, and status does not report whether one is set.
-**Clear SSH password?** says "Only allowed keys will be able to sign in." Clearing it sets the password field to `*`,
-so no password matches and keys still work (`clear-password` in `internal/install/ssh_access.go`). Snack bars say "SSH
-password set" and "SSH password cleared".
+**Adding and removing keys.** Paste one OpenSSH public key, such as the contents of `~/.ssh/id_ed25519.pub`. The empty
+list says "No keys yet. Add a public key, such as the contents of id_ed25519.pub." Options such as `command=` are
+dropped. Keys are stored at `/var/lib/quark/.ssh/authorized_keys`, the only file sshd reads keys from. The dialog for
+removing a key names its fingerprint and says it will no longer be able to sign in.
 
-**What may run as root.** `/etc/sudoers.d/quark` lets the `quark` account run, as root:
+**What the switch does.** Quark asks systemd over D-Bus to start or stop `sshd.service`. It also writes or removes
+`/var/lib/quark/ssh-enabled`, and sshd only starts when that file exists, so the choice survives a restart. The firewall
+rule for port 22 is part of the image and does not change with the switch. While the switch is off, nothing listens on
+that port.
 
-- `mount` and `umount` under `/var/lib/quark/data/mounts/`
-- `/usr/local/libexec/quark/ssh-access`, which turns SSH on or off and sets or clears the password
-- `/usr/local/libexec/quark/set-hostname`, which renames the machine
-- `/usr/local/libexec/quark/drive-health`, which runs one health read of a whole disk
+**What the account may do as root.** There is no sudo rule for `quark`. The image's polkit rules let the account do
+these things through system services:
 
-Nothing else is in that file (`sudoersContent` in `internal/install/ssh_access.go`). Turning SSH on enables
-`ssh.service`, keeps `ssh.socket` off, and, when `ufw` is installed, allows `22/tcp`. Turning it off stops the service
-and deletes that rule. The choice survives a restart.
+- mount and unmount drives, and read or test drive health (`udisks2`)
+- set the hostname (`hostname1`)
+- start and stop `sshd.service`
+- start and stop `quark-ota-update.service`, which fetches a signed device update (`nix/modules/ota.nix`)
+
+The account may also manage the host's remote access service.
 
 **The vault.** Each account has its own vault, and it opens with the password that account uses to sign in. The
 household vault is gone, and there is no master password. Items are ciphertext in the main database, and a query is
@@ -122,20 +123,13 @@ of these, and the app shows that sentence (`sshUnavailable` in `lib/utils/error_
 - `unsupported_os`: "SSH access can only be managed on a Quark running Linux."
 - `not_service`: "Quark isn't running as a systemd service, so SSH access can't be managed here."
 - `no_login_shell`: "The quark account doesn't have a login shell configured."
+- `multi_instance`: "SSH access is unavailable in multi-instance mode. Manage host access through your infrastructure."
 
 Anything else shows "SSH access can't be managed on this Quark."
 
-**SSH on the host.** v0.70.0 no longer ships `quark install`, so this page does not describe an installer writing
-`sshd` or fail2ban files. The switch still turns SSH on or off where the host already allows Quark to manage it.
-
-The `quark` account is created with no home directory and with `/bin/bash` as its shell. Nobody can sign in until an
-admin adds a key or sets a password.
-
-**In a container.** The published image `ghcr.io/autobutler-org/quark` has no SSH server. Its `quark` user has home
-`/var/lib/quark` and shell `/usr/sbin/nologin` (uid 999, gid 999 when read from the 0.56.2 image). It is in the `disk`
-group, gid 6. The image's `/etc/sudoers.d/quark` allows only `mount` and `umount` under
-`/var/lib/quark/data/mounts/`. The three helpers above are not in the image. Expect one of the messages in the table.
-Use the container platform's shell. [Self-Hosting](/docs/nerd-notes/self-hosting#in-a-container) covers the image.
+**In a container.** The published image `ghcr.io/autobutler-org/quark` has no SSH server and no sudo. Its `quark` user
+has home `/var/lib/quark` and shell `/usr/sbin/nologin`. Use the container platform's shell.
+[Self-Hosting](/docs/nerd-notes/self-hosting#in-a-container) covers the image.
 
 **Routes.** All of these are admin-only, under `/api/v0`. An unknown `/api/v0/...` path can answer 200 with the web
 app's HTML, so check `Content-Type` before you trust a 200.
@@ -146,7 +140,7 @@ app's HTML, so check `Content-Type` before you trust a 200.
   duplicate is 409.
 - `DELETE /ssh/keys?fingerprint=SHA256:...` removes one key. The fingerprint is a query parameter because it can
   contain a slash. An unknown fingerprint is 404.
-- `PUT /ssh/password` takes `{"password": "<the password>"}`. Too short, too long, or a control character is 400.
-- `DELETE /ssh/password` clears it.
 
-A change while SSH cannot be managed is 409, "SSH access can't be managed on this Quark."
+There is no password route. A change while SSH cannot be managed is 409, "SSH access can't be managed on this Quark", or
+in multi-instance mode "SSH access is unavailable in multi-instance mode; manage host access through your
+infrastructure".
