@@ -253,11 +253,11 @@ Quark never changes the photo it stores. What it can change is the copy that lea
 location from the copy you download. The picture looks the same, and it keeps its date and camera details.
 
 - This works for JPEG, PNG, and WebP photos, downloaded one at a time or inside a folder's zip.
+- A motion photo from an Android phone has a short video inside it. The photo part loses its location. The video goes
+  out as it was recorded, with any location the phone saved in it.
 - It does not work yet for HEIC, TIFF, raw camera files, or videos. Those download with their location still inside.
   Quark tells you: "Location could not be removed from this file type." A zip that holds any of them ends with a
   short text file, `location-not-removed.txt`, that lists them.
-- A motion photo from an Android phone has a short video inside it. The photo part loses its location. The video goes
-  out as it was recorded, with any location the phone saved in it.
 - The switch is your own, in **Settings → General**, under **Photo details in downloads**: **Remove location from
   photos I download**. It is on unless you turn it off. **Also remove camera details** is off unless you turn it on.
   Both follow your account to every device.
