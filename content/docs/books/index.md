@@ -85,6 +85,22 @@ Some files carry the wrong title, or none. If you're allowed to change the book:
 Everyone who can see the book sees the correction. The file itself isn't changed, and **Use the book's own details**
 undoes it.
 
+### Renaming an author
+
+The same author can show up twice under two spellings, such as "Le Guin, Ursula" and "Ursula K. Le Guin". You can fix
+all of their books at once:
+
+1. Open the **Authors** tab and tap the author.
+2. Tap **Rename author**, the pencil button at the top.
+3. Type the name you want and tap **Rename**.
+
+To join two spellings, type the other one. Quark says that name is already an author and how many books would move there.
+
+Only the books you're allowed to change are renamed. Quark says how many it left alone. Everyone who can see the renamed
+books sees the new name, and the files themselves aren't changed. **Undo** shows for a few seconds afterward.
+
+A book you add later with the old spelling shows under the old name again.
+
 ## Reading a book
 
 You can turn pages by tapping, swiping, or using the arrow keys, Space, and Page Up and Page Down. The bar along the
@@ -167,8 +183,6 @@ the times and streaks. It keeps your places, finished books, and notes.
 
 ## If something goes wrong
 
-- **A PDF says "Couldn't open the file."** Quark v0.72.0 has a fault that can stop PDFs from opening in a web browser.
-  Nothing is wrong with your PDF. Tap **More**, then **Download**, or open it in the phone app.
 - **"No books yet."** There are no books you can open on any drive. Tap **Add books**.
 - **"Couldn't load your books."** Tap **Retry**. If it keeps happening, check that your Quark is switched on and
   connected.
@@ -178,6 +192,7 @@ the times and streaks. It keeps your places, finished books, and notes.
 - **"1 file isn't a book, so it wasn't added."** **Add books** doesn't take that kind of file. For FictionBook files,
   use **Upload** in Files.
 - **The title or cover is wrong.** See [Fixing a title or a cover](#fixing-a-title-or-a-cover).
+- **An author is listed twice.** See [Renaming an author](#renaming-an-author).
 
 ## Related
 
@@ -189,7 +204,7 @@ the times and streaks. It keeps your places, finished books, and notes.
 ## Nerd Notes
 
 Checked against quark v0.72.0, by running the release for the library, the EPUB, FB2, comic, and audiobook readers, and
-the refusals, and by reading its code and tests for the rest.
+the refusals, and by reading its code and tests for the rest. Renaming an author was checked against the v0.73.0 code.
 
 **The library.** `GET /api/v0/books` lists the books the caller can read on every managed drive. It takes `sort`
 (`recent`, `title`, `author`, `added`), `q`, `status` (`unread`, `reading`, `finished`), `format`, and `limit` with
@@ -209,6 +224,10 @@ the refusals, and by reading its code and tests for the rest.
 - A Calibre `metadata.opf` beside a book is read over the book's own details, and a `cover.jpg` can be its cover. A
   correction made in Quark beats both. Corrections live in `book_edits`, through `/api/v0/books/edits` and
   `/api/v0/books/cover`, and need write access to the book. A chosen cover can be at most 10 MB.
+- `POST /api/v0/books/authors/rename` takes `{"from", "to"}` and corrects every book by `from` that the caller can write
+  to, in one transaction. `from` matches without regard to capitals, and a `to` the library already has merges the two.
+  Each book keeps its other authors. The answer has `changed`, `leftAlone` (books the caller can only read), and
+  `before`, which `POST /api/v0/books/authors/rename/undo` takes back. More than 1,000 books to change is a `400`.
 - An account keeps up to 200 collections (`/api/v0/books/collections`).
 
 **The book reader.** The page is `/read/<path>`, with `?serial=` for an attached drive. It reads
@@ -218,8 +237,7 @@ Nothing in the book is run, and nothing is fetched from the web. A locked or fix
 inside one book.
 
 **PDFs.** The reader is at `/view/<path>` and uses PDFium, which ships inside the app. It asks for byte ranges, so a
-large PDF opens before it has all arrived, and search runs on the device. The v0.72.0 fault: a browser on the Quark's
-own address hands the PDF worker a relative URL, which the worker can't resolve.
+large PDF opens before it has all arrived, and search runs on the device.
 
 **Comics.** `GET /api/v0/books/comic` lists the pages and `/books/comic/page` serves one. `.cbr`, `.cb7`, and `.cbt` are
 unpacked once into a size-limited cache on the Quark. `<Manga>Yes</Manga>` in `ComicInfo.xml` turns on right to left.
