@@ -194,6 +194,7 @@ nav a:hover {
 @media (max-width: 760px) {
   .bar {
     justify-content: space-between;
+    gap: 0.5rem;
   }
 
   .menu-toggle {
@@ -240,6 +241,13 @@ nav a:hover {
 
   nav a:last-child {
     border-bottom: none;
+  }
+}
+
+/* Room for the wordmark, the button and the menu on the narrowest phones. */
+@media (max-width: 360px) {
+  .cta {
+    padding: 0 0.6rem;
   }
 }
 </style>

@@ -2,7 +2,7 @@ import { mount } from "@vue/test-utils";
 import { describe, expect, it } from "vitest";
 
 import LandingPage from "../LandingPage.vue";
-import { hero, repoUrl } from "~/data/copy";
+import { callToAction, hero, masthead, repoUrl } from "~/data/copy";
 
 describe("LandingPage", () => {
   it("leads with the hero headline", () => {
@@ -14,6 +14,12 @@ describe("LandingPage", () => {
     const wrapper = mount(LandingPage);
     expect(wrapper.findAll("h1")).toHaveLength(1);
     expect(wrapper.findAll("section")).toHaveLength(7);
+  });
+
+  it("calls the signup page a waitlist everywhere, because Quark is not out yet", () => {
+    for (const link of [masthead.cta, hero.primary, callToAction.action]) {
+      expect(link).toEqual({ label: "Join the waitlist", href: "/signup" });
+    }
   });
 
   it("links out to the product repository", () => {
