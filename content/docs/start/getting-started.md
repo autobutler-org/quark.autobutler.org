@@ -269,7 +269,8 @@ The vault keeps the logins you would rather not memorize. Everyone on your Quark
 password you already sign in with, so there is no second password to remember.
 
 Your vault is locked on your own phone or computer before anything is saved to the Quark. The Quark only keeps the
-locked copy, so nobody else in the house can open your vault, an admin included.
+locked copy, and nobody else in the house, an admin included, can open it through Quark.
+[Good to know](/docs/vault#good-to-know) on the Vault page says what that promise rests on.
 
 To set it up, open **Vault** from the app drawer, or tap **Open Vault** on the welcome card. Type your sign-in password.
 Add your recovery phrase too, so a forgotten password doesn't cost you the vault. See [Vault](/docs/vault) for the
