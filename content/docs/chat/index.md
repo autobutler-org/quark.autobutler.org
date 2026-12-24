@@ -62,8 +62,9 @@ in a person's menu in **Settings → People**.
 A direct message is not a channel:
 
 - It has no name, and nobody can leave it or delete it.
-- The people in it never change. Its settings are **Add people** and
-  [**Auto-delete messages**](/docs/chat#auto-delete-messages). **Add people** starts a new conversation with everyone
+- The people in it never change. Its settings are **Add people**,
+  [**Auto-delete messages**](/docs/chat#auto-delete-messages) and, on a phone,
+  [**Mute alerts**](/docs/chat#alerts-on-your-phone). **Add people** starts a new conversation with everyone
   plus the newcomer. The new conversation begins with a line such as "ada started this conversation by adding people
   to an earlier one. Messages from before stay there." The newcomer never reads the earlier messages.
 - An admin who is not in it does not see it in Chat and can't open it.
@@ -182,19 +183,27 @@ or in the app. Only the person who wrote a message can edit it. A poll can't be 
 search box. Tap a reaction under a message to add yours. Tap it again to take it back.
 
 **Mentions.** Type `@` and the first letters of a name, then pick the person from the list. Their name is highlighted
-in the message, and the whole message is highlighted for them. A mention does not send a notification.
+in the message, and the whole message is highlighted for them. A mention sends no alert of its own. On a phone, any new
+message can show one. See [Alerts on your phone](/docs/chat#alerts-on-your-phone).
 
 **@everyone.** `@everyone` mentions every member of the channel at once. It only works from someone with the
-**Mention everyone** permission, which Moderators and Owners have. From anyone else, it shows as plain text. It does
-not send a notification either.
+**Mention everyone** permission, which Moderators and Owners have. From anyone else, it shows as plain text. It sends
+no alert of its own either.
 
 **Typing.** While someone is writing, a line above the box says so: "carol is typing", "carol and dave are typing",
 or "Several people are typing". It goes away after a few seconds, or when the message arrives. It shows who is
 typing, never what.
 
-**Search.** Tap the magnifier in the channel's header, **Search messages**. Search runs on your device, over the
-messages already loaded there. Tap **Load older messages** to look further back. Your Quark never sees what you search
-for.
+**Search.** Tap the magnifier in the channel's header, **Search messages**. Search runs on your device, one channel at a
+time. Your Quark never sees what you search for. How far back it looks depends on where you are:
+
+- **In the phone and desktop apps**, it searches the messages saved on that device: the ones you have opened there,
+  even if they are not on screen now. Tap **Save older messages** to add the rest of the channel. Tap a match to go to
+  it. [What your device keeps](/docs/chat#what-your-device-keeps) says how they are stored.
+- **In a browser**, it searches only the messages loaded on the page. Tap **Load older messages** to look further back.
+  Nothing is saved, so a reload starts again.
+
+The line under the search box says which it is, such as "2 matches in the messages saved on this device."
 
 A few limits:
 
@@ -240,6 +249,29 @@ To take one off, open its menu and choose **Remove from saved**.
 - It points at the message. It does not keep a copy. If the message is deleted, by hand or by auto-delete, it leaves your
   list too.
 - If you leave a channel or are removed, what you saved there comes off your list. Joining again does not bring it back.
+
+### Alerts on your phone
+
+The iPhone and Android apps can show an alert when a message arrives in a channel you are not looking at. It works only
+while Quark is open. **A closed app gets no chat alerts.** A phone also pauses an app soon after you leave it, and a
+paused app gets none either. The web and desktop apps show no chat alerts.
+
+1. Open **Chat** on your phone. The first time, it asks "Get chat alerts on this phone?"
+2. Tap **Allow alerts**, then allow them when the phone asks. **Not now** leaves them off.
+
+To turn them on later, open **Settings → Apps and notifications → Chat alerts** and tap **Allow alerts on this phone**.
+
+The alert says "New message" with the channel's name, or the names of the other people in a direct message. It never
+shows what the message says. Anyone who can see your screen can read those names. Tap the alert to open the channel.
+
+You get no alert for your own messages, for ones you already read on another device, or for replies in a side
+conversation you are not part of.
+
+- **To quiet one channel or direct message**, tap the gear beside its name on your phone and choose **Mute alerts**.
+  **Unmute alerts** brings them back.
+- **To quiet them all**, turn on **Do Not Disturb** under **Settings → Apps and notifications → Chat alerts**.
+
+Both follow your account to every phone you use. Unread counts carry on as usual.
 
 ### Attachments
 
@@ -363,10 +395,12 @@ Tap the gear beside the channel's name. What you see depends on your role:
 - **Edit name and topic**. The same window has **Slow mode** and **New members see earlier messages**.
 - **Auto-delete messages**: have old messages deleted on their own
 - **Members**: add people or groups, change their role, or remove them
+- **Mute alerts**, on a phone: stop [alerts](/docs/chat#alerts-on-your-phone) from this channel, for you only
 - **Leave channel**
 - **Delete channel for everyone**: type the channel's name to confirm. Its messages are gone for everyone.
 
-`general` can't be left or deleted. A direct message has only **Add people** and **Auto-delete messages**.
+`general` can't be left or deleted. A direct message has only **Add people**, **Auto-delete messages** and, on a phone,
+**Mute alerts**.
 
 ### Slow mode
 
@@ -407,6 +441,7 @@ reactions go with them.
 - Age counts from when a message was sent. Editing it does not keep it longer.
 - It can't reach copies kept elsewhere. A backup made earlier still has the messages, and so does anything someone saved,
   forwarded to another channel, or took a screenshot of.
+- Copies a phone or desktop app kept for search go too, once that app next connects to your Quark and loads its channels.
 - To stop, choose **Off: keep messages**. That does not bring anything back.
 
 ### New members and earlier messages
@@ -576,12 +611,14 @@ These are not locked. Your Quark, and anyone who controls it, can see them:
 - that someone is typing in a channel, and when. Quark keeps no record of it.
 - how far each person has read in each channel and each side conversation
 - which messages you saved, and when
+- which channels you muted alerts for, and whether **Do Not Disturb** is on
 - a channel's auto-delete setting
 - channel names and topics, and a channel's slow mode and earlier-messages settings. Admins can see the names and
   topics of private channels they are not in.
 
 When someone leaves a channel or is removed, the channel gets a new key. They can't read anything sent after that.
-Messages they already downloaded stay with them.
+Nothing can take back what they already downloaded or copied. The messages their app saved for search stay until it next
+loads its channels.
 
 Being an admin doesn't open old messages. An admin who adds themselves to a channel gets no key to what was said
 before, and the members see them join. **Regenerate channel keys** makes a new key. It does not open messages sent
@@ -589,6 +626,27 @@ under an earlier one.
 
 Direct messages get no admin view at all. An admin who is not in a direct message does not see it listed, can't open
 it, and can't change it.
+
+### What your device keeps
+
+So that search can look back, the phone and desktop apps save the text of the channel messages and direct messages you
+open. Before v0.73.0, the apps saved no message text on your device. For each message, the app keeps the text, who wrote
+it and when. Attached files are not part of it.
+
+- **It is one locked file on that device.** It opens only while Chat is unlocked in the app. The file is no use on its
+  own.
+- **It stays there.** It is not sent to your Quark or to your other devices, and iCloud and Android backups leave it
+  out.
+- **Signing out deletes it.** So does removing the Quark from the app.
+- **Deleted and edited messages are dropped** as the app hears about them. A device that is offline doesn't hear, so it
+  can still find a message someone has deleted since.
+- **It doesn't protect a phone or computer that is signed in.** The apps keep Chat unlocked while you are signed in, so
+  anyone who can use the app can search these messages. So can someone who takes both the app's files and the keys the
+  device keeps for it. Use a screen lock.
+- **It has a size limit.** When the file is full, the oldest messages go first. The phone may also clear it to free up
+  space. It fills again as you read.
+
+A browser saves none of this. Neither does a Linux computer with no keyring, the system's own store for keys.
 
 ### Backups
 
@@ -620,7 +678,8 @@ Chat is honest about what it can't protect against yet:
   [comparing safety numbers](/docs/chat#check-that-you-are-talking-to-the-right-person) rules that out, and it can't be
   done in an anonymous channel.
 - **A signed-in device can read chat.** The apps keep your keys open while you are signed in. Anyone who can use your
-  signed-in phone or computer can read your messages.
+  signed-in phone or computer can read your messages, and search the ones
+  [saved on it](/docs/chat#what-your-device-keeps).
 - **Nothing proves who wrote a message.** A tampered Quark could replay or reorder messages in a channel, or put a
   different name on one. A member of the channel could also write a message that looks like it came from someone
   else, since every member holds the same key.
@@ -636,10 +695,11 @@ Chat is honest about what it can't protect against yet:
 
 ## Nerd Notes
 
-Checked against quark v0.72.0, by reading its source and docs. Quark's own write-up is
-[`docs/chat-security.md`](https://github.com/autobutler-org/quark/blob/v0.72.0/docs/chat-security.md); the user
+Checked against quark v0.72.0, by reading its source and docs. Search and chat alerts were checked against v0.73.0.
+Quark's own write-up is
+[`docs/chat-security.md`](https://github.com/autobutler-org/quark/blob/v0.73.0/docs/chat-security.md); the user
 journeys are
-[`docs/user-journeys/chat.md`](https://github.com/autobutler-org/quark/blob/v0.72.0/docs/user-journeys/chat.md). Where
+[`docs/user-journeys/chat.md`](https://github.com/autobutler-org/quark/blob/v0.73.0/docs/user-journeys/chat.md). Where
 this page and `chat-security.md` differ, `chat-security.md` is right.
 
 **Not a beta any more.** Chat left beta in v0.54.0 (quark #3327). The beta flag registry
@@ -758,12 +818,37 @@ member may hold. A newcomer sets `rotationNeeded`, is pending only for versions 
 of an earlier version is refused with 400. The Quark serves them only messages sealed from their join point on.
 Messages sent between the join and the rotation stay closed to them. Turning it off drops every join point.
 
-**Mentions, search and unread counts.** A mention is only the text `@name` inside the ciphertext. The app finds it after
+**Search.** In a browser, search runs in memory over the decrypted messages a channel has loaded, and writes nothing to
+disk. On phones and desktops it runs over a saved index (`ChatSearchIndexController`, since v0.73.0, quark #5262): the
+text, author id, time and id of each message the app opened, with a sticker's name or a poll's question in place of
+text.
+
+- **The file:** one per Quark, in the app's cache directory, sealed whole with XChaCha20-Poly1305 and named by a hash of
+  the host.
+- **The key:** keyed BLAKE2b over the unlocked chat identity's seeds, under 32 random bytes held in the platform keystore
+  for this device only (`ChatCrypto.searchIndexKey`). The file, even with those bytes, opens nothing without the
+  identity. The native apps keep the identity's seeds in the same keystore while signed in, so the keystore and the
+  app's files together do open it.
+- **Limits:** about 4 million characters (`ChatConfig.searchIndexMaxChars`), oldest dropped first. With no working
+  keystore, nothing is saved and search works as in a browser.
+- **Staying current:** `chat_message_deleted` and `chat_message_edited` drop the old text. Opening search compares the
+  saved messages with the Quark's, so events missed while away are caught. Loading the channel list drops channels the
+  account can no longer read, and messages past a channel's auto-delete period.
+- **Requests:** no route takes the index or a query. **Save older messages** pages through
+  `GET /api/v0/chat/channels/:id/messages`.
+
+**Alerts.** `ChatAlertsController` (since v0.73.0, quark #5259) raises a local notification on iOS and Android from
+`chat_message_created` on the `/api/v0/events` socket the app already holds. There is no Firebase, APNs or push relay. It
+never decrypts the message. Each channel has one alert, and a newer message replaces it. It reads the account's settings
+and channel list for each message, and shows nothing if it can't. Mutes and Do Not Disturb are `mutedChatChannels` (at
+most 500 ids) and `chatDoNotDisturb` in `PUT /api/v0/settings/me`, in plaintext.
+
+**Mentions and unread counts.** A mention is only the text `@name` inside the ciphertext. The app finds it after
 decrypting, so the Quark never learns who was mentioned. `@everyone` is honored by each reader's app only when the
-author holds `mention_everyone`; the Quark stores that permission and can't enforce it. Search runs in memory over the
-decrypted messages a channel has loaded, and writes nothing to disk. Read markers are a message id per account per
-channel, and per account per side conversation; `GET /api/v0/chat/channels` carries `unreadCount`, `branchUnreadCount`
-and `otherBranchUnreadCount`. The "@" count is worked out on the device, from the newest page of each unread channel.
+author holds `mention_everyone`; the Quark stores that permission and can't enforce it. Read markers are a message id
+per account per channel, and per account per side conversation; `GET /api/v0/chat/channels` carries `unreadCount`,
+`branchUnreadCount` and `otherBranchUnreadCount`. The "@" count is worked out on the device, from the newest page of
+each unread channel.
 
 **Rate limits.** Posting a message, creating a key version, uploading grants and moving a read marker are each limited
 per account and per route: a burst of 100, then 10 a second (`ChatWriteRate`, `ChatWriteBurst` in `pkg/util/deputil`).
@@ -809,4 +894,5 @@ since, or one with no `.mac` is refused.
 swapped before first contact is caught only by comparing safety numbers; the web app's crypto code is served by the
 Quark; to a device that has never signed in to an account there, a compromised Quark can claim the account is `legacy`
 and get its raw password once; phrases made before #2783 are six words (48 bits); and the native apps keep the
-unwrapped seeds in the platform keystore while signed in.
+unwrapped seeds in the platform keystore while signed in. Together with the app's files, those also open the saved
+search index.

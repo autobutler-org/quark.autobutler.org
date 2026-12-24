@@ -124,7 +124,7 @@ backup settings, and **Remote access privacy & security** is on the **Remote acc
 without being able to read them. It can still see who is in a channel, who sent a message, and when.
 [What stays private](/docs/chat#what-stays-private) has the full list.
 
-Three things are worth knowing:
+Five things are worth knowing:
 
 - **You can check who you are talking to.** Compare a safety number with the other person, face to face or on a call. That
   proves nobody swapped their key. If a key changes later, Quark warns you and stops sharing keys with that person until
@@ -133,6 +133,11 @@ Three things are worth knowing:
 - **Old messages can delete themselves.** A channel can delete messages after a number of days you pick. It can't reach
   a backup you already made, or a copy someone kept. See [Auto-delete messages](/docs/chat#auto-delete-messages).
 - **Anyone using your signed-in phone or computer can read your chat.** Keep a screen lock on.
+- **The phone and desktop apps save the messages you open, so you can search them.** They sit in one locked file on that
+  device, which opens only while Chat is unlocked there. It never goes to your Quark, and signing out deletes it. A
+  browser saves none. See [What your device keeps](/docs/chat#what-your-device-keeps).
+- **Alerts on your phone never show a message.** They show the channel's name, or the names of the people in a direct
+  message, and only while Quark is open. Nothing goes through Apple's or Google's push services.
 
 ---
 
@@ -329,7 +334,8 @@ yet"}`.
   drive's encrypted restic repository, with a `.mac` that binds the dump to the Quark that wrote it.
 
 **Chat.** Checked against quark v0.72.0. Channel keys are sealed with X-Wing (X25519 and ML-KEM-768), and each device pins
-the public keys it has seen. [Chat's Nerd Notes](/docs/chat#nerd-notes) has the details.
+the public keys it has seen. The search index that phone and desktop apps keep, and phone alerts, were checked against
+v0.73.0. [Chat's Nerd Notes](/docs/chat#nerd-notes) has the details.
 
 **App logs.** Checked against quark v0.72.0 (`lib/utils/app_log.dart`). The log is at most 1 MiB: one 512 KiB file and the
 one rotated out before it. `redactLogText` runs when an entry is written and again in `AppLog.readForSharing()`, the
