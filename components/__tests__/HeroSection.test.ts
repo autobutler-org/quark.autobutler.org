@@ -5,10 +5,11 @@ import HeroSection from "../HeroSection.vue";
 import { hero, repoUrl } from "~/data/copy";
 
 describe("HeroSection", () => {
-  it("renders the headline and lede", () => {
+  it("follows the headline with a question and its one-sentence answer", () => {
     const wrapper = mount(HeroSection);
     expect(wrapper.get("h1").text()).toBe(hero.headline);
-    expect(wrapper.get(".subhead").text()).toBe(hero.subhead);
+    expect(wrapper.get("h2").text()).toBe("What is Quark?");
+    expect(wrapper.get("h2 + p").text()).toBe(hero.definition);
     expect(wrapper.text()).toContain(hero.lede);
   });
 

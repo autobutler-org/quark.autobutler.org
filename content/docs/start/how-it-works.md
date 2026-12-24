@@ -8,6 +8,8 @@ navigation:
 
 # How Quark Works
 
+## How does Quark keep my photos private?
+
 Quark is a small device on your home network. It stores your files on drives you own. By default, your content stays on
 hardware you control.
 

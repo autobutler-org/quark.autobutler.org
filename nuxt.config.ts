@@ -1,3 +1,4 @@
+import { definition } from "./data/copy";
 import { docsRedirects } from "./data/docsRedirects";
 import { gitLastModified } from "./scripts/gitLastModified";
 import { redirectPage } from "./utils/redirectPage";
@@ -54,8 +55,7 @@ export default defineNuxtConfig({
       meta: [
         {
           name: "description",
-          content:
-            "Quark plugs into your router and gives you a private home cloud. Keep photos and files on storage in your home: open source, no subscription.",
+          content: definition,
         },
         { property: "og:site_name", content: "Quark" },
         { property: "og:type", content: "website" },
@@ -65,8 +65,7 @@ export default defineNuxtConfig({
         },
         {
           property: "og:description",
-          content:
-            "Quark plugs into your router and gives you a private home cloud. Keep photos and files on storage in your home: open source, no subscription.",
+          content: definition,
         },
         { property: "og:url", content: "https://quark.autobutler.org" },
         { property: "og:image", content: "https://quark.autobutler.org/quark.png" },
@@ -80,8 +79,7 @@ export default defineNuxtConfig({
         },
         {
           name: "twitter:description",
-          content:
-            "Quark plugs into your router and gives you a private home cloud. Keep photos and files on storage in your home: open source, no subscription.",
+          content: definition,
         },
         { name: "twitter:image", content: "https://quark.autobutler.org/quark.png" },
         { name: "theme-color", content: "#f7f6f3", media: "(prefers-color-scheme: light)" },

@@ -205,6 +205,11 @@ setup>` SFCs), statically generated (`nuxt generate`) and served as static
   sentences. Concrete claims over adjectives.
 - Only describe features Quark actually ships. Check the product repository's
   `README.md` and `docs/user-journeys/` before adding a capability to the page.
+- Facts that change (launch timing, what is in testing) carry an "As of" month,
+  from `factsAsOf` in `data/copy.ts`. With each Quark release, recheck those
+  facts and then update the month.
+- `definition` in `data/copy.ts` is the one-sentence answer to "What is
+  Quark?". The hero, meta description, JSON-LD and `llms.txt` all share it.
 - Do not invent prices, dates, availability, testimonials, or metrics.
 - Keep marketing claims consistent with the license and funding model: MIT,
   open source, no subscription, no venture capital.

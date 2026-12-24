@@ -61,6 +61,14 @@ describe("generated site", () => {
       expect(types(read("index.html"))).toEqual(["SoftwareApplication", "WebSite"]);
     });
 
+    it("defines Quark in the same words on the page, in its metadata and in llms.txt", () => {
+      const html = read("index.html");
+      expect(/<h2[^>]*>([^<]*)</.exec(html)?.[1]).toBe(hero.question);
+      expect(text(html)).toContain(`<meta name="description" content="${hero.definition}">`);
+      expect(jsonLd(html)[0]?.description).toBe(hero.definition);
+      expect(read("llms.txt")).toContain(`> ${hero.definition}`);
+    });
+
     it("states the launch facts on /signup without JavaScript", () => {
       const page = text(read("signup/index.html"));
       expect(page).toContain(signup.heading);
