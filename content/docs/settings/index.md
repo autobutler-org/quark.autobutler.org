@@ -71,6 +71,7 @@ auto-refresh interval. After that the account keeps its own, and the admin's lat
 - **Backend hosts**: the Quarks this app knows about. Add one, edit it, remove it, or tap one to switch to it. See
   [Adding a Quark by name](#adding-a-quark-by-name) below.
 - **Phone backup**: in the iPhone and Android apps only. Backs up the photos on this phone to your Quark.
+  It starts switched off. See [Phone Backup](/docs/photos/phone-backup).
 - **Photos on this device**: in the phone and desktop apps, not in a web browser. Photos you open are kept on the
   device, so they open quickly and without a connection. See [Photos kept on a device](#photos-kept-on-a-device) below.
 - **Albums kept on this device**: in the phone and desktop apps. The albums you chose to keep for looking at with no
