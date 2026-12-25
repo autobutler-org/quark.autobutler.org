@@ -55,6 +55,24 @@ They need to be on your home WiFi to open the link. See [Where the link works](#
 Anyone who has the link can download the item without signing in. [Share links](#share-links) says what they get, and
 how to stop it.
 
+### Invite someone
+
+The easiest way to add a person is to invite them. They choose their own password, and you never see it.
+
+1. Open **Settings → People** and tap **Invite**.
+2. Choose a username for them. Leave the apps as they are, or turn off the ones they don't need.
+3. Quark shows a square code, a link and a code to type. Let them scan the square, or send them the link. It's shown
+   only once, works once, and lasts 7 days.
+
+They open it at home, on your WiFi. Quark says **Welcome**, and they choose a password and write down their 16 recovery
+words. In the phone app, Quark then offers to back up the phone's photos. They land in Photos, already signed in.
+
+If scanning doesn't work, they can tap **Have an invitation?** on the sign-in page and paste the link or the code.
+
+Until it's used, the invitation is listed under **Pending invitations** in **Settings → People**. **Cancel** stops it
+working. If the link gets lost, cancel it and send a new one. Invitations work even when account requests are turned
+off.
+
 ### Ask for an account
 
 Account requests are on unless an admin has turned them off.
@@ -228,13 +246,13 @@ If you are the only admin, the sheet screen says so and offers **Name a second a
 An admin decides which apps each account can open. Out of the box, every account can open all of them, and updating to
 a version with this feature takes nothing away from anyone.
 
-There are nine switches: **Files**, **Photos**, **Calendar**, **Docs**, **Sheets**, **Slides**, **Books**, **Chat** and
-**Vault**. The others follow along:
+Every app in the drawer has its own switch, **Music**, **Videos** and **Feeds** included. Those three used to come along
+with other apps. Updating to v0.74.0 turned them on for everyone who had them, and you can now turn them off.
 
-- **Music** comes with **Files**.
-- **Videos** comes with **Files** or **Photos**.
-- **Feeds** comes with any app.
-- **Settings** is always there. An admin always reaches every section of it, even with no apps turned on.
+**Trash** and **Settings** have no switch. An admin always reaches every section of Settings, even with no apps turned
+on.
+
+An account with Music or Videos but not Files can still play what is in the folders it's allowed to open.
 
 ### Default apps
 
@@ -558,6 +576,9 @@ Deleting an account deletes its picture.
 
 ## If something goes wrong
 
+**"This invitation has expired or has already been used."** Invitations last 7 days and work once. Ask an admin for a
+new one.
+
 **The new account cannot sign in yet.** If the request is still waiting, Quark says "Your account request hasn't been
 approved yet. Ask an admin of this Quark." An admin approves or denies it under **Requests** in
 **Settings → People**.
@@ -631,6 +652,10 @@ default keeps the account following it.
 - `DELETE /api/v0/admin/users/:username/apps`: go back to the default
 - `PUT /api/v0/admin/approve/:username`: takes `apps` and `landingApp`
 - `PUT /api/v0/users/me/landing-app`: the person's own opening app and pins
+
+**Invitations.** Checked against quark v0.74.0, by inviting and joining in the web app. The phone's photo backup step
+was read from the source. The Quark stores only a SHA-256 hash of the code. A waiting invitation holds its username, and
+canceling frees it.
 
 **Where files live.** On the internal drive, a home is `users/<username>` and a group's folder is
 `groups/<group name>`. The built-in group is `groups/everyone`. Members land on their home. Admins land at the drive
@@ -783,5 +808,5 @@ turns it on and `DELETE` turns it off. Both changes are admin-only. The buttons 
 don't see this section. The phone pause is a separate switch,
 **Remote access on this phone**, and it does not turn the household's remote access off.
 
-**Drawer.** The drawer lists the apps an account has, then **Settings**. **Vault** is one of the nine apps, and is on by
+**Drawer.** The drawer lists the apps an account has, then **Settings**. **Vault** is one of those apps, and is on by
 default.

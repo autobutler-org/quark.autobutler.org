@@ -86,6 +86,20 @@ auto-refresh interval. After that the account keeps its own, and the admin's lat
   computer it reads **Remote access on this computer**. The Mac and Windows apps say "Remote access isn't available in
   the desktop app yet. At home, Quark works as usual." in its place. On
   a phone, **Details for support** has a connection test and a report you can copy if you ask us for help.
+- **Connection speed**: in the apps, not in a web browser. See
+  [Check your connection speed](#check-your-connection-speed) below.
+
+### Check your connection speed
+
+If Quark feels slow somewhere, this shows how well your device reaches it from there.
+
+1. Open **Connection speed** and pick the network you're on: **Home Wi-Fi**, **Other Wi-Fi**, **Mobile data** or **Phone
+   hotspot**.
+2. Tap **Check this connection**. It takes up to half a minute and uses about 10 MB of data.
+
+Quark says how the device got through, how quickly your Quark answers, and what the speed is good for, such as photos,
+music or video. It keeps the last result for each network, so you can compare them. **Copy results** copies a report for
+support, with no names, keys or addresses in it.
 
 ### Adding a Quark by name
 
@@ -135,6 +149,11 @@ count against the size limit above.
 - **Calendar alerts**: in the iPhone and Android apps only. An alert on this phone when a calendar reminder is due.
 - **Chat alerts**: in the iPhone and Android apps, if your account has [Chat](/docs/chat). An alert on this phone when a
   message arrives, but only while Quark is open. **Do Not Disturb** stops them all.
+- **Chat nickname**: the name other people see on your [Chat](/docs/chat) messages.
+- **Public holidays**: which countries' holidays [Calendar](/docs/calendar) shows, for admins to choose. Everyone has
+  their own **Show holidays** switch.
+- **Online lyrics**: admins only. Lets [Music](/docs/music) ask an outside service for a song's words. It starts off.
+- **Password autofill**: in the Android app. Fills logins from your [Vault](/docs/vault) into websites and other apps.
 - **Photo downloads**: **Original** or **Most compatible (JPEG)**. It decides what **Download** saves for an iPhone
   HEIC photo. See [Photo downloads and photo details](#photo-downloads-and-photo-details) below.
 - **Photo details in downloads**: two switches, **Remove location from photos I download** and **Also remove camera
@@ -214,6 +233,8 @@ From top to bottom:
   down. Replace any copy you put away somewhere safe.
 - **Sign out**.
 - **Sessions**: every place your account is signed in. Sign out one of them, or tap **Sign out everywhere else**.
+- **Reading apps & e-readers** and **Music player apps**: passwords for other apps that open your books or play your
+  music. Each shows only if your account has that app. See [Books](/docs/books) and [Music](/docs/music).
 - **Share links**: the links you made that open a file or folder without signing in. Each shows when it expires, whether
   it has a password, and how many times it was opened. **Extend** gives it more time, and **Remove** stops it at once.
   Admins see everyone's links. You make a link from **Share…** on the file or folder. A folder published as a website
@@ -236,6 +257,11 @@ to your other devices. A link to a photo or a file still opens where it points.
 
 If an admin later turns that app off for you, Quark opens on the first app you do have. Your choice comes back if the
 app does.
+
+### Put the drawer in your own order
+
+Open the drawer and hold an app for about a second, until it lifts. Drag it where you want it and let go. The order
+belongs to your account, so your other devices show it too.
 
 ### Pin apps to the top of the drawer
 
@@ -426,6 +452,14 @@ a phone and opens Appearance on a wide window. `/settings/general` opens `/setti
 the list. **Account and data** is `/settings/account-and-data`, **Automatic updates** is
 `/settings/maintenance/updates`, and the API Explorer is `/settings/api-explorer`; it needs sign-in and is not
 admin-only.
+
+**New in v0.74.0.** Read from its source: **Connection speed**, the drawer order, autofill. The rest was checked in the
+web app. The drawer order is `drawerOrder` in `PUT /api/v0/settings/me`.
+
+**Network drive.** v0.74.0 has a WebDAV server at `/dav/` for Finder, File Explorer and Android file apps, but no screen
+for it yet. An admin turns it on with `PUT /api/v0/settings/network-drive`. It takes only a device password with a
+WebDAV scope, `dav:read` or `dav:read-write`, made at `POST /api/v0/auth/device-passwords`. `GET /api/v0/webdav/info`
+has the address and steps. It needs HTTPS, and a file deleted there goes to Trash.
 
 **The live rows.** `GET /api/v0/settings/summary` (since v0.73.0) feeds the card and the rows in one request. Every
 signed-in account gets `healthy`, `alerts`, `diskFreeBytes` and `diskTotalBytes`. An admin also gets `pendingRequests`,
