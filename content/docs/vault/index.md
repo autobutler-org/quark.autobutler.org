@@ -10,7 +10,7 @@ navigation:
 
 The vault is where you keep logins you would rather not memorize. Each person on your Quark has their own. Yours opens
 with the password you already use to sign in. There is no second password, and there is no vault shared by the
-household.
+household. On a phone, you can also choose to open it with your face or fingerprint.
 
 Quark locks each login on your phone or computer before it saves anything. Your Quark keeps only that locked copy,
 and nobody else, an admin included, can open it through Quark. [Good to know](#good-to-know) says what that promise
@@ -50,6 +50,41 @@ hidden.
 Once it is open, it stays open while you move around Quark. It locks after 15 minutes without using it, when you tap
 **Lock vault**, and when you sign out. Locking forgets the open copy on this device. The locked copy on your Quark is
 left as it was.
+
+### Open it with your face or fingerprint
+
+In the iPhone and Android apps, you can open the vault with your face or fingerprint. It is off until you turn it on,
+and you turn it on separately on each phone. Browsers and the desktop apps always ask for the password.
+
+1. Set up or unlock the vault with your password.
+2. The vault says "Unlock your vault with your face or fingerprint on this device." Tap **Turn on**. **Not now** leaves
+   it off.
+3. If the phone asks, confirm with your face or fingerprint.
+
+If you don't see that line, open **More** in the top bar and choose **Turn on face or fingerprint unlock**. On a
+tablet, it is in the **Manage** menu, or a **Biometric unlock** button in the bar. If it isn't there, the phone has no
+face or fingerprint set up that Quark can use. An Android phone needs Android 10 or newer, and some Android phones have
+a face unlock that isn't secure enough to count.
+
+From then on, the phone asks for your face or fingerprint when you open **Vault**. If the vault has just locked, tap
+**Unlock**. **Use password instead** is always there.
+
+Before you turn it on, know this:
+
+- **Anyone whose face or fingerprint is set up on that phone can open your vault.** If someone else's is, leave this
+  off, or remove theirs first.
+- **It keeps the key to your vault on that phone.** The phone's own security keeps the key locked, and releases it only
+  after a face or fingerprint check. The phone's passcode alone won't open the vault. The key is not sent to your Quark.
+- **It doesn't replace your password.** You still need the password to sign in, and you still need your recovery phrase
+  if you forget it.
+- **Changing your password doesn't turn it off** on the phone where you change it.
+
+Quark asks for your password again if a face or fingerprint is added to the phone or removed from it. It says "Your
+fingerprints or face changed, so unlock with your password once." The same happens if you start your vault over on
+another device. After that, turn it on again if you want it.
+
+To stop using it, go back to the same place and choose **Turn off face or fingerprint unlock**. That deletes the key from
+the phone. So does signing out, or removing the Quark from the app.
 
 ### Where the buttons are
 
@@ -166,6 +201,8 @@ There is no admin recovery. The logins stay locked on your Quark.
 - The protection rests on the app you type your password into. In a web browser, that app is sent to you by your
   Quark, so someone who controls the Quark itself could change it to capture your password. The phone and desktop apps
   don't come from your Quark.
+- If you turn on [face or fingerprint unlock](#open-it-with-your-face-or-fingerprint), the vault on that phone is also
+  only as safe as the phone, and the faces and fingerprints set up on it.
 - Quark does not fill passwords into other websites.
 - The locked copy stays on your Quark. This is not a password product running on our servers.
 
@@ -178,7 +215,8 @@ There is no admin recovery. The logins stay locked on your Quark.
 
 ## Nerd Notes
 
-Checked against quark v0.72.0. The vault's crypto is the same as in v0.56.2.
+Checked against quark v0.72.0. Face or fingerprint unlock was checked against v0.73.0, by reading its source. How the
+vault is encrypted and stored on the Quark is the same as in v0.56.2.
 
 The household vault, one master password shared by every account, is gone. Migration `038_drop_household_vault` drops
 it. Migration `037_per_account_vault` is the model below. There is no master password.
@@ -228,7 +266,30 @@ Quark, so only the native apps are outside its reach. The same document notes th
 account is `legacy` and be sent the raw password at that sign-in.
 
 **Idle lock.** `VaultConfig.autoLockAfter` in `lib/utils/vault_config.dart` is 15 minutes. Lock, that idle time, and
-sign-out forget the key and the decrypted items on that device.
+sign-out drop the key and the decrypted items from memory. Lock and the idle time leave a key kept for face or
+fingerprint unlock in place. Sign-out deletes it.
+
+**Face or fingerprint unlock.** Opt-in, per account and per device, on iOS and Android only (since v0.73.0,
+quark #5291). It caches the unwrapped 32-byte vault key on the phone, over the `org.autobutler/vault_keystore` channel
+(`lib/services/vault_biometric_keystore.dart`). Nothing changes on the Quark: no route, no new wrap, and the server still
+holds only ciphertext and wrapped keys.
+
+- **iOS:** a Keychain item with `kSecAttrAccessibleWhenPasscodeSetThisDeviceOnly` and `.biometryCurrentSet`. It does not
+  sync through iCloud Keychain, is not in backups, and is removed if the device passcode is turned off. There is no
+  passcode fallback. The first launch after a fresh install clears any item an earlier install left.
+- **Android:** the key is sealed with an AES-256-GCM key in the Android Keystore, and the sealed file sits in the app's
+  no-backup directory. The Keystore key needs a `BIOMETRIC_STRONG` check for every use, must be hardware-backed, and
+  uses StrongBox where the phone has it. It needs Android 10 (API 29).
+- **Enrollment changes:** adding or removing a face or fingerprint invalidates the cached key on both, and the app
+  deletes it.
+- **Stale keys:** a 16-byte keyed BLAKE2b fingerprint of the vault key is kept beside it
+  (`AccountCrypto.vaultKeyFingerprint`, over `quark-vault-key-fingerprint-v1`). A key that doesn't match its fingerprint,
+  or that opens none of the account's items, is deleted, and the app asks for the password.
+- **Password changes:** a password change re-wraps the same vault key, so a cached key keeps working on the phone that
+  made the change. **Start over** makes a new key.
+- **In memory:** `AccountCrypto.importVaultKey` copies the key into a libsodium `SecureKey` and zeroes the buffer it came
+  in.
+- **Restored vaults:** a vault restored from a backup, and not opened since, takes the passwords first.
 
 **Layout.** `lib/widgets/vault/vault_bar_bottom.dart` is the second bar. Below `QuarkAppBarBottom.collapseBreakpoint`,
 860 px, it collapses into the **Manage** menu. On a phone-width bar the page drops it for the `+` button

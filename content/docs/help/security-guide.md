@@ -64,8 +64,8 @@ Know these three things first:
   the paper as carefully as the password.
 - **It covers typing your password.** Devices that are already signed in stay signed in. A phone or a spare screen you
   sign in by scanning a square is not asked for a code, because a device that is already signed in vouches for it.
-- **It does not lock your files or your vault.** The vault still opens with your password alone, on a device that is
-  signed in.
+- **It does not lock your files or your vault.** On a device that is signed in, the vault still opens with your password
+  alone, or with your face or fingerprint if you turned that on.
 
 ---
 
@@ -94,6 +94,12 @@ there. Until you do, a forgotten password means a fresh vault.
 
 Changing your password under **Settings → Account → Change password** keeps your vault. It opens with the new password
 from then on.
+
+In the iPhone and Android apps, you can choose to open the vault with your face or fingerprint. It is off until you turn
+it on, on each phone. The phone then keeps the key to your vault, and releases it only after that check. Anyone whose
+face or fingerprint is set up on the phone can open your vault, so don't turn it on for a phone where someone else's is.
+Browsers and the desktop apps always ask for the password. See
+[Open it with your face or fingerprint](/docs/vault#open-it-with-your-face-or-fingerprint).
 
 One more thing. **Export** saves a copy of your vault as a normal file that anyone can read. If a login has a passkey,
 **Export as JSON** includes the passkey's secret key too. Keep that file somewhere safe, and delete it when you are
@@ -364,6 +370,9 @@ yet"}`.
 - `GET`/`POST /api/v0/vault/items`, `GET`/`PUT`/`DELETE /api/v0/vault/items/:id`: ciphertext items.
 - `DELETE /api/v0/vault`: **Start over**.
 - `PUT /api/v0/auth/password` sends the vault key re-wrapped under the new password, in the same transaction.
+- Face or fingerprint unlock (since v0.73.0, iOS and Android, opt-in) keeps the unwrapped vault key in the iOS Keychain,
+  or sealed under an Android Keystore key, behind a biometric check. The Quark takes no part in it. See
+  [Vault's Nerd Notes](/docs/vault#nerd-notes).
 - Exports (`quark_vault.json`, `quark_vault.csv`) are written in the app, in plaintext.
 - A snapshot backup stores the vault and chat inside one PostgreSQL dump, `postgres_backup.dump`, in the backup
   drive's encrypted restic repository, with a `.mac` that binds the dump to the Quark that wrote it.
