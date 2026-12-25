@@ -252,7 +252,9 @@ hex characters). A session lasts 30 days without use, and at most 90 days from s
 | PATCH  | `/api/v0/storage/devices/rename?serial={serial}` | Rename a device                                          |
 | GET    | `/api/v0/version`                                | Installed version                                        |
 
-Every route sits under `/api/v0/`. The `v0` is part of the path, so keep it in your scripts. The full parameter list
+Every API route sits under `/api/v0/`. The `v0` is part of the path, so keep it in your scripts. Two routes outside it
+serve files with no sign-in: `/s/<token>` for a share link, and `/sites/<slug>/` for a folder published as a website.
+`/api/v0/shares` and `/api/v0/sites` manage them. See [Users](/docs/users#nerd-notes). The full parameter list
 for every route is in the OpenAPI document at `/openapi.json` on your Quark. `/swagger` redirects to `/docs`. The
 same reference is in the app, under **Settings → About → API Explorer**: browse every route, and try one signed in as
 yourself, with your own permissions. Anything other than a `GET` asks before it is sent, because it really changes

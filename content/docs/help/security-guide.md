@@ -203,9 +203,37 @@ Quark is built for your home network. It does not need the internet to do its jo
 until an admin turns it on in **Settings → Network and remote access**, and an admin can turn it off again at any time.
 
 Remote access is a private connection between your Quark and your own devices. It does not open anything on your
-router, and your files are not copied to us. Quark's own sign-in still checks every visit.
+router, and your files are not copied to us. Quark's own sign-in still applies, just as it does at home.
 
 If nobody in your house needs to reach Quark from outside, leave it off. Everything at home works the same either way.
+
+### Links that skip the sign-in
+
+Two kinds of sharing open files to people with no account and no Quark password. Neither exists until an owner of the
+file or folder, or an admin, makes one.
+
+- **A share link** downloads one file or folder. Anyone who has the link can use it, and can pass it on. It stops after
+  7 days unless you pick another time, and it can have a password. **Never** leaves it open until you remove it.
+- **A folder published as a website** can be opened by anyone who can reach your Quark. It has no password and no end
+  date, and its address can be guessed from the folder's name.
+
+On an ordinary home setup, "anyone who can reach your Quark" means anyone on your WiFi, visitors included. The links
+don't work away from home, even with remote access on. If you put your Quark on the public internet yourself, they are
+open to the internet.
+
+Photos marked private are left out of both. HEIC, TIFF and raw photos, videos, and the short video
+inside an Android motion photo keep the location they were taken at.
+
+To stay on the safe side:
+
+- Keep the 7-day limit, and add a password for anything personal. Send the password separately.
+- Look at **Settings → Account → Share links** now and then, and tap **Remove** on any you no longer need. An admin sees
+  everyone's links there.
+- Published folders are not in that list. To check one, open **Share…** on the folder and look at **Publish as a
+  website**.
+
+Turning off someone's account does not stop the links they made. Remove those yourself.
+[Sharing without an account](/docs/users#sharing-without-an-account) has the details.
 
 ---
 
@@ -231,7 +259,7 @@ This is not morbid. It is the same reason you leave a spare key with a neighbor.
 ## If you think someone got in
 
 Quark has no API keys or app passwords to hunt down. Getting in means a username and password, plus a code if you
-turned on [two-factor sign-in](/docs/users#two-factor-sign-in), or a username and recovery phrase. There are two
+turned on [two-factor sign-in](/docs/users#two-factor-sign-in), or a username and recovery phrase. There are three
 exceptions.
 
 - [SSH access](/docs/settings/ssh): if an admin turned it on, anyone holding an allowed key can get in too. Turn it off
@@ -239,6 +267,8 @@ exceptions.
 - A calendar link. If you copied the link under **Sync** in [Calendar](/docs/calendar) into another calendar app,
   that link works like being signed in on the device you copied it from, and anyone holding it can read the
   household calendar. Signing that device out ends it.
+- A share link or a published folder. These open one file or folder, not an account. See
+  [Links that skip the sign-in](#links-that-skip-the-sign-in).
 
 Then:
 
@@ -254,6 +284,7 @@ Then:
    for now.
 6. Change your WiFi password if your network was the likely way in.
 7. Look through your files for odd deletions, unfamiliar folders, or changes you did not make.
+8. Open **Settings → Account → Share links** and remove any link you don't recognize. An admin sees everyone's.
 
 If things look badly wrong, unplug Quark from your router. Nothing reaches it while it is off the network, and that buys
 you time to work out what happened.
@@ -277,7 +308,8 @@ To be direct about the limits:
   app you type your password into is honest. In a web browser, that app comes from your Quark, so someone who controls
   the Quark itself could change it. The phone and desktop apps don't come from your Quark.
 - It does not make your WiFi password safe to share. Someone on your network can reach Quark's sign-in screen, but
-  that is where they stop. Seeing your files still means knowing your password.
+  that is where they stop. Seeing your files still means knowing your password. The exceptions are anything you shared
+  with a [link or a published folder](#links-that-skip-the-sign-in).
 
 Knowing the limits helps you decide what to store and how.
 
@@ -340,6 +372,11 @@ secret with no label, quotes or known extension is not recognized. The shared fi
 **The calendar link.** `GET /api/v0/calendar/ical/url` returns a link to `GET /api/v0/calendar/ical` that carries the
 caller's own session token as `?token=`. The other calendar app presents it on every fetch, which keeps that session
 alive. Signing the session out ends the subscription. The feed is read-only.
+
+**Share links and published folders.** Checked against quark v0.73.0. `/s/<token>` and `/sites/<slug>/` serve household
+files with no session. A link's token is 32 random bytes, and its password is stored as a bcrypt hash.
+Published pages run in a browser sandbox, so they can't read a visitor's Quark session. The routes, limits and
+status codes are in [Users](/docs/users#nerd-notes).
 
 **Photos marked private are not encrypted.** A photo an account marks private leaves that account's own library,
 search, and albums until it types its password again (`POST /api/v0/photos/private/unlock`, open for 10 minutes on

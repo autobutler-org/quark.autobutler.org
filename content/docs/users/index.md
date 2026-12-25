@@ -16,8 +16,12 @@ other.
 
 Admins manage accounts, app access and groups in **Settings → People**.
 
-A share is between accounts on your Quark. It is not a public link. A spare screen can be signed in by scanning a
-square with a phone that is already signed in. See [On a spare screen](/docs/photos#on-a-spare-screen).
+Most sharing is between accounts on your Quark, and the other person signs in to see it. There are two exceptions, and
+both open files to people with no account: a [share link](#share-links), and a
+[folder published as a website](#publish-a-folder-as-a-website). Neither exists until someone makes one.
+
+A spare screen can be signed in by scanning a square with a phone that is already signed in. See
+[On a spare screen](/docs/photos#on-a-spare-screen).
 
 Away from home is a separate switch. Remote access stays off until an admin turns it on in **Settings → Network and
 remote access**. An
@@ -36,6 +40,19 @@ admin can turn it off again. On your home Wi-Fi, Quark works the same either way
 
 They find it under **Shared with me** in Files, once something has been shared with them. Each row says who shared it.
 An admin does not get that shortcut. An admin already sees every folder, from **All files**.
+
+### Share with someone who has no account
+
+They need to be on your home WiFi to open the link. See [Where the link works](#where-the-link-works).
+
+1. At home, open the file or folder's menu and choose **Share…**.
+2. Scroll down to **Share link**.
+3. Under **Link expires after**, pick **1 day**, **7 days**, **30 days** or **Never**. It starts on **7 days**.
+4. If you like, type a **Password (optional)**.
+5. Tap **Create link**, then copy the link and send it.
+
+Anyone who has the link can download the item without signing in. [Share links](#share-links) says what they get, and
+how to stop it.
 
 ### Ask for an account
 
@@ -266,6 +283,93 @@ sees "Only the owner or an admin can change sharing."
 it, as "Shared by" and their name. Shares you made for other people stay in your own files. An admin never gets this
 shortcut. They reach everything through **All files**.
 
+## Sharing without an account
+
+A share link and a published folder both skip the sign-in. Only an owner of the item, or an admin, can make one, and
+both are in the **Share…** sheet.
+
+### Where the link works
+
+A link opens only where your Quark can be reached. For most households that is your home network and nowhere else.
+
+- **At home:** any phone, tablet or computer on your WiFi can open it in a web browser, a visitor's included. The
+  browser may first show a warning about your Quark's certificate. [Connecting](/docs/start/connecting#why-the-browser-warns-you)
+  explains it.
+- **Away from home:** it doesn't open, even with [remote access](/docs/settings/remote-access) on. Remote access works
+  inside the Quark app, and these links open in a web browser.
+- **If someone in your household put your Quark on the public internet,** with a setup of their own, anyone on the
+  internet who has the address can open it too.
+
+Copy the link while you are at home. One copied away from home carries the address remote access uses, and it won't open
+on your WiFi. If that happened, copy it again at home.
+
+To send a photo to someone who isn't at your house, use
+[Send a copy](/docs/photos#sending-a-photo-to-someone-outside-your-quark) instead.
+
+### Share links
+
+**Who can open it.** Anyone who has the link, for as long as it lasts. They don't sign in, and Quark doesn't know who
+they are. If they pass the link on, it works for the next person too. A password helps with that: send it separately
+from the link.
+
+**What they get.** A download, and nothing else. They can't change, add or delete anything, or look around your Quark.
+
+- A file downloads as it is now, including any change you made since you created the link.
+- A folder downloads as one `.zip` with everything in it, including files added after you made the link.
+- Photos that anyone on your Quark marked private are left out. A link to a single private photo doesn't open.
+- JPEG, PNG and WebP photos lose their location. HEIC and TIFF photos, raw camera files and videos keep theirs. So does
+  the short video inside an Android motion photo.
+
+**How long it lasts.** 7 days, unless you pick something else. **Never** means it works until you remove it. After it
+expires, the visitor sees **This link has expired** and gets nothing.
+
+**Change or remove it.** The link is listed in the item's **Share…** sheet, and in **Settings → Account → Share links**.
+Both say when it expires and how many times it was opened.
+
+- **Extend** sets a new end date, counted from today. On an expired link the button says **Renew**. An expired link stays
+  in the list for 30 days, and then it is removed for good.
+- **Remove** stops the link at once. What someone already downloaded is theirs to keep.
+
+You can't add or change a password on a link you already made. Remove it and make a new one.
+
+In **Settings → Account → Share links** you see the links you made. An admin sees everyone's.
+
+**What else stops a link:**
+
+- Moving the item to Trash stops it. Restoring the item starts it again, if the link hasn't expired. Deleting the item
+  for good removes the link.
+- Deleting the account that made it removes the link. **Disable** does not: a disabled account's links keep working
+  until they expire or someone removes them.
+
+Renaming or moving the item does not stop the link. Neither does taking away the access of the person who made it.
+
+### Publish a folder as a website
+
+This shows a whole folder as web pages. It suits a family web page, or a folder of files for guests to look through.
+
+1. In **Files**, open the folder's menu and choose **Share…**.
+2. Scroll down to **Website** and turn on **Publish as a website**.
+3. Copy the address that appears under the switch.
+
+**Who can open it.** Anyone who can reach your Quark, which at home means everyone on your WiFi. There is no sign-in, no
+password and no end date. The address comes from the folder's name, such as `/sites/my-blog/`, so someone could guess it.
+Publish only what you would be happy for any guest to see.
+
+**What they see.** If the folder has a page named `index.html`, that opens first. Otherwise they see a list of the files,
+and can open any of them, in the folders inside it too. Files you add later show up as well. They can't change anything.
+
+**What is left out:** photos anyone marked private, files and folders whose names start with a dot, and shortcuts that
+lead out of the folder. Photo locations are removed the same way as for a share link, so the same files
+keep theirs.
+
+**Turn it off** with the same switch. The website stops at once, and the files stay. Moving the folder to Trash also takes
+the website down, and restoring the folder brings it back. Renaming or moving the folder keeps it running at the same
+address. So does disabling or deleting the account that published it.
+
+No page lists every published folder. To check one, open its **Share…** sheet and look at the switch.
+
+A whole drive, a home folder and a group's own folder can't have a link or be published. Pick a folder inside them.
+
 ## Passwords
 
 Change your own password under **Settings → Account → Change password**. Type your current password, then the new one
@@ -477,6 +581,39 @@ included, may grant on the `users` or `groups` folder itself (`ErrStructuralShar
 home folder or a group's folder is refused (`refuseHomeRoot` in `internal/server/api/v0/files/helpers.go`). The menu
 hides **Move/Rename** and **Delete** on those folders, and hides **Share…** on `users` and `groups`
 (`lib/widgets/file_browser/file_browser_view/file_menu.dart`).
+
+**Share links.** Checked against quark v0.73.0 (`internal/shares`). A link is a row in `share_links`, and is served at
+`/s/<token>`, outside `/api/v0` and with no session. The token is 32 random bytes. `GET`, `HEAD` and `POST` are
+answered; `POST` carries the password form. A script can send the password as `X-Share-Password`.
+
+| Route                        | What it does                                                                      |
+| ---------------------------- | --------------------------------------------------------------------------------- |
+| `GET /api/v0/shares`         | Your links, or every link for an admin. `serial` and `relPath` ask about one item |
+| `POST /api/v0/shares`        | Creates one. Body: `deviceSerial`, `relPath`, `expiresInSeconds`, `password`      |
+| `PATCH /api/v0/shares/<id>`  | Sets a new expiry from now, with `expiresInSeconds`. Works on an expired link     |
+| `DELETE /api/v0/shares/<id>` | Removes it                                                                        |
+
+`expiresInSeconds` defaults to 604800 (7 days) and goes up to one year. `0` never expires. A password is at most 72
+bytes and is stored as a bcrypt hash. An owner of the item, the link's creator or an admin can change or remove a link.
+
+An unknown or removed link is `404`, an expired one is `410`, and a missing or wrong password is `401`. Expiry is checked
+before the password and before any file is read. An hourly job deletes links that expired more than 30 days ago. Requests
+to `/s/` go through the limiter that sign-in uses, about 5 a second for each address with bursts of 10. A wrong link
+password has no lockout like the one on sign-in, so pick a long one.
+
+A file is sent as an attachment. A folder zip that holds photos whose location can't be removed ends with
+`location-not-removed.txt`. Files whose names start with a dot do go into the zip. The app builds the link from the
+address it is using at that moment (`ShareLinksService.resolveUrl`), which is the private network address while it is
+connected through remote access.
+
+**Published folders.** Checked against quark v0.73.0 (`internal/sites`, since v0.72.0). A row in `published_folders`
+maps a slug to a folder, served at `/sites/<slug>/` with no session. `GET`, `PUT` and `DELETE /api/v0/sites` read,
+publish and unpublish one folder. They need the Files app, and ownership of the folder or an admin. The slug is the
+folder's name in lowercase with dashes, plus a number if it is taken.
+
+Pages are sent with `Content-Security-Policy: sandbox`, without `allow-same-origin`, so a page can run scripts but can't
+read a visitor's Quark session. It also means no cookies and no `localStorage`. Links between pages have to be relative
+(`css/site.css`, not `/css/site.css`), because the site isn't at the top of the address.
 
 **Accounts.** These routes are admin-only. A member gets 403.
 

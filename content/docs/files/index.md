@@ -351,6 +351,20 @@ drive you just plugged in may take a while before its contents turn up.
 Photo search, which also looks at file names and does not stop at 500, is on the [Photos](/docs/photos) page.
 [Music](/docs/music) has its own search over song titles, artists, albums, and genres.
 
+## Sharing
+
+Choose **Share…** in a file or folder's menu to let someone else open it.
+
+- **Another account on your Quark** signs in as usual and finds it under **Shared with me**.
+- **Someone with no account** can use a **share link**, which downloads the item. It stops after 7 days unless you pick
+  another time, and it can have a password.
+- **Publish as a website**, on folders only, shows the folder as web pages to anyone who can reach your Quark. It has no
+  password and no end date.
+
+The last two skip the sign-in, so anyone who has the link or the address can open them. They work on your home network,
+not away from home. [Sharing without an account](/docs/users#sharing-without-an-account) says who can open what, what is
+left out, and how to turn each one off.
+
 ## Moving several things at once
 
 1. Tap **Select** in the Files top bar and tick the files and folders you want.
@@ -485,6 +499,7 @@ Deleting a file to Trash keeps its history. Restore the file and the history com
 - [Music](/docs/music): the songs among your files, by album, artist, and genre
 - [Books](/docs/books): your e-books, PDFs, comics, and audiobooks
 - [Trash](/docs/trash): putting a deleted file back
+- [Users and sharing](/docs/users#sharing): who can open a file you share
 - [Google Takeout](/docs/files/google-takeout): moving a Google export onto Quark
 - [Remote Access](/docs/settings/remote-access): using the phone apps away from home
 
