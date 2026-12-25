@@ -119,6 +119,17 @@ The buttons at the top:
 Press and hold a word, or drag across a passage, to **Highlight** it, add a **Note**, or **Copy** it. Tap a footnote
 number to read the note without leaving the page. Tap a picture to see it full screen.
 
+If you replace a book's file with a newer edition, your bookmarks follow their text to its new page. One whose text is
+gone stays in the **Notebook**, marked as not found in this edition.
+
+### Looking up a word
+
+Select up to four words and tap **Look up** to see what they mean without leaving the page. The dictionary lives on your
+Quark, so the word you look up isn't sent anywhere.
+
+Quark needs a dictionary for that, and none can be downloaded yet. For now **Look up** says "No English dictionary
+installed yet." It offers **Search the web** instead. That does send the word, to DuckDuckGo, and only when you tap it.
+
 ### Making it comfortable
 
 Tap **Aa**. The choices stay on the device you're using, so your phone and tablet can differ.
@@ -127,15 +138,50 @@ Tap **Aa**. The choices stay on the device you're using, so your phone and table
   save your own, and those follow you to your other devices.
 - Text size has thirteen steps, up to very large print, with four steps of boldness.
 - Five fonts, including **Atkinson Hyperlegible** for low vision and **OpenDyslexic**.
+- **Warmth** turns the page a soft amber for reading at night, in ten steps. It starts **Off**.
 - Page colors: **White**, **Paper**, **Sepia**, **Gray**, **Dark**, **Black**, **Match the app**, or **Your own**.
   **Dark at night** switches by the clock.
 - Line spacing, margins, alignment, and the space between letters and words.
+- **Hyphenate words** splits long words at the end of a line, which evens out the gaps when the alignment is
+  **Justified**. It covers 13 languages, English among them. It doesn't work in a web browser yet.
 - **Pages** or **Scrolling**.
 - **Tap areas**, with a **Left-handed** choice and **Forward on both sides**. On Android, the volume buttons can turn
   pages.
 - **Reading ruler** highlights one to three lines to help you keep your place.
 
 The reader works with a screen reader too. See [Accessibility](/docs/help/accessibility#books).
+
+## Having a book read aloud
+
+Tap **Read aloud**, at the top of the page. Quark reads from the top of the page you're on, highlights the words as it
+goes, and turns the pages for you.
+
+- The bar at the bottom has **Previous sentence**, **Pause**, and **Next sentence**.
+- You can change the speed, from half to three times, and pick another voice.
+- The sleep timer stops after a set time, or at the end of the chapter.
+- To start somewhere else, tap a word there. When it isn't reading, select some text and tap **Read from here**.
+- In the phone apps it keeps going with the screen off, with controls on the lock screen.
+
+The voices are the ones built into your phone, tablet, or browser. No part of the book is sent anywhere. That also means
+the sound of the voice depends on your device. The button doesn't show in the Linux app, or in a browser that has no
+voices of its own.
+
+## Saving books to read offline
+
+In the phone and desktop apps, you can keep a book on the device and read it with no connection, such as on a plane.
+
+1. Open the book's menu and tap **Save on this phone**. On a computer it says **Save on this device**.
+2. Wait for the progress circle to finish. The book then has a **Saved on this phone** badge.
+3. Tap the **Saved** filter to see only the books you have saved.
+
+Your place is kept while you're away, and sent to your Quark when you're back. If you read further on another device in
+the meantime, the newest place wins.
+
+- You can save e-books, PDFs, and comics. Audiobooks can't be saved yet.
+- Saved books can take up to 2 GB on each device. Quark never removes one to make room for another.
+- **Remove from this phone** in the book's menu, or **Remove all**, frees the space. The book stays on your Quark.
+- Signing out removes your saved books from that device.
+- A web browser can't save books this way.
 
 ## Reading a PDF
 
@@ -163,6 +209,22 @@ saves a spot, with a note if you like.
 
 Audiobooks are listed here and not in [Music](/docs/music).
 
+## Reading on an e-reader or in another app
+
+An e-reader or another reading app can browse your library and download books from it. Quark has setup steps for
+KOReader, Moon+ Reader, and Kobo e-readers that run KOReader.
+
+1. In Quark, open **Settings → Account** and find **Reading apps & e-readers**.
+2. Tap **Add reading app**. Give the device a name, and type your Quark password to confirm it's you.
+3. Quark shows an address, your username, and a new password made for that device, with the steps for your app. Copy the
+   password now, because it is shown only once. **Show address QR code** saves typing the address.
+
+The app sees only the books you can open, and no audiobooks. Its password opens Books and nothing else. To cut a device
+off, tap **Remove** beside it in the same list.
+
+It works on your home Wi-Fi or through [Remote access](/docs/settings). Quark refuses these apps when they come straight
+from a public internet address. Your place isn't shared with the other app this way.
+
 ## Your reading history
 
 The **Insights** tab shows how long you read each day this week, your streak, and the books you finished this year.
@@ -178,8 +240,8 @@ the times and streaks. It keeps your places, finished books, and notes.
 - Some picture books have a fixed page design. Quark can't show those yet, and says so.
 - Books on a USB drive leave the list while the drive is unplugged.
 - You only see books you're allowed to open. A book in someone else's private folder stays out of your list.
-- Reading needs a connection to your Quark. You can't save a book in the app to read away from it. **Download** saves
-  the file for another app.
+- In a web browser, reading needs a connection to your Quark. In the apps you can
+  [save books to read offline](#saving-books-to-read-offline). **Download** saves the file for another app.
 
 ## If something goes wrong
 
@@ -191,6 +253,9 @@ the times and streaks. It keeps your places, finished books, and notes.
   to open its folder.
 - **"1 file isn't a book, so it wasn't added."** **Add books** doesn't take that kind of file. For FictionBook files,
   use **Upload** in Files.
+- **There is no "Read aloud" button.** Your browser has no voices of its own, or you're using the Linux app. Try the
+  phone app.
+- **A book won't save.** The device is nearly full, or your saved books have reached 2 GB. Remove one and try again.
 - **The title or cover is wrong.** See [Fixing a title or a cover](#fixing-a-title-or-a-cover).
 - **An author is listed twice.** See [Renaming an author](#renaming-an-author).
 
@@ -205,6 +270,8 @@ the times and streaks. It keeps your places, finished books, and notes.
 
 Checked against quark v0.72.0, by running the release for the library, the EPUB, FB2, comic, and audiobook readers, and
 the refusals, and by reading its code and tests for the rest. Renaming an author was checked against the v0.73.0 code.
+Reading aloud, saved books, warmth, hyphenation, lookup, and reading apps were read from the v0.74.0 code, and not tried
+on a phone or an e-reader.
 
 **The library.** `GET /api/v0/books` lists the books the caller can read on every managed drive. It takes `sort`
 (`recent`, `title`, `author`, `added`), `q`, `status` (`unread`, `reading`, `finished`), `format`, and `limit` with
@@ -249,6 +316,28 @@ folder named Audiobooks or Books, or a folder that `ClassifyFolder` in `pkg/util
 **Places and marks.** Places are saved with `PUT /api/v0/reading`, marks with `/api/v0/reading/annotations`, and reading
 time with `POST /api/v0/reading/time`, all per account. A place read while the connection is down is kept on the device
 and sent later. The **Aa** settings stay on the device, except saved styles, which are on the account.
+
+**Read aloud.** It uses the system's own speech on iOS and Android, and the browser's local voices on the web. A voice
+that needs the network is never offered.
+
+**Saved books.** Kept in the app's private storage, one folder per account, and left out of iCloud and Android backups.
+The app stops at 2 GiB, or when the device would drop below 200 MiB free. Places sync through `PUT /api/v0/reading` with
+`clientUpdatedAt`, and the newest wins.
+
+**Dictionaries.** One pack per language, at `<data dir>/dictionaries/<lang>.qdict`. An admin installs one through
+`POST /api/v0/books/dictionaries`, which picks from a catalog on the quark repository's releases. As of December 2026
+that catalog hasn't been published, so the route answers 503, and the app has no screen for it. Packs are built from
+Wiktionary data, under CC-BY-SA 4.0, and don't ship with Quark. Lookups go to `POST /api/v0/books/dictionary/lookup`,
+and the word is kept out of logs.
+
+**Reading apps.** An OPDS 1.2 catalog at `/opds`, outside `/api/v0`, with 50 entries a page. It takes a device password
+with the scope `books:opds` and refuses the account's own password. A caller on a public address gets 403. One account
+can have 20 device passwords, counting those for music apps.
+
+**KOReader progress sync.** `/kosync` speaks KOReader's own protocol and keeps places in step both ways. It needs a
+device password with the scope `books:koreader`. The app only makes `books:opds` ones at v0.74.0, so for now that
+password has to come from `POST /api/v0/auth/device-passwords`. `GET /api/v0/kosync/info` has the address and steps.
+Page numbers match exactly in PDFs and comics. In an EPUB the place lands within a few pages.
 
 **Content search.** `GET /api/v0/files/search/content` also finds words inside EPUB and FB2 books, within the first
 512 KB of text. No page in the app shows those matches yet.
