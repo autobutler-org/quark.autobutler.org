@@ -95,7 +95,7 @@ end on v0.59.0. [Live events](#live-events) was checked against v0.73.0.
 | Backend    | Go + [Gin](https://github.com/gin-gonic/gin)                      |
 | Frontend   | [Flutter](https://flutter.dev) (web, iOS, Android, Linux desktop) |
 | Database   | PostgreSQL, required by `QUARK_DATABASE_URL`                      |
-| Migrations | [golang-migrate](https://github.com/golang-migrate/migrate)       |
+| Migrations | SQL files built into the binary, run by Quark itself              |
 | DB queries | [sqlc](https://sqlc.dev)                                          |
 | API docs   | Huma runtime OpenAPI 3.1, at `/openapi.json`                      |
 
