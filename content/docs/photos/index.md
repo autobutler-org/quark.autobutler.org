@@ -264,6 +264,43 @@ photos to someone on a USB stick, or to move them to another program.
 
 An export is not a backup of your Quark. For backups, see [Storage & Backups](/docs/system/storage-and-backups).
 
+## The shared library
+
+A Quark can have one shared photo library for the household. Everyone in it sees every photo in it and can add their
+own. It is off until an admin turns it on.
+
+To turn it on, an admin does this:
+
+1. Open **Settings → Apps and notifications** and find **Shared library**.
+2. Switch on **Turn on**.
+3. Under **Choose who**, keep **Everyone on this Quark**, or pick one of your [groups](/docs/users#groups).
+
+To add photos:
+
+1. In Photos, select some photos and choose **Add to shared library**. The same choice is on one photo's menu, and under
+   **More options** in the viewer.
+2. Choose **Shared library**, right under **All photos**, to see what everyone has added. On a phone, tap the
+   **Library** chip first.
+
+What to know before you add a photo:
+
+- **Adding moves the photo. It does not make a copy.** The photo keeps its place in your favorites and albums, and it
+  still shows in **All photos**, with a small mark of two people. A Live Photo's clip, or the raw file beside a JPEG,
+  goes with it.
+- **Anyone in the library can take a photo out or delete it**, no matter who added it. A deleted photo goes to the
+  Trash, where everyone in the library can see it and restore it.
+- **Remove from shared library** moves the photo to the personal photos of whoever chose it. It does not go back to the
+  person who added it.
+- Only the photos in the library are shared. Favorites and albums stay your own.
+- An admin can open the library even when they are not one of the people chosen.
+- **Upload** does not put photos here, even with **Shared library** open. Upload them first, then add them.
+
+You can move only photos you are allowed to change. If some can't be moved, Quark says how many and why, and leaves them
+selected.
+
+Someone who is taken out of the group stops seeing the library, and the photos they added stay in it. Turning the library
+off deletes nothing. The photos stay in a shared folder in [Files](/docs/files), and the same people can still open them.
+
 ## A photo's menu and the viewer
 
 A photo's menu has **Add to album**, **Favorite** (or **Unfavorite**), **Download**, **Share…**, **Copy**,
@@ -541,6 +578,32 @@ the top bar, and the grid shows only photos with that tag.](/assets/docs/photos-
 This slideshow runs in the app you are using. To leave an album playing on a photo frame or a spare tablet, see
 [On a spare screen](#on-a-spare-screen).
 
+## Showing photos on a TV
+
+**Cast** puts your photos on a TV at home, full screen, one after another. The TV has to support DLNA, a common way for
+TVs to show pictures from the home network. AirPlay and Chromecast are not supported.
+
+1. Turn on the TV. It must be on the same home network as your Quark.
+2. In Photos, open an album, or stay in the library. Tap **Cast to a TV** in the bar. On a phone it is **Cast**, under
+   **Tools**.
+3. Pick your TV. The first photo shows on it, and your screen becomes a remote with **Previous**, **Pause**, **Next**
+   and **Stop casting**.
+4. Tap **Stop casting** when you are done.
+
+- You can close the app or let your phone sleep. Your Quark controls the TV, so the photos keep going. To get the
+  remote back, tap **Cast** again, then **Casting to** and your TV's name.
+- Each photo stays for five seconds, and after the last one it starts over. For another speed or a shuffled order, start
+  a [slideshow](#slideshow), set it up, and cast from there.
+- With photos selected, **Cast** shows only those.
+- Videos are skipped, and so are photos that are only on your phone.
+- You can cast to one TV at a time. If someone else casts to the same TV, their photos replace yours.
+- A cast stops by itself after six hours, or when the TV stops answering.
+
+The photos go straight from your Quark to the TV and do not leave your home network. That trip is not encrypted, because
+these TVs don't support it. The TV can load only the photos you are casting, and only until the cast ends.
+
+There is no **Cast** button until your Quark finds a TV. See [If something goes wrong](#if-something-goes-wrong).
+
 ## Duplicates
 
 On All photos, tap **Duplicates**. Quark groups copies as **Identical copies** (the same file) or **Similar photos**
@@ -729,6 +792,8 @@ Other snags:
 - **A HEIC photo is blank on my computer.** Your Quark couldn't read it. It may be damaged, animated, or too large. Open
   it once in an app or browser that can read HEIC, such as the iPhone or Android app, or Safari. That makes the
   screen-sized preview the other apps show.
+- **There is no Cast button.** Your Quark hasn't found a TV that can show photos. Check that the TV is on and on the same
+  home network, then open Photos again after a minute. If the TV only takes AirPlay or Chromecast, Quark can't use it.
 - **There is no Send a copy.** It isn't offered in a web browser or in the Linux app. Use **Download**, then attach the
   file yourself.
 - **The frame wants a phone and I don't have mine.** An admin's phone works too. Or wait five minutes and the photos come
@@ -893,6 +958,30 @@ feeds **Locations**. Tiles come from the Quark's offline pack under `maps/tiles`
 map at OpenStreetMap or a household tile server in **Settings → Apps and notifications → Photo map**. Turning **Show
 photos on a map** off hides Locations and fetches no tile. A location edit is stored beside the photo; the file's GPS is
 not rewritten. Trips are grouped on the Quark from capture times and positions.
+
+**Shared library.** Checked against quark `v0.73.0`. `GET /api/v0/settings/shared-library` returns `enabled`, `path`,
+`groupId` and `groupName`, or only `enabled: false` when the library is off or the caller isn't in it. `PUT` is
+admin-only and takes `{enabled, groupId}`, where 0 or no `groupId` is everyone. The library is an ordinary folder on
+built-in storage, `groups/<group>/Shared library`, and follows the group when it is renamed. Deleting the group turns it
+off. `POST /api/v0/photos/shared-library` takes `{action: "add" | "remove", photos: [{serial, relPath}]}`, 1 to 500 at a
+time; the app splits a larger selection. It files each photo under `<year>/<month>` of its capture date, in the library
+or in `Photos` in the caller's home. A name already taken gets `(1)`. The answer lists `moved` and `skipped`, with a
+reason: `read_only`, `already_there`, `not_found` or `failed`. An account that was given one photo by itself, or that
+uploaded it straight into the folder, keeps that access after the photo moves.
+`GET /api/v0/photos?under=shared` lists only the library, whatever the caller's **Folders in Photos** rule leaves out.
+
+**Casting.** Checked against quark `v0.73.0` (`internal/cast`). The Quark finds TVs with an SSDP search and drives them
+over UPnP AVTransport. `GET /api/v0/cast/targets` lists them and reuses a search for a minute. `POST /api/v0/cast` takes
+`{targetId, photos, startIndex, intervalSeconds}`, with 3 to 3600 seconds and 5 by default. `GET /api/v0/cast` is the
+caller's running cast, `POST /api/v0/cast/command` takes `next`, `previous`, `pause` or `resume`, and
+`DELETE /api/v0/cast` stops it. The TV fetches each photo as a JPEG of at most 2048 pixels over plain HTTP, on TCP port
+41910, or any free port when that one is taken. The port is open only while something is cast. The address carries a
+random 256-bit token for that cast and nothing of the account's session. The token ends with the cast, which is on
+**Stop casting**, after six hours, or after three failed turns in a row. The account's access is checked again as each
+photo is rendered, and photos it marked private are left out unless its private collection was open when the cast started.
+A firewall has to let TCP and UDP port 41910 in from the home network. The NixOS image does. A Docker container finds TVs
+only with `--network host`. Casting is off with
+[more than one instance](/docs/nerd-notes/self-hosting#more-than-one-instance).
 
 **On-device copies.** `PhotoDiskCacheConfig` in `lib/utils/photo_disk_cache_config.dart`: previews default to 1 GB,
 recent originals get a fixed 500 MB, and an entry unopened for a year is dropped. A cached original is matched by
