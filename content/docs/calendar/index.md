@@ -90,6 +90,32 @@ a bell and "Starts in 15 min".
 
 Reminders show inside Quark only, while you have it open. They don't buzz your phone yet.
 
+## Public holidays
+
+Calendar can show public holidays beside your own events. They are off until an admin turns them on for the household:
+
+1. Open **Settings → Apps and notifications** and find **Public holidays**.
+2. Tap **Turn on public holidays for** your country, or **Choose another country** to pick one.
+3. Pick your state, province or region if you want its holidays too. You can add up to five countries, for a family
+   spread over more than one.
+
+An admin can also turn on:
+
+- **Include non-public observances**, for days that are marked but aren't days off. Some countries don't have any.
+- **Religious and cultural calendars**: Christian (Western), Christian (Orthodox), Jewish, Islamic, Hindu, and
+  Lunar / Chinese. Islamic dates can shift by a day, because they depend on sighting the moon.
+
+Holidays have an outline instead of a color, so they don't look like your events. Tap one to see what it is, or to
+**Add an event on this day**. Searching the calendar finds them too. You can't edit or move them, and they don't send
+reminders.
+
+If you'd rather not see them, turn **Show holidays** off in the same place, or at the top of **List**. That changes it
+for you alone, on all your devices. When you print the calendar, **Include holidays** decides whether they go on the
+paper.
+
+The dates come with Quark, so nothing is looked up online. They run from 2024 to 2034, and updating Quark brings later
+years.
+
 ## My events, or someone else's
 
 The row above the calendar has **Everyone** and **My events**. **My events** shows only the events you added.
@@ -112,6 +138,10 @@ day. To change the view it opens on, go to **Settings → Apps and notifications
 - **I can't drag an event.** All-day events don't drag; open them and change the date. In a crowded Week, tap the day
   first and drag the event in Day view, where it has more room.
 - **A repeating event won't stop.** Open it and set **Repeat ends** to **On a date**.
+- **There are no holidays.** An admin hasn't turned them on, or you have **Show holidays** off.
+- **Settings says an admin has to turn holidays on, and you are an admin.** Open another part of Settings, then come
+  back to **Apps and notifications**. In v0.74.0 this can happen when you open that page straight from a link or refresh
+  it.
 - **Someone else's event changed.** Anyone signed in can edit any event. That's by design: it's one calendar for the
   household.
 
@@ -160,4 +190,7 @@ The API lives under `/api/v0/calendar` and takes the usual bearer token:
   returns the feed link, which carries the caller's session token. `POST /calendar/ical` imports an `.ics` file of up
   to 8 MiB, and skips events already on the calendar and repeats it can't represent. Reminders and colors are not
   exported, and reminders are not imported. Changes made in another app do not come back.
+- **Public holidays** are a dataset built into the Quark, checked in the v0.74.0 web app. The household's countries,
+  regions and calendars are one setting that only an admin can change. **Show holidays** is kept per account. Holidays
+  aren't events: they are left out of the iCalendar feed, reminders and event counts.
 - There is no CalDAV yet. Phone push alerts for reminders aren't built yet either.
