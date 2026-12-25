@@ -20,7 +20,7 @@ Most of this works on its own. Quark follows the text size, contrast and motion 
 or computer. Two switches live in Quark itself:
 
 1. Open **Settings** from the app menu.
-2. Go to the **General** tab.
+2. Open the **Appearance** section.
 3. Turn on **High contrast** for stronger colors and bolder outlines.
 4. Turn on **Left-handed mode** to move the menu to the right side and floating buttons to the left.
 
@@ -79,14 +79,14 @@ Several pages have keyboard shortcuts. See [Keyboard shortcuts](/docs/help/keybo
 
 ## High contrast
 
-Turn on **High contrast** in **Settings → General** for stronger colors and bolder outlines. If your phone or computer
+Turn on **High contrast** in **Settings → Appearance** for stronger colors and bolder outlines. If your phone or computer
 has its own high-contrast setting, Quark follows it too.
 
 Quark's tests check that every high-contrast text color is at least 7:1 against every background it can sit on.
 
 ## Left-handed mode
 
-Turn on **Left-handed mode** in **Settings → General**. The menu button and the menu move to the right, and floating
+Turn on **Left-handed mode** in **Settings → Appearance**. The menu button and the menu move to the right, and floating
 buttons move to the left.
 
 ## Reduced motion
@@ -104,7 +104,7 @@ When your device asks for less motion, Quark uses less. That covers your browser
 
 ## Color is not the only signal
 
-Where color marks a choice, something else marks it too. The selected theme color in **Settings → General** has a ring
+Where color marks a choice, something else marks it too. The selected theme color in **Settings → Appearance** has a ring
 and a check mark. In Calendar, an all-day event is a filled bar and a timed event is a dot, so they differ in shape as
 well as color.
 
@@ -126,7 +126,7 @@ Tell us what you were doing, on which device, and what got in the way:
 ## Related
 
 - [Keyboard shortcuts](/docs/help/keyboard-shortcuts): every shortcut, page by page
-- [Settings](/docs/settings): the **General** tab and the rest of Settings
+- [Settings](/docs/settings): the **Appearance** section and the rest of Settings
 - [Help & Support](/docs/help): other ways to reach us
 
 ## Nerd Notes

@@ -71,7 +71,7 @@ count. A kind with nothing in it has no row.
 
 On the whole library, a **Looking back** row can show photos taken within three days of today's date in earlier
 years. Tap a photo to open it, or dismiss one to hide it from the row. Turn the row off in
-**Settings → General → Show photos from this day in earlier years**.
+**Settings → Apps and notifications → Looking back**.
 
 Pictures that belong to a slideshow are not in this library. Importing a PowerPoint puts them in a folder next to the
 slideshow, with `_media` in the folder name. They stay in Files and in the slideshow. They stay out of Photos even
@@ -95,9 +95,9 @@ picks and the stacks you unstacked are remembered on that device.
 
 ### Folders Photos leaves out
 
-**Settings → General → Folders in Photos** chooses which folders feed your library.
+**Settings → Apps and notifications → Folders in Photos** chooses which folders feed your library.
 
-1. Open **Settings → General** and find **Folders in Photos**.
+1. Open **Settings → Apps and notifications** and find **Folders in Photos**.
 2. Leave **Photos shows** on **Everything except these folders**, or switch it to **Only these folders**.
 3. Tap **Add folder**, open the folder, and tap **Choose this folder**.
 
@@ -239,7 +239,7 @@ does not offer this.
 3. Turn on **Also download over mobile data** if you want. Otherwise it waits for Wi-Fi.
 4. Tap **Keep**.
 
-**Settings → General → Albums kept on this device** lists each kept album with how it is going, such as
+**Settings → This device → Albums kept on this device** lists each kept album with how it is going, such as
 **Waiting for Wi-Fi** or **Ready offline**, and a **Remove** button. To stop from Photos, choose **Stop keeping on
 this device** in the album's menu.
 
@@ -349,8 +349,8 @@ on its original date. It is in the viewer's **More options** and on the selectio
 **Restore to this phone**, which does the same for the whole album. A photo the phone already has is skipped. On an
 iPhone, a Live Photo goes back as a Live Photo. Nothing is deleted from your Quark or your phone.
 
-iPhone photos are usually HEIC files, which some computers and websites can't open. **Settings → General → Photo
-downloads** decides what **Download** saves for them:
+iPhone photos are usually HEIC files, which some computers and websites can't open. **Settings → Apps and notifications
+→ Photo downloads** decides what **Download** saves for them:
 
 - **Original** (the default) saves the HEIC exactly as it was taken.
 - **Most compatible (JPEG)** saves a full-size JPEG that opens anywhere and keeps the date it was taken.
@@ -372,8 +372,8 @@ saves. The photo on your Quark is never changed, and Quark still knows where it 
   be removed from this file type**.
 - A zip of a selection or a folder removes the location the same way. If it holds files that kept their location, a
   note inside the zip names them.
-- **Settings → General → Photo details in downloads** has **Remove location from photos I download** (on by default)
-  and **Also remove camera details** (off by default). Both follow your account.
+- **Settings → Apps and notifications → Photo details in downloads** has **Remove location from photos I download** (on
+  by default) and **Also remove camera details** (off by default). Both follow your account.
 - A photo's menu offers **Download with location** for one download. It reads **Download without location** while
   the setting is off.
 - **Save to phone** puts the stored file on your phone, location included.
@@ -583,7 +583,7 @@ reads that place from the photo when the photo arrives. A photo with no place is
 3. Tap a photo to open it.
 
 The map uses the offline map stored on your Quark, unless you choose another map in
-**Settings → General → Photo map**. An admin downloads or removes that offline map under
+**Settings → Apps and notifications → Photo map**. An admin downloads or removes that offline map under
 **Settings → Updates and maintenance → Offline map**. Until a map is downloaded, Locations shows the photos on a blank
 background. Turning the photo map off hides **Locations** and **Trips**, and no map tile is fetched. The choice belongs
 to your account.
@@ -608,7 +608,7 @@ were taken is home. You can name a trip, hide it, or **Save as album**. No file 
 The iPhone, Android and desktop apps keep the photos you open on that device. They open quickly the next time, and
 without a connection. A web browser uses its own cache instead.
 
-- **Settings → General → Photos on this device** shows how much space the copies use. Pick a limit from **Up to
+- **Settings → This device → Photos on this device** shows how much space the copies use. Pick a limit from **Up to
   256 MB** to **Up to 4 GB**, or tap **Clear cached photos**.
 - When the limit is reached, the photos you opened longest ago go first.
 - The copies stay private to the Quark app. Signing out on that device, or removing that Quark from the app, deletes
@@ -736,7 +736,7 @@ Other snags:
 - **A picture from a slideshow is missing.** It lives in the folder next to the slideshow. Photos leaves that folder
   out on purpose.
 - **A downloaded photo has lost its location.** That is the default. Use **Download with location**, or change
-  **Settings → General → Photo details in downloads**.
+  **Settings → Apps and notifications → Photo details in downloads**.
 - **Duplicates look unfinished.** If you are an admin, read the panel at the top. A pass may still be running. Pause
   it with **Pause indexing** if the Quark is busy with something else, then **Resume indexing**.
 - **The frame page asks me to sign in again.** The session ended, or this account has never signed in from the Quark
@@ -890,9 +890,9 @@ admin's included, stay as they are. For files only you can read, use the [Vault]
 
 **Photo map.** Positions come from each photo's own GPS, read when the photo is indexed. `GET /api/v0/photos/locations`
 feeds **Locations**. Tiles come from the Quark's offline pack under `maps/tiles` by default. An account can point the
-map at OpenStreetMap or a household tile server in **Settings → General → Photo map**. Turning **Show photos on a
-map** off hides Locations and fetches no tile. A location edit is stored beside the photo; the file's GPS is not
-rewritten. Trips are grouped on the Quark from capture times and positions.
+map at OpenStreetMap or a household tile server in **Settings → Apps and notifications → Photo map**. Turning **Show
+photos on a map** off hides Locations and fetches no tile. A location edit is stored beside the photo; the file's GPS is
+not rewritten. Trips are grouped on the Quark from capture times and positions.
 
 **On-device copies.** `PhotoDiskCacheConfig` in `lib/utils/photo_disk_cache_config.dart`: previews default to 1 GB,
 recent originals get a fixed 500 MB, and an entry unopened for a year is dropped. A cached original is matched by

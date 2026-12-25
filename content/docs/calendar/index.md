@@ -103,7 +103,7 @@ This is a filter, not privacy. Everyone can still see and change every event.
 
 Until you choose otherwise, Calendar opens on **List** on a phone and on **Week** on a wider screen. The phone list
 shows each day under a heading, with this week's dates in a strip above it. Tap a date in the strip to jump to that
-day. To change the view it opens on, go to **Settings → General → Calendar opens on** and choose **Automatic**,
+day. To change the view it opens on, go to **Settings → Apps and notifications → Calendar opens on** and choose **Automatic**,
 **List**, **Day**, **Week**, **Month** or **Upcoming**. Quark remembers this on each phone or browser separately.
 
 ## If something goes wrong

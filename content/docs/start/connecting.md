@@ -100,7 +100,7 @@ typed the address to open it.
 
 ### More than one Quark
 
-The apps keep a list of Quarks under **Settings → General → Backend hosts**. Each row has a menu with **Edit** and
+The apps keep a list of Quarks under **Settings → This device → Backend hosts**. Each row has a menu with **Edit** and
 **Remove**. Tap a row to switch to that Quark. **Add Quark** opens the same nearby list and an address field, plus a
 nickname such as "Home".
 

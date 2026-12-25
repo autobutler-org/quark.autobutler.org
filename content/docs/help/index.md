@@ -89,7 +89,7 @@ In a browser, or in the desktop app, the screen lists three things to check:
 
 - "Make sure you're on your home Wi‑Fi."
 - "Make sure your Quark is switched on."
-- "Check the Quark address in Settings." The address is under **Settings → General → Backend hosts**.
+- "Check the Quark address in Settings." The address is under **Settings → This device → Backend hosts**.
 
 Then tap **Try again**.
 
