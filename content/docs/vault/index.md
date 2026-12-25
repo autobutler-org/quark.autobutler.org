@@ -23,9 +23,6 @@ over remote access, once an admin has turned that on in **Settings → Network a
 
 ![The Set up your vault screen, with a Password box, an optional Recovery phrase box and a Set up vault button.](/assets/docs/vault.webp)
 
-On a phone, **New entry**, **New folder**, **Import**, and **Export** are in the **Manage** menu at the top of the
-vault. On a wider screen they sit in a row above the list.
-
 ### Set it up
 
 1. Open **Vault** from the app drawer.
