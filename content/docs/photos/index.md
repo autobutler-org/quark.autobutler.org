@@ -162,12 +162,12 @@ a photo stored only on your phone can use only **Add to album** and **Slideshow*
 
 ## Albums and favorites
 
-Albums and favorites belong to your account. Nobody else sees them, admins included. You can't share an album. Share
-the folder that holds the photos instead, from [Files](/docs/files).
+Albums and favorites belong to your account. Nobody else sees them, admins included, unless you
+[share an album](#sharing-an-album). Favorites can't be shared.
 
-- The **+** beside **Albums** in the sidebar has **New album** and **New collection**. An album's menu has **Rename**,
-  **New sub-album**, **Fill automatically…**, **Export…**, **Keep on this device**, and **Delete**. Deleting an album
-  keeps the photos.
+- The **+** beside **Albums** in the sidebar has **New album** and **New collection**. An album's menu has **Share…**,
+  **Guest upload link…**, **Rename**, **New sub-album**, **Fill automatically…**, **Export…**, **Keep on this device**,
+  and **Delete**. Deleting an album keeps the photos.
 - An album name must be unique among the albums next to it, ignoring capitals, and can't contain a slash.
 - Open an album and tap **Add photos** to pick photos for it. You can also **Select** photos and use **Add to album**.
   A photo's menu inside an album has **Make cover photo** and **Remove from album**. Until you choose a cover, the
@@ -184,6 +184,45 @@ out. You can't rename Favorites or put another album inside it.
 
 A backup to a backup drive keeps your albums and favorites along with the files. See
 [Storage & Backups](/docs/system/storage-and-backups).
+
+### Sharing an album
+
+You can share an album you made with other people who have an account on your Quark. It needs Quark v0.74.0 or later.
+
+1. Open the album's menu and choose **Share…**. With the album open on a computer, **Share album** is in the top bar too.
+2. Under **Person**, pick who to share it with.
+3. Keep **Can view**, or choose **Can add photos** to let them add and remove photos too.
+4. Tap **Share**.
+
+They find it under **Shared with me** in their Photos, marked **Shared by** and your name.
+
+- **They see every photo in the album,** and can download them, even when a photo sits in a folder they can't open. The
+  rest of that folder stays hidden. A photo you moved to **Private** stays hidden too.
+- **The album is still yours.** Only you can rename it, delete it, or choose who sees it.
+- **To stop,** open **Share…** again and tap **Stop sharing** beside their name. They lose the album at once. A copy they
+  already downloaded stays with them.
+- Sharing moves and copies nothing.
+- Favorites and [collections](#collections) can't be shared. An admin sees your album only if you share it with them.
+
+For someone with no account, use a [guest upload link](/docs/users#guest-upload-links) to collect their photos, or
+[send them a copy](#sending-a-photo-to-someone-outside-your-quark) of yours.
+
+### Comments and reactions
+
+People can talk under a photo in a shared album.
+
+1. Open the shared album, open a photo's menu, and choose **Comments**.
+2. Tap **Love**, **Like**, **Smile** or **Wow**. Each person has one reaction for each photo. Tap yours again to take it
+   back.
+3. Type in **Write a comment** and tap **Send**. A comment can be up to 500 characters.
+
+- Everyone in the album can read and comment, including people who can only view.
+- You can **Edit** or **Delete** your own comments. The album's owner can delete anyone's.
+- Comments belong to the photo in that album. The same photo shows none in your library or in another album. Taking the
+  photo out of the album deletes them.
+- The bell tells you there are new comments and in which album. It doesn't show what they say. Turn that off with
+  **Comments on shared albums** in **Settings → Apps and notifications**.
+- Comments aren't locked the way [Chat](/docs/chat) messages are. Your Quark stores them as plain text.
 
 ### Recently added and Recently deleted
 
@@ -302,7 +341,8 @@ What to know before you add a photo:
   Trash, where everyone in the library can see it and restore it.
 - **Remove from shared library** moves the photo to the personal photos of whoever chose it. It does not go back to the
   person who added it.
-- Only the photos in the library are shared. Favorites and albums stay your own.
+- Only the photos in the library are shared. Your favorites stay your own, and so do your albums unless you
+  [share one](#sharing-an-album).
 - An admin can open the library even when they are not one of the people chosen.
 - **Upload** does not put photos here, even with **Shared library** open. Upload them first, then add them.
 
@@ -327,7 +367,8 @@ detail. In the viewer you can rotate it 90° clockwise (or press **R**), and the
 info panel shows the date and time, the location and camera when the photo has them, file details, your tags, and
 the albums the photo is in, and a **Caption**. A caption the file already carries shows as **From the file**. A
 caption you type is saved on your Quark and does not change the photo file. The location shows as the name of a
-nearby place when Quark knows one, and as coordinates when it doesn't.
+nearby place when Quark knows one, and as coordinates when it doesn't. In the United States, Canada and Australia the
+name includes the state, province or territory. Close to a border, it can name the town on the other side.
 
 Quark reads a photo's location from the photo when it arrives. That is how **Locations** can place it. You can change
 or remove the location Quark shows without changing the original file: open the photo, choose **Edit location**, then
@@ -481,7 +522,8 @@ original** saves it. The edited photo stays in its albums and stays a favorite.
 
 - Editing works on JPEG and PNG photos in a folder you can change. Another format, such as WebP, offers only **Save
   as copy**, which is written as a JPEG. **Adjust light and color** can open a HEIC and save a copy. **Retouch** and
-  **Markup** can't open a HEIC, AVIF, or JPEG XL. No tool edits a raw camera photo.
+  **Markup** can't open a HEIC, AVIF, or JPEG XL. A raw camera photo has [its own tool](#developing-a-raw-photo).
+- A video has its own editor. See [Video tools](/docs/files/file-types#video-tools).
 - Blurring or pixelating changes the saved picture itself. Share the photo as it looks after you save.
 - **Save as preset** keeps your light and color settings under a name. Presets belong to your account. To use one on
   many photos, select them and choose **Apply preset**, then **Save over photos** or **Save as copies**. The work
@@ -513,6 +555,19 @@ To change marks later, open the saved photo and choose **Markup** again. The mar
 can erase one or add more. Erase them all and save, and the photo is back as it was. That works when
 you used **Save** and markup is the only edit on the photo. On a copy, or a photo changed with another editing tool
 before or after, the marks are drawn in for good.
+
+### Developing a raw photo
+
+A raw photo holds more detail than a JPEG, and leaves the look of the picture up to you. It needs Quark v0.74.0 or
+later.
+
+1. Open the raw photo and choose **More options → Develop RAW**.
+2. Tap **Auto**, or move **Brightness**, **Warmth** and **Bring back bright areas**. The last one recovers detail in a
+   sky or a window that came out too white.
+3. Tap **Save as copy** for a full-size JPEG beside the raw photo, with `(edited)` in its name.
+
+The raw photo is never changed. **Save** keeps your settings for the next time you choose **Develop RAW**. It does not
+change how the photo looks in Photos, so use **Save as copy** when you want a picture to share or print.
 
 ### Lens correction
 
@@ -785,7 +840,6 @@ person showing. If the admin turns the setting off, the frame keeps the person i
   where your phone or browser can draw it. Otherwise Quark says **This photo can't be shown here. You can still download
   it.**
 - Search matches file names, captions, and your own tags. It does not look at what is in the picture.
-- You can't share an album with another account.
 
 ## If something goes wrong
 
@@ -833,6 +887,7 @@ Other snags:
 
 - [Phone Backup](/docs/photos/phone-backup): copying the photos on your phone to your Quark
 - [Archive and Private](/docs/photos/archive-and-private): taking photos out of your everyday library
+- [Users](/docs/users#guest-upload-links): letting guests add photos to an album
 - [Files](/docs/files): uploading, downloading, and opening one photo from a folder
 - [File types](/docs/files/file-types): which picture formats open, and which only download
 - [Google Takeout](/docs/files/google-takeout): moving a Google Photos export onto Quark
@@ -847,7 +902,8 @@ Other snags:
 
 Checked against quark `v0.70.0`: labels and behavior from the tag's `docs/user-journeys/photos.md` and the app
 source. Editing, markup, lens correction, HDR, HEIC, JPEG XL, **Send a copy**, size and shape rules, and the frame were
-checked the same way against `v0.72.0`. The API reference is `/openapi.json`.
+checked the same way against `v0.72.0`. Album sharing and comments were tried between two accounts in the `v0.74.0` web
+app. State names and **Develop RAW** were checked in the `v0.74.0` source. The API reference is `/openapi.json`.
 
 **Library.** `GET /api/v0/photos` lists one page. `q` matches the file name, a caption, or one of the caller's tags,
 case-insensitive, and `total` is the
@@ -923,6 +979,19 @@ out as stored. A zip names them in `location-not-removed.txt`.
 `maxWidth`, `minHeight`, `maxHeight`, `aspect` (width over height) and `aspectTolerance`.
 `PUT`/`DELETE /api/v0/albums/{id}/auto-add` sets or removes a fill rule. Items it adds carry `autoAdded: true`.
 **Recently deleted** reads `GET /api/v0/trash/photos`.
+
+**Shared albums.** `PUT /api/v0/albums/{id}/shares` shares an album or changes a role: `viewer` (the default) or
+`contributor`. Only the owner may call it. A member gets 403, and anyone else, an admin included, gets 404. Reading a
+photo through a shared album does not open its folder or its neighbors.
+
+**Album comments.** `/api/v0/albums/{id}/items/{itemId}/comments` lists and adds them, and
+`/api/v0/albums/{id}/items/{itemId}/reaction` takes `heart`, `thumbs_up`, `smile` or `surprised`. The text is stored as
+written. It is left out of logs, events and notifications. `photo_comments_changed` goes to the album's owner and members.
+
+**Raw development.** `/api/v0/photos/edit/raw-develop` keeps a small settings file in `.quark-originals/` beside the photo.
+`POST …/raw-develop/export` writes the JPEG. Quark reads the sensor data with `dcraw_emu` or `dcraw` when the machine has
+one. Without either, it works from the preview picture inside the raw file, so there is less detail to recover. `GET` on
+the same path says which it uses.
 
 **Album and library export.** `POST /api/v0/albums/exports` with `{albumIds, library, deviceSerial, folder}` answers
 202 with a `jobId`. `GET /api/v0/albums/exports/{jobId}` returns the summary, with up to 500 failures listed. The
