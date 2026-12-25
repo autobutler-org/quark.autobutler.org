@@ -17,8 +17,9 @@ describe("llmsTxt", () => {
     expect(out).toContain("\n## Company\n");
   });
 
-  it("links home, every key doc, support, signup, and AutoButler", () => {
+  it("links home, about, every key doc, support, signup, and AutoButler", () => {
     expect(out).toContain("- [Home](https://quark.autobutler.org/)");
+    expect(out).toContain("- [About Quark](https://quark.autobutler.org/about)");
     for (const path of KEY_DOCS) {
       expect(out).toContain(
         `- [Title ${path}](https://quark.autobutler.org${path}): About ${path}`

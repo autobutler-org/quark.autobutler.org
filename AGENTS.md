@@ -97,6 +97,7 @@ setup>` SFCs), statically generated (`nuxt generate`) and served as static
 - `app.vue`: root layout — the page background/glow, `SiteHeader`,
   `<NuxtPage />`, `SiteFooter`. Composition only, no page content.
 - `pages/index.vue`: the landing page (renders `LandingPage.vue`).
+- `pages/about.vue`: the product About page (renders `AboutPage.vue`).
 - `pages/docs/index.vue`: docs listing page, grouped by category.
 - `pages/docs/[...slug].vue`: renders a single doc via `<ContentRenderer>`,
   beside `DocsSidebar`.
