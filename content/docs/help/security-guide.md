@@ -247,7 +247,12 @@ To stay on the safe side:
 - Published folders are not in that list. To check one, open **Share…** on the folder and look at **Publish as a
   website**.
 
-Turning off someone's account does not stop the links they made. Remove those yourself.
+There is also a **guest upload link**, which lets people with no account add photos and videos to one album. They can't
+see or download anything with it. It has no password and stops after 7 days unless its owner picks another time. Only the
+album's owner sees it, in the album's **Guest upload link…** window. See
+[Guest upload links](/docs/users#guest-upload-links).
+
+Turning off someone's account does not stop the share links they made. Remove those yourself.
 [Sharing without an account](/docs/users#sharing-without-an-account) has the details.
 
 ---

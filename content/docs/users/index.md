@@ -16,9 +16,10 @@ other.
 
 Admins manage accounts, app access and groups in **Settings → People**.
 
-Most sharing is between accounts on your Quark, and the other person signs in to see it. There are two exceptions, and
-both open files to people with no account: a [share link](#share-links), and a
-[folder published as a website](#publish-a-folder-as-a-website). Neither exists until someone makes one.
+Most sharing is between accounts on your Quark, and the other person signs in to see it. There are three
+exceptions, for people with no account. A [share link](#share-links) and a
+[folder published as a website](#publish-a-folder-as-a-website) let them open files. A
+[guest upload link](#guest-upload-links) lets them add photos to an album. None of these exists until someone makes one.
 
 A spare screen can be signed in by scanning a square with a phone that is already signed in. See
 [On a spare screen](/docs/photos#on-a-spare-screen).
@@ -325,7 +326,7 @@ shortcut. They reach everything through **All files**.
 ## Sharing without an account
 
 A share link and a published folder both skip the sign-in. Only an owner of the item, or an admin, can make one, and
-both are in the **Share…** sheet.
+both are in the **Share…** sheet. A guest upload link skips it too, and is in an album's menu.
 
 ### Where the link works
 
@@ -408,6 +409,27 @@ address. So does disabling or deleting the account that published it.
 No page lists every published folder. To check one, open its **Share…** sheet and look at the switch.
 
 A whole drive, a home folder and a group's own folder can't have a link or be published. Pick a folder inside them.
+
+### Guest upload links
+
+This lets guests add their photos and videos to one of your albums, such as after a birthday party. They don't need an
+account. It needs Quark v0.74.0 or later.
+
+1. In **Photos**, open the menu of an album you own and choose **Guest upload link…**.
+2. Pick when the link expires and how many photos it takes. It starts on **7 days** and **200 photos**. You can change the
+   folder the photos are saved in too.
+3. Tap **Create upload link**, then copy the link and send it.
+
+**Who can use it.** Anyone who has the link, wherever [your Quark can be reached](#where-the-link-works). It has no
+password.
+
+**What they can do.** Add photos and videos, and nothing else. They can't see the album, other guests' photos, or
+anything else on your Quark. They can type their name if they like. In the album, each photo says **Added by a
+guest**, with that name.
+
+**Stop it.** Open **Guest upload link…** again and tap **Remove**. It stops at once, and the photos already added
+stay. **Extend** gives it more time. Only the album's owner can see or change these links. An admin can't, unless it
+is their own album.
 
 ## Passwords
 
@@ -657,6 +679,12 @@ folder's name in lowercase with dashes, plus a number if it is taken.
 Pages are sent with `Content-Security-Policy: sandbox`, without `allow-same-origin`, so a page can run scripts but can't
 read a visitor's Quark session. It also means no cookies and no `localStorage`. Links between pages have to be relative
 (`css/site.css`, not `/css/site.css`), because the site isn't at the top of the address.
+
+**Guest upload links.** Checked against quark v0.74.0 (`internal/albums/guest_upload.go`). The page is served at
+`/u/<token>` with no session, and only accepts uploads. A link takes up to 200 files and 4 GB unless its owner sets
+another limit, and never more than 1000 files or 20 GB. One file can be up to 512 MB. Quark checks both the file name and
+the first bytes, and answers 415 to anything that isn't a photo or video. An existing file is never overwritten. An
+expired link is 410, and a removed one is 404.
 
 **Accounts.** These routes are admin-only. A member gets 403.
 
