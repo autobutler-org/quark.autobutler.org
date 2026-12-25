@@ -367,9 +367,8 @@ Uploads and new folders go to the **Default Storage** drive without asking. Quar
   drive isn't ready, an admin can press **Mount**. If there's no card at all, try another USB port or cable.
 - **"Mount doesn't work."** Quark may have found nothing on the drive that it can read. Format the drive as exFAT on
   a computer, then plug it in again.
-- **"The card says Quark can't reach this drive until it restarts."** The card has no **Mount** button when it says
-  this. Use **Restart Quark** in **Settings → Updates and maintenance**. If you run Quark in a container yourself, see
-  [Self-Hosting](/docs/nerd-notes/self-hosting).
+- **"I run Quark in a container, and no plugged-in drive shows up."** A container can't see drives you plug in.
+  Restarting it doesn't change that. See [Self-Hosting](/docs/nerd-notes/self-hosting#usb-drives).
 - **"I don't see Storage and backups in Settings."** It is for admins only.
 - **"I don't see Back up onto this drive."** It appears only on a drive with the **Backup drive** role.
 - **"My protection level dropped."** Your last backup is probably more than 30 days old, the backup drive now reads
@@ -380,8 +379,6 @@ Uploads and new folders go to the **Default Storage** drive without asking. Quar
   again. If it happens again, replace the drive.
 - **"A drive says Unknown."** Quark couldn't read its health. The drive may still work, but don't count on it as your
   only copy.
-- **"The card says Quark can't reach this drive until it restarts."** An admin can choose **Restart Quark** in
-  **Settings → Updates and maintenance**, then mount the drive.
 
 ## Related
 
@@ -406,9 +403,8 @@ exFAT, FAT (`vfat`) and NTFS (`ntfs`, `ntfs3`, `ntfs-3g`) are mounted with the Q
 can write to them. A drive with no filesystem Quark can read answers **Mount** with 400, "this drive has no readable
 filesystem".
 
-A drive marked `needsRestart: true` is listed and not mounted. Its card says "Quark can't reach this drive until it
-restarts." The published container image does not install `udisks2`, which is how this release lists and mounts
-drives. See [Self-Hosting](/docs/nerd-notes/self-hosting).
+Without `udisks2`, Quark lists only built-in storage. The published container image does not install it. See
+[Self-Hosting](/docs/nerd-notes/self-hosting#usb-drives).
 
 Chat attachments are stored as ciphertext in `chat-attachments/` in the Quark's data directory, beside `files/`, not
 inside it. A backup includes those files with the rest of the data directory. The chat rows themselves are in the
@@ -522,7 +518,7 @@ All paths are under `/api/v0/storage`. Built-in storage is the serial `""`, as a
 
 | Method and path                                 | Who      | Notes                                                |
 | ----------------------------------------------- | -------- | ---------------------------------------------------- |
-| `GET /devices/status`                           | any user | drives, usage, role, health, `needsRestart`          |
+| `GET /devices/status`                           | any user | drives, usage, role, health                          |
 | `GET /protection`                               | any user | protection level                                     |
 | `GET /devices/snapshot-backup/status/:id`       | any user | a backup job's progress                              |
 | `PUT /devices/role`                             | admin    | `serial`, `role`, credentials, `acknowledgeHealth`   |

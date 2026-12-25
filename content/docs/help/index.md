@@ -324,12 +324,6 @@ the page.
 
 The file is on a drive that is not plugged in right now. Plug the drive back into the Quark, or go back.
 
-#### "Quark can't reach this drive until it restarts."
-
-This shows on a drive's card in **Settings → Storage and backups**. The drive was plugged in after Quark started, and
-Quark can't use it until it starts again. An admin can tap **Restart Quark** in **Settings → Updates and maintenance**,
-if it is there. If not, ask whoever set up your Quark to restart it.
-
 #### "That job can't be retried."
 
 You tapped **Retry** on a job that can't run again. "The file this job used is missing or can no longer be read." means

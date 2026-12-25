@@ -235,9 +235,16 @@ in-process proxy.
 
 #### USB drives
 
-On Linux, Quark lists and mounts drives through `udisks2` over D-Bus. The published image does not install `udisks2`.
-A drive Quark can see but cannot mount can still carry `needsRestart: true` in
-`GET /api/v0/storage/devices/status`, and its card says "Quark can't reach this drive until it restarts."
+A drive you plug into the host does not show up in **Settings → Storage and backups**. Quark finds and mounts drives
+through `udisks2` on the system D-Bus, and the image has neither. `--privileged` and a restart don't change that.
+**Features** in **Settings → Health** lists **USB storage auto-mount** among what needs attention.
+
+To use a host drive, mount it on the host and bind-mount a folder from it under `/var/lib/quark`. Quark sees a folder
+there, not a drive, so it can't have a role such as **Backup drive**. For backups, copy the volume and run `pg_dump` on
+the database yourself.
+
+Checked against the quark v0.73.0 source. Earlier releases could list such a drive with "Quark can't reach this drive
+until it restarts." The `needsRestart` field behind that message is still in the API, but nothing sets it anymore.
 
 #### Updates in a container
 
