@@ -35,7 +35,8 @@ before the extension. The same name with the same picture is not stored twice.
 2. Scroll the grid. Days are the headings when you sort by date.
 3. Tap **Search** and type part of a file name, a caption, or one of your tags.
 4. Tap a photo to open it. In the viewer you can move to the next photo in this view.
-5. Tap **Upload** and pick the pictures you want. Quark does not copy your camera roll on its own.
+5. Tap **Upload** and pick the pictures you want. To copy everything on your phone, turn on
+   [Phone Backup](/docs/photos/phone-backup).
 
 ## Browsing
 
@@ -114,7 +115,8 @@ folder. If you rename or move the folder in Files, the rule follows it.
 3. Tap **Upload** and pick the photos you want. In a browser you can also drag photos, or a folder of them, onto the
    page.
 
-Upload is something you do, one pick at a time. Quark does not back up your camera roll on its own.
+**Upload** sends only the photos you pick. The iPhone and Android apps can also copy your whole camera roll, and keep
+copying new photos. That is off until you turn it on. See [Phone Backup](/docs/photos/phone-backup).
 
 - The **Upload** button takes videos as well as photos. Dragging onto the page takes photos only.
 - With more than one drive turned on, the photos go to your default drive. To pick another, tap the **▾** beside
@@ -263,6 +265,15 @@ photos to someone on a USB stick, or to move them to another program.
 - If some photos could not be copied, Quark lists them and why. It does not call that export finished.
 
 An export is not a backup of your Quark. For backups, see [Storage & Backups](/docs/system/storage-and-backups).
+
+## Archive and Private
+
+**Archive** takes photos out of your library and search without deleting them. **Move to private** does the same, and
+also keeps them out of your albums and slideshows. You enter your password to see them. Both are in the viewer's **More
+options** and on the selection bar.
+
+They change only what you see. Other people who can open those photos still can. See
+[Archive and Private](/docs/photos/archive-and-private).
 
 ## The shared library
 
@@ -789,8 +800,9 @@ A tile with no picture is not always a missing photo. The badge says which:
 Other snags:
 
 - **The library looks empty.** There are no images you can open. Upload one, or check Files.
-- **Some photos are missing from the library.** Look for **Some folders are not shown in Photos.** under the bar and
-  tap **Change**. Check that no **Filter** chip is on. A stack also folds several photos into one tile.
+- **Some photos are missing from the library.** Look in **Archive** and **Private** in the library sidebar. Then
+  look for **Some folders are not shown in Photos.** under the bar and tap **Change**. Check that no **Filter** chip is
+  on. A stack also folds several photos into one tile.
 - **A HEIC photo is blank on my computer.** Your Quark couldn't read it. It may be damaged, animated, or too large. Open
   it once in an app or browser that can read HEIC, such as the iPhone or Android app, or Safari. That makes the
   screen-sized preview the other apps show.
@@ -819,6 +831,8 @@ Other snags:
 
 ## Related
 
+- [Phone Backup](/docs/photos/phone-backup): copying the photos on your phone to your Quark
+- [Archive and Private](/docs/photos/archive-and-private): taking photos out of your everyday library
 - [Files](/docs/files): uploading, downloading, and opening one photo from a folder
 - [File types](/docs/files/file-types): which picture formats open, and which only download
 - [Google Takeout](/docs/files/google-takeout): moving a Google Photos export onto Quark
@@ -955,7 +969,7 @@ sidebar has **Archive** and **Private** views. Both are marks on the caller's ow
 caller's library and search and stays in its albums. A private photo also leaves the caller's albums and slideshows
 until `POST /api/v0/photos/private/unlock` opens the collection on that session for 10 minutes. This is not
 encryption and it does not hide anything from other people. The files, and every other account's view of them, an
-admin's included, stay as they are. For files only you can read, use the [Vault](/docs/vault).
+admin's included, stay as they are. The [Vault](/docs/vault) is encrypted, but it holds logins and notes, not photos.
 
 **Photo map.** Positions come from each photo's own GPS, read when the photo is indexed. `GET /api/v0/photos/locations`
 feeds **Locations**. Tiles come from the Quark's offline pack under `maps/tiles` by default. An account can point the
