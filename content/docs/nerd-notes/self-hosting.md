@@ -57,11 +57,11 @@ v0.72.0 source. The proxy, bundle and first-start database notes were last check
 `ghcr.io/autobutler-org/quark:0.72.0` and `:latest`, for `linux/amd64` and `linux/arm64`. Nothing was run for these
 checks.
 
-| Route                               | Good for                              | How you reach it                 |
-| ----------------------------------- | ------------------------------------- | -------------------------------- |
-| [A Quark device](#a-quark-device)   | ODROID-N2, N2+ and Raspberry Pi 4     | `https://quark.local`            |
-| [A Linux machine](#a-linux-machine) | Notes only. The old installer is gone | Needs `QUARK_DATABASE_URL`       |
-| [A container](#in-a-container)      | Docker, Podman, or Kubernetes         | `http://<host>:8080`, behind TLS |
+| Route                               | Good for                               | How you reach it                 |
+| ----------------------------------- | -------------------------------------- | -------------------------------- |
+| [A Quark device](#a-quark-device)   | ODROID-N2, N2+ and Raspberry Pi 4      | `https://quark.local`            |
+| [A Linux machine](#a-linux-machine) | Linux with Nix, or the release archive | Needs `QUARK_DATABASE_URL`       |
+| [A container](#in-a-container)      | Docker, Podman, or Kubernetes          | `http://<host>:8080`, behind TLS |
 
 All three run the same binary from the same release. Releases are built for Linux on `x86_64` and `arm64` only. There
 is no macOS, Windows, or 32-bit server build (`.goreleaser.yaml` builds `linux` / `amd64` and `arm64`). The `.AppImage`
@@ -81,9 +81,31 @@ get these updates yet. [Versions](/docs/settings/versions#nerd-notes) has the de
 
 ### A Linux machine
 
-v0.72.0 publishes Linux archives, and `quark serve` runs from them, but there is no `quark install`, no `apt` updates,
-no in-place self-update, and no repair. This page does not give a bare-metal install recipe for a flow the release does
-not ship. The **Automatic updates** screen says **Managed outside Quark** on such a machine.
+There is no installer. A release gives you the `quark` program, as a Nix flake or a Linux archive. Setting up the
+database, a service that starts Quark at boot, and backups of the machine is up to you. There is no `quark install`, no
+`apt` updates, no in-place self-update, and no repair. The **Automatic updates** screen says **Managed outside Quark** on
+such a machine.
+
+**With Nix** (since v0.73.0). Each release carries a flake, `quark-nix.tar.gz`, that installs the released server on
+`x86_64` and `arm64` Linux:
+
+```bash
+nix profile add 'https://github.com/autobutler-org/quark/releases/latest/download/quark-nix.tar.gz#quark'
+nix profile upgrade --refresh quark   # move to the newest release
+```
+
+- To stay on one version, replace `latest/download` with `download/v0.73.0`. Always do that for a flake input:
+  `flake.lock` records a hash, and it stops matching when `latest` moves.
+- `github:autobutler-org/quark` does not work as a flake address, because the repository does not hold the built web
+  app.
+- Backups need `restic`, `pg_dump` and `pg_restore` on the `PATH`. Some raw photos need `exiftool`.
+- Port 443 needs root or `CAP_NET_BIND_SERVICE`. Pick a higher port to run as yourself:
+
+```bash
+QUARK_DATABASE_URL='postgres:///quark?host=/run/postgresql' HTTPS_PORT=8443 quark serve
+```
+
+These commands come from the v0.73.0 README. They were not run for this page.
 
 `quark serve` needs `QUARK_DATABASE_URL`. Without it, Quark refuses to start and names that variable. The oldest
 PostgreSQL it starts on is 14.

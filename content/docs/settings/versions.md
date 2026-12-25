@@ -8,7 +8,7 @@ navigation:
 
 # Versions and release notes
 
-This page describes **Quark v0.72.0**. Some other pages still describe v0.70.0. If your Quark runs a different
+This page describes **Quark v0.73.0**. Some other pages still describe v0.70.0. If your Quark runs a different
 version, some screens may not match what you read here.
 
 Quark gets new versions every so often. Each one fixes problems or adds features. This page shows you how to see which
@@ -47,10 +47,23 @@ for now** stops a check that is waiting or running.
 
 ### Finish an update
 
-A downloaded update shows as **Update ready**. It takes over the next time the whole device starts up. Quark does not
-restart the device for you, and **Restart Quark** restarts only the Quark app, so it does not finish the update.
+A downloaded update shows as **Update ready**. It takes over the next time the whole device starts up. Quark never
+restarts the device until an admin asks it to.
 
-Pick a time when nothing is uploading or backing up, then turn the device off and on again.
+1. Pick a time when nobody is using Quark, and nothing is uploading or backing up.
+2. Open **Settings → Updates and maintenance**, then **Automatic updates**.
+3. Tap **Restart device**. It only shows while an update is waiting.
+4. Read the warning, then tap **Restart device** again to confirm.
+
+The whole device turns off and back on. Nobody can use Quark for a few minutes, and anything in progress, like an upload
+or a backup, stops. Leave it plugged in. The screen says **Restarting the device**, and changes when Quark is back.
+
+If Quark isn't back after 10 minutes, the screen says "The device hasn't finished restarting. Check that it's plugged in
+and turned on, then reload this page."
+
+Turning the device off and on again by hand finishes the update too. Do that if your Quark is older than v0.73.0, which
+has no **Restart device** button. **Restart Quark** is a different button. It restarts only the Quark app, so it does not
+finish an update.
 
 If the new version does not start properly, the device goes back to the version you had, and the screen says **Returned
 to previous version**. Your files are not part of the update. Quark skips that version and waits for a newer one.
@@ -93,7 +106,7 @@ link.
 
 ## Nerd Notes
 
-Checked against the quark v0.72.0 source, not on a device. The version card is in
+Checked against the quark v0.73.0 source, not on a device. The version card is in
 `lib/widgets/settings/settings_updates_tab.dart` and still carries the line **OS and Quark updates are managed by
 NixOS.** The update screen is `lib/pages/updates_page.dart`, at `/settings/maintenance/updates`, admins only.
 `/settings/updates` redirects to `/settings/maintenance`.
@@ -106,7 +119,11 @@ NixOS.** The update screen is `lib/pages/updates_page.dart`, at `/settings/maint
    `ssh-keygen -Y verify`.
 2. Copies the new system from `https://quark.releases.autobutler.org/nixos/cache`. Nix refuses any part without a
    signature from the trusted cache key. Only the parts the device does not already have are downloaded.
-3. Sets the new system to start at the next boot. `autoReboot` is off by default, so nothing reboots the device.
+3. Sets the new system to start at the next boot. `autoReboot` is off by default, so nothing reboots the device until an
+   admin taps **Restart device**.
+
+**Restart device** reboots through `systemd-logind` over D-Bus. A polkit rule in the same module lets the `quark` user
+reboot, and does not let it power the device off.
 
 After that boot, `quark-ota-healthcheck.service` waits up to 120 seconds for Quark and its database to answer. If they
 don't, it restores the previous system, reboots, and records the failed one so it is not tried again. The state files
@@ -115,14 +132,15 @@ are in `/var/lib/quark/ota/`.
 The release workflow publishes updates for two boards, `odroidn2` and `rpi4b`. The desktop images have updates turned
 off. After a failed check, scheduled checks wait 24 hours, then 48, then 96, then 7 days.
 
-**Tags and releases.** Each release is a tag like `v0.72.0`. Pushing a tag runs GoReleaser, which builds and uploads
+**Tags and releases.** Each release is a tag like `v0.73.0`. Pushing a tag runs GoReleaser, which builds and uploads
 the release to GitHub Releases (`docs/release.md`). The notes are GitHub's generated "What's Changed" list. `docs:`
 and `test:` commits are left out (`.goreleaser.yaml`).
 
 **API.** Paths are relative to `/api/v0`. All need a signed-in user.
 
-- `GET /version` returns `{"semver", "gitCommit", "goVersion", "buildDate"}`. A development build sends `"NOSEMVER"`
-  as `semver`. A release stamps only the version, so it sends `"gitCommit":"NOCOMMIT"` and an empty `buildDate`.
+- `GET /version` returns `semver`, `gitCommit`, `goVersion`, `buildDate`, `multiInstance` and `updatesDisabled`. A
+  development build sends `"NOSEMVER"` as `semver`. A release stamps only the version, so it sends
+  `"gitCommit":"NOCOMMIT"` and an empty `buildDate`.
 - `GET /sbom` returns the Go dependency list shown on **Settings → About**.
 - `GET /updates/status` (admin) returns `available`, `enabled`, `quietHour`, `state`, `message`, `installedVersion`, and,
   when they apply, `stagedVersion`, `lastCheckedAt` and `nextRetryAt`.
@@ -130,10 +148,13 @@ and `test:` commits are left out (`.goreleaser.yaml`).
   time.
 - `POST /updates/check` (admin) queues a check and answers 202 with a `jobId`. The settings and check routes answer 409
   where updates aren't available, and the check route also does while one is already running.
+- `POST /updates/restart-device` (admin, since v0.73.0) reboots the whole device and answers 202. It takes no body. It
+  answers 409 where updates aren't available, when no update is waiting, and while a check is running. Afterward,
+  `state` in `GET /updates/status` is `up_to_date`, or `rolled_back` if the new version did not start properly.
 
 ```bash
 curl -s http://<your-quark>/api/v0/version -H "Authorization: Bearer $TOKEN"
 ```
 
-**On the box.** On a release, `quark version` prints just the number, such as `0.72.0`. `@commit` and the build date
+**On the box.** On a release, `quark version` prints just the number, such as `0.73.0`. `@commit` and the build date
 are added only on a build that stamps them. A development build prints only the commit.
