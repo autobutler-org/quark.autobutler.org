@@ -249,6 +249,14 @@ Handle it like any other important document:
    If you use two-factor sign-in, the recovery phrase is what gets them in without your phone.
 2. Store them where your will is stored: a fireproof box, a safe deposit box, or with the attorney who holds the will.
 3. Tell one person you trust that Quark exists, what is on it, and where those papers are.
+4. Print a household sheet. In **Settings → People**, an admin taps **Print household sheet**. It is one page that tells
+   your family what the Quark is, how to reach it at home, who can look after it, and what to do first. See
+   [What the household sheet says](/docs/users#what-the-household-sheet-says).
+5. Make a second person you trust an admin, so the Quark still has someone to look after it. An admin can open everyone's
+   files and photos, but not anyone's vault. See [Admins and members](/docs/users#admins-and-members).
+
+The household sheet has no passwords on it, so it doesn't replace the papers in step 1. Keep the two apart. The sheet
+is for the family to read. Your recovery phrase belongs in a sealed envelope.
 
 A trusted-contact feature is on the roadmap but not live yet, so paper and a trusted person are the plan for now.
 

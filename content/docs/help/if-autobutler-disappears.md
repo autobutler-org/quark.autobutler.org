@@ -47,6 +47,8 @@ You can make sure of all this now, while everything works.
    read, so store it somewhere safe.
 3. Learn where your files are. If they are on a drive you plugged in, you can unplug that drive, plug it into a
    computer and open the files there.
+4. Print a household sheet from **Settings → People**, so your family can find your Quark and its backup drives without
+   you or us. It has no passwords on it. See [Print a household sheet](/docs/users#print-a-household-sheet).
 
 ## Getting your files out without Quark
 

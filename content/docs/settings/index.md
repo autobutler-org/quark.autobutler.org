@@ -235,7 +235,8 @@ Pins belong to your account and follow you to your other devices. Turn them all 
 These sections have pages of their own:
 
 - **People**: admins only. Add accounts, answer requests, choose which apps each person can open, and manage groups. See
-  [Accounts and Sharing](/docs/users).
+  [Accounts and Sharing](/docs/users). **Print household sheet** makes one page to keep with your family's papers, with
+  no passwords on it. See [Print a household sheet](/docs/users#print-a-household-sheet).
 - **Storage and backups**: admins only. Your drives, and how well your files are protected. See
   [Storage and Backups](/docs/system/storage-and-backups).
 - **Health**: admins only. How hard the Quark is working, and which features it has the software for. See

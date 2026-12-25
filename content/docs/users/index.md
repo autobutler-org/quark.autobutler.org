@@ -104,6 +104,19 @@ Everyone in the group can open that folder in Files and add to it. Removing some
 The **everyone** group is already there. It includes every account. Its folder is a shared drawer nobody has to be
 added to. The group cannot be renamed, deleted, or have its members changed.
 
+### Print a household sheet
+
+One page to keep with your family's papers, so someone else can find your Quark and look after it. It has no passwords on
+it. Only an admin can print it.
+
+1. Open **Settings → People**.
+2. Below the list of people, tap **Print household sheet**.
+3. Fill in the notes you want on the page, such as where the backup drives are kept. You can leave any of them blank and
+   write on the paper instead.
+4. Tap **Print**. Your device's own print screen opens.
+
+[What the household sheet says](#what-the-household-sheet-says) lists what is on it.
+
 ### Turn on remote access
 
 Only an admin can do this. It is off until you do, and it is for the whole household.
@@ -123,13 +136,15 @@ In the iOS and Android apps, anyone can pause it for their own phone alone, with
 Every account is either an **admin** or a **member**. The account made during setup is the first admin.
 
 In **Settings → People**, an admin uses **Make admin** on a person's row to give them admin, or **Remove admin** to take
-it back. **Make admin** says what an admin can do and asks you to confirm. The change takes effect right away. Nobody
-has to sign out. A Quark always keeps at least one admin. If you try to remove the last one, Quark says "This Quark
-needs at least one admin. Make someone else an admin first."
+it back. **Make admin** asks you to confirm first, because an admin can open everyone's files and photos, including
+photos marked private, remove accounts, including yours, and reset the Quark. An admin can't open your vault or your
+private chats. The change takes effect right away. Nobody has to sign out. A Quark always keeps at least one admin. If
+you try to remove the last one, Quark says "This Quark needs at least one admin. Make someone else an admin first."
 
 It's worth having two admins. If the only one loses their password and recovery phrase, nobody can look after the Quark.
-When there is only one admin, and another account has been around for a week or more, the bell suggests naming a second
-adult.
+When you are the only admin, and someone else has had an account for a week or more, you get a notification that says
+**Name a second adult**. It opens **Settings → People**, where you can use **Make admin** on a person you trust. You can
+turn the reminder off with the **Only one admin** notification switch in Settings.
 
 ### What everyone can do
 
@@ -182,6 +197,30 @@ member sees "Accounts are managed by an admin" where an admin sees **Users and g
 An admin cannot open another person's vault. An admin also cannot read Chat messages in a channel they are not in.
 Direct messages go further. An admin who is not in a direct message does not see it listed and cannot open or change
 it.
+
+### What the household sheet says
+
+**Print household sheet** makes one page, on A4 or Letter paper, for whoever has to look after the Quark if you can't. It
+has:
+
+- What a Quark is, in two sentences
+- Your Quark's name, its address at home, and its Quark ID
+- A square code to scan on your home WiFi, which opens your Quark's sign-in
+- The names of the people who are admins
+- Your notes: where the Quark sits, where the backup drives are, where the sealed recovery phrase is and whose it is, whose
+  name the internet contract and the internet box login are in, and who holds your custom domain account, if you have one
+- Six steps to follow, such as leaving the Quark plugged in, and not deleting the account of the person who is gone,
+  because that erases their saved passwords for good
+- The date it was printed
+
+It never has passwords, recovery phrases, two-factor codes, vault items, backup keys, or the address remote access uses.
+Never write a password or your recovery phrase on it. Write your recovery phrase by hand on separate paper, in a sealed
+envelope, and keep it apart from the sheet. The sheet tells your family to open that envelope if nobody named on it can
+sign in.
+
+Quark doesn't save your notes. Print a new sheet, and type them again, when an admin or your Quark's name changes.
+
+If you are the only admin, the sheet screen says so and offers **Name a second adult**.
 
 ## App access
 
@@ -644,6 +683,11 @@ conversation when they message each other. Files stay. A self-delete
 hands the paths to the longest-standing active admin (`DeleteUser` in `pkg/util/authutil/authutil.go`, with
 `ActorUserID` 0). When no accounts remain, the Quark returns to setup. The admin dialog says the files stay and
 become theirs. It does not mention the vault. The vault rows are deleted in that same function.
+
+**Household sheet.** Checked against quark v0.73.0 (`lib/utils/household_sheet_document.dart`). The app builds the PDF on
+the device and sends it to the print dialog. There is no endpoint for it. The name, address and ID come from
+`GET /api/v0/identity/connect` and `GET /api/v0/hostname`. The code holds only the home address and the Quark ID,
+as a `/connect?id=` link. It does not sign anyone in.
 
 **Passwords and sessions.** The app never sends the password. `PUT /api/v0/auth/password` replaces the auth key and,
 in the same transaction, signs out every other session. This session stays (`change_password.go`, since v0.53.0). The
