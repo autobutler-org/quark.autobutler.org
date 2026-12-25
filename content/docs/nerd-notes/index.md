@@ -86,7 +86,7 @@ is on [Self-Hosting](/docs/nerd-notes/self-hosting).
 
 Checked against quark v0.70.0: the container image's settings, the route list, the database notes, and the backup
 layout, each against the source at that tag. The API reference is `/openapi.json`. The recipes were last run end to
-end on v0.59.0.
+end on v0.59.0. [Live events](#live-events) was checked against v0.73.0.
 
 ### Stack
 
@@ -421,14 +421,24 @@ The kinds, by group (`pkg/util/eventbus/eventbus.go`):
 
 - **Files:** `upload`, `delete`, `move`, `new_folder`, `trash_changed`
 - **Backups:** `backup_started`, `backup_progress`, `backup_completed`, `backup_failed`, `backup_deleted` (a backup
-  deleted by hand or to make room), `backup_schedule_changed`. These go to admins only.
+  deleted by hand or to make room), `backup_schedule_changed`. These go to admins only. `backup_checked`, when Quark
+  finishes its own check of a drive's newest backup, goes to every signed-in account. `data.passed` is `false` when the
+  check found anything wrong.
+- **Drives:** `devices_changed`, when a drive is plugged in, mounted, ejected, or removed. It carries nothing, and goes
+  to admins only.
+- **Automatic updates:** `auto_update_settings_changed`, when an admin turns automatic updates on or off or changes the
+  quiet hour. `auto_update_status_changed`, when an update run starts, waits, stages an update, finishes, or fails. Both
+  go to admins only.
 - **Background jobs:** `job_queued`, `job_started`, `job_progress`, `job_completed`, `job_failed`, `job_canceled`
 - **Vault:** `vault_changed`, when an account's vault key or one of its items changes. See
   [Vault](/docs/vault#nerd-notes).
-- **Music:** `music_library_changed`, when a drive's music library changed and is worth fetching again. See
-  [Music](/docs/music).
+- **Music:** `music_library_changed`, when a drive's music library changed and is worth fetching again. `music_command`,
+  when a photo frame asks your own player to play or pause (`toggle`) or skip (`next`). It names the track, and a player
+  on another track ignores it. See [Music](/docs/music).
 - **Accounts and settings:** `account_changed`, `access_changed`, `feature_flag_changed`,
   `public_settings_changed`, `hostname_changed`
+- **Share links:** `share_links_changed`, when a public share link is created, extended, revoked, or cleaned up. It never
+  carries the link's token or password.
 - **Chat:** `chat_channel_changed`, `chat_key_needed`, `chat_key_granted`, `chat_message_created`,
   `chat_message_deleted`, `chat_message_edited`, `chat_reaction_changed`, `chat_read_marker_changed`, `chat_typing`,
   `chat_presence_changed`, `chat_branch_changed` (a reply in a message's side conversation was posted or deleted), and
@@ -447,7 +457,9 @@ The kinds, by group (`pkg/util/eventbus/eventbus.go`):
 - **Photos:** `photo_index_changed`, when the library index pass starts, finishes, pauses, resumes, or reports
   progress. The message carries nothing. The status it points at is admin-only. `photo_tags_changed`, when an
   account creates, renames, or deletes one of its photo tags, or puts its tags on photos or takes them off. It only
-  says to fetch `GET /api/v0/photos/tags` again. See [Photos](/docs/photos#nerd-notes).
+  says to fetch `GET /api/v0/photos/tags` again. `photos_changed`, when someone changes or puts back photos' dates or
+  locations. `data.photos` lists only the photos the listener can read. `map_pack_changed`, when the offline map is
+  installed, updated, or removed. It carries nothing. See [Photos](/docs/photos#nerd-notes).
 - **Books:** `book_library_changed`, when the library index or a book's details change. See
   [Books](/docs/books#nerd-notes).
 - **Catching up:** `resync` means you missed events (`data.dropped` says how many), so fetch again what you hold
@@ -456,13 +468,25 @@ The rules (`FilterEvent` in `pkg/util/accessutil/accessutil.go`):
 
 - Being an admin adds nobody to these: chat messages, edits, reactions, side-conversation replies, poll events, and
   typing go only to the people in that channel. Key requests and grants go only to the members they concern. Every
-  event about a direct message goes only to the people in it. A read marker, `chat_saved_changed`, `vault_changed`,
-  `feed_state_changed`, `photo_tags_changed`, and `upload_session_changed` go only to the account they belong to.
-  `feed_changed` and `feed_synced` do too, except for a published feed, where they reach its publisher, its groups, and
-  admins. Admins hear every other event.
-- Everyone else hears an event about a path only when they can read that path. Trash changes, account and settings
-  changes, hostname changes, `calendar_changed`, `music_library_changed`, and `resync` go to every signed-in account.
-  Backup events go to admins only. A chat channel event goes to that channel's members, and to admins.
+  event about a direct message goes only to the people in it. `chat_presence_changed` goes only to accounts that share a
+  channel or direct message with the person, not counting anonymous channels. A read marker, `chat_saved_changed`,
+  `vault_changed`, `feed_state_changed`, `photo_tags_changed`, `music_command`, and `upload_session_changed` go only to
+  the account they belong to. `feed_changed` and `feed_synced` do too, except for a published feed, where they reach its
+  publisher, its groups, and admins. Admins hear every other event.
+- `share_links_changed` goes to admins, the account that made the link, and an owner of the shared file or folder.
+  `photos_changed` goes to anyone who can read at least one of the photos, and lists only those.
+- Everyone else hears an event about a path only when they can read that path. A move from a place they can't read
+  arrives as an `upload`, and a move to one arrives as a `delete`. `access_changed` also arrives when they could read the
+  path before the change, or when it names no path.
+- These go to every signed-in account: `trash_changed`, `account_changed`, `feature_flag_changed`,
+  `public_settings_changed`, `hostname_changed`, `calendar_changed`, `music_library_changed`, `book_library_changed`,
+  `backup_checked`, and `resync`.
+- Every other backup event, `devices_changed`, and both automatic update events go to admins only. A chat channel event
+  goes to that channel's members, and to admins.
+- A member hears a background job's events only for a job they started, while they can still read the file it works on.
+  The job's error text is left out.
+- `photo_index_changed` and `map_pack_changed` name no path, so a member hears them only with read access to the whole
+  internal drive.
 - When sharing changes, the server reloads what you can read before it filters the next event.
 - The server closes the socket when the account is turned off, deleted, promoted, or demoted. Treat a close as a cue
   to reconnect, not an error: a removed account is refused, and a changed one is filtered for its new role.
