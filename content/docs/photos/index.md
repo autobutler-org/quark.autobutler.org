@@ -407,6 +407,8 @@ saves. The photo on your Quark is never changed, and Quark still knows where it 
 - This works for JPEG, PNG and WebP photos. The copy looks the same and keeps its date and camera details.
 - A HEIC, TIFF, raw camera file or video goes out unchanged, location included. Quark tells you **Location could not
   be removed from this file type**.
+- A motion photo from an Android phone has a short video inside it. The photo part loses its location, but the video goes
+  out as it was recorded, with any location the phone saved in it. Quark does not warn you about this.
 - A zip of a selection or a folder removes the location the same way. If it holds files that kept their location, a
   note inside the zip names them.
 - **Settings → Apps and notifications → Photo details in downloads** has **Remove location from photos I download** (on
@@ -897,7 +899,9 @@ on the selection download. The apps send them on every single-file **Download** 
 settings `removeDownloadLocation` (on when absent) and `removeDownloadCamera` (off when absent). A plain bearer-token
 request without them returns the stored bytes. A download-token request, and every zip, strips by default. GPS and
 camera tags are blanked in place in JPEG, PNG and WebP, so the length is unchanged, and the answer carries
-`X-Quark-Metadata-Removed: true`. Other types go out as stored. A zip names them in `location-not-removed.txt`.
+`X-Quark-Metadata-Removed: true`. The video that a motion photo carries after its JPEG is copied as it is, and the header
+still says `true` (`StripMetadata` in `internal/photos/metadata.go`, checked against quark `v0.73.0`). Other types go
+out as stored. A zip names them in `location-not-removed.txt`.
 
 **Albums.** `GET /api/v0/albums` creates the account's Favorites album on first use. A collection is an album with
 `rules`: `POST /api/v0/albums`, `PUT /api/v0/albums/{id}/rules`, `GET`/`DELETE /api/v0/albums/{id}/exclusions`, and
