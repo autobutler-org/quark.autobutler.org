@@ -49,7 +49,7 @@ export const masthead = {
     { label: "AutoButler", href: orgSiteUrl },
   ] as readonly Link[],
   /** Rendered apart from the other links, as the one solid button in the bar. */
-  cta: { label: "Sign up", href: "/signup" } as Link,
+  cta: { label: "Join the waitlist", href: "/signup" } as Link,
   menuLabel: "Menu",
   /** Names the dimmed backdrop behind the open phone menu, which closes it. */
   closeMenuLabel: "Close menu",
@@ -69,7 +69,7 @@ export const hero = {
   lede:
     "Quark is a small box that gives you your own cloud at home. Keep photos, files, and " +
     "documents on its built-in storage, or add a USB drive for more room.",
-  primary: { label: "Sign up", href: "/signup" } as Link,
+  primary: { label: "Join the waitlist", href: "/signup" } as Link,
   secondary: { label: "See how it works", href: "#how" } as Link,
   /**
    * Plain facts about the product and the business, set like a spec sheet
@@ -316,7 +316,7 @@ export const callToAction = {
    * sign-up for a non-technical reader, and the repo is not where they start.
    * The masthead's "Source" link is the intentional GitHub entry point.
    */
-  action: { label: "Get started", href: "/signup" } as Link,
+  action: { label: "Join the waitlist", href: "/signup" } as Link,
 } as const;
 
 /**
