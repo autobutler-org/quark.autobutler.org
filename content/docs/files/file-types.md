@@ -389,8 +389,6 @@ The new file holds the same encoding, so it won't play there either.
   Quark waits so that opening the file does not contact that site on its own.
 - **A HEIC photo shows nothing.** Your Quark couldn't read it. It may be damaged, animated, or too large. Open it once in
   the iPhone or Android app, or in Safari, or download it.
-- **A PDF says "Couldn't open the file."** Quark v0.72.0 has a fault that can stop PDFs from opening in a web browser.
-  Tap **More**, then **Download**, or open it in the phone app.
 - **A 3D model shows a note instead of the model.** It is over 64 MB, too detailed, or too slow to open. **Download**
   still works.
 
