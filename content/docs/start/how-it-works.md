@@ -87,6 +87,10 @@ drive** role, then taps **Back up onto this drive**. To stop having to remember,
 **Weekly** or **Monthly**. Quark then backs up by itself whenever the drive is plugged in and a backup is due. [Storage
 and Backups](/docs/system/storage-and-backups) covers the steps and how to get files back.
 
+A backup is not a folder of ordinary files. It is locked. If your Quark is ever lost, a new one can bring everything back
+from the backup drive, but only with the 16 words of your **Backup Key**. [Write them
+down](/docs/system/storage-and-backups#write-down-your-backup-key) while the Quark works.
+
 A scheduled backup onto a drive that sits beside your Quark is still a copy in your house. The plan is still the
 ordinary one: a second drive, and a third copy somewhere that is not your house. See the
 [Security Guide](/docs/help/security-guide) for the 3-2-1 version of that.
