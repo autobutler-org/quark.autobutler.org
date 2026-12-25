@@ -9,7 +9,8 @@ import { hero } from "~/data/copy";
     <div class="inner">
       <div class="copy">
         <h1>{{ hero.headline }}</h1>
-        <p class="subhead">{{ hero.subhead }}</p>
+        <h2>{{ hero.question }}</h2>
+        <p class="definition">{{ hero.definition }}</p>
         <p class="lede">{{ hero.lede }}</p>
         <div class="actions">
           <ActionButton :link="hero.primary" />
@@ -73,8 +74,19 @@ h1 {
   color: var(--color-text-strong);
 }
 
-.subhead {
+h2 {
   margin: 2rem 0 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+  font-weight: 400;
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.definition {
+  max-width: var(--lede-width);
+  margin: 0.75rem 0 0;
   font-size: var(--text-lede);
   font-weight: 500;
   letter-spacing: var(--tracking-snug);

@@ -8,6 +8,10 @@ navigation:
 
 # Remote Access
 
+## Can I reach Quark away from home?
+
+Yes, with the iPhone and Android apps, once an admin turns remote access on.
+
 Remote access lets your household use Quark when you are away from home: on mobile data, at a friend's house, or on a
 trip. Once a phone is set up, the app works away from home the way it does on your WiFi. Your files stay on your drive
 at home.

@@ -39,8 +39,7 @@ export const llmsTxt = (docs: readonly LlmsDoc[]): string => {
   return [
     "# Quark",
     "",
-    `> ${hero.headline}. ${hero.subhead} ${hero.lede} ` +
-      "Quark is open source under the MIT-0 license, with no subscription.",
+    `> ${hero.definition} ${hero.lede} Quark is open source under the MIT-0 license.`,
     "",
     "## Start here",
     "",

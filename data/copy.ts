@@ -39,6 +39,20 @@ export interface LinkedNote {
 export const repoUrl = "https://github.com/autobutler-org/quark";
 export const orgSiteUrl = "https://autobutler.org";
 
+/**
+ * The month the facts that change (launch timing, app testing) were last
+ * checked. Refresh it, and them, with each Quark release.
+ */
+export const factsAsOf = "December 2026";
+
+/**
+ * What Quark is, in one sentence. The hero, the home page's meta description,
+ * its JSON-LD and `llms.txt` all use this exact text.
+ */
+export const definition =
+  "Quark is a small box that plugs into your router and gives your household a private cloud " +
+  "for photos, files, and documents, with no subscription.";
+
 export const masthead = {
   wordmark: "Quark",
   links: [
@@ -65,9 +79,12 @@ export const hero = {
    */
   logo: { src: "/quark.png", alt: "" },
   headline: "Your family home base",
+  /** The short form, for the footer and link lists. */
   subhead: "A private home cloud that plugs into your router.",
+  question: "What is Quark?",
+  definition,
   lede:
-    "Quark is a small box that gives you your own cloud at home. Keep photos, files, and " +
+    "Keep photos, files, and " +
     "documents on its built-in storage, or add a USB drive for more room.",
   primary: { label: "Join the waitlist", href: "/signup" } as Link,
   secondary: { label: "See how it works", href: "#how" } as Link,
@@ -281,7 +298,7 @@ export const features = {
       name: "Apps for your phone",
       body:
         "iPhone and Android apps that find your Quark on your WiFi, so there is no address " +
-        "to type. The apps are currently in testing.",
+        `to type. As of ${factsAsOf}, the apps are in testing.`,
     },
     {
       name: "System",
@@ -423,7 +440,8 @@ export const support = {
 export const signup = {
   heading: "Sign up for early access",
   intro:
-    "Quark opens to friends and family in early 2027. Join the email list and we'll let you know when early access begins.",
+    `As of ${factsAsOf}, we plan to open Quark to friends and family in early 2027. ` +
+    "Join the email list and we'll let you know when early access begins.",
   launch: {
     badge: "Friends & family — early 2027",
     body: "Join the waitlist for Quark. At-cost friends-and-family first; public when it's ready.",
