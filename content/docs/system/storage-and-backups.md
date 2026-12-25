@@ -320,6 +320,10 @@ card connected**. Open **Settings → Storage and backups** and tap **Import pho
 and videos into a folder, skips any it already holds, and writes **Import summary.txt**. The card is not written to.
 Tick **Eject the card when done** if you want it ejected when the import finishes.
 
+The first time, Quark offers a folder named **Camera imports**. **Change folder** picks another. Inside it, the photos are
+sorted into a folder for each year, and in that a folder for each day. A photo counts as already there when the picture
+is the same, even if its name is different.
+
 Most drives come formatted as exFAT, FAT32 or NTFS. Quark can use all three, including a drive that was formatted on
 a Windows computer. It has no button to format or erase a drive.
 
@@ -534,6 +538,8 @@ All paths are under `/api/v0/storage`. Built-in storage is the serial `""`, as a
 | `POST /devices/usb/:serial`                     | admin    | mount a USB drive                                    |
 | `DELETE /devices/usb/:serial`                   | admin    | unmount a USB drive; this is **Eject**               |
 | `PATCH /devices/rename`                         | admin    | rename a drive; the app has no button for it         |
+| `GET /devices/camera-card`                      | admin    | `?deviceSerial=`; what the card holds                |
+| `POST /devices/camera-card/import`              | admin    | `deviceSerial`, destination, `eject`; a job          |
 
 `POST /devices/snapshot-backup` returns a `jobId`, and so does a schedule `PUT` that starts a due backup at once.
 Empty or absent `sourceSerials` means every data drive. A source that is the target, another backup drive, or not
@@ -542,6 +548,11 @@ attached is 400.
 Verify checks one run, the newest unless `run` names another, and names it in its answer. With `full: true` it hashes
 every file. Without it, only sizes are compared. A drive with no run answers 400, "nothing to verify yet: back up onto
 this drive first".
+
+A camera card is a USB drive with a `DCIM` folder at the top. The import copies into `<folder>/<YYYY>/<YYYY-MM-DD>/` by
+the EXIF capture date, or the file's own date when there is none. It skips a file whose SHA-256 the Quark already holds,
+where the caller can read it. The card is only read. One import runs from a card at a time, and a second is 409. Checked
+against quark v0.73.0.
 
 `cadence` is `off`, `daily`, `weekly` or `monthly`. Anything else is 400. The Quark checks schedules every 15 minutes
 and on every drive change. A schedule is due when the newest run holding its sources is older than 24 hours, 7 days or

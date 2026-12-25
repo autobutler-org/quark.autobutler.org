@@ -1019,5 +1019,30 @@ list reloads about every 10 minutes. A failed load retries about every 30 second
 10 seconds. `prefers-reduced-motion: reduce` drops the cross-fade. A legacy account that has not signed in from the app
 yet is told to do that first.
 
+**More routes.** Checked against quark `v0.73.0`. All paths are under `/api/v0`.
+
+| Method and path                           | What it does                                                      |
+| ----------------------------------------- | ----------------------------------------------------------------- |
+| `GET /photos/kinds`                       | Counts for **Media types**, from names and headers, never pixels  |
+| `GET /photos/look-back`                   | **Looking back**: within three days of today, in earlier years    |
+| `POST /photos/look-back/dismiss`          | Keeps one photo out of the caller's row                           |
+| `GET /photos/trips`, `/photos/trips/{id}` | 10 or more photos over at least 24 hours away from home           |
+| `GET /photos/cleanup`                     | Bursts, screenshots, and videos from 256 MiB; at most 200 of each |
+| `POST /photos/location`                   | `set`, `remove`, or `revert`, for up to 1000 photos               |
+| `POST /photos/date`                       | `set`, `shift`, `zone`, `revert`, or `restore`, up to 5000 photos |
+| `PUT /photos/caption`                     | Up to 2000 characters; blank brings back the file's own caption   |
+| `PUT`/`DELETE /photos/key-frame`          | **Choose key photo**; the app renders the frame and uploads it    |
+| `POST /photos/edit/adjust/auto`           | **Auto**: returns levels worked out from the photo's histogram    |
+| `PUT /albums/{id}/cover`                  | An album's cover                                                  |
+| `PUT /albums/{id}/order`                  | An album's **Custom** order                                       |
+| `POST /photos/known-hashes`               | Which of up to 1000 SHA-256 hashes the caller can already read    |
+| `GET /photos/map-pack`                    | The installed offline map                                         |
+| `GET /photos/map-packs`                   | Admins only: the offline maps on offer                            |
+| `POST`/`DELETE /photos/map-pack`          | Admins only: install or update an offline map, or remove it       |
+
+Location, date, and caption edits describe the photo, not the account. Everyone who can open the photo sees them, and
+making one needs write access. The file is not changed. `known-hashes` knows only files that have been hashed so far, so
+a hash it leaves out may still be on the Quark.
+
 **Downloads.** Same rules as Files: pictures and a short list of video extensions go to the platform photo library
 on iOS and Android. See [Files](/docs/files#nerd-notes).
