@@ -55,8 +55,9 @@ You can make sure of all this now, while everything works.
 Files on a drive you plugged in are the simplest case. Eject the drive, plug it into a laptop, and look inside the
 folder Quark made on it. Your folders and files are there with their own names.
 
-Files on Quark's built-in storage are inside the box. Copy them to a plugged-in drive with a backup, or download them
-in a browser, while the Quark is running.
+Files on Quark's built-in storage are inside the box. Download them in a browser while the Quark is running. A backup
+drive holds them too, but it is locked. It opens with the 16 words of your [Backup Key](/docs/system/storage-and-backups#write-down-your-backup-key),
+on a new Quark or with a free program called restic.
 
 A few things are not plain files. Chat messages, vault items, photo albums and favorites live in Quark's own records.
 A backup includes them, in a form made for Quark to read, not for opening by hand. A vault **Export** is the

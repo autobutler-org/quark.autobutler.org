@@ -25,8 +25,8 @@ To see your drives:
 2. Pick **Storage and backups**.
 
 Only admins see the buttons that change things: **Mount**, **Set Role** and **Eject** on a drive, and on a backup
-drive **Back up onto this drive**, **Schedule**, **Verify**, **Restore files**, **Restore vaults** and **Restore
-chat**.
+drive **Back up onto this drive**, **Schedule**, **Verify**, **Restore files**, **Restore vaults**, **Restore chat**
+and **Restore albums and favorites**.
 
 To back up your Quark (admins only):
 
@@ -104,9 +104,9 @@ Quark looks out for you here. If you try to store files or a backup on a **Repla
 A role tells Quark what a drive is for. An admin sets it with **Set Role** on the drive's card, which opens **Set Device
 Role**. Changing a role asks for your username and password.
 
-- **Default Storage**: uploads and new folders go here without asking. Only one drive can have this role. If a
-  plugged-in drive has it, the storage inside your Quark is also copied onto it as you go. That running copy is a
-  mirror, not a backup, and it doesn't raise your protection level.
+- **Default Storage**: uploads and new folders go here without asking. Only one drive can have this role. It is not a
+  backup. The role window still says "Built-in storage is also copied onto it", but Quark no longer makes that copy.
+  Only a **Backup drive** gets one.
 - **Backup drive**: your other drives are copied onto it when you back up. Keep it somewhere safe between backups.
 - **Unassigned**: no special role.
 
@@ -130,11 +130,14 @@ Your chat and every account's vault are copied too, still locked with the same e
 stays locked under that account's password at the time of the backup, and its recovery phrase if it had one. Nobody
 sets a separate backup password. Everyone's albums, favorites and personal settings are copied as well.
 
-Accounts, groups and sharing are not in a backup. After a Quark is replaced, you create the accounts again by hand.
+Accounts, groups, sharing and the files attached to chat messages are in the backup as well. They come back only when you
+[bring a lost Quark back](#bring-a-lost-quark-back) on a new one. There is no button to restore them onto a Quark you are
+still using.
 
 While the backup runs, the drive's card shows where it's at: "Preparing to back up onto Backup A", then "Scanning
-Built-in storage, Photos", then "Copying Built-in storage onto Backup A · 42%" with a count of files. It ends with
-"Backup completed successfully", or a message that says the backup failed and why.
+Built-in storage, Photos", then "Copying Built-in storage onto Backup A · 42%" with a count of files. "Removing old
+backups from Backup A" can follow. It ends with "Backup completed successfully", or a message that says the backup
+failed and why.
 
 The Quark does the work, not your phone or computer. You can close the app, and the backup keeps going. Only one backup
 can run onto a drive at a time. While any backup runs, the other buttons on every drive's card are switched off.
@@ -159,8 +162,8 @@ Quark never runs a scheduled backup onto a **Replace soon** drive. Start that on
 asks you to confirm first.
 
 Without a schedule, backups only happen when you start one. Choose **Back up onto this drive**, or **Back up now**
-on the protection card, from time to time. On most drives, later backups only store what is new or changed, so they
-are quicker than the first.
+on the protection card, from time to time. Later backups only store what is new or changed, so they are quicker than
+the first.
 
 Quark reminds admins with the bell at the top of the app. **Back up this Quark** appears while no backup drive holds a
 backup. **Your backup is out of date** appears once the newest one is 30 days old. An admin can turn either reminder
@@ -171,6 +174,29 @@ off in **Settings → Apps and notifications → Notifications**. The reminders 
 A backup drive that sits next to your Quark can be lost along with it in a fire, a flood or a break-in. Plug in, back
 up, eject, unplug, and keep the drive somewhere else, such as at a relative's house. The [Security
 Guide](/docs/help/security-guide) explains the 3-2-1 rule this is part of.
+
+### A locked copy with a storage provider
+
+Quark can also send a locked copy of everything to an online storage provider that you choose and pay yourself, such as
+Backblaze B2 or Cloudflare R2. It is off until an admin sets it up, and it needs Quark v0.74.0 or later.
+
+Quark locks the copy before it leaves your home. The provider can't read it, and neither can we.
+
+1. Make an account with the provider, a private bucket (their word for a storage folder), and a key that can use only that
+   bucket. Quark lists the steps for each provider.
+2. In **Settings → Storage and backups**, on the **A copy away from home** card, tap **Set up**.
+3. Fill in the form, and choose when to copy and how much of your internet connection it may use.
+4. Write the 16 words of the **Backup Recovery Key** on paper. Quark shows them once. They are not the same words as your
+   **Backup Key**.
+5. Type your password and tap **Save**.
+
+The first copy sends everything, so it can take days or weeks. The card says when the last copy finished.
+
+Two limits to know first:
+
+- **The app can't restore from this copy yet.** Until it can, getting files back takes the 16 words, your provider's keys,
+  and someone comfortable with a command line. Keep a backup drive as well.
+- **It doesn't change your protection level**, which counts backup drives only.
 
 ## What a backup keeps
 
@@ -186,14 +212,35 @@ Files that haven't changed since the last backup are not stored a second time, s
 The copy on the backup drive is not a folder of ordinary files you can open on a laptop. Use **Restore files** in
 Quark to get files back. See [Getting files back](#getting-files-back).
 
+### Write down your Backup Key
+
+Every backup is locked, so someone who takes the backup drive can't read your files. Two things open it: the Quark that
+made it, and your **Backup Key**. The Backup Key is 16 words. Your password and your recovery phrase don't open a backup.
+
+If your Quark is lost, stolen or broken, and nobody wrote those words down, **the backup drive can't be opened**, by a new
+Quark or by anyone else. Write them down now, while the Quark works. Only an admin can see them:
+
+1. Update your Quark to v0.74.0 or later, and let one backup finish after the update. Older backups had no Backup Key.
+2. Open **Settings → Storage and backups** and tap **Backup Key**.
+3. Type your password and tap **Show Backup Key**.
+4. Write the 16 words on paper, in order, then tap **Done**.
+
+Keep the paper somewhere safe, away from the Quark and away from the backup drive. Anyone who has both the words and the
+drive can read your files. Vaults and chat messages stay locked under each person's own password.
+
+The words don't change, and the same ones open every backup drive this Quark backs up onto. You can look at them again
+the same way.
+
 ### Old backups and making room
 
 The backup drive's card has a line such as "2 backups · newest Nov 2". Tap it to list the backups, newest first, each
 with its time, its size, and the drives it holds.
 
-When the drive is short of space, the next backup deletes the oldest backups first, one at a time, until it has room.
-It never deletes the newest one. If there still isn't room, the backup stops before copying anything and says "Not
-enough space on Backup A for this backup: delete old backups or use a bigger drive."
+After each backup, Quark removes older ones it no longer needs. It keeps the newest backup from each of the last 7 days,
+4 weeks and 6 months that have one. The newest backup always stays. There is no setting for this.
+
+Quark doesn't delete backups to make room. If the drive fills up, the backup fails and says "Not enough space on Backup
+A for this backup: delete old backups or use a bigger drive."
 
 To delete a backup yourself:
 
@@ -224,30 +271,50 @@ turn this on. The drive's card then says **Checked** with a date, or **Its backu
 If a check fails, that copy stops counting toward your protection level, and admins see **A backup failed its check**
 under the bell. Back up onto the drive again, or use another drive.
 
-Everyone can see how the backups stand. Open the app menu and read the line under your Quark's name:
-
-- **Two copies. Last checked Tuesday.** Your files have two good copies, and Quark has checked them.
-- **One copy. Not checked yet.** There is a copy, but no check has run on it.
-- **Only on this Quark.** No backup counts right now.
-
-An admin can tap the line to open the storage screen.
-
 ### Check one yourself with Verify
 
-**Verify** on a backup drive's card reads every file in the newest backup on that drive. It compares each one with
-the list Quark wrote when that backup finished. You'll see a message such as "Verified the backup of Nov 8, 07.10:
-1204 files OK.", or one that starts "Issues found" and says how many files are missing or corrupted.
+**Verify** on a backup drive's card reads everything stored in the backups on that drive and checks that none of it is
+damaged. This can take a while on a full drive. You'll see a message that starts "Verified the backup of Nov 8, 07.10",
+or one that starts "Issues found". The number of files in the message is not a count of everything in the backup.
 
 Verify only checks. It doesn't fix or restore anything. On a backup drive with no backup yet, it tells you to back up
 onto the drive first.
 
 ## Getting files back
 
+If your Quark is gone and you have a new one, start with [Bring a lost Quark back](#bring-a-lost-quark-back). The other
+restores are for a Quark you are still using.
+
 A backup drive's card has buttons to restore files, chat, and albums and favorites. They are for admins, and they are
 switched off while a backup is running.
 
 Each restore window names the backup it reads, such as "From the backup of Nov 2, 09.00." That is the newest one. If
 the drive holds more than one, pick another from the **Backup** menu.
+
+### Bring a lost Quark back
+
+A new Quark can bring everything back from a backup drive: accounts, files, albums, chat, vaults and settings. You need
+the backup drive, the 16 words of your [Backup Key](#write-down-your-backup-key), and a Quark that nobody has set up yet.
+
+1. Plug the backup drive into the new Quark, and open its setup page. Don't create an account.
+2. On the card **We found a backup drive**, tap **Restore everything from this drive**.
+3. Type the 16 words, with a space between each, and tap **Continue**.
+4. Read **This is what comes back**. If a drive in the backup isn't plugged in, choose whether its files are copied onto
+   this Quark.
+5. Tap **Restore everything from this drive**, and keep the drive plugged in.
+6. When the sign-in page appears, sign in with the name and password you used on the old Quark.
+
+You can use the Quark while your files are still being copied. **Settings → Storage and backups** shows how far it has
+got. If the copy stops because the drive was unplugged, plug it back in and tap **Carry on copying**.
+
+Things to know:
+
+- Quark only reads the backup drive here. Nothing on it is changed.
+- Everyone has to sign in again.
+- Backups are paused afterwards, so the backup you restored from isn't written over. An admin turns them back on by
+  choosing a [schedule](#back-up-on-a-schedule) again.
+- It works only before anyone has an account on the new Quark. After that, Quark refuses.
+- If the backup was made by a newer version of Quark, update the new Quark first.
 
 ### Restore files
 
@@ -272,8 +339,8 @@ A backup made by an older Quark may still be ordinary folders. See
 
 **Restore chat** brings the household's chat back from a backup.
 
-1. Create each person's account first, under the same username they had. A backup does not carry accounts, and Quark
-   matches people by username.
+1. Check that everyone still has the account they had when the backup was made. If the accounts are gone, create them
+   again in the same order, with the same usernames.
 2. On the backup drive's card, choose **Restore chat**.
 3. In **Restore chat from this drive**, enter your sign-in password and choose **Restore**.
 
@@ -282,15 +349,18 @@ Things to know:
 - It only works on an empty chat. If chat already has messages or channels, Quark refuses and nothing changes. There
   is no merge.
 - Afterwards, each person unlocks chat with the password they had when the backup was taken.
-- If a username in the backup has no account here, that person's messages come back with no author.
-- A Quark only restores a chat copy that it wrote itself, with the same version of Quark's backup format. A Quark set
-  up fresh on new hardware refuses another Quark's chat copy.
+- If an account was renamed, made again in a different order, or is still waiting for approval, Quark refuses and
+  nothing changes. The same goes for a group that a channel is shared with.
+- If someone's account was deleted since, Quark names them. Their messages come back with no author.
+- Files attached to messages don't come back this way.
+- A Quark only restores a chat copy that it wrote itself. On new hardware, use
+  [Bring a lost Quark back](#bring-a-lost-quark-back) instead.
 
 ### Restore albums and favorites
 
 **Restore albums and favorites** brings back everyone's albums, favorites and personal settings, such as the theme.
 
-1. Create each person's account first, under the same username they had.
+1. Check the accounts first, as for [chat](#restore-chat): the same people, with the same usernames.
 2. Restore the files as well, with **Restore files**. An album only shows photos whose files are there.
 3. On the backup drive's card, choose **Restore albums and favorites**.
 4. In **Restore albums and favorites from this drive**, enter your sign-in password and choose **Restore**.
@@ -301,8 +371,9 @@ Things to know:
   nothing changes.
 - Each person's settings are replaced by the ones in the backup.
 - Photos on a drive that isn't plugged in show again once it is.
-- It has the same limit as chat: a Quark only restores a copy that it wrote itself, with the same version of the
-  backup format. After an update, a backup made before it may be refused. Back up again after you update.
+- The limits on accounts are the same as for chat. If someone's account was deleted since, their albums and favorites
+  are left out.
+- A Quark only restores a copy that it wrote itself.
 
 ### Before you reset your Quark
 
@@ -379,6 +450,11 @@ Uploads and new folders go to the **Default Storage** drive without asking. Quar
   **Replace soon**, or a backup was deleted. Back up again, or onto a healthier drive.
 - **"It says Back up this Quark, but I backed up before."** A backup made by an older version of Quark is no longer
   read. See [Backups made by an older Quark](#backups-made-by-an-older-quark).
+- **"I set up a new Quark and it can't read my old backup drive."** The restore is on the setup page, before
+  anyone has an account. See [Bring a lost Quark back](#bring-a-lost-quark-back). If the page says only the Quark that wrote
+  the drive can open it, its last backup was made before v0.74.0, so it has no Backup Key.
+- **"Old backups are not being removed."** One backup is dated in the future, so Quark can't tell which are old. Check
+  the Quark's date and time. If they are right, delete the backup the message names.
 - **"The bell says A backup failed its check."** Something in that backup is missing or damaged. Back up onto the drive
   again. If it happens again, replace the drive.
 - **"A drive says Unknown."** Quark couldn't read its health. The drive may still work, but don't count on it as your
@@ -393,8 +469,8 @@ Uploads and new folders go to the **Default Storage** drive without asking. Quar
 
 ## Nerd Notes
 
-Checked against quark v0.70.0. The product's `docs/architecture/backup.md` at this tag still describes the older
-folder layout. The notes below follow the v0.70.0 source.
+The backup, restore, key and retention notes were checked against the quark v0.74.0 source and its
+`docs/architecture/backup.md`. The rest was last checked at v0.70.0 unless a section says otherwise.
 
 ### Where files live on a drive
 
@@ -411,27 +487,33 @@ Without `udisks2`, Quark lists only built-in storage. The published container im
 [Self-Hosting](/docs/nerd-notes/self-hosting#usb-drives).
 
 Chat attachments are stored as ciphertext in `chat-attachments/` in the Quark's data directory, beside `files/`, not
-inside it. A backup includes those files with the rest of the data directory. The chat rows themselves are in the
-database dump.
+inside it. Since v0.74.0 a backup archives that directory too. The chat rows themselves are in the database dump.
+**Restore chat** brings back rows only. Restoring onto a new Quark brings back the attachments as well.
 
 ### Snapshot layout
 
-Each backup is a restic snapshot in `backups/restic/` on the backup drive (`pkg/backup/restic.go`). The repository
-is encrypted with a password Quark keeps for that install. A run is named `YYYY-MM-DD HH.MM` in the Quark's local
-time. A second run in the same minute gets `(2)`.
+Each backup is a restic snapshot in `backups/restic/` on the backup drive (`pkg/backup/restic.go`). The repository is
+encrypted under [two keys](#the-keys-to-a-backup-drive). A run is named `YYYY-MM-DD HH.MM` in the Quark's local time.
+A second run in the same minute gets `(2)`.
 
 The snapshot holds each source drive's files and one database dump, `postgres_backup.dump`, written with `pg_dump`
-in custom format, plus a `.mac` that binds the dump to this Quark. Chat, the vault, albums, and favorites are in
-that dump. `restic` and `pg_dump` must be on the Quark's `PATH`.
+in custom format, plus a `.mac` that binds the dump to this Quark. The dump is the whole database, accounts and groups
+included, without the rows of the two search indexes, which Quark builds again. On a Quark in use, only the chat, vault
+and library restores read it back, each its own tables. `restic` and `pg_dump` must be on the Quark's `PATH`.
 
 Unchanged files are not stored again. A drive's own `backups/` folder and `.quark-versions/` are left out. A backup
 that does not finish leaves no complete run.
 
 The sources are the data drives: every managed device except the target and the other `snapshot-backup` drives.
 
-While free space is short, a backup deletes the oldest complete run, one at a time. It never prunes the newest run
-or a run a restore is reading. If that is not enough, it fails with "not enough space on <drive> for this backup:
-delete old backups or use a bigger drive".
+Retention is fixed (`pkg/backup/retention.go`). After a backup succeeds, runs that copied the same set of drives are
+judged together. The newest run of each of the 7 most recent days, 4 ISO weeks and 6 months that have runs is kept, in
+UTC. The rest go in one `restic forget --prune`. Nothing is removed while a restore from the drive is waiting, or when a
+run is stamped more than 5 minutes ahead of the clock. A failed backup removes nothing. A full drive fails the backup
+with "not enough space on <drive> for this backup: delete old backups or use a bigger drive".
+
+**Restore files** unpacks the run into the Quark's temporary directory before copying each file into place, so the
+Quark needs that much free space of its own.
 
 Snapshots from before this layout, including dated folders of ordinary files, are not read by restore, Verify, the
 run list, protection, or the reminders.
@@ -441,6 +523,43 @@ the client had it, its recovery phrase, so the copy is exactly as private as the
 hold `vault_backup.db`, the retired household vault encrypted under a separate recovery password. This version doesn't
 read it.
 
+### The keys to a backup drive
+
+The repository has two restic keys, and either one opens it:
+
+- **The Quark's own key**, `restic.key` in the data directory (`/var/lib/quark/data/restic.key` on a Quark device and in
+  the container). Quark writes 32 random bytes there, as hex, before the first backup. `QUARK_RESTIC_PASSWORD_FILE`
+  names another file to use instead.
+- **The Backup Key** (since v0.74.0, `pkg/backup/drive_restore_key.go`). It is 16 random bytes in `backup-recovery.key`,
+  beside `restic.key`. Each byte names one of 256 words. Every backup that finishes makes sure the drive has it, and
+  writes `backups/quark-backup.json`, which holds the version and the time but no key.
+
+Neither file is in a snapshot, and `quark bundle` carries neither. `POST /api/v0/storage/backup-key` (admin, with the
+auth key) returns the words.
+
+With the words, any computer with `restic` can read the drive. The password is the 16 words with one space between each:
+
+```bash
+restic -r <drive>/quark/data/files/backups/restic snapshots
+```
+
+Anyone who does this can read the files and the database dump. Vault items and chat messages in the dump are still
+ciphertext.
+
+### Restoring onto a new Quark
+
+The restore works only while no account exists (409 `already_set_up` after that). Until then, a plugged-in backup
+drive is mounted read-only. Quark opens the repository with the typed words and checks the whole backup first: the
+dump and its `.mac`, the schema version, that it holds an admin, and that the files fit. Nothing is written if a check
+fails.
+
+The database comes back in one transaction. Sessions, jobs, sign-in lockouts and the search index are left out. A
+`drive-restore` job then streams the files and chat attachments, and never overwrites a file. The new Quark keeps the same
+Backup Key.
+
+A Quark that already has accounts can't back up onto another Quark's drive. The backup fails, and the drive is not
+changed.
+
 ### Restoring chat, albums and favorites
 
 `restore-chat` and `restore-library` take `{deviceSerial, run, password}`. `password` is the admin's auth key, not the
@@ -448,19 +567,19 @@ raw password, and both routes share the sign-in rate limit. An empty `run` means
 
 - The drive must have the `snapshot-backup` role (400 otherwise). No run, or an unknown run, is 404. A wrong auth key
   is 403, and a raw password is 426.
-- The `.mac` beside the database dump is checked first. The key comes from this install's salt secret, which is in
-  the main database and in no snapshot. A dump another Quark wrote, a dump changed since, or a dump with no `.mac`
-  is refused with 400 and nothing changes. A Quark moved with `quark bundle` keeps its secret and can restore its
-  own snapshots.
-- Chat and library restore read the matching tables from `postgres_backup.dump`.
+- The `.mac` beside the database dump is checked first. The key comes from this install's salt secret, a settings row
+  in the main database. A dump another Quark wrote, a dump changed since, or a dump with no `.mac`
+  is refused with 400 and nothing changes. A Quark moved with `quark bundle` keeps that secret. It can restore its own
+  snapshots if `restic.key` is copied across as well.
+- Chat and library restore read the matching tables from `postgres_backup.dump`. An account matches only with the same
+  id and username. A clash, or a matched account still pending approval, is 409 and nothing changes.
 - Chat restores only into an empty chat (409 otherwise). It answers `{channels, messages, unmatchedUsers, run}` and
-  sends `chat_channel_changed` to every channel's members. Attachment files live in `chat-attachments` in the data
-  directory, which the chat export does not copy.
-- The library restores only while no account has an album of its own, a favorite, an archive or private mark, or a
-  tag (409 otherwise). It answers with counts, `unattachedDriveItems`, `unmatchedUsers` and `run`.
+  sends `chat_channel_changed` to every channel's members.
+- The library restores only while no account has an album of its own, a favorite, an archive or private mark, a tag, a
+  caption or a key photo (409 otherwise). It answers with counts, `unattachedDriveItems`, `unmatchedUsers` and `run`.
 
-`library_backup.db` is not ciphertext. It names albums and the photos in them, including which photos each account
-marked archived or private.
+Not everything in the dump is ciphertext. Album names, the photos in them, and which photos each account marked
+archived or private are readable to anyone who opens the repository.
 
 ### Protection and reminders
 
@@ -472,6 +591,8 @@ marked archived or private.
   "level": "unprotected",
   "sentence": "Built-in storage is only on this Quark. Assign the backup role to another drive.",
   "nextStep": "assign-backup-role",
+  "copies": 0,
+  "lastCheckedAt": null,
   "dataDrives": [
     { "serial": "", "name": "Built-in storage", "level": "unprotected", "copies": [] }
   ],
@@ -487,7 +608,8 @@ A copy is the newest complete run that names the data drive. It counts when it i
 (`protectionutil.StaleAfter`), its backup drive isn't `replace-soon`, and the backup drive is on a different physical
 disk from the data drive. Two partitions of one backup disk count once. The top-level `level` is the weakest data
 drive's. A backup drive that is unplugged keeps counting, from the `backupRuns:<serial>` row written at its last scan.
-The live mirror on a USB default-storage drive is not a copy. Offsite isn't tracked.
+Nothing is copied onto a USB default-storage drive: the live mirror was removed in v0.70.0. The
+[copy away from home](#a-locked-copy-with-a-storage-provider) isn't counted.
 
 `GET /api/v0/notifications` gives an admin `backup_due` while no backup drive holds a complete run, or `backup_stale`
 once the newest run on any backup drive is at least 30 days old (`notificationutil.BackupStaleAfter`). Non-admins get
@@ -500,8 +622,8 @@ check, or when the last check is 7 days old. It skips a drive that is away, or t
 running. The check is `restic check` without reading every file's data, so it is lighter than **Verify**, which does. The
 result is one settings row per drive, `backupCheck:<serial>`. A **Verify** from the card is not recorded there.
 
-`GET /protection` carries the result as `backupDrives[].lastCheck`. Its `copies` and `lastCheckedAt` are what the app menu's
-line shows, for the least protected drive. A copy made before a failed check does not count. An admin's
+`GET /protection` carries the result as `backupDrives[].lastCheck`. Its `copies` and `lastCheckedAt` are for the
+least protected drive. A copy made before a failed check does not count. An admin's
 `GET /api/v0/notifications` has one `backup_check_failed` per failed drive. Each check publishes `backup_checked` to every
 account. This section was checked against the quark v0.72.0 source.
 
@@ -545,8 +667,9 @@ All paths are under `/api/v0/storage`. Built-in storage is the serial `""`, as a
 Empty or absent `sourceSerials` means every data drive. A source that is the target, another backup drive, or not
 attached is 400.
 
-Verify checks one run, the newest unless `run` names another, and names it in its answer. With `full: true` it hashes
-every file. Without it, only sizes are compared. A drive with no run answers 400, "nothing to verify yet: back up onto
+Verify runs `restic check` on the drive's repository and names one run in its answer, the newest unless `run` names
+another. With `full: true` it adds `--read-data`, which reads every pack of every run. `ok` in the answer is the number
+of drives in that run, which the app words as files. A drive with no run answers 400, "nothing to verify yet: back up onto
 this drive first".
 
 A camera card is a USB drive with a `DCIM` folder at the top. The import copies into `<folder>/<YYYY>/<YYYY-MM-DD>/` by

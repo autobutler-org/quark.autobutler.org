@@ -266,14 +266,17 @@ one-way.
 Content search and music search use PostgreSQL's full-text search.
 
 A snapshot backup stores the files and one `pg_dump` of the database in a restic repository on the backup drive.
-The image has both `restic` and `pg_dump`.
+The image has both `restic` and `pg_dump`. The repository opens with `data/restic.key` in the volume, or with the
+16-word Backup Key. Lose the volume without either and the backup can't be read. See
+[The keys to a backup drive](/docs/system/storage-and-backups#the-keys-to-a-backup-drive).
 
 To move a whole install to a new machine or a new volume, take a bundle. With Quark stopped,
 `quark bundle export -o <file>` writes one tar file whose first entry is `postgres.dump`, plus the built-in drive's
 files and trash, and profile pictures. `quark bundle import <file>` starts a new install from it. Import still
 accepts an older bundle whose first entry is `quark.db`. The target must have no account yet: one that does is
 refused before anything is written, and nothing is merged. Sessions are copied, so people stay signed in.
-Certificates and the key behind anonymous poll answers stay behind, and a USB drive's files move with the drive.
+Certificates, the backup keys and the key behind anonymous poll answers stay behind, and a USB drive's files move with
+the drive.
 Export needs `pg_dump` on `PATH`.
 
 #### Kubernetes

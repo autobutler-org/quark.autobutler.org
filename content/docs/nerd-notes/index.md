@@ -559,6 +559,7 @@ the `quark-data` volume.
 | Settings, sessions, favorites           | The same database                                             |
 | Each account's vault, as ciphertext     | The same database                                             |
 | HTTPS certificate and key               | `certs/` in the data directory                                |
+| The keys that open your backup drives   | `restic.key` and `backup-recovery.key`, never in a backup     |
 | The key behind anonymous poll answers   | `secrets/` in the data directory; never in a backup or bundle |
 | Chat attachments, as ciphertext         | `chat-attachments/` in the data directory, beside `files/`    |
 | Originals of photos you edited          | A hidden `.quark-originals/` folder beside each edited photo  |
