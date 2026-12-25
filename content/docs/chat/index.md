@@ -102,8 +102,18 @@ to device and Save to my files buttons under it.](/assets/docs/chat-photo-attach
 You can also type a colon and a name. `:tada:` turns into 🎉. After a colon and two letters, a list of matches appears.
 A message of one, two or three emoji and nothing else shows them large.
 
+**Your own emoji.** Your household can add pictures of its own, such as the dog. It needs Quark v0.74.0 or later.
+
+1. Tap **Emoji**, then **Add emoji** under **Custom**.
+2. Tap **Choose a picture**. It can be up to 10 MB. Quark shrinks it and drops its location, and an animated picture
+   becomes a still.
+3. Give it a name, such as `our-dog`, and tap **Add**.
+
+Everyone who uses Chat on your Quark then has it under **Custom**, and `:our-dog:` types it. You can react with it too.
+An admin can take one out with **Remove**. Messages that used it then show `:our-dog:` as text. A Quark holds up to 200.
+
 The stickers come with the app, grouped as **Greetings**, **Reactions**, **Family**, **Food** and **Pets**. Showing one
-fetches nothing from the internet. You can't add your own.
+fetches nothing from the internet. You can't add stickers of your own.
 
 ### Ask a question with a poll
 
@@ -213,6 +223,25 @@ A few limits:
 
 If a message can't be sent, a row above the box says so, with **Retry** and **Discard**.
 
+### When you can't reach your Quark
+
+You can keep writing when your Quark is out of reach, such as on a plane or during a power cut at home. It needs Quark
+v0.74.0 or later.
+
+1. Send your message as usual. It waits above the box, marked **Waiting to send**.
+2. To change your mind, tap **Edit** or **Cancel** beside it.
+3. When your device reaches your Quark again, your messages go out in the order you wrote them, and each shows **Sent**.
+
+- Photos and files wait too. In a browser, they have to be small: up to 2 MB.
+- In the phone and desktop apps, waiting messages are still there after you close the app and open it again. In a browser,
+  they last only as long as the tab stays open.
+- A message that has waited more than 7 days is not sent on its own. Tap **Retry** if you still want to send it.
+- Signing out deletes messages that are still waiting.
+
+**Reading.** The phone and desktop apps also show the messages you had before the connection went: up to the newest 500
+in each channel you have opened on that device. Attached files and side conversations are not kept. Editing, deleting
+and reacting wait until you are connected again. A browser shows only what the page had already loaded.
+
 ### Formatting
 
 You can format a message by typing a few marks around the words. This is called Markdown.
@@ -272,6 +301,27 @@ conversation you are not part of.
 - **To quiet them all**, turn on **Do Not Disturb** under **Settings → Apps and notifications → Chat alerts**.
 
 Both follow your account to every phone you use. Unread counts carry on as usual.
+
+### Nicknames and labels
+
+Pick a **nickname** and people see it in place of your username. It needs Quark v0.74.0 or later.
+
+1. Open **Settings → Apps and notifications** and tap **Chat nickname**.
+2. Type a name of up to 32 characters and tap **Save**. To go back to your username, empty the box and save.
+
+- It shows on your messages, old ones included, and in direct messages. The member list shows your username under it.
+- People can mention you by it.
+- It can't be someone else's username or nickname.
+- It never shows in an [anonymous channel](/docs/chat#anonymous-channels).
+- [Checking a safety number](/docs/chat#check-that-you-are-talking-to-the-right-person) always shows the username, so
+  a nickname can't be used to pass for someone else there.
+
+A **label** is a few words after your name in one channel or direct message, such as "Treasurer". Open the member list,
+open the menu on your own row, and choose **Add a label**. It gives you no extra permissions. An anonymous channel has
+none.
+
+An admin can clear a nickname or a label, but can't write one for you. Your Quark stores both unlocked, like your
+username.
 
 ### Attachments
 
@@ -613,6 +663,8 @@ These are not locked. Your Quark, and anyone who controls it, can see them:
 - which messages you saved, and when
 - which channels you muted alerts for, and whether **Do Not Disturb** is on
 - a channel's auto-delete setting
+- your nickname and your labels
+- the pictures and names of your household's own emoji. Not which messages use them.
 - channel names and topics, and a channel's slow mode and earlier-messages settings. Admins can see the names and
   topics of private channels they are not in.
 
@@ -646,7 +698,13 @@ it and when. Attached files are not part of it.
 - **It has a size limit.** When the file is full, the oldest messages go first. The phone may also clear it to free up
   space. It fills again as you read.
 
-A browser saves none of this. Neither does a Linux computer with no keyring, the system's own store for keys.
+Since v0.74.0, these apps also keep recent messages so that you can
+[read them without a connection](/docs/chat#when-you-cant-reach-your-quark), and hold the ones waiting to be sent. The
+message text in those files stays locked, and opens only while Chat is unlocked. Signing out deletes them. Kept messages
+are dropped after 30 days without an update.
+
+A browser saves none of this for good. It holds messages waiting to be sent until you close the tab. A Linux computer
+with no keyring, the system's own store for keys, saves no messages to search or to read.
 
 ### Backups
 
@@ -662,7 +720,9 @@ back from a backup drive with **Restore chat** in **Settings → Storage and bac
 - Each person then unlocks chat with the password they had when the backup was made.
 - Restore reads only a backup this same Quark made. Messages in a backup from before v0.72.0 can't be opened any more, so
   make a new backup after you update.
-- The chat copy holds the messages. It does not hold the files attached to them, or anyone's saved messages list.
+- **Restore chat** brings back the messages. It does not bring back the files attached to them, or anyone's saved
+  messages list. If you [bring a lost Quark back](/docs/system/storage-and-backups#bring-a-lost-quark-back) onto a new
+  one, the attached files come back too, as long as the backup was made by v0.74.0 or later.
 - After a restore, everything shows as unread.
 
 See [Storage and Backups](/docs/system/storage-and-backups).
@@ -696,10 +756,12 @@ Chat is honest about what it can't protect against yet:
 ## Nerd Notes
 
 Checked against quark v0.72.0, by reading its source and docs. Search and chat alerts were checked against v0.73.0.
+Nicknames, custom emoji, and messages that wait to be sent were tried in the v0.74.0 web app. Offline reading and
+sending in the phone and desktop apps, and labels, were checked in the v0.74.0 source.
 Quark's own write-up is
-[`docs/chat-security.md`](https://github.com/autobutler-org/quark/blob/v0.73.0/docs/chat-security.md); the user
+[`docs/chat-security.md`](https://github.com/autobutler-org/quark/blob/v0.74.0/docs/chat-security.md); the user
 journeys are
-[`docs/user-journeys/chat.md`](https://github.com/autobutler-org/quark/blob/v0.73.0/docs/user-journeys/chat.md). Where
+[`docs/user-journeys/chat.md`](https://github.com/autobutler-org/quark/blob/v0.74.0/docs/user-journeys/chat.md). Where
 this page and `chat-security.md` differ, `chat-security.md` is right.
 
 **Not a beta any more.** Chat left beta in v0.54.0 (quark #3327). The beta flag registry
@@ -837,6 +899,21 @@ text.
 - **Requests:** no route takes the index or a query. **Save older messages** pages through
   `GET /api/v0/chat/channels/:id/messages`.
 
+**Offline.** Since v0.74.0, quark #5430 and #3702.
+
+- **Reading:** the phone and desktop apps keep the channel list and, for each opened channel, its members, the account's
+  key grants and its newest 500 messages, in the app's cache directory. Messages stay as the ciphertext the Quark
+  served. Each file is sealed again under a key that needs both 32 random bytes from the platform keystore and the
+  unlocked chat identity. The limits are 30 days and 50 MiB for an account.
+- **Sending:** a waiting message is encrypted under the channel key when it is written, and its files under keys of their
+  own, in the app's support directory. A browser holds them in `sessionStorage`.
+
+**Nicknames, labels and custom emoji.** `PUT /api/v0/chat/nickname` sets the caller's own nickname, and
+`GET /api/v0/chat/nicknames` lists them. `DELETE /api/v0/chat/nicknames/:userId` is for admins. An alias in use in an
+anonymous channel is refused as a nickname with the same words as a taken name. `/api/v0/chat/emoji` lists, serves and
+adds emoji, and only an admin may `DELETE` one. A message holds only the name, inside its ciphertext. The app downloads
+every emoji when Chat opens, so a request never tells the Quark which one a message uses.
+
 **Alerts.** `ChatAlertsController` (since v0.73.0, quark #5259) raises a local notification on iOS and Android from
 `chat_message_created` on the `/api/v0/events` socket the app already holds. There is no Firebase, APNs or push relay. It
 never decrypts the message. Each channel has one alert, and a newer message replaces it. It reads the account's settings
@@ -883,7 +960,8 @@ Over that is a 429. The limits live in memory and reset when the Quark restarts.
 
 **Backups.** A snapshot stores one PostgreSQL dump, `postgres_backup.dump`, inside the backup drive's restic
 repository, with a `.mac` that binds the dump to this Quark. Chat tables in that dump are ciphertext. Read markers
-and the poll voter key in `secrets/` are not copied, and neither are the ciphertext files under `chat-attachments`.
+and the poll voter key in `secrets/` are not copied. Since v0.74.0 the ciphertext files under `chat-attachments` are in
+the snapshot too, and restoring a lost Quark puts them back.
 `POST /api/v0/storage/devices/snapshot-backup/restore-chat` (admin, body `{deviceSerial, run, password}`, where
 `password` is the admin's auth key) restores chat from that dump into an empty chat only: a chat with messages or
 channels other than `general` gets 409. An account matches only with the same id and username; any other clash, or a
