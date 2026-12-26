@@ -196,7 +196,8 @@ open in their own viewer.
 
 - **BMP, TIFF, and raw camera files** are turned into a JPEG by your Quark for viewing. The original file is not
   changed. Every common raw format counts, including `.cr2`, `.cr3`, `.nef`, `.arw`, `.dng`, `.orf`, `.rw2`, `.raf`,
-  `.pef`, and `.x3f`. For a raw file, Quark shows the preview picture the camera saved inside it.
+  `.pef`, and `.x3f`. For a raw file, Quark shows the preview picture the camera saved inside it. To
+  bring out more, see [Developing a raw photo](/docs/photos#developing-a-raw-photo).
 - **HEIC and HEIF** (the iPhone's format) are shown from a screen-sized copy your Quark makes, so they open in any app or
   browser. The original is untouched, and **Download** still saves it.
 - **AVIF and JPEG XL** (`.avif`, `.jxl`) open in the viewer. Your Quark makes the thumbnail, and a JPEG to show.
@@ -327,8 +328,9 @@ timer, bookmarks, and speeds up to 3x. It also picks up where you stopped.
 
 ### Video tools
 
-The video player's **More options** menu has three tools. Each one saves a new file next to the video, and none of them
-change the original. You need permission to save files in the video's folder.
+The video player's **More options** menu has four tools. **Save Frame**, **Trim Clip** and **Convert…** each save a new
+file next to the video and leave the original alone. **Edit video** can change the video itself, and can put it back. You
+need permission to save files in the video's folder.
 
 **Save Frame** saves the picture on screen as a new image. Quark tells you its name: "Frame saved as …".
 
@@ -339,6 +341,19 @@ be cut at exactly the point you chose, the saved message says where the clip sta
 and some MP4s recorded in fragments can't be trimmed. Quark says so as soon as you
 pick **Trim Clip** on a `.ts` video. For a fragmented one it says "This video was saved in a streaming layout your
 Quark can't trim. Download it to edit it on your computer."
+
+**Edit video** turns, crops and recolors a clip. It needs Quark v0.74.0 or later.
+
+1. Choose **Edit video**.
+2. Use **Rotate & Flip**, **Crop**, and **Color**, which has brightness, contrast, color and warmth. **Show original**
+   lets you compare.
+3. Tap **Save**, or **Save as copy** to leave this video alone and write a new one with `(edited)` in its name.
+
+**Only a turn is written into the video file.** Other players and apps show an MP4, MOV, M4V, 3GP or 3G2 turned the
+way you saved it. A crop, a flip and color changes show only when you play the video in Quark, and so does a turn on
+any other kind of video, such as MKV. If you download the file or send it to someone, they see it without them.
+
+To undo your edits, choose **More options → Revert to original**.
 
 **Convert…** moves the video into a different container: MP4, MOV, MKV, WebM, M4V, 3GP, 3G2, or TS. It's also on a
 video's file menu in Files, as **Convert video**. Quark offers only the containers that can hold that video as it is.
@@ -391,7 +406,7 @@ The new file holds the same encoding, so it won't play there either.
 ## Nerd Notes
 
 The Office file sections, books, comics, audiobooks, and PDFs were checked against quark v0.72.0, and the rest
-against v0.70.0.
+against v0.70.0. **Edit video** was checked in the v0.74.0 source.
 
 **Routing.** The client extension table is `lib/utils/file_kind.dart`. The server's `fileType` is a hint for older
 clients and is not what picks a viewer. `viewerRouteFor` in `lib/router.dart` sends Markdown to `/markdown/…`, source
