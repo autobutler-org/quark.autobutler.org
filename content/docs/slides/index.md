@@ -126,7 +126,8 @@ Most of a deck comes across: text, shapes, pictures, tables, backgrounds, speake
 transitions. Fonts saved inside the file come across when their license allows it, including the compressed fonts
 PowerPoint and Google Slides use. The editor draws the deck in those fonts. Some things don't come across, such as
 animations, video and audio, SmartArt, and a font whose license does not allow it. When something is left out, Quark
-tells you what, and on which slides, before the presentation opens.
+tells you what, and on which slides, before the presentation opens. For a font, it says which one and why: its license
+doesn't allow copying, it's too large, or it can't be read.
 
 A Google Slides deck from [Google Takeout](/docs/files/google-takeout) arrives as a PowerPoint file, so you can open it
 the same way.
@@ -155,8 +156,8 @@ If two people edit the same presentation at once, the last save wins. Quark does
 ## Nerd Notes
 
 The phone layout, version history, and PowerPoint viewer were checked against quark v0.72.0, and the rest of the page
-above Nerd Notes against the v0.70.0 user journeys. The Import and Export notes below were last checked at v0.56.2.
-The user journeys are
+above Nerd Notes against the v0.70.0 user journeys. The Import and Export notes below were last checked at v0.56.2. The
+user journeys are
 [`docs/user-journeys/slides.md`](https://github.com/autobutler-org/quark/blob/main/docs/user-journeys/slides.md); the
 shortcut list is
 [`docs/slides-keyboard-shortcuts.md`](https://github.com/autobutler-org/quark/blob/main/docs/slides-keyboard-shortcuts.md).

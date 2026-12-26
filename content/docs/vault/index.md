@@ -107,7 +107,8 @@ open **Manage**, **+** or **More** first.
 Open a login to read it. The password stays hidden until you tap **Show password**. **Username**, **Password**, and
 **Website** each have a copy button.
 
-Quark does not type these into other websites for you. Copy what you need from the login.
+On an Android phone, Quark can [fill these in for you](#fill-in-passwords-on-android). Everywhere else, copy what you
+need from the login.
 
 A two-factor secret is stored with the login. The details say **Two-factor** is **Set up**. Quark does not show the
 changing codes. Keep using the authenticator app that does. This is for your logins on other websites. To have Quark
@@ -118,6 +119,32 @@ your vault on every device, and this cannot be undone.
 
 Each login in the list also has a ⋮ menu with **Copy password**, **Copy username**, **Edit** and **Delete**, so you
 can copy a password without opening the login.
+
+### Fill in passwords on Android
+
+On an Android phone, Quark can fill your saved logins into websites and other apps. You need Android 10 or newer, the
+Quark app, and [face or fingerprint unlock](#open-it-with-your-face-or-fingerprint) turned on.
+
+It arrived in v0.74.0, and Quark's own notes say it still needs testing on a real phone. Try it with one login first.
+
+1. In Quark, open **Settings → Apps and notifications** and find **Password autofill**.
+2. Tap **Autofill passwords**. In the list Android shows, choose **Quark**.
+3. Go to a website whose login is in your vault, and tap its username or password box.
+4. Tap **Unlock Quark**, check the name of the site, and confirm with your face or fingerprint.
+
+It works in Chrome, Firefox, Brave, Samsung Internet, Edge, DuckDuckGo, and Vivaldi, and with no connection too.
+
+**In another app.** The first time, search for the login and tap it. **Use and remember** links it to that app for next
+time, and **Just this once** doesn't. To remove a link, open the login in your vault and tap **Unlink** under **Linked
+Android apps**.
+
+**Saving a new login.** When you sign in somewhere new, Android can ask whether to save the password. Tap **Save**, then
+**Unlock and save**. Quark can't change a password it already has this way. For that, edit the login in the vault.
+
+**Turning it off.** Tap **Autofill passwords** again and choose **None**. Signing out of Quark, or turning off face or
+fingerprint unlock, stops it too.
+
+On iPhone and iPad this isn't available yet.
 
 ### Passkeys
 
@@ -195,6 +222,20 @@ After that, the page says **Set up your vault** again. Your other signed-in devi
 signed in to use it. Without the password and without the phrase, you cannot sign in, and the vault stays locked.
 There is no admin recovery. The logins stay locked on your Quark.
 
+**Quark says "Your vault looks older than it was."** This device remembers how your vault looked last time, and your
+Quark has just sent an earlier version of it. The usual reason is that someone restored your Quark from a backup.
+
+- If that's what happened, tap **Keep this version** and carry on.
+- If nobody restored anything, don't tap it. Tap **Refresh**, and ask whoever looks after your Quark what changed.
+
+"Your vault was replaced with a different one" is much the same. If you started your vault over on another device, tap
+**Use this vault**. Quark also warns you when single entries are missing, or aren't what was saved.
+
+Until you choose, saving and password autofill are paused. You can still read, copy, and export your logins.
+
+**Autofill offers nothing.** Open Quark and unlock your vault once, and check that face or fingerprint unlock is on. If
+it says "No saved login" for a site, check the **Website** on that login.
+
 ## Good to know
 
 - Every account has a vault, whether or not you are an admin. You see only yours.
@@ -203,7 +244,8 @@ There is no admin recovery. The logins stay locked on your Quark.
   don't come from your Quark.
 - If you turn on [face or fingerprint unlock](#open-it-with-your-face-or-fingerprint), the vault on that phone is also
   only as safe as the phone, and the faces and fingerprints set up on it.
-- Quark does not fill passwords into other websites.
+- The Quark app fills passwords into websites and apps on Android only.
+- If you use autofill, a locked copy of your logins stays on that phone, so it works with no connection.
 - The locked copy stays on your Quark. This is not a password product running on our servers.
 
 ## Related
@@ -215,7 +257,8 @@ There is no admin recovery. The logins stay locked on your Quark.
 
 ## Nerd Notes
 
-Checked against quark v0.72.0. Face or fingerprint unlock was checked against v0.73.0, by reading its source. How the
+Checked against quark v0.72.0. Face or fingerprint unlock was checked against v0.73.0, and Android autofill and the
+older-vault check against v0.74.0, by reading the source. Autofill was not tried on a phone. How the
 vault is encrypted and stored on the Quark is the same as in v0.56.2.
 
 The household vault, one master password shared by every account, is gone. Migration `038_drop_household_vault` drops
@@ -290,6 +333,18 @@ holds only ciphertext and wrapped keys.
 - **In memory:** `AccountCrypto.importVaultKey` copies the key into a libsodium `SecureKey` and zeroes the buffer it came
   in.
 - **Restored vaults:** a vault restored from a backup, and not opened since, takes the passwords first.
+
+**Android autofill.** A system autofill service, for API 29 and up (since v0.74.0). It opens an encrypted copy of the
+vault kept on the phone with the same biometric-bound key as face or fingerprint unlock. A browser is trusted to name a
+website only when its signing certificate matches a list in the app. Another app is matched by its signing certificate,
+or by the website's own `/.well-known/assetlinks.json`, which the phone fetches from the site directly. The iOS
+extension's code is in the repository but isn't part of the iOS app yet. Quark's `docs/architecture/native-autofill.md`
+lists what is left.
+
+**Older-vault check.** Encryption alone can't show that a Quark has sent an old copy. So the app keeps a record of the
+vault's version and contents beside it, sealed with a key only your devices have, and each device remembers the last
+version it saw (since v0.74.0). A lower version, a missing or changed item, or a different vault pauses writes and
+autofill, and leaves reading and export alone.
 
 **Layout.** `lib/widgets/vault/vault_bar_bottom.dart` is the second bar. Below `QuarkAppBarBottom.collapseBreakpoint`,
 860 px, it collapses into the **Manage** menu. On a phone-width bar the page drops it for the `+` button

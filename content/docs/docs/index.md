@@ -104,10 +104,39 @@ Auto-save is on to start with. Quark saves about 2 seconds after you stop typing
 - The cloud button in the top bar turns auto-save off and on. Its tooltip says **Auto-save on** or **Auto-save off**.
   Quark remembers this choice for your account, so it follows you to your other devices.
 - **Save** saves now. It only appears while you are editing.
-- The strip under the page shows **Unsaved** or **Saved**, plus a word count. A dot after the title also means there
-  are unsaved changes.
+- The strip under the page says where the document stands: **Unsaved**, **Saving**, or **Saved**, plus a word count. On
+  a phone it's the line under the name. A dot after the title also means there are unsaved changes.
 - If you leave with unsaved changes, Quark asks **Leave without saving?** Choose **Stay** to go back, or **Leave** to
   drop the changes.
+
+### If a save doesn't get through
+
+- **Waiting for Quark** means your device can't reach your Quark. Keep typing. Quark keeps trying on its own, and saves
+  everything once it's back.
+- **Couldn't save** means your Quark said no, for example because you may read that folder but not change it. Quark
+  won't try again until you tap **Save**, and then it tells you why.
+
+### Getting unsaved changes back
+
+In the phone and desktop apps, Quark also keeps unsaved changes on the device. If the app closes before they're saved,
+open the document again and Quark asks **Restore unsaved edits?** Choose **Restore** to carry on from them, or
+**Discard** to drop them.
+
+They're kept for up to 30 days, and locked so other apps can't read them. Signing out deletes them. So does leaving a
+document with **Leave**. In a web browser they last only until you close the tab.
+
+### If someone else changed the document
+
+Quark never saves over a version you haven't seen. If the document changed on another device while you were typing,
+Quark says **This document changed elsewhere** and lets you choose:
+
+- **Keep mine as a copy** saves your version beside the original, with a name such as "Budget (my copy)".
+- **Use newer version** drops your changes and opens the other version.
+- **Decide later** lets you keep typing. Nothing is saved until you choose. Tap **Save** to get the question back.
+
+If the document was deleted or moved in the meantime, **Save as new file** puts your version back in the same folder.
+
+This is only in Docs for now. In [Sheets](/docs/sheets) and [Slides](/docs/slides), the last save wins.
 
 ---
 
@@ -189,7 +218,9 @@ history** to preview, compare, name, or restore one. See [Version history](/docs
 **I can't find a document I just wrote.** Search for a word from inside it, not only its name. If you made it from
 Files, it is in the folder you were looking at then, not your home folder.
 
-**My changes are gone.** Check whether auto-save is off for your account: the cloud button's tooltip says
+**My changes are gone.** In the phone and desktop apps, open the document again and see if Quark offers to
+[restore them](#getting-unsaved-changes-back). If someone else was editing too, look in the same folder for a copy. Then
+check whether auto-save is off for your account: the cloud button's tooltip says
 **Auto-save off**. Turn it back on, or click **Save** before you leave.
 
 **I can't open Docs away from home.** Use the iPhone or Android app, and check that an admin has turned on
@@ -220,6 +251,10 @@ Files, it is in the folder you were looking at then, not your home folder.
 - **Auto-save.** A 2-second debounce after the last edit. The on/off choice and the dark page are stored per account,
   as `documentAutoSave` and `documentDarkPage` behind `GET` and `PUT /api/v0/settings/me`. A new account starts with a
   copy of the settings of the admin who created or approved it.
+- **Conflicts and drafts.** Since v0.74.0, read from its source and not tried on a phone. Each save names the version it
+  started from, and the Quark refuses it when the file has changed since. A save that can't reach the Quark is tried
+  again after longer and longer waits, up to a minute. Drafts are encrypted files with a key per Quark and account in
+  the device's keystore, left out of device backups. One can be 10 MiB and all of them 50 MiB, and the oldest go first.
 - **PDF export.** Rendered on the device at A4.
 - **Word files.** The read-only viewer is `lib/pages/document_viewer_page.dart`, at `/document/` followed by the
   path. It draws what `GET /api/v0/previews/document` streams for a `.docx`, `.docm`, `.odt` or `.rtf`. Macros never
