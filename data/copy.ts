@@ -219,6 +219,14 @@ export const howItWorks = {
   ] as readonly Step[],
 } as const;
 
+/** One product screenshot in the landing-page app showcase, with desktop and mobile crops. */
+export interface AppSlide extends Slide {
+  readonly label: string;
+  readonly mobileSrc: string;
+  readonly mobileWidth: number;
+  readonly mobileHeight: number;
+}
+
 export const appShowcase = {
   eyebrow: "Inside Quark",
   heading: "See the app.",
@@ -227,59 +235,77 @@ export const appShowcase = {
   slides: [
     {
       src: "/assets/product/screenshots/photos.webp",
+      mobileSrc: "/assets/product/screenshots/photos-mobile.webp",
       alt: "Quark Photos showing a library grid of full-resolution photos grouped by day, with sidebar links for Trips, Archive, Private, Locations, and Albums.",
       caption:
         "Photos — full-resolution originals organized by day, month, and year on your own drive.",
       label: "Photos",
       width: 1600,
       height: 1000,
+      mobileWidth: 645,
+      mobileHeight: 1398,
     },
     {
       src: "/assets/product/screenshots/files.webp",
-      alt: "Quark Files showing recently uploaded documents, spreadsheets, and books above personal and shared household folders, with a device storage bar at the bottom.",
+      mobileSrc: "/assets/product/screenshots/files-mobile.webp",
+      alt: "Quark Files showing personal household folders for Books, Documents, Music, Photos, and Spreadsheets, with a device storage bar at the bottom.",
       caption:
         "Files — browse, upload, and share personal and household folders from any browser or phone.",
       label: "Files",
       width: 1600,
       height: 1000,
+      mobileWidth: 645,
+      mobileHeight: 1398,
     },
     {
       src: "/assets/product/screenshots/books.webp",
+      mobileSrc: "/assets/product/screenshots/books-mobile.webp",
       alt: "Quark Books library grid displaying EPUB book covers including Pride and Prejudice, Moby Dick, Alice's Adventures in Wonderland, and The Adventures of Sherlock Holmes.",
       caption:
         "Books — your PDF and EPUB library with covers, authors, collections, and reading progress.",
       label: "Books",
       width: 1600,
       height: 1000,
+      mobileWidth: 645,
+      mobileHeight: 1398,
     },
     {
       src: "/assets/product/screenshots/calendar.webp",
-      alt: "Quark Calendar in week view displaying shared household events including Family Dinner, Maya Piano Lesson, and New Year Board Games.",
+      mobileSrc: "/assets/product/screenshots/calendar-mobile.webp",
+      alt: "Quark Calendar in week view displaying color-coded shared household events for five family members and whole-household activities.",
       caption:
         "Calendar — one shared household schedule with day, week, month, and upcoming views.",
       label: "Calendar",
       width: 1600,
       height: 1000,
+      mobileWidth: 645,
+      mobileHeight: 1398,
     },
     {
       src: "/assets/product/screenshots/music.webp",
+      mobileSrc: "/assets/product/screenshots/music-mobile.webp",
       alt: "Quark Music songs view listing Claude Debussy's Clair de Lune and Ludwig van Beethoven's Moonlight Sonata with track durations and tabs for Songs, Albums, Artists, Genres, and Playlists.",
       caption:
         "Music — stream your own audio library across devices with albums, artists, and playlists.",
       label: "Music",
       width: 1600,
       height: 1000,
+      mobileWidth: 645,
+      mobileHeight: 1398,
     },
     {
       src: "/assets/product/screenshots/system.webp",
+      mobileSrc: "/assets/product/screenshots/system-mobile.webp",
       alt: "Quark Settings Health view displaying live CPU, memory, disk usage, and temperature meters alongside feature readiness checks.",
       caption:
         "System — check CPU, memory, disk space, and temperature at a glance without reading logs.",
       label: "System",
       width: 1600,
       height: 1000,
+      mobileWidth: 645,
+      mobileHeight: 1398,
     },
-  ] as readonly (Slide & { readonly label: string })[],
+  ] as readonly AppSlide[],
 } as const;
 
 export const features = {

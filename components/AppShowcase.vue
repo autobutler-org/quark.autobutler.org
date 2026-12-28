@@ -30,15 +30,22 @@ const activeSlide = computed(() => appShowcase.slides[current.value] ?? appShowc
     </div>
     <figure v-if="activeSlide" class="stage reveal">
       <div class="frame">
-        <img
-          :key="activeSlide.src"
-          :src="activeSlide.src"
-          :alt="activeSlide.alt"
-          :width="activeSlide.width"
-          :height="activeSlide.height"
-          loading="lazy"
-          decoding="async"
-        />
+        <picture :key="activeSlide.src">
+          <source
+            media="(max-width: 640px)"
+            :srcset="activeSlide.mobileSrc"
+            :width="activeSlide.mobileWidth"
+            :height="activeSlide.mobileHeight"
+          />
+          <img
+            :src="activeSlide.src"
+            :alt="activeSlide.alt"
+            :width="activeSlide.width"
+            :height="activeSlide.height"
+            loading="lazy"
+            decoding="async"
+          />
+        </picture>
       </div>
       <figcaption>{{ activeSlide.caption }}</figcaption>
     </figure>
@@ -105,6 +112,7 @@ button.active {
   box-shadow: var(--shadow-hover);
 }
 
+.frame picture,
 .frame img {
   display: block;
   width: 100%;
@@ -118,5 +126,19 @@ figcaption {
   font-size: 1.05rem;
   font-style: italic;
   color: var(--color-text-muted);
+}
+
+/* Keep in sync with --breakpoint-sm (640px) in assets/main.css. */
+@media (max-width: 640px) {
+  .frame {
+    max-width: 22rem;
+    margin: 0 auto;
+    aspect-ratio: 645 / 1398;
+    border-radius: 1.75rem;
+  }
+
+  figcaption {
+    text-align: center;
+  }
 }
 </style>
