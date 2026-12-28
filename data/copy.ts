@@ -22,8 +22,8 @@ export interface Feature {
   readonly badge?: string;
   /** Not in the app yet: drawn as a dashed, recessed card so it never reads as shipped. */
   readonly upcoming?: boolean;
-  /** A small decorative sketch for a lead card in the bento grid. */
-  readonly illustration?: "files" | "photos";
+  /** A small decorative sketch shown on a collapsed card in the top rows. */
+  readonly illustration?: "files" | "photos" | "docs" | "sheets" | "books" | "vault";
   /** Portrait mobile screenshot shown when the feature card is expanded. */
   readonly screenshot?: FeatureScreenshot;
 }
@@ -350,18 +350,33 @@ export const features = {
     },
     {
       name: "Documents",
+      illustration: "docs",
+      screenshot: {
+        src: "/assets/product/screenshots/docs-mobile.webp",
+        alt: "Quark Docs on mobile showing the Summer Road Trip Plan document with formatting controls.",
+        width: 645,
+        height: 1398,
+      },
       body:
         "Write and edit documents in the browser. The file sits on your drive the whole " +
         "time, so there is nothing to export when you want it back.",
     },
     {
       name: "Spreadsheets",
+      illustration: "sheets",
+      screenshot: {
+        src: "/assets/product/screenshots/sheets-mobile.webp",
+        alt: "Quark Sheets on mobile showing the Household Budget 2026 spreadsheet grid and formula bar.",
+        width: 645,
+        height: 1398,
+      },
       body:
         "Create and edit budgets, inventories, and anything else you track. The files stay " +
         "on your Quark, and no outside account is required.",
     },
     {
       name: "Books",
+      illustration: "books",
       screenshot: {
         src: "/assets/product/screenshots/books-mobile.webp",
         alt: "Quark Books on mobile showing EPUB book covers in a library grid.",
@@ -374,6 +389,7 @@ export const features = {
     },
     {
       name: "Vault",
+      illustration: "vault",
       screenshot: {
         src: "/assets/product/screenshots/vault-mobile.webp",
         alt: "Quark Vault on mobile showing the private per-account vault unlock screen.",
@@ -412,6 +428,12 @@ export const features = {
     },
     {
       name: "Search",
+      screenshot: {
+        src: "/assets/product/screenshots/search-mobile.webp",
+        alt: "Quark Search on mobile showing instant matching files across the drive.",
+        width: 645,
+        height: 1398,
+      },
       body:
         "Find files by name. In documents, spreadsheets, and presentations, you can also " +
         "search what is written inside them.",

@@ -109,15 +109,25 @@ describe("FeatureGrid", () => {
     }
   });
 
-  it("opens and closes a feature card when its summary is clicked", async () => {
+  it("opens only one feature card at a time and hides its preview sketch while open", async () => {
     const wrapper = mount(FeatureGrid);
-    const firstDetails = wrapper.find("li details");
-    const firstSummary = wrapper.find("li details > summary");
+    const details = wrapper.findAll("li details");
+    const summaries = wrapper.findAll("li details > summary");
 
-    expect(firstDetails.attributes("open")).toBeUndefined();
-    await firstSummary.trigger("click");
-    expect(firstDetails.attributes("open")).toBeDefined();
-    await firstSummary.trigger("click");
-    expect(firstDetails.attributes("open")).toBeUndefined();
+    expect(details[0]?.attributes("open")).toBeUndefined();
+    expect(summaries[0]?.find(".art").exists()).toBe(true);
+
+    await summaries[0]?.trigger("click");
+    expect(details[0]?.attributes("open")).toBeDefined();
+    expect(summaries[0]?.find(".art").exists()).toBe(false);
+
+    await summaries[1]?.trigger("click");
+    expect(details[0]?.attributes("open")).toBeUndefined();
+    expect(details[1]?.attributes("open")).toBeDefined();
+    expect(summaries[0]?.find(".art").exists()).toBe(true);
+    expect(summaries[1]?.find(".art").exists()).toBe(false);
+
+    await summaries[1]?.trigger("click");
+    expect(details[1]?.attributes("open")).toBeUndefined();
   });
 });
