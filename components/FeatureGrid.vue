@@ -14,8 +14,9 @@ function prefersReducedMotion(): boolean {
 }
 
 /**
- * FLIP-animates every card in the grid when a feature opens or closes so
- * neighboring cards glide smoothly into vacated slots with zero layout gaps.
+ * FLIP-animates surrounding cards when a feature opens or closes. The clicked
+ * card stays anchored in its own column and grows downward, while neighboring
+ * cards glide smoothly around it to keep every row flush with zero gaps.
  */
 async function toggleFeature(name: string) {
   const grid = gridRef.value;
@@ -63,6 +64,7 @@ async function toggleFeature(name: string) {
         :class="{
           upcoming: feature.upcoming,
           lead: feature.illustration,
+          'has-shot': Boolean(feature.screenshot),
           expanded: Boolean(expanded[feature.name]),
         }"
       >
@@ -73,21 +75,9 @@ async function toggleFeature(name: string) {
               <span v-if="feature.badge" class="badge">{{ feature.badge }}</span>
               <span class="toggle" aria-hidden="true"></span>
             </div>
-            <div v-if="feature.illustration === 'files'" class="art files" aria-hidden="true">
-              <span v-for="row in 4" :key="row" class="file"
-                ><span class="glyph"></span><span class="line"></span
-              ></span>
-            </div>
-            <div
-              v-else-if="feature.illustration === 'photos'"
-              class="art photos"
-              aria-hidden="true"
-            >
-              <span v-for="tile in 6" :key="tile" class="tile"></span>
-            </div>
             <h3>{{ feature.name }}</h3>
           </summary>
-          <div class="detail" :class="{ 'has-shot': Boolean(feature.screenshot) }">
+          <div class="detail">
             <p>{{ feature.body }}</p>
             <div v-if="feature.screenshot" class="shot">
               <img
@@ -144,14 +134,8 @@ async function toggleFeature(name: string) {
   box-shadow: var(--shadow-hover);
 }
 
-/*
- * Opened cards expand to span the entire row while `grid-auto-flow: dense`
- * pulls neighboring closed cards into the vacated slots so rows stay flush
- * with no ragged gaps.
- */
 .card.expanded,
 .card:has(> details[open]) {
-  grid-column: 1 / -1;
   border-color: var(--color-border-strong);
   box-shadow: var(--shadow-hover);
 }
@@ -165,7 +149,6 @@ details {
 summary {
   display: flex;
   flex-direction: column;
-  flex: 1;
   border-radius: var(--radius-md);
   cursor: pointer;
   list-style: none;
@@ -180,7 +163,7 @@ summary::-webkit-details-marker {
   align-items: center;
   gap: 1rem;
   min-height: 1.5rem;
-  margin-bottom: 2rem;
+  margin-bottom: 1.5rem;
 }
 
 .toggle {
@@ -222,93 +205,6 @@ details[open] .toggle {
   background: var(--color-surface-sunken);
 }
 
-/* Small abstract sketches for the two lead cards: a file list and a photo grid. */
-.art {
-  margin-bottom: 2rem;
-}
-
-.files {
-  display: flex;
-  flex-direction: column;
-  gap: 0.6rem;
-  max-width: 22rem;
-}
-
-.file {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  padding: 0.55rem 0.75rem;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  background: var(--color-canvas);
-}
-
-.file .glyph {
-  flex: 0 0 auto;
-  width: 1rem;
-  height: 0.8rem;
-  border-radius: 2px;
-  background: var(--pastel-blue);
-}
-
-.file .line {
-  height: 0.4rem;
-  border-radius: var(--radius-pill);
-  background: var(--color-border-strong);
-}
-
-.file:nth-child(1) .line {
-  width: 55%;
-}
-
-.file:nth-child(2) .line {
-  width: 38%;
-}
-
-.file:nth-child(2) .glyph {
-  background: var(--pastel-green);
-}
-
-.file:nth-child(3) .line {
-  width: 68%;
-}
-
-.file:nth-child(3) .glyph {
-  background: var(--pastel-yellow);
-}
-
-.file:nth-child(4) .line {
-  width: 30%;
-}
-
-.photos {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.5rem;
-  max-width: 15rem;
-}
-
-.tile {
-  aspect-ratio: 1;
-  border-radius: var(--radius-sm);
-  background: var(--pastel-yellow);
-}
-
-.tile:nth-child(2),
-.tile:nth-child(6) {
-  background: var(--pastel-green);
-}
-
-.tile:nth-child(3),
-.tile:nth-child(4) {
-  background: var(--pastel-blue);
-}
-
-.tile:nth-child(5) {
-  background: var(--pastel-red);
-}
-
 h3 {
   margin: 0;
   font-family: var(--font-serif);
@@ -320,24 +216,24 @@ h3 {
 }
 
 .detail {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 1.5rem;
-  margin-top: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  margin-top: 1rem;
 }
 
 details[open] .detail {
-  animation: detail-in 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: detail-in 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 details[open] .shot {
-  animation: shot-in 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: shot-in 400ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @keyframes detail-in {
   from {
     opacity: 0;
-    transform: translateY(0.5rem);
+    transform: translateY(0.45rem);
   }
   to {
     opacity: 1;
@@ -348,7 +244,7 @@ details[open] .shot {
 @keyframes shot-in {
   from {
     opacity: 0;
-    transform: translateY(0.9rem) scale(0.97);
+    transform: translateY(0.8rem) scale(0.97);
   }
   to {
     opacity: 1;
@@ -358,17 +254,16 @@ details[open] .shot {
 
 p {
   margin: 0;
-  max-width: 38rem;
   font-size: 0.9375rem;
-  line-height: 1.65;
+  line-height: 1.6;
   color: var(--color-text-muted);
   text-wrap: pretty;
 }
 
 .shot {
   width: 100%;
-  max-width: 15rem;
-  margin: 0 auto;
+  max-width: 14rem;
+  margin: 0.25rem auto 0;
   overflow: hidden;
   aspect-ratio: 645 / 1398;
   border: 1px solid var(--color-border-strong);
@@ -388,38 +283,42 @@ p {
 @media (min-width: 641px) {
   .bento {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: minmax(9.5rem, auto);
   }
 
-  .detail.has-shot {
-    grid-template-columns: minmax(0, 1fr) minmax(12rem, 15rem);
-    align-items: start;
-    gap: 1.5rem 2.5rem;
+  .card.expanded,
+  .card:has(> details[open]) {
+    grid-row: span 2;
   }
 
-  .shot {
-    margin: 0 0 0 auto;
+  .card.has-shot.expanded,
+  .card.has-shot:has(> details[open]) {
+    grid-row: span 4;
   }
 }
 
 /*
  * Keep in sync with --breakpoint-md (960px) in assets/main.css.
- * Three uniform columns let `grid-auto-flow: dense` pack all 15 closed cards
- * into five clean rows (3 x 5) and fill vacated slots with zero gaps whenever
- * any card expands across the full row.
+ * Three uniform columns let closed cards sit in five flush rows (3 x 5 = 15).
+ * When a card opens it stays anchored in its own column and grows vertically
+ * (span 4 for cards with a mobile screenshot -> 14 + 4 = 18 = 6 x 3 exact),
+ * while `grid-auto-flow: dense` flows sibling cards smoothly around it with
+ * zero gaps.
  */
 @media (min-width: 960px) {
   .bento {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-rows: minmax(9.5rem, auto);
   }
 
-  .card.expanded p {
-    font-size: 1.0625rem;
+  .card.expanded,
+  .card:has(> details[open]) {
+    grid-row: span 2;
   }
 
-  .lead h3 {
-    margin-top: auto;
-    font-size: 2.25rem;
-    letter-spacing: var(--tracking-tight);
+  .card.has-shot.expanded,
+  .card.has-shot:has(> details[open]) {
+    grid-row: span 4;
   }
 }
 
