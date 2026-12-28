@@ -104,7 +104,7 @@ export const hero = {
   factsLabel: "Quark at a glance",
   facts: [
     { label: "Subscription", value: "None" },
-    { label: "Your files live", value: "On storage in your home" },
+    { label: "Storage", value: "At home" },
     { label: "Internet", value: "Not needed at home" },
     { label: "Source code", value: "Public, MIT-0" },
     { label: "Funding", value: "Customers, not investors" },
