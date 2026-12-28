@@ -108,4 +108,16 @@ describe("FeatureGrid", () => {
       expect(imgs[index]?.attributes("height")).toBe(String(feature.screenshot?.height));
     }
   });
+
+  it("opens and closes a feature card when its summary is clicked", async () => {
+    const wrapper = mount(FeatureGrid);
+    const firstDetails = wrapper.find("li details");
+    const firstSummary = wrapper.find("li details > summary");
+
+    expect(firstDetails.attributes("open")).toBeUndefined();
+    await firstSummary.trigger("click");
+    expect(firstDetails.attributes("open")).toBeDefined();
+    await firstSummary.trigger("click");
+    expect(firstDetails.attributes("open")).toBeUndefined();
+  });
 });
