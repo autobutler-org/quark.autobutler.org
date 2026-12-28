@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import AppShowcase from "./AppShowcase.vue";
 import CallToAction from "./CallToAction.vue";
 import FeatureGrid from "./FeatureGrid.vue";
 import HeroSection from "./HeroSection.vue";
@@ -14,6 +15,7 @@ import ShellCarousel from "./ShellCarousel.vue";
     <ShellCarousel />
     <ManifestoSection />
     <HowItWorks />
+    <AppShowcase />
     <FeatureGrid />
     <div class="closing">
       <CallToAction />

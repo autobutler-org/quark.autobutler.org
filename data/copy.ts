@@ -219,6 +219,69 @@ export const howItWorks = {
   ] as readonly Step[],
 } as const;
 
+export const appShowcase = {
+  eyebrow: "Inside Quark",
+  heading: "See the app.",
+  lede: "Real screens from Quark running on a home network — photos, files, books, music, calendar, and system health in one place.",
+  tabListLabel: "Quark app screens",
+  slides: [
+    {
+      src: "/assets/product/screenshots/photos.webp",
+      alt: "Quark Photos showing a library grid of full-resolution photos grouped by day, with sidebar links for Trips, Archive, Private, Locations, and Albums.",
+      caption:
+        "Photos — full-resolution originals organized by day, month, and year on your own drive.",
+      label: "Photos",
+      width: 1600,
+      height: 1000,
+    },
+    {
+      src: "/assets/product/screenshots/files.webp",
+      alt: "Quark Files showing recently uploaded documents, spreadsheets, and books above personal and shared household folders, with a device storage bar at the bottom.",
+      caption:
+        "Files — browse, upload, and share personal and household folders from any browser or phone.",
+      label: "Files",
+      width: 1600,
+      height: 1000,
+    },
+    {
+      src: "/assets/product/screenshots/books.webp",
+      alt: "Quark Books library grid displaying EPUB book covers including Pride and Prejudice, Moby Dick, Alice's Adventures in Wonderland, and The Adventures of Sherlock Holmes.",
+      caption:
+        "Books — your PDF and EPUB library with covers, authors, collections, and reading progress.",
+      label: "Books",
+      width: 1600,
+      height: 1000,
+    },
+    {
+      src: "/assets/product/screenshots/calendar.webp",
+      alt: "Quark Calendar in week view displaying shared household events including Family Dinner, Maya Piano Lesson, and New Year Board Games.",
+      caption:
+        "Calendar — one shared household schedule with day, week, month, and upcoming views.",
+      label: "Calendar",
+      width: 1600,
+      height: 1000,
+    },
+    {
+      src: "/assets/product/screenshots/music.webp",
+      alt: "Quark Music songs view listing Claude Debussy's Clair de Lune and Ludwig van Beethoven's Moonlight Sonata with track durations and tabs for Songs, Albums, Artists, Genres, and Playlists.",
+      caption:
+        "Music — stream your own audio library across devices with albums, artists, and playlists.",
+      label: "Music",
+      width: 1600,
+      height: 1000,
+    },
+    {
+      src: "/assets/product/screenshots/system.webp",
+      alt: "Quark Settings Health view displaying live CPU, memory, disk usage, and temperature meters alongside feature readiness checks.",
+      caption:
+        "System — check CPU, memory, disk space, and temperature at a glance without reading logs.",
+      label: "System",
+      width: 1600,
+      height: 1000,
+    },
+  ] as readonly (Slide & { readonly label: string })[],
+} as const;
+
 export const features = {
   eyebrow: "03 — In the app",
   heading: "What you get",
