@@ -8,6 +8,13 @@ export interface Link {
   readonly href: string;
 }
 
+export interface FeatureScreenshot {
+  readonly src: string;
+  readonly alt: string;
+  readonly width: number;
+  readonly height: number;
+}
+
 export interface Feature {
   readonly name: string;
   readonly body: string;
@@ -17,6 +24,8 @@ export interface Feature {
   readonly upcoming?: boolean;
   /** A small decorative sketch for a lead card in the bento grid. */
   readonly illustration?: "files" | "photos";
+  /** Portrait mobile screenshot shown when the feature card is expanded. */
+  readonly screenshot?: FeatureScreenshot;
 }
 
 export interface Step {
@@ -219,6 +228,14 @@ export const howItWorks = {
   ] as readonly Step[],
 } as const;
 
+/** One product screenshot in the landing-page app showcase, with desktop and mobile crops. */
+export interface AppSlide extends Slide {
+  readonly label: string;
+  readonly mobileSrc: string;
+  readonly mobileWidth: number;
+  readonly mobileHeight: number;
+}
+
 export const appShowcase = {
   eyebrow: "Inside Quark",
   heading: "See the app.",
@@ -227,59 +244,77 @@ export const appShowcase = {
   slides: [
     {
       src: "/assets/product/screenshots/photos.webp",
+      mobileSrc: "/assets/product/screenshots/photos-mobile.webp",
       alt: "Quark Photos showing a library grid of full-resolution photos grouped by day, with sidebar links for Trips, Archive, Private, Locations, and Albums.",
       caption:
         "Photos — full-resolution originals organized by day, month, and year on your own drive.",
       label: "Photos",
       width: 1600,
       height: 1000,
+      mobileWidth: 645,
+      mobileHeight: 1398,
     },
     {
       src: "/assets/product/screenshots/files.webp",
-      alt: "Quark Files showing recently uploaded documents, spreadsheets, and books above personal and shared household folders, with a device storage bar at the bottom.",
+      mobileSrc: "/assets/product/screenshots/files-mobile.webp",
+      alt: "Quark Files showing personal household folders for Books, Documents, Music, Photos, and Spreadsheets, with a device storage bar at the bottom.",
       caption:
         "Files — browse, upload, and share personal and household folders from any browser or phone.",
       label: "Files",
       width: 1600,
       height: 1000,
+      mobileWidth: 645,
+      mobileHeight: 1398,
     },
     {
       src: "/assets/product/screenshots/books.webp",
+      mobileSrc: "/assets/product/screenshots/books-mobile.webp",
       alt: "Quark Books library grid displaying EPUB book covers including Pride and Prejudice, Moby Dick, Alice's Adventures in Wonderland, and The Adventures of Sherlock Holmes.",
       caption:
         "Books — your PDF and EPUB library with covers, authors, collections, and reading progress.",
       label: "Books",
       width: 1600,
       height: 1000,
+      mobileWidth: 645,
+      mobileHeight: 1398,
     },
     {
       src: "/assets/product/screenshots/calendar.webp",
-      alt: "Quark Calendar in week view displaying shared household events including Family Dinner, Maya Piano Lesson, and New Year Board Games.",
+      mobileSrc: "/assets/product/screenshots/calendar-mobile.webp",
+      alt: "Quark Calendar in week view displaying color-coded shared household events for five family members and whole-household activities.",
       caption:
         "Calendar — one shared household schedule with day, week, month, and upcoming views.",
       label: "Calendar",
       width: 1600,
       height: 1000,
+      mobileWidth: 645,
+      mobileHeight: 1398,
     },
     {
       src: "/assets/product/screenshots/music.webp",
+      mobileSrc: "/assets/product/screenshots/music-mobile.webp",
       alt: "Quark Music songs view listing Claude Debussy's Clair de Lune and Ludwig van Beethoven's Moonlight Sonata with track durations and tabs for Songs, Albums, Artists, Genres, and Playlists.",
       caption:
         "Music — stream your own audio library across devices with albums, artists, and playlists.",
       label: "Music",
       width: 1600,
       height: 1000,
+      mobileWidth: 645,
+      mobileHeight: 1398,
     },
     {
       src: "/assets/product/screenshots/system.webp",
+      mobileSrc: "/assets/product/screenshots/system-mobile.webp",
       alt: "Quark Settings Health view displaying live CPU, memory, disk usage, and temperature meters alongside feature readiness checks.",
       caption:
         "System — check CPU, memory, disk space, and temperature at a glance without reading logs.",
       label: "System",
       width: 1600,
       height: 1000,
+      mobileWidth: 645,
+      mobileHeight: 1398,
     },
-  ] as readonly (Slide & { readonly label: string })[],
+  ] as readonly AppSlide[],
 } as const;
 
 export const features = {
@@ -290,6 +325,12 @@ export const features = {
     {
       name: "Files",
       illustration: "files",
+      screenshot: {
+        src: "/assets/product/screenshots/files-mobile.webp",
+        alt: "Quark Files on mobile showing personal household folders for Books, Documents, Music, Photos, and Spreadsheets.",
+        width: 645,
+        height: 1398,
+      },
       body:
         "Browse, upload, and organize everything on the drive from any device on the " +
         "network. Drag a folder in from your laptop, pull it down on your phone.",
@@ -297,6 +338,12 @@ export const features = {
     {
       name: "Photos",
       illustration: "photos",
+      screenshot: {
+        src: "/assets/product/screenshots/photos-mobile.webp",
+        alt: "Quark Photos on mobile showing a full-resolution photo grid grouped by date.",
+        width: 645,
+        height: 1398,
+      },
       body:
         "Albums, favorites, and full-resolution originals on your own drive — not a " +
         "compressed copy someone else keeps. Upload the photos you pick, from your phone or a browser.",
@@ -315,18 +362,36 @@ export const features = {
     },
     {
       name: "Books",
+      screenshot: {
+        src: "/assets/product/screenshots/books-mobile.webp",
+        alt: "Quark Books on mobile showing EPUB book covers in a library grid.",
+        width: 645,
+        height: 1398,
+      },
       body:
         "Read your e-books, PDFs, and comics, and listen to your audiobooks, from any folder " +
         "or drive on your Quark. It keeps your place in each one.",
     },
     {
       name: "Vault",
+      screenshot: {
+        src: "/assets/product/screenshots/vault-mobile.webp",
+        alt: "Quark Vault on mobile showing the private per-account vault unlock screen.",
+        width: 645,
+        height: 1398,
+      },
       body:
         "A password manager on your Quark. Every account has its own vault, opened with " +
         "the password you sign in with, and no one else can open it in Quark, not even an admin.",
     },
     {
       name: "Accounts and sharing",
+      screenshot: {
+        src: "/assets/product/screenshots/users-mobile.webp",
+        alt: "Quark People settings on mobile listing household member accounts.",
+        width: 645,
+        height: 1398,
+      },
       body:
         "Everyone in the house gets their own account and a space that is private from the " +
         "other members. Share a folder with a person or the whole household. Admins can " +
@@ -334,6 +399,12 @@ export const features = {
     },
     {
       name: "Remote access",
+      screenshot: {
+        src: "/assets/product/screenshots/network-mobile.webp",
+        alt: "Quark Network settings on mobile with the opt-in remote access controls.",
+        width: 645,
+        height: 1398,
+      },
       body:
         "Use the iPhone and Android apps to reach your Quark away from home. It stays off " +
         "until an admin turns it on in Settings → Network. Browsers still work only on your " +
@@ -347,24 +418,48 @@ export const features = {
     },
     {
       name: "Trash",
+      screenshot: {
+        src: "/assets/product/screenshots/trash-mobile.webp",
+        alt: "Quark Trash on mobile where deleted files can be restored for 30 days.",
+        width: 645,
+        height: 1398,
+      },
       body:
         "Deleting something puts it in Trash for 30 days before Quark removes it for good. " +
         "Until then, you can put it back.",
     },
     {
       name: "Video and audio",
+      screenshot: {
+        src: "/assets/product/screenshots/music-mobile.webp",
+        alt: "Quark Music on mobile listing audio tracks with durations and library tabs.",
+        width: 645,
+        height: 1398,
+      },
       body:
         "Play what is on the drive in the browser. Trim a clip, save a still frame, or " +
         "rewrap a video in another container, like MKV to MP4, without re-encoding it.",
     },
     {
       name: "Apps for your phone",
+      screenshot: {
+        src: "/assets/product/screenshots/photos-mobile.webp",
+        alt: "Quark mobile app showing the Photos library on a phone screen.",
+        width: 645,
+        height: 1398,
+      },
       body:
         "iPhone and Android apps that find your Quark on your WiFi, so there is no address " +
         `to type. As of ${factsAsOf}, the apps are in testing.`,
     },
     {
       name: "System",
+      screenshot: {
+        src: "/assets/product/screenshots/system-mobile.webp",
+        alt: "Quark System Health on mobile showing CPU, memory, disk usage, and temperature.",
+        width: 645,
+        height: 1398,
+      },
       body:
         "See how much space is left, which drives are attached, and what the Quark is busy " +
         "with, without reading a log file.",
@@ -372,12 +467,24 @@ export const features = {
     /* Chat and Calendar are on by default and have no Beta marker in Quark v0.56.2. */
     {
       name: "Chat",
+      screenshot: {
+        src: "/assets/product/screenshots/chat-mobile.webp",
+        alt: "Quark Chat on mobile showing encrypted household messaging.",
+        width: 645,
+        height: 1398,
+      },
       body:
         "Messaging for your household, end-to-end encrypted. The Quark stores messages it " +
         "cannot read. Take someone's access away and the channel's key is replaced.",
     },
     {
       name: "Calendar",
+      screenshot: {
+        src: "/assets/product/screenshots/calendar-mobile.webp",
+        alt: "Quark Calendar on mobile showing color-coded shared household events.",
+        width: 645,
+        height: 1398,
+      },
       body:
         "One calendar the whole household shares, on your own hardware. Day, week and month " +
         "views, repeating events, and reminders that show up in the app.",

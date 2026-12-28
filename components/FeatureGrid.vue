@@ -1,6 +1,16 @@
 <script setup lang="ts">
+import { reactive } from "vue";
+
 import SectionIntro from "./SectionIntro.vue";
 import { features } from "~/data/copy";
+
+const expanded = reactive<Record<string, boolean>>({});
+
+function onToggle(name: string, event: Event) {
+  const details = event.currentTarget as HTMLDetailsElement | null;
+  if (!details) return;
+  expanded[name] = details.open;
+}
 </script>
 
 <template>
@@ -11,9 +21,13 @@ import { features } from "~/data/copy";
         v-for="(feature, index) in features.items"
         :key="feature.name"
         class="card reveal"
-        :class="{ upcoming: feature.upcoming, lead: feature.illustration }"
+        :class="{
+          upcoming: feature.upcoming,
+          lead: feature.illustration,
+          expanded: Boolean(expanded[feature.name]),
+        }"
       >
-        <details>
+        <details @toggle="onToggle(feature.name, $event)">
           <summary>
             <div class="meta">
               <span class="index" aria-hidden="true">{{ String(index + 1).padStart(2, "0") }}</span>
@@ -34,7 +48,19 @@ import { features } from "~/data/copy";
             </div>
             <h3>{{ feature.name }}</h3>
           </summary>
-          <p>{{ feature.body }}</p>
+          <div class="detail" :class="{ 'has-shot': Boolean(feature.screenshot) }">
+            <p>{{ feature.body }}</p>
+            <div v-if="feature.screenshot" class="shot">
+              <img
+                :src="feature.screenshot.src"
+                :alt="feature.screenshot.alt"
+                :width="feature.screenshot.width"
+                :height="feature.screenshot.height"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+          </div>
         </details>
       </li>
     </ul>
@@ -53,7 +79,8 @@ import { features } from "~/data/copy";
 .bento {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr));
-  align-items: start;
+  grid-auto-flow: dense;
+  align-items: stretch;
   gap: 0.75rem;
   margin: 3.5rem 0 0;
   padding: 0;
@@ -75,9 +102,26 @@ import { features } from "~/data/copy";
   box-shadow: var(--shadow-hover);
 }
 
+/*
+ * Opened cards take the full row so sibling cards never dangle with ragged
+ * heights beside an expanded panel, while `grid-auto-flow: dense` packs the
+ * remaining closed cards into clean, aligned rows.
+ */
+.card.expanded,
+.card:has(> details[open]) {
+  grid-column: 1 / -1;
+}
+
+details {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
 summary {
   display: flex;
   flex-direction: column;
+  flex: 1;
   border-radius: var(--radius-md);
   cursor: pointer;
   list-style: none;
@@ -231,18 +275,58 @@ h3 {
   color: var(--color-text-strong);
 }
 
+.detail {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+
 p {
-  margin: 0.6rem 0 0;
+  margin: 0;
+  max-width: 38rem;
   font-size: 0.9375rem;
   line-height: 1.6;
   color: var(--color-text-muted);
   text-wrap: pretty;
 }
 
+.shot {
+  width: 100%;
+  max-width: 15rem;
+  margin: 0 auto;
+  overflow: hidden;
+  aspect-ratio: 645 / 1398;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 1.5rem;
+  background: var(--color-surface-sunken);
+  box-shadow: var(--shadow-hover);
+}
+
+.shot img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Keep in sync with --breakpoint-sm (640px) in assets/main.css. */
+@media (min-width: 641px) {
+  .detail.has-shot {
+    grid-template-columns: minmax(0, 1fr) minmax(12rem, 15rem);
+    align-items: start;
+    gap: 1.5rem 2.5rem;
+  }
+
+  .shot {
+    margin: 0 0 0 auto;
+  }
+}
+
 /*
  * On wide screens the cards settle into an asymmetric 12-column bento. Spans
  * follow the order of `features.items`; an item added past the end falls back
- * to a third of the row.
+ * to a third of the row. Opened cards override to span the entire row.
  */
 @media (min-width: 960px) {
   .bento {
@@ -267,6 +351,11 @@ p {
     grid-column: span 3;
   }
 
+  .card.expanded,
+  .card:has(> details[open]) {
+    grid-column: 1 / -1;
+  }
+
   .lead h3 {
     margin-top: auto;
     font-size: 2.25rem;
@@ -274,7 +363,7 @@ p {
   }
 
   .lead p {
-    max-width: 30rem;
+    max-width: 34rem;
     font-size: 1.0625rem;
   }
 }

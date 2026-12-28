@@ -93,4 +93,19 @@ describe("FeatureGrid", () => {
   it("does not imply that customer files are available for AI training", () => {
     expect(manifesto.paragraphs.join("\n")).not.toMatch(/train (?:an? )?model|AI training/i);
   });
+
+  it("renders a mobile screenshot with explicit dimensions inside feature cards that have one", () => {
+    const wrapper = mount(FeatureGrid);
+    const withShots = features.items.filter((feature) => feature.screenshot);
+    expect(withShots.length).toBeGreaterThan(0);
+
+    const imgs = wrapper.findAll("li details img");
+    expect(imgs).toHaveLength(withShots.length);
+    for (const [index, feature] of withShots.entries()) {
+      expect(imgs[index]?.attributes("src")).toBe(feature.screenshot?.src);
+      expect(imgs[index]?.attributes("alt")).toBe(feature.screenshot?.alt);
+      expect(imgs[index]?.attributes("width")).toBe(String(feature.screenshot?.width));
+      expect(imgs[index]?.attributes("height")).toBe(String(feature.screenshot?.height));
+    }
+  });
 });
