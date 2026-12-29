@@ -118,7 +118,7 @@ albums and favorites**.
 [Storage and Backups](/docs/system/storage-and-backups) explains every part of this section, and walks you through
 making a backup.
 
-**Settings → Apps and notifications → Storage devices** opens it too.
+**Settings → Apps → Storage devices** opens it too.
 
 ---
 
@@ -195,9 +195,9 @@ Quark tells you things in its app. It doesn't send emails or text messages.
 - **The bell in the top bar** carries reminders. Everyone can get one for a calendar event or new feed articles. Admins
   also hear when no backup drive holds a backup, when the newest backup is 30 days old or more, when a backup fails its
   check, when a camera card is connected, and when the Quark has only one admin. Turn any of them off for yourself under
-  **Settings → Apps and notifications → Notifications**.
-- **Your phone** can show calendar alerts and a morning summary. You set both up in the app, under **Settings →
-  Apps and notifications**.
+  **Settings → Notifications**.
+- **Your phone** can show calendar alerts and a morning summary. You set both up in the app, under
+  **Settings → Notifications**.
 - **A full disk or a hot Quark** only turns a bar orange or red in **Health**. Nobody gets a message about it.
 
 So if you're an admin, open **Settings → Health** now and then, especially before a big upload.

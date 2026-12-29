@@ -94,7 +94,7 @@ Reminders show inside Quark only, while you have it open. They don't buzz your p
 
 Calendar can show public holidays beside your own events. They are off until an admin turns them on for the household:
 
-1. Open **Settings → Apps and notifications** and find **Public holidays**.
+1. Open **Settings → Apps** and find **Public holidays**.
 2. Tap **Turn on public holidays for** your country, or **Choose another country** to pick one.
 3. Pick your state, province or region if you want its holidays too. You can add up to five countries, for a family
    spread over more than one.
@@ -129,7 +129,7 @@ This is a filter, not privacy. Everyone can still see and change every event.
 
 Until you choose otherwise, Calendar opens on **List** on a phone and on **Week** on a wider screen. The phone list
 shows each day under a heading, with this week's dates in a strip above it. Tap a date in the strip to jump to that
-day. To change the view it opens on, go to **Settings → Apps and notifications → Calendar opens on** and choose **Automatic**,
+day. To change the view it opens on, go to **Settings → Apps → Calendar opens on** and choose **Automatic**,
 **List**, **Day**, **Week**, **Month** or **Upcoming**. Quark remembers this on each phone or browser separately.
 
 ## If something goes wrong
@@ -140,7 +140,7 @@ day. To change the view it opens on, go to **Settings → Apps and notifications
 - **A repeating event won't stop.** Open it and set **Repeat ends** to **On a date**.
 - **There are no holidays.** An admin hasn't turned them on, or you have **Show holidays** off.
 - **Settings says an admin has to turn holidays on, and you are an admin.** Open another part of Settings, then come
-  back to **Apps and notifications**. In v0.74.0 this can happen when you open that page straight from a link or refresh
+  back to **Notifications** and **Apps**. In v0.74.0 this can happen when you open that page straight from a link or refresh
   it.
 - **Someone else's event changed.** Anyone signed in can edit any event. That's by design: it's one calendar for the
   household.

@@ -111,6 +111,12 @@ If you are adding a Quark and nothing answers, the app says "Could not connect. 
 Typing `quark.local` also tries `quark.lan` and plain `quark`. If none of those answers, type the address your router
 shows.
 
+If the app instead says **"Your Quark needs an update to work with this app. At home, an admin can open your Quark in a
+web browser and update it in Settings."** (since v0.76.0), the Quark is running v0.74.0 or older and needs an update to
+match the newer app. That message appears both on the connection screen and when adding a too-old Quark, in place of
+"Could not connect." Open your Quark in a browser on your home Wi-Fi and update it from **Settings → Updates and
+maintenance**.
+
 If the app says the security certificate has changed, do not choose **Forget certificate** until you know why. The
 ordinary reason is that you reset or reinstalled your Quark. **Forget certificate** asks you to confirm with
 **Forget**. After that the app still will not connect. Open the same menu under **Backend hosts**, choose **Review

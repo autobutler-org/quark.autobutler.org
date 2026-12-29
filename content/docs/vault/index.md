@@ -127,7 +127,7 @@ Quark app, and [face or fingerprint unlock](#open-it-with-your-face-or-fingerpri
 
 It arrived in v0.74.0, and Quark's own notes say it still needs testing on a real phone. Try it with one login first.
 
-1. In Quark, open **Settings → Apps and notifications** and find **Password autofill**.
+1. In Quark, open **Settings → Apps** and find **Password autofill**.
 2. Tap **Autofill passwords**. In the list Android shows, choose **Quark**.
 3. Go to a website whose login is in your vault, and tap its username or password box.
 4. Tap **Unlock Quark**, check the name of the site, and confirm with your face or fingerprint.

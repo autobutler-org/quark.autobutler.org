@@ -142,8 +142,10 @@ Five things are worth knowing:
 - **The phone and desktop apps save the messages you open, so you can search them.** They sit in one locked file on that
   device, which opens only while Chat is unlocked there. It never goes to your Quark, and signing out deletes it. A
   browser saves none. See [What your device keeps](/docs/chat#what-your-device-keeps).
-- **Alerts on your phone never show a message.** They show the channel's name, or the names of the people in a direct
-  message, and only while Quark is open. Nothing goes through Apple's or Google's push services.
+- **Alerts on your phone never show a message.** They show only the channel's name, or the names of the people in a
+  direct message. Since v0.75.0, Android can deliver alerts while the app is closed using background sync, an opt-in
+  foreground service, or an empty wake ping through `https://push.autobutler.org` (which admins can turn off with
+  `QUARK_PUSH_RELAY_URL=off`). No message text or sender ever goes through the wake relay.
 
 ---
 
