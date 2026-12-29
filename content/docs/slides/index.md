@@ -182,7 +182,7 @@ pixels or half the window, whichever is smaller. Dragging one under 100 pixels h
 resets its width. The widths and the hidden slide list are kept per device. The properties panel opens again on every
 visit.
 
-**Import.** `POST /api/v0/files/import/pptx` (`internal/server/api/v0/files/import_pptx.go`, converter in
+**Import.** `POST /api/v1/files/import/pptx` (`internal/server/api/v1/files/import_pptx.go`, converter in
 `pkg/util/pptxutil/`). It reads `.pptx`, `.pptm` and `.ppsx`, and writes `Talk.qslide` (or `Talk_(1).qslide`) beside
 the source with pictures in `Talk_media/`. A file from the device is streamed into the default upload folder first.
 Preset shapes are drawn as themselves and freeform shapes as vector paths (v0.55.2, quark #3654, #3658), and outer
@@ -194,16 +194,16 @@ Express compressed fonts, which are decompressed on import (#4667, #4689). Impor
 (#3669). A damaged or oversized file reads "Quark couldn't read that PowerPoint file. It may be damaged or too large
 to import."
 
-**Preview without importing.** `GET /api/v0/previews/slides?filePath=…` runs the same converter on a `.pptx`, `.pptm`
+**Preview without importing.** `GET /api/v1/previews/slides?filePath=…` runs the same converter on a `.pptx`, `.pptm`
 or `.ppsx` and returns the `.qslide` JSON without writing anything beside the file. Pictures are named
-`part:ppt/media/…` and served by `GET /api/v0/previews/part`, macros are never opened, and the import's warnings are
+`part:ppt/media/…` and served by `GET /api/v1/previews/part`, macros are never opened, and the import's warnings are
 counted in the `X-Quark-Import-Warnings` response header. The read-only viewer at `/presentation/<path>` uses this
 route, and so do previews of a PowerPoint file's versions.
 
 **Phone layout.** Below 600 pixels wide the editor uses the phone layout. Between 600 and 860 pixels, **Version
 history** is in the **Format** menu.
 
-**Export.** `GET /api/v0/files/export/pptx` streams the download. It carries the aspect ratio, shapes, lines, text and
+**Export.** `GET /api/v1/files/export/pptx` streams the download. It carries the aspect ratio, shapes, lines, text and
 formatting, pictures, groups, rotation, stacking order, backgrounds, speaker notes, and fade, push, wipe and zoom
 transitions at their durations. A chart goes out as a text summary and a table of its data, not a native chart part. A
 picture that is missing, unreadable to the user, or not PNG, JPEG, GIF or BMP becomes a gray box with its alt text.

@@ -273,7 +273,7 @@ the refusals, and by reading its code and tests for the rest. Renaming an author
 Reading aloud, saved books, warmth, hyphenation, lookup, and reading apps were read from the v0.74.0 code, and not tried
 on a phone or an e-reader.
 
-**The library.** `GET /api/v0/books` lists the books the caller can read on every managed drive. It takes `sort`
+**The library.** `GET /api/v1/books` lists the books the caller can read on every managed drive. It takes `sort`
 (`recent`, `title`, `author`, `added`), `q`, `status` (`unread`, `reading`, `finished`), `format`, and `limit` with
 `cursor`. The next page's cursor comes back in the `X-Quark-Next-Cursor` header. The main fields of each book:
 
@@ -289,16 +289,16 @@ on a phone or an e-reader.
 - The list comes from an index, the `book_library` table, kept current as files change. It can be rebuilt from the
   files. An index change sends the `book_library_changed` event.
 - A Calibre `metadata.opf` beside a book is read over the book's own details, and a `cover.jpg` can be its cover. A
-  correction made in Quark beats both. Corrections live in `book_edits`, through `/api/v0/books/edits` and
-  `/api/v0/books/cover`, and need write access to the book. A chosen cover can be at most 10 MB.
-- `POST /api/v0/books/authors/rename` takes `{"from", "to"}` and corrects every book by `from` that the caller can write
+  correction made in Quark beats both. Corrections live in `book_edits`, through `/api/v1/books/edits` and
+  `/api/v1/books/cover`, and need write access to the book. A chosen cover can be at most 10 MB.
+- `POST /api/v1/books/authors/rename` takes `{"from", "to"}` and corrects every book by `from` that the caller can write
   to, in one transaction. `from` matches without regard to capitals, and a `to` the library already has merges the two.
   Each book keeps its other authors. The answer has `changed`, `leftAlone` (books the caller can only read), and
-  `before`, which `POST /api/v0/books/authors/rename/undo` takes back. More than 1,000 books to change is a `400`.
-- An account keeps up to 200 collections (`/api/v0/books/collections`).
+  `before`, which `POST /api/v1/books/authors/rename/undo` takes back. More than 1,000 books to change is a `400`.
+- An account keeps up to 200 collections (`/api/v1/books/collections`).
 
 **The book reader.** The page is `/read/<path>`, with `?serial=` for an attached drive. It reads
-`GET /api/v0/books/manifest`, then streams each chapter from `/books/chapter` as NDJSON and pictures from `/books/part`.
+`GET /api/v1/books/manifest`, then streams each chapter from `/books/chapter` as NDJSON and pictures from `/books/part`.
 Nothing in the book is run, and nothing is fetched from the web. A locked or fixed-layout book answers with
 `unreadable.code` set to `protected` or `fixedLayout`. Quark never tries to remove a lock. `/books/search` searches
 inside one book.
@@ -306,38 +306,38 @@ inside one book.
 **PDFs.** The reader is at `/view/<path>` and uses PDFium, which ships inside the app. It asks for byte ranges, so a
 large PDF opens before it has all arrived, and search runs on the device.
 
-**Comics.** `GET /api/v0/books/comic` lists the pages and `/books/comic/page` serves one. `.cbr`, `.cb7`, and `.cbt` are
+**Comics.** `GET /api/v1/books/comic` lists the pages and `/books/comic/page` serves one. `.cbr`, `.cb7`, and `.cbt` are
 unpacked once into a size-limited cache on the Quark. `<Manga>Yes</Manga>` in `ComicInfo.xml` turns on right to left.
 
 **Audiobooks.** The player is at `/listen/<path>`. Chapters come from a `.chapters.xml`, `.chapters.txt`, or
 `.chapters.vtt` file beside the audio, then from its tags. An audiobook is any `.m4b`, an audio file directly inside a
 folder named Audiobooks or Books, or a folder that `ClassifyFolder` in `pkg/util/audiobookutil` accepts.
 
-**Places and marks.** Places are saved with `PUT /api/v0/reading`, marks with `/api/v0/reading/annotations`, and reading
-time with `POST /api/v0/reading/time`, all per account. A place read while the connection is down is kept on the device
+**Places and marks.** Places are saved with `PUT /api/v1/reading`, marks with `/api/v1/reading/annotations`, and reading
+time with `POST /api/v1/reading/time`, all per account. A place read while the connection is down is kept on the device
 and sent later. The **Aa** settings stay on the device, except saved styles, which are on the account.
 
 **Read aloud.** It uses the system's own speech on iOS and Android, and the browser's local voices on the web. A voice
 that needs the network is never offered.
 
 **Saved books.** Kept in the app's private storage, one folder per account, and left out of iCloud and Android backups.
-The app stops at 2 GiB, or when the device would drop below 200 MiB free. Places sync through `PUT /api/v0/reading` with
+The app stops at 2 GiB, or when the device would drop below 200 MiB free. Places sync through `PUT /api/v1/reading` with
 `clientUpdatedAt`, and the newest wins.
 
 **Dictionaries.** One pack per language, at `<data dir>/dictionaries/<lang>.qdict`. An admin installs one through
-`POST /api/v0/books/dictionaries`, which picks from a catalog on the quark repository's releases. As of December 2026
+`POST /api/v1/books/dictionaries`, which picks from a catalog on the quark repository's releases. As of December 2026
 that catalog hasn't been published, so the route answers 503, and the app has no screen for it. Packs are built from
-Wiktionary data, under CC-BY-SA 4.0, and don't ship with Quark. Lookups go to `POST /api/v0/books/dictionary/lookup`,
+Wiktionary data, under CC-BY-SA 4.0, and don't ship with Quark. Lookups go to `POST /api/v1/books/dictionary/lookup`,
 and the word is kept out of logs.
 
-**Reading apps.** An OPDS 1.2 catalog at `/opds`, outside `/api/v0`, with 50 entries a page. It takes a device password
+**Reading apps.** An OPDS 1.2 catalog at `/opds`, outside `/api/v1`, with 50 entries a page. It takes a device password
 with the scope `books:opds` and refuses the account's own password. A caller on a public address gets 403. One account
 can have 20 device passwords, counting those for music apps.
 
 **KOReader progress sync.** `/kosync` speaks KOReader's own protocol and keeps places in step both ways. It needs a
 device password with the scope `books:koreader`. The app only makes `books:opds` ones at v0.74.0, so for now that
-password has to come from `POST /api/v0/auth/device-passwords`. `GET /api/v0/kosync/info` has the address and steps.
+password has to come from `POST /api/v1/auth/device-passwords`. `GET /api/v1/kosync/info` has the address and steps.
 Page numbers match exactly in PDFs and comics. In an EPUB the place lands within a few pages.
 
-**Content search.** `GET /api/v0/files/search/content` also finds words inside EPUB and FB2 books, within the first
+**Content search.** `GET /api/v1/files/search/content` also finds words inside EPUB and FB2 books, within the first
 512 KB of text. No page in the app shows those matches yet.

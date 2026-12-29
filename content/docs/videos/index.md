@@ -99,7 +99,7 @@ Photos app.
 
 ## Nerd Notes
 
-Checked against quark v0.72.0, by reading its source and user journeys. All routes are under `/api/v0`.
+Checked against quark v0.72.0, by reading its source and user journeys. All routes are under `/api/v1`.
 
 | Route                          | What it does                                                             |
 | ------------------------------ | ------------------------------------------------------------------------ |

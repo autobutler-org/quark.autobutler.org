@@ -57,11 +57,11 @@ v0.72.0 source. The proxy, bundle and first-start database notes were last check
 `ghcr.io/autobutler-org/quark:0.72.0` and `:latest`, for `linux/amd64` and `linux/arm64`. Nothing was run for these
 checks.
 
-| Route                               | Good for                               | How you reach it                 |
-| ----------------------------------- | -------------------------------------- | -------------------------------- |
-| [A Quark device](#a-quark-device)   | ODROID-N2, N2+ and Raspberry Pi 4      | `https://quark.local`            |
-| [A Linux machine](#a-linux-machine) | Linux with Nix, or the release archive | Needs `QUARK_DATABASE_URL`       |
-| [A container](#in-a-container)      | Docker, Podman, or Kubernetes          | `http://<host>:8080`, behind TLS |
+| Route                               | Good for                              | How you reach it                 |
+| ----------------------------------- | ------------------------------------- | -------------------------------- |
+| [A Quark device](#a-quark-device)   | ODROID-N2, N2+ and Raspberry Pi 4     | `https://quark.local`            |
+| [A Linux machine](#a-linux-machine) | NixOS module, Nix, or release archive | Needs `QUARK_DATABASE_URL`       |
+| [A container](#in-a-container)      | Docker, Podman, or Kubernetes         | `http://<host>:8080`, behind TLS |
 
 All three run the same binary from the same release. Releases are built for Linux on `x86_64` and `arm64` only. There
 is no macOS, Windows, or 32-bit server build (`.goreleaser.yaml` builds `linux` / `amd64` and `arm64`). The `.AppImage`
@@ -106,6 +106,18 @@ QUARK_DATABASE_URL='postgres:///quark?host=/run/postgresql' HTTPS_PORT=8443 quar
 ```
 
 These commands come from the v0.73.0 README. They were not run for this page.
+
+**As a NixOS service** (since v0.74.0). If you already run a NixOS host and want Quark alongside your other services
+rather than flashing the dedicated Quark appliance image, each release's `quark-nix.tar.gz` (and the `nix-release`
+branch) exports `nixosModules.default` providing `services.quark`. Enabling it creates the `quark` system user,
+`quark.service`, and a database in the host's PostgreSQL.
+
+Main options in `services.quark`:
+
+- `listenAddress` (default `127.0.0.1`) and `port` — where Quark binds (since v0.75.0).
+- `castPort` (default `41910`) — port used for local casting; `openFirewall` opens `castPort` as well (since v0.75.0).
+- `tls.enable`, `tls.certificate`, `tls.key`, and `trustedProxies` — TLS termination or reverse-proxy trust.
+- `database.*`, `dataDir`, and `environmentFile` — PostgreSQL connection, storage path, and extra environment variables.
 
 `quark serve` needs `QUARK_DATABASE_URL`. Without it, Quark refuses to start and names that variable. The oldest
 PostgreSQL it starts on is 14.
@@ -216,10 +228,10 @@ with an error naming the flag. The same flags work on a Linux machine.
 
 Sign-in, setup, and account recovery are rate-limited per client IP address. Unlocking a vault is not part of that
 limit. The vault opens in the app with the account's sign-in password, and a wrong password never reaches the server.
-There is no `POST /api/v0/vault/unlock`. The limited paths are login, salt, setup, recover, recover keys, the vault
+There is no `POST /api/v1/vault/unlock`. The limited paths are login, salt, setup, recover, recover keys, the vault
 key during recovery, account requests, the recovery phrase, password changes, and a storage device's role. So are
 the routes that ask for the password again: unlocking the private photo collection
-(`POST /api/v0/photos/private/unlock`), the restore routes under `/api/v0/storage/devices/snapshot-backup/`, `PUT`
+(`POST /api/v1/photos/private/unlock`), the restore routes under `/api/v1/storage/devices/snapshot-backup/`, `PUT`
 of a vault key, and `DELETE` of a vault (`authRateLimitedPaths` and `authRateLimitedMethods` in
 `internal/server/middleware/middleware.go`). The bucket is 5 requests a second, with a burst of 10. Past it the
 answer is `429` "too many requests, please slow down".
@@ -285,18 +297,18 @@ Run one replica with `strategy: Recreate`, on a `ReadWriteOnce` volume mounted a
 one, use [multi-instance mode](#more-than-one-instance). Set `QUARK_DATABASE_URL`, set `QUARK_TRUSTED_PROXIES` to the
 ingress range, and set `QUARK_RESTART_SUPERVISED=1` in the Deployment's `env`, since the Deployment starts Quark again.
 
-Two probes need no sign-in. `GET /api/v0/health/live` answers 200 as soon as Quark accepts connections.
-`GET /api/v0/health/ready` answers 200 once migrations are done and the database answers, and 503 before that and while
+Two probes need no sign-in. `GET /api/v1/health/live` answers 200 as soon as Quark accepts connections.
+`GET /api/v1/health/ready` answers 200 once migrations are done and the database answers, and 503 before that and while
 Quark is shutting down.
 
 ```yaml
 livenessProbe:
   httpGet:
-    path: /api/v0/health/live
+    path: /api/v1/health/live
     port: 8080
 readinessProbe:
   httpGet:
-    path: /api/v0/health/ready
+    path: /api/v1/health/ready
     port: 8080
 ```
 
@@ -323,7 +335,7 @@ health check.
 docker exec quark quark doctor
 ```
 
-Any signed-in account gets the same report from `GET /api/v0/doctor`. It is cached, and `?refresh=true` checks again.
+Any signed-in account gets the same report from `GET /api/v1/doctor`. It is cached, and `?refresh=true` checks again.
 
 ### Troubleshooting
 

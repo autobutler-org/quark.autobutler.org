@@ -140,7 +140,7 @@ Checked against the quark v0.72.0 source.
 
 **Formats.** RSS, Atom, RDF and JSON Feed. Subscribing to a site page reads its `<link rel="alternate">` tags.
 
-**Endpoints**, all under `/api/v0` with the usual bearer token:
+**Endpoints**, all under `/api/v1` with the usual bearer token:
 
 | Method   | Path                                        | What it does                                                |
 | -------- | ------------------------------------------- | ----------------------------------------------------------- |

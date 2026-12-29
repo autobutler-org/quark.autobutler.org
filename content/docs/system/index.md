@@ -219,13 +219,13 @@ Checked against quark v0.72.0.
 opens Health, `/system/<tab>` opens the matching section, and so do the older `/health`, `/devices` and `/jobs` links.
 
 **Who can open what.** The admin-only rule for Health and Storage is in the app: `adminRoutes` in `lib/router.dart`.
-`GET /api/v0/health`, `GET /api/v0/storage/devices/status` and `GET /api/v0/storage/protection` answer any signed-in
+`GET /api/v1/health`, `GET /api/v1/storage/devices/status` and `GET /api/v1/storage/protection` answer any signed-in
 account. The routes that change a drive are admin-only on the server.
 
-**Features.** `GET /api/v0/doctor` returns the checks, and `?refresh=true` runs them again. The list is hidden when the
+**Features.** `GET /api/v1/doctor` returns the checks, and `?refresh=true` runs them again. The list is hidden when the
 Quark is too old to have that route.
 
-**Health.** `GET /api/v0/health` returns the readings and the Quark's own alerts. The limits are constants in
+**Health.** `GET /api/v1/health` returns the readings and the Quark's own alerts. The limits are constants in
 `pkg/util/healthutil`: CPU 90%, memory 95%, disk 90%, temperature 80 °C. The bars warn at 75% of each limit; the
 per-core chips warn at a whole 67%. The server raises its CPU alert only after `CPUSustainedDuration`, 60 seconds at or
 above the limit. Temperature is the hottest thermal zone, and the card is hidden when that reads 0. The Disk bar
@@ -234,30 +234,30 @@ measures the filesystem holding the Quark's data directory. Every request also p
 PostgreSQL database is not answering".
 
 **Auto-refresh.** The interval is `refreshIntervalSeconds` in the account's settings (`GET` and `PUT
-/api/v0/settings/me`, 0 to 3600, where 0 turns it off). It defaults to 15 seconds, and only runs while Health is
+/api/v1/settings/me`, 0 to 3600, where 0 turns it off). It defaults to 15 seconds, and only runs while Health is
 visible.
 
-**Jobs.** `GET /api/v0/jobs?kind=…` lists jobs. The app asks for every kind in `JobKinds.all` (`lib/models/job.dart`):
+**Jobs.** `GET /api/v1/jobs?kind=…` lists jobs. The app asks for every kind in `JobKinds.all` (`lib/models/job.dart`):
 `video-transcode`, `video-trim`, `snapshot-backup`, `snapshot-restore`, `photo-export`, `photo-file-export`,
 `photo_apply_preset`, `map-pack-install`, `takeout-import`, `google-drive-import`, `camera-import`, `version-retention`
-and `auto-update`. `GET /api/v0/jobs/{id}` reads one, `DELETE /api/v0/jobs/{id}` cancels, and
-`POST /api/v0/jobs/{id}/retry` retries. Retention is `MaxFinishedJobsPerAccount = 100` and `FinishedJobMaxAge = 30 days`
+and `auto-update`. `GET /api/v1/jobs/{id}` reads one, `DELETE /api/v1/jobs/{id}` cancels, and
+`POST /api/v1/jobs/{id}/retry` retries. Retention is `MaxFinishedJobsPerAccount = 100` and `FinishedJobMaxAge = 30 days`
 in `pkg/util/jobutil`. Live progress arrives as `job_*` events on the event socket. A backup also reports through the
 `backup_*` events, which is what Storage and backups follows. A scheduled backup is queued as the system (user 0), so
 only admins list it. A job that was running through three crashes comes back failed with "interrupted by restart".
 
-**Uploads.** `GET /api/v0/files/upload-sessions` returns the caller's sessions as `active` and `finished`, and an
+**Uploads.** `GET /api/v1/files/upload-sessions` returns the caller's sessions as `active` and `finished`, and an
 `upload_session_changed` event announces each change. Ended sessions are kept for `FinishedSessionMaxAge`, 24 hours,
 up to `MaxFinishedSessionsPerUser`, 50 (`pkg/util/uploadutil`). **Stalled** is worked out in the app: no byte for
 `UploadConfig.stallAfter`, 30 seconds.
 
-**Notifications.** `GET /api/v0/notifications` derives the list on each request; nothing is stored. An admin gets
+**Notifications.** `GET /api/v1/notifications` derives the list on each request; nothing is stored. An admin gets
 `backup_due` while no backup drive holds a complete backup, and `backup_stale` once the newest one on any backup
 drive is 30 days old; other accounts get neither. The other types are
 `backup_check_failed`, `camera_card` and `one_admin` for admins, and `calendar_reminder` and `feed_new_entries` for
 everyone. A backup drive that is unplugged still counts, from what the Quark
 read the last time it was attached. Deleting the last backup brings `backup_due` back. A type listed in your
-`disabledNotifications` (`PUT /api/v0/settings/me`) is left out. The Quark has no push, email or SMS
+`disabledNotifications` (`PUT /api/v1/settings/me`) is left out. The Quark has no push, email or SMS
 channel. Calendar alerts and the morning summary are scheduled by the phone app itself.
 
 **Storage.** The endpoints for Storage and backups, drive health readings and backup layout are in the

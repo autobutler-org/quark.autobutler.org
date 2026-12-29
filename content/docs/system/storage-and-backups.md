@@ -534,7 +534,7 @@ The repository has two restic keys, and either one opens it:
   beside `restic.key`. Each byte names one of 256 words. Every backup that finishes makes sure the drive has it, and
   writes `backups/quark-backup.json`, which holds the version and the time but no key.
 
-Neither file is in a snapshot, and `quark bundle` carries neither. `POST /api/v0/storage/backup-key` (admin, with the
+Neither file is in a snapshot, and `quark bundle` carries neither. `POST /api/v1/storage/backup-key` (admin, with the
 auth key) returns the words.
 
 With the words, any computer with `restic` can read the drive. The password is the 16 words with one space between each:
@@ -583,7 +583,7 @@ archived or private are readable to anyone who opens the repository.
 
 ### Protection and reminders
 
-`GET /api/v0/storage/protection` returns `level` (`unprotected`, `basic`, `protected`), `sentence`, `nextStep`
+`GET /api/v1/storage/protection` returns `level` (`unprotected`, `basic`, `protected`), `sentence`, `nextStep`
 (`assign-backup-role`, `start-backup`, `keep-one-elsewhere`), `dataDrives` and `backupDrives`. On a fresh Quark:
 
 ```json
@@ -611,7 +611,7 @@ drive's. A backup drive that is unplugged keeps counting, from the `backupRuns:<
 Nothing is copied onto a USB default-storage drive: the live mirror was removed in v0.70.0. The
 [copy away from home](#a-locked-copy-with-a-storage-provider) isn't counted.
 
-`GET /api/v0/notifications` gives an admin `backup_due` while no backup drive holds a complete run, or `backup_stale`
+`GET /api/v1/notifications` gives an admin `backup_due` while no backup drive holds a complete run, or `backup_stale`
 once the newest run on any backup drive is at least 30 days old (`notificationutil.BackupStaleAfter`). Non-admins get
 an empty list. The list is worked out on request, so reminders never pile up.
 
@@ -624,12 +624,12 @@ result is one settings row per drive, `backupCheck:<serial>`. A **Verify** from 
 
 `GET /protection` carries the result as `backupDrives[].lastCheck`. Its `copies` and `lastCheckedAt` are for the
 least protected drive. A copy made before a failed check does not count. An admin's
-`GET /api/v0/notifications` has one `backup_check_failed` per failed drive. Each check publishes `backup_checked` to every
+`GET /api/v1/notifications` has one `backup_check_failed` per failed drive. Each check publishes `backup_checked` to every
 account. This section was checked against the quark v0.72.0 source.
 
 ### Drive health
 
-`GET /api/v0/storage/devices/status` carries `health` on each device: `verdict` (`healthy`, `watch`, `replace-soon`,
+`GET /api/v1/storage/devices/status` carries `health` on each device: `verdict` (`healthy`, `watch`, `replace-soon`,
 `unknown`), a one-sentence `reason`, the readings, and `worseThanDefault`. On Linux it comes from `udisks2`
 (`pkg/util/storageutil/disk_health.go`). If `udisks2` is not running, the verdict is `unknown`. A verdict is cached
 for 15 minutes.
@@ -639,7 +639,7 @@ worn-out SSD give `replace-soon`.
 
 ### Endpoints
 
-All paths are under `/api/v0/storage`. Built-in storage is the serial `""`, as a source and as a target. The app shows
+All paths are under `/api/v1/storage`. Built-in storage is the serial `""`, as a source and as a target. The app shows
 **Storage and backups** to admins only, but the three read routes still answer any signed-in account.
 
 | Method and path                                 | Who      | Notes                                                |

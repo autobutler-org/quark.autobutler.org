@@ -647,11 +647,11 @@ app is refused there too, not only hidden from it in the drawer. Grants are rows
 `users.apps_customized` says whether an account has its own list or follows the default. Saving a list equal to the
 default keeps the account following it.
 
-- `GET` and `PUT /api/v0/admin/apps/default`: the default list
-- `PUT /api/v0/admin/users/:username/apps`: give an account its own apps
-- `DELETE /api/v0/admin/users/:username/apps`: go back to the default
-- `PUT /api/v0/admin/approve/:username`: takes `apps` and `landingApp`
-- `PUT /api/v0/users/me/landing-app`: the person's own opening app and pins
+- `GET` and `PUT /api/v1/admin/apps/default`: the default list
+- `PUT /api/v1/admin/users/:username/apps`: give an account its own apps
+- `DELETE /api/v1/admin/users/:username/apps`: go back to the default
+- `PUT /api/v1/admin/approve/:username`: takes `apps` and `landingApp`
+- `PUT /api/v1/users/me/landing-app`: the person's own opening app and pins
 
 **Invitations.** Checked against quark v0.74.0, by inviting and joining in the web app. The phone's photo backup step
 was read from the source. The Quark stores only a SHA-256 hash of the code. A waiting invitation holds its username, and
@@ -660,28 +660,28 @@ canceling frees it.
 **Where files live.** On the internal drive, a home is `users/<username>` and a group's folder is
 `groups/<group name>`. The built-in group is `groups/everyone`. Members land on their home. Admins land at the drive
 root (`landingPath` in `lib/utils/file_browser_path_utils.dart`). **My files**, **Groups**, **Shared with me**, and
-**All files** are shortcuts in `lib/pages/file_browser_page.dart`. **Shared with me** reads `GET /api/v0/access/mine`.
+**All files** are shortcuts in `lib/pages/file_browser_page.dart`. **Shared with me** reads `GET /api/v1/access/mine`.
 An admin bypasses the access table and has no rows loaded, so that answer is always empty (`ListSharedWithMe` in
 `pkg/util/accessutil/accessutil.go`).
 
 **Who can open a path.** Admins bypass path grants. Two exceptions: every query in `sql/queries/vault.sql` is scoped
 to the caller's `user_id`, and chat messages go only to people who can read that channel (`FilterEvent` in
-`pkg/util/accessutil/accessutil.go`). `PUT /api/v0/access` grants `read`, `write`, or `owner`. Nobody, admins
+`pkg/util/accessutil/accessutil.go`). `PUT /api/v1/access` grants `read`, `write`, or `owner`. Nobody, admins
 included, may grant on the `users` or `groups` folder itself (`ErrStructuralShare`). A member's move or delete of a
-home folder or a group's folder is refused (`refuseHomeRoot` in `internal/server/api/v0/files/helpers.go`). The menu
+home folder or a group's folder is refused (`refuseHomeRoot` in `internal/server/api/v1/files/helpers.go`). The menu
 hides **Move/Rename** and **Delete** on those folders, and hides **Share…** on `users` and `groups`
 (`lib/widgets/file_browser/file_browser_view/file_menu.dart`).
 
 **Share links.** Checked against quark v0.73.0 (`internal/shares`). A link is a row in `share_links`, and is served at
-`/s/<token>`, outside `/api/v0` and with no session. The token is 32 random bytes. `GET`, `HEAD` and `POST` are
+`/s/<token>`, outside `/api/v1` and with no session. The token is 32 random bytes. `GET`, `HEAD` and `POST` are
 answered; `POST` carries the password form. A script can send the password as `X-Share-Password`.
 
 | Route                        | What it does                                                                      |
 | ---------------------------- | --------------------------------------------------------------------------------- |
-| `GET /api/v0/shares`         | Your links, or every link for an admin. `serial` and `relPath` ask about one item |
-| `POST /api/v0/shares`        | Creates one. Body: `deviceSerial`, `relPath`, `expiresInSeconds`, `password`      |
-| `PATCH /api/v0/shares/<id>`  | Sets a new expiry from now, with `expiresInSeconds`. Works on an expired link     |
-| `DELETE /api/v0/shares/<id>` | Removes it                                                                        |
+| `GET /api/v1/shares`         | Your links, or every link for an admin. `serial` and `relPath` ask about one item |
+| `POST /api/v1/shares`        | Creates one. Body: `deviceSerial`, `relPath`, `expiresInSeconds`, `password`      |
+| `PATCH /api/v1/shares/<id>`  | Sets a new expiry from now, with `expiresInSeconds`. Works on an expired link     |
+| `DELETE /api/v1/shares/<id>` | Removes it                                                                        |
 
 `expiresInSeconds` defaults to 604800 (7 days) and goes up to one year. `0` never expires. A password is at most 72
 bytes and is stored as a bcrypt hash. An owner of the item, the link's creator or an admin can change or remove a link.
@@ -697,7 +697,7 @@ address it is using at that moment (`ShareLinksService.resolveUrl`), which is th
 connected through remote access.
 
 **Published folders.** Checked against quark v0.73.0 (`internal/sites`, since v0.72.0). A row in `published_folders`
-maps a slug to a folder, served at `/sites/<slug>/` with no session. `GET`, `PUT` and `DELETE /api/v0/sites` read,
+maps a slug to a folder, served at `/sites/<slug>/` with no session. `GET`, `PUT` and `DELETE /api/v1/sites` read,
 publish and unpublish one folder. They need the Files app, and ownership of the folder or an admin. The slug is the
 folder's name in lowercase with dashes, plus a number if it is taken.
 
@@ -713,13 +713,13 @@ expired link is 410, and a removed one is 404.
 
 **Accounts.** These routes are admin-only. A member gets 403.
 
-- `GET` and `POST /api/v0/admin/users`, and `DELETE /api/v0/admin/users/:username`
-- `PUT /api/v0/admin/promote/:username`, and the same shape for `demote`, `disable`, `enable`, `approve`, and `deny`
-- `GET /api/v0/admin/account-requests/history`, the last 100 decisions (`requestlogutil.MaxEntries`)
-- `PUT /api/v0/settings/access-requests`, the **Allow account requests** switch, on by default
-- `PUT /api/v0/settings/shared-screens`, the **Let several people use one photo frame** switch, off by default
-- Groups: `GET` and `POST /api/v0/admin/groups`, `PUT` and `DELETE /api/v0/admin/groups/:id`, and `PUT` and
-  `DELETE /api/v0/admin/groups/:id/members/:userId`
+- `GET` and `POST /api/v1/admin/users`, and `DELETE /api/v1/admin/users/:username`
+- `PUT /api/v1/admin/promote/:username`, and the same shape for `demote`, `disable`, `enable`, `approve`, and `deny`
+- `GET /api/v1/admin/account-requests/history`, the last 100 decisions (`requestlogutil.MaxEntries`)
+- `PUT /api/v1/settings/access-requests`, the **Allow account requests** switch, on by default
+- `PUT /api/v1/settings/shared-screens`, the **Let several people use one photo frame** switch, off by default
+- Groups: `GET` and `POST /api/v1/admin/groups`, `PUT` and `DELETE /api/v1/admin/groups/:id`, and `PUT` and
+  `DELETE /api/v1/admin/groups/:id/members/:userId`
 
 A username matches `ErrInvalidUsername`: up to 32 lowercase letters, numbers, dots, dashes, or underscores, starting
 with a letter or a number. A group name is 1 to 64 characters, is not `.` or `..`, and has no slashes, line breaks, or
@@ -732,7 +732,7 @@ everyone in a chat channel" (`ErrReservedUsername`). An account that already has
 admin exists. The app offers only the app choices on your own row. Demoting, disabling or deleting the last active admin
 is 409, shown as "This Quark needs at least one admin. Make someone else an admin first."
 
-**Delete.** `DELETE /api/v0/admin/users/:username` hands owned paths to the admin who deleted the account, then
+**Delete.** `DELETE /api/v1/admin/users/:username` hands owned paths to the admin who deleted the account, then
 deletes that account's sessions, chat keys, vault items, vault key, and profile picture. Its answers to anonymous
 polls are found by their voter tags and deleted too, since no cascade reaches them. A direct message it was in keeps
 its history for the others; its stored key still names the deleted account, so the people who are left start a new
@@ -743,22 +743,22 @@ become theirs. It does not mention the vault. The vault rows are deleted in that
 
 **Household sheet.** Checked against quark v0.73.0 (`lib/utils/household_sheet_document.dart`). The app builds the PDF on
 the device and sends it to the print dialog. There is no endpoint for it. The name, address and ID come from
-`GET /api/v0/identity/connect` and `GET /api/v0/hostname`. The code holds only the home address and the Quark ID,
+`GET /api/v1/identity/connect` and `GET /api/v1/hostname`. The code holds only the home address and the Quark ID,
 as a `/connect?id=` link. It does not sign anyone in.
 
-**Passwords and sessions.** The app never sends the password. `PUT /api/v0/auth/password` replaces the auth key and,
+**Passwords and sessions.** The app never sends the password. `PUT /api/v1/auth/password` replaces the auth key and,
 in the same transaction, signs out every other session. This session stays (`change_password.go`, since v0.53.0). The
 body can also carry a re-wrapped `vaultKey` and `chatKeys`. A raw password is 426. The app requires at least 8
 characters. Sessions last 30 days from last use and end 90 days after they were created (`sessionDuration` and
-`SessionMaxLifetime` in `pkg/util/authutil/service.go`). `GET /api/v0/auth/sessions` lists them.
-`DELETE /api/v0/auth/sessions/:id` signs one out. `DELETE /api/v0/auth/sessions` is **Sign out everywhere else**.
+`SessionMaxLifetime` in `pkg/util/authutil/service.go`). `GET /api/v1/auth/sessions` lists them.
+`DELETE /api/v1/auth/sessions/:id` signs one out. `DELETE /api/v1/auth/sessions` is **Sign out everywhere else**.
 **Disable** ends that account's sessions. There is no admin route that sets another account's password. Recovery is
-`POST /api/v0/auth/recover`. `PUT /api/v0/auth/recovery-key` replaces the phrase.
+`POST /api/v1/auth/recover`. `PUT /api/v1/auth/recovery-key` replaces the phrase.
 
-**Screens signed in from a phone.** Checked against quark v0.73.0. The screen calls `POST /api/v0/auth/display-sign-in`
+**Screens signed in from a phone.** Checked against quark v0.73.0. The screen calls `POST /api/v1/auth/display-sign-in`
 and shows the code as a QR code, which works once and for five minutes. The phone approves it with
-`POST /api/v0/auth/display-sign-in/approve`, and the screen collects its token with
-`POST /api/v0/auth/display-sign-in/claim`. The token is a display session. It works only on routes marked
+`POST /api/v1/auth/display-sign-in/approve`, and the screen collects its token with
+`POST /api/v1/auth/display-sign-in/claim`. The token is a display session. It works only on routes marked
 `WithDisplayAccess`: albums and their items, thumbnails, photo downloads, the caller's calendar events, now playing and
 its controls, and sign-out. Every other route that needs a sign-in answers it 403. Disabling the account or changing its
 password ends it.
@@ -767,42 +767,42 @@ password ends it.
 30 seconds, with one step of clock drift allowed either way (`pkg/util/totputil`). A step is used up once a code from it
 is accepted.
 
-- `GET /api/v0/auth/totp` says whether it is on. It never returns the secret.
-- `POST /api/v0/auth/totp/setup` takes the auth key as `password` and returns the secret and its `otpauth://` address
+- `GET /api/v1/auth/totp` says whether it is on. It never returns the secret.
+- `POST /api/v1/auth/totp/setup` takes the auth key as `password` and returns the secret and its `otpauth://` address
   once. It is 409 when two-factor is already on.
-- `POST /api/v0/auth/totp/verify` takes the first `code` and turns it on.
-- `POST /api/v0/auth/totp/disable` takes `password` and `code`.
+- `POST /api/v1/auth/totp/verify` takes the first `code` and turns it on.
+- `POST /api/v1/auth/totp/disable` takes `password` and `code`.
 
-`POST /api/v0/auth/login` without a `totpCode` answers 401 with `"code": "totp_required"` and makes no session. A wrong
+`POST /api/v1/auth/login` without a `totpCode` answers 401 with `"code": "totp_required"` and makes no session. A wrong
 or reused code is 401 `invalid_totp_code` and counts toward the lockout. HTTP Basic is refused for the account while
-two-factor is on, so a script needs a session token. `POST /api/v0/auth/recover` removes it. The secret is stored in
+two-factor is on, so a script needs a session token. `POST /api/v1/auth/recover` removes it. The secret is stored in
 `user_totp`, sealed with AES-256-GCM under a key the Quark holds.
 
-**Profile pictures.** `PUT /api/v0/users/me/avatar` accepts JPEG, PNG, WebP, GIF, BMP, TIFF or HEIC, up to 10 MiB
+**Profile pictures.** `PUT /api/v1/users/me/avatar` accepts JPEG, PNG, WebP, GIF, BMP, TIFF or HEIC, up to 10 MiB
 (`avatarutil.MaxUploadBytes`) and 64 megapixels. The route's own API description leaves HEIC out, but the Quark decodes
 it like any other picture. Without libheif, which the Docker and NixOS images carry, a HEIC stops at 16 megapixels. A
 picture the Quark can't decode is a `400` "the upload is not a supported image". The Quark center-crops the picture and
 stores a 256×256 re-encode (`avatarutil.Size`). EXIF does not survive. The app tells the person "That picture is larger
-than 10 MB. Pick a smaller one." `GET /api/v0/users/:id/avatar` serves the picture to any signed-in account.
-`DELETE /api/v0/users/me/avatar` clears it. Files live at `avatars/<user id>` in the data directory, outside every
+than 10 MB. Pick a smaller one." `GET /api/v1/users/:id/avatar` serves the picture to any signed-in account.
+`DELETE /api/v1/users/me/avatar` clears it. Files live at `avatars/<user id>` in the data directory, outside every
 home.
 
-**Chat and betas.** No beta flag is registered, so `GET /api/v0/settings/features` returns an empty list
+**Chat and betas.** No beta flag is registered, so `GET /api/v1/settings/features` returns an empty list
 (`TestListFeatures_EmptyForAnyUser`). **Beta features** is hidden while that list is empty. Chat is a normal drawer
-item, shown to every account that has it. An admin's channel list uses `GET /api/v0/chat/channels?all=1`. Channels they
+item, shown to every account that has it. An admin's channel list uses `GET /api/v1/chat/channels?all=1`. Channels they
 are not in come back with an empty permission set. Admin may rename, change members, or delete, and is not given the
 right to read messages by being an admin (`pkg/util/chatutil/helpers.go`). A direct message is left out of `?all=1`, and
 an admin outside it gets 404 on every route. In an anonymous channel, an admin and any holder of `manage_members` are
-served the account beside each pseudonym, and may rename any alias with `PUT /api/v0/chat/channels/:id/members/alias`.
+served the account beside each pseudonym, and may rename any alias with `PUT /api/v1/chat/channels/:id/members/alias`.
 The `mention_everyone` channel permission is why the username `everyone` is reserved. The **Message** row action calls
-`POST /api/v0/chat/dms`. Chat restore is `POST /api/v0/storage/devices/snapshot-backup/restore-chat`, admin-only; see
+`POST /api/v1/chat/dms`. Chat restore is `POST /api/v1/storage/devices/snapshot-backup/restore-chat`, admin-only; see
 [Chat](/docs/chat#nerd-notes).
 
 **Maintenance.** **Settings → Updates and maintenance** holds **Restart Quark**, **Rescan music library**, **Offline
 map**, and **Reset this Quark**. Restart renders only where the Quark can do it. Restart is
-`GET` / `POST /api/v0/admin/restart`, admin-only.
+`GET` / `POST /api/v1/admin/restart`, admin-only.
 
-**Remote access.** Off until an admin turns it on. `GET /api/v0/settings/remote-access` is the card's state. `POST`
+**Remote access.** Off until an admin turns it on. `GET /api/v1/settings/remote-access` is the card's state. `POST`
 turns it on and `DELETE` turns it off. Both changes are admin-only. The buttons are **Set up remote access** and
 **Turn on remote access** (`RemoteAccessPanel` and `RemoteAccessSetupView`). The card says about 30 seconds. Members
 don't see this section. The phone pause is a separate switch,

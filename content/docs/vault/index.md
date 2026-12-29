@@ -278,15 +278,15 @@ password. A wrong unlock password fails on the device and sends nothing.
 
 A phrase typed at setup is checked against the account's stored recovery key before anything is written. A vault set up
 with the phrase field empty has no phrase wrap. It gains one from **Add recovery phrase**, or when the account is next
-given a recovery phrase (`PUT /api/v0/auth/recovery-key`) and the login password still opens the key. Until then,
-`POST /api/v0/auth/recover` cannot carry the vault.
+given a recovery phrase (`PUT /api/v1/auth/recovery-key`) and the login password still opens the key. Until then,
+`POST /api/v1/auth/recover` cannot carry the vault.
 
 **A password change does not copy a weaker wrap.** `lib/services/auth_service.dart` opens the key with the current
 password and sends it back wrapped under the new one. The Argon2id cost is the stored cost raised to
 `KdfParams.standard` where the stored cost is lower (`atLeast`, #3648, in the app since v0.55.1). The phrase wrap is
 kept as stored. The items are not rewritten. If the current password does not open the key, no new wrap is sent, and
-the vault stays under the password it was made with. The same re-wrap is `vaultKey` on `PUT /api/v0/auth/password`,
-`PUT /api/v0/auth/recovery-key`, and `POST /api/v0/auth/recover`.
+the vault stays under the password it was made with. The same re-wrap is `vaultKey` on `PUT /api/v1/auth/password`,
+`PUT /api/v1/auth/recovery-key`, and `POST /api/v1/auth/recover`.
 
 **Passkeys.** A passkey is an optional `passkey` object in an entry's plaintext (since v0.71.0): the relying party ID,
 the credential ID, the user handle, and the private key as PKCS#8. The Quark never sees a relying party ID, so it cannot
@@ -350,25 +350,25 @@ autofill, and leaves reading and export alone.
 860 px, it collapses into the **Manage** menu. On a phone-width bar the page drops it for the `+` button
 (`vault_create_sheet.dart`) and a **More** menu that holds Export (`vault_export_menu.dart`).
 
-**Routes.** Each route below acts on the signed-in account and none of them are admin-only. An unknown `/api/v0/...`
+**Routes.** Each route below acts on the signed-in account and none of them are admin-only. An unknown `/api/v1/...`
 path can answer 200 with the web app's HTML, so check `Content-Type` before trusting a 200.
 
-- `GET /api/v0/vault/key` returns the wrapped key. No vault yet is 404 with
+- `GET /api/v1/vault/key` returns the wrapped key. No vault yet is 404 with
   `{"error":"this account has no vault yet"}`.
-- `PUT /api/v0/vault/key` stores the first key. The body carries the auth key as `password`, plus the wraps. A wrong
+- `PUT /api/v1/vault/key` stores the first key. The body carries the auth key as `password`, plus the wraps. A wrong
   auth key is 403, a raw password is 426, and an account that already has a vault is 409. An optional `recoveryKey` is
   checked against the account's, and a wrong one is 403. Nothing is stored on 403 or 426.
-- `GET /api/v0/vault/items` returns that account's ciphertext. An account with no items gets `[]`.
-- `POST /api/v0/vault/items` and `GET`, `PUT`, and `DELETE /api/v0/vault/items/:id` are one ciphertext item. `GET`,
+- `GET /api/v1/vault/items` returns that account's ciphertext. An account with no items gets `[]`.
+- `POST /api/v1/vault/items` and `GET`, `PUT`, and `DELETE /api/v1/vault/items/:id` are one ciphertext item. `GET`,
   `POST`, and `PUT` answer with an `ETag`. A `PUT` with an `If-Match` that no longer matches is 412 and changes nothing,
   so two devices cannot silently overwrite each other. Without `If-Match`, a `PUT` replaces the item (since v0.71.0).
-- `DELETE /api/v0/vault` is **Start over**. The body must include `password` (the auth key). A wrong key, or a JSON
+- `DELETE /api/v1/vault` is **Start over**. The body must include `password` (the auth key). A wrong key, or a JSON
   body with no `password`, is 403 `incorrect password` and nothing is deleted. No body, or a body that is not JSON, is
   400 `password is required`. A raw password is 426, and a body over 1 KiB is 413. The right key answers 204, and so
   does an account with no vault. It shares the sign-in rate limit, so a session alone cannot wipe a vault (v0.55.1,
   quark #3653). The dialog title is **Delete your vault?**.
-- `POST /api/v0/auth/recover/vault-key` fetches the wrapped key during recovery and needs no session. No vault is 404.
-- `POST /api/v0/vault/unlock` and `POST /api/v0/vault/import-backup` are gone.
+- `POST /api/v1/auth/recover/vault-key` fetches the wrapped key during recovery and needs no session. No vault is 404.
+- `POST /api/v1/vault/unlock` and `POST /api/v1/vault/import-backup` are gone.
 
 **Import and export.** The app writes the export from the unlocked vault. It is plaintext. JSON is `quark_vault.json`,
 with `entries` and `folders`, and includes each passkey with its private key. CSV is `quark_vault.csv`, with the header

@@ -905,7 +905,7 @@ source. Editing, markup, lens correction, HDR, HEIC, JPEG XL, **Send a copy**, s
 checked the same way against `v0.72.0`. Album sharing and comments were tried between two accounts in the `v0.74.0` web
 app. State names and **Develop RAW** were checked in the `v0.74.0` source. The API reference is `/openapi.json`.
 
-**Library.** `GET /api/v0/photos` lists one page. `q` matches the file name, a caption, or one of the caller's tags,
+**Library.** `GET /api/v1/photos` lists one page. `q` matches the file name, a caption, or one of the caller's tags,
 case-insensitive, and `total` is the
 full match count, so a search is not cut off. Sort keys are `taken`, `added`, `name`, and `size` (the Storage view's
 **Biggest items**). Other parameters:
@@ -920,14 +920,14 @@ full match count, so a search is not cut off. Sort keys are `taken`, `added`, `n
 
 A Live Photo's companion video is not listed on its own. It sets `hasLiveVideo` on its photo. Videos sort by date
 added under `sort=taken`. A rotated item carries `rotationQuarters`, and rotation survives a move.
-`GET /api/v0/photos/timeline` counts the library per month for the timeline. It takes the listing's parameters and
+`GET /api/v1/photos/timeline` counts the library per month for the timeline. It takes the listing's parameters and
 answers 400 for any sort but `added` or `taken`.
 
-**Folders in Photos.** `photoFolders` on `GET`/`PUT /api/v0/settings/me`: `{mode: "exclude" | "include", folders:
+**Folders in Photos.** `photoFolders` on `GET`/`PUT /api/v1/settings/me`: `{mode: "exclude" | "include", folders:
 [{serial, path}]}`, at most 100 folders and 1024 bytes per path. The listing carries `folderFilter: true` while a
 rule leaves something out. The `PUT` body replaces the settings whole.
 
-**Thumbnails.** `GET /api/v0/thumbnails/<path>?size=sm|md|lg` returns 96, 240 or 400 px squares. `size=preview`
+**Thumbnails.** `GET /api/v1/thumbnails/<path>?size=sm|md|lg` returns 96, 240 or 400 px squares. `size=preview`
 returns the whole photo, uncropped, as a JPEG with its long edge at most 2048 px, never enlarged. The viewer, the
 slideshow and `/frame` ask for `preview` first and fetch the original on zoom. Add `v=<mtime>.<rotationQuarters>`
 for an immutable, year-long cache answer. Without a current `v` the answer is `no-cache` with an ETag.
@@ -937,10 +937,10 @@ for an immutable, year-long cache answer. Without a current `v` the answer is `n
 **HEIC.** The Quark decodes HEIC with libheif, one file at a time, for the thumbnail and the screen-sized preview
 (`internal/photos/heic.go`). The Docker and NixOS images carry libheif. Without it, a slower built-in decoder is used,
 which stops at 16 megapixels. Image sequences and files over 64 MiB are refused. When the Quark can't decode one, it
-serves a JPEG that a client rendered and uploaded with `PUT /api/v0/thumbnails/<path>`. Until there is one, the
-thumbnail is a 404 with `"clientRender": true`. `GET /api/v0/files/download?...&format=jpeg` on a HEIC still returns the
+serves a JPEG that a client rendered and uploaded with `PUT /api/v1/thumbnails/<path>`. Until there is one, the
+thumbnail is a 404 with `"clientRender": true`. `GET /api/v1/files/download?...&format=jpeg` on a HEIC still returns the
 HEIC. **Download as JPEG** converts on the device (`photo_jpeg_download.dart`).
-The account's choice is `photoDownloadFormat` (`original` or `compatible`) on `/api/v0/settings/me`.
+The account's choice is `photoDownloadFormat` (`original` or `compatible`) on `/api/v1/settings/me`.
 
 **Other formats.** Every camera RAW extension in `rawImageMIMETypes` (`pkg/util/storageutil/storageutil.go`) is a
 photo. The Quark reads the JPEG preview embedded in the RAW. `dcraw`, then `exiftool`, are a fallback for a RAW with
@@ -959,12 +959,12 @@ document media (`photoutil.MarkDocumentMedia`), and adopts an older `<name>_medi
 refers to. The mark travels with a move, so the pictures stay out after the `.qslide` is renamed, moved or deleted.
 An album or library export folder carries the same mark, which is why its copies are not listed.
 
-**Selection download.** `POST /api/v0/files/download-selection` (form field `paths`, a JSON array of
+**Selection download.** `POST /api/v1/files/download-selection` (form field `paths`, a JSON array of
 `{serial, filePath}`, 1 to 2000) streams `selection.zip`. Unreadable or missing paths are named in a trailing
-`skipped.txt`, and duplicate names get `(1)`. A browser first asks `POST /api/v0/files/download-selection-token`
+`skipped.txt`, and duplicate names get `(1)`. A browser first asks `POST /api/v1/files/download-selection-token`
 for a one-use token.
 
-**Location on download.** `stripLocation` and `stripCamera` (`true` or `false`) on `GET /api/v0/files/download` and
+**Location on download.** `stripLocation` and `stripCamera` (`true` or `false`) on `GET /api/v1/files/download` and
 on the selection download. The apps send them on every single-file **Download** and **Open with**, from the account
 settings `removeDownloadLocation` (on when absent) and `removeDownloadCamera` (off when absent). A plain bearer-token
 request without them returns the stored bytes. A download-token request, and every zip, strips by default. GPS and
@@ -973,95 +973,95 @@ camera tags are blanked in place in JPEG, PNG and WebP, so the length is unchang
 still says `true` (`StripMetadata` in `internal/photos/metadata.go`, checked against quark `v0.73.0`). Other types go
 out as stored. A zip names them in `location-not-removed.txt`.
 
-**Albums.** `GET /api/v0/albums` creates the account's Favorites album on first use. A collection is an album with
-`rules`: `POST /api/v0/albums`, `PUT /api/v0/albums/{id}/rules`, `GET`/`DELETE /api/v0/albums/{id}/exclusions`, and
-`POST /api/v0/albums/{id}/convert`. An empty rule set is a 400. The size and shape rule is `dimensions`: `minWidth`,
+**Albums.** `GET /api/v1/albums` creates the account's Favorites album on first use. A collection is an album with
+`rules`: `POST /api/v1/albums`, `PUT /api/v1/albums/{id}/rules`, `GET`/`DELETE /api/v1/albums/{id}/exclusions`, and
+`POST /api/v1/albums/{id}/convert`. An empty rule set is a 400. The size and shape rule is `dimensions`: `minWidth`,
 `maxWidth`, `minHeight`, `maxHeight`, `aspect` (width over height) and `aspectTolerance`.
-`PUT`/`DELETE /api/v0/albums/{id}/auto-add` sets or removes a fill rule. Items it adds carry `autoAdded: true`.
-**Recently deleted** reads `GET /api/v0/trash/photos`.
+`PUT`/`DELETE /api/v1/albums/{id}/auto-add` sets or removes a fill rule. Items it adds carry `autoAdded: true`.
+**Recently deleted** reads `GET /api/v1/trash/photos`.
 
-**Shared albums.** `PUT /api/v0/albums/{id}/shares` shares an album or changes a role: `viewer` (the default) or
+**Shared albums.** `PUT /api/v1/albums/{id}/shares` shares an album or changes a role: `viewer` (the default) or
 `contributor`. Only the owner may call it. A member gets 403, and anyone else, an admin included, gets 404. Reading a
 photo through a shared album does not open its folder or its neighbors.
 
-**Album comments.** `/api/v0/albums/{id}/items/{itemId}/comments` lists and adds them, and
-`/api/v0/albums/{id}/items/{itemId}/reaction` takes `heart`, `thumbs_up`, `smile` or `surprised`. The text is stored as
+**Album comments.** `/api/v1/albums/{id}/items/{itemId}/comments` lists and adds them, and
+`/api/v1/albums/{id}/items/{itemId}/reaction` takes `heart`, `thumbs_up`, `smile` or `surprised`. The text is stored as
 written. It is left out of logs, events and notifications. `photo_comments_changed` goes to the album's owner and members.
 
-**Raw development.** `/api/v0/photos/edit/raw-develop` keeps a small settings file in `.quark-originals/` beside the photo.
+**Raw development.** `/api/v1/photos/edit/raw-develop` keeps a small settings file in `.quark-originals/` beside the photo.
 `POST …/raw-develop/export` writes the JPEG. Quark reads the sensor data with `dcraw_emu` or `dcraw` when the machine has
 one. Without either, it works from the preview picture inside the raw file, so there is less detail to recover. `GET` on
 the same path says which it uses.
 
-**Album and library export.** `POST /api/v0/albums/exports` with `{albumIds, library, deviceSerial, folder}` answers
-202 with a `jobId`. `GET /api/v0/albums/exports/{jobId}` returns the summary, with up to 500 failures listed. The
+**Album and library export.** `POST /api/v1/albums/exports` with `{albumIds, library, deviceSerial, folder}` answers
+202 with a `jobId`. `GET /api/v1/albums/exports/{jobId}` returns the summary, with up to 500 failures listed. The
 job kind is `photo-export`. `manifest.csv` has the columns `file,source_drive,source_path,taken,albums,result`. A
 repeat export goes into a numbered folder such as `Trip (2)`.
 
-**Tags.** `GET`/`POST /api/v0/photos/tags`, `PATCH`/`DELETE /api/v0/photos/tags/{id}`,
-`POST /api/v0/photos/tags/apply`, and `GET /api/v0/photos/tags/photo`. A duplicate name, ignoring case, is a 409.
+**Tags.** `GET`/`POST /api/v1/photos/tags`, `PATCH`/`DELETE /api/v1/photos/tags/{id}`,
+`POST /api/v1/photos/tags/apply`, and `GET /api/v1/photos/tags/photo`. A duplicate name, ignoring case, is a 409.
 A change sends a `photo_tags_changed` live event to that account's sessions only.
 
-**Metadata.** `GET /api/v0/photos/metadata` carries `hdr: true` for a photo with a gain map, `livePhotoVideoPath`
+**Metadata.** `GET /api/v1/photos/metadata` carries `hdr: true` for a photo with a gain map, `livePhotoVideoPath`
 for a clip beside the photo, `originalPath` for an edited photo, and `exif.place` from an offline table in the
 binary (nearest populated place within 100 km). No place name is looked up over the network.
-`GET /api/v0/photos/motion-video` serves the video inside a motion photo. `POST /api/v0/photos/export-clip` copies a
+`GET /api/v1/photos/motion-video` serves the video inside a motion photo. `POST /api/v1/photos/export-clip` copies a
 paired clip.
 
-**Editing.** `POST /api/v0/photos/edit/adjust`, `/edit/geometry` and `/edit/retouch` render on the Quark, each with
+**Editing.** `POST /api/v1/photos/edit/adjust`, `/edit/geometry` and `/edit/retouch` render on the Quark, each with
 `mode=replace` or `mode=copy`. `/edit/markup` renders marks the same way. `/adjust/preview` and `/geometry/preview`
-return the preview JPEG, and `/adjust/batch` queues the **Apply preset** job. `POST /api/v0/photos/edit` accepts an
+return the preview JPEG, and `/adjust/batch` queues the **Apply preset** job. `POST /api/v1/photos/edit` accepts an
 image a client rendered. A replaced photo's original is kept in a hidden `.quark-originals/` folder beside it, left out
-of listings, search and zips. `POST /api/v0/photos/edit/revert` restores it. A `<name>.json` beside that original keeps
+of listings, search and zips. `POST /api/v1/photos/edit/revert` restores it. A `<name>.json` beside that original keeps
 the marks of a markup save, or the adjustments of a light and color save, while that is the only edit on the photo.
 That is what reopening **Markup** and the viewer's **Copy edits** read (`editAdjustments` on
-`GET /api/v0/photos/metadata`). The signature is `GET`/`PUT`/`DELETE /api/v0/photos/markup/signature`, kept in a hidden
+`GET /api/v1/photos/metadata`). The signature is `GET`/`PUT`/`DELETE /api/v1/photos/markup/signature`, kept in a hidden
 file in the account's home. Lens profiles come from the [lensfun](https://lensfun.github.io/) database (CC BY-SA 3.0),
 shipped beside the binary and matched on the photo's camera, lens and focal length. The match is `lensProfile` on the
-same metadata route. Presets are `/api/v0/photos/presets`. `POST /api/v0/photos/collage` and `/animation` write
-`<first> collage.jpg` (4096 px long edge) and `<first> animation.gif` (1080 px). `GET`/`POST /api/v0/photos/export`
+same metadata route. Presets are `/api/v1/photos/presets`. `POST /api/v1/photos/collage` and `/animation` write
+`<first> collage.jpg` (4096 px long edge) and `<first> animation.gif` (1080 px). `GET`/`POST /api/v1/photos/export`
 takes `format` (`jpeg` or `png`), `longEdge`, `quality` (default 90) and `metadata` (`keep`, `remove-location`, or
 `remove-location-camera`).
 
-**Duplicates and storage.** `POST /api/v0/photos/duplicates/merge` moves favorites, album memberships and rotation
-to the kept copy, then trashes the other. `GET /api/v0/photos/storage` returns `drives`, `trash`, and for an admin
+**Duplicates and storage.** `POST /api/v1/photos/duplicates/merge` moves favorites, album memberships and rotation
+to the kept copy, then trashes the other. `GET /api/v1/photos/storage` returns `drives`, `trash`, and for an admin
 `accounts` (an empty `name` is **No owner**).
 
-**Index status.** Admins only. `GET /api/v0/photos/index-status`, `POST /api/v0/photos/index/pause`, and
-`POST /api/v0/photos/index/resume`. A non-admin gets 403, and `PhotoIndexStatusSection` renders nothing unless
+**Index status.** Admins only. `GET /api/v1/photos/index-status`, `POST /api/v1/photos/index/pause`, and
+`POST /api/v1/photos/index/resume`. A non-admin gets 403, and `PhotoIndexStatusSection` renders nothing unless
 `AppSettings.isAdmin`. Failure reasons shown in the list come from `Errors.photoIndexFailure`: undecodable,
 missing converter, too large, unreadable, or unknown.
 
 **Archive and Private.** The viewer and the selection bar offer **Archive** and **Move to private**, and the library
 sidebar has **Archive** and **Private** views. Both are marks on the caller's own account
-(`POST /api/v0/photos/visibility`, `GET /api/v0/photos?collection=archived|private`). An archived photo leaves the
+(`POST /api/v1/photos/visibility`, `GET /api/v1/photos?collection=archived|private`). An archived photo leaves the
 caller's library and search and stays in its albums. A private photo also leaves the caller's albums and slideshows
-until `POST /api/v0/photos/private/unlock` opens the collection on that session for 10 minutes. This is not
+until `POST /api/v1/photos/private/unlock` opens the collection on that session for 10 minutes. This is not
 encryption and it does not hide anything from other people. The files, and every other account's view of them, an
 admin's included, stay as they are. The [Vault](/docs/vault) is encrypted, but it holds logins and notes, not photos.
 
-**Photo map.** Positions come from each photo's own GPS, read when the photo is indexed. `GET /api/v0/photos/locations`
+**Photo map.** Positions come from each photo's own GPS, read when the photo is indexed. `GET /api/v1/photos/locations`
 feeds **Locations**. Tiles come from the Quark's offline pack under `maps/tiles` by default. An account can point the
 map at OpenStreetMap or a household tile server in **Settings → Apps and notifications → Photo map**. Turning **Show
 photos on a map** off hides Locations and fetches no tile. A location edit is stored beside the photo; the file's GPS is
 not rewritten. Trips are grouped on the Quark from capture times and positions.
 
-**Shared library.** Checked against quark `v0.73.0`. `GET /api/v0/settings/shared-library` returns `enabled`, `path`,
+**Shared library.** Checked against quark `v0.73.0`. `GET /api/v1/settings/shared-library` returns `enabled`, `path`,
 `groupId` and `groupName`, or only `enabled: false` when the library is off or the caller isn't in it. `PUT` is
 admin-only and takes `{enabled, groupId}`, where 0 or no `groupId` is everyone. The library is an ordinary folder on
 built-in storage, `groups/<group>/Shared library`, and follows the group when it is renamed. Deleting the group turns it
-off. `POST /api/v0/photos/shared-library` takes `{action: "add" | "remove", photos: [{serial, relPath}]}`, 1 to 500 at a
+off. `POST /api/v1/photos/shared-library` takes `{action: "add" | "remove", photos: [{serial, relPath}]}`, 1 to 500 at a
 time; the app splits a larger selection. It files each photo under `<year>/<month>` of its capture date, in the library
 or in `Photos` in the caller's home. A name already taken gets `(1)`. The answer lists `moved` and `skipped`, with a
 reason: `read_only`, `already_there`, `not_found` or `failed`. An account that was given one photo by itself, or that
 uploaded it straight into the folder, keeps that access after the photo moves.
-`GET /api/v0/photos?under=shared` lists only the library, whatever the caller's **Folders in Photos** rule leaves out.
+`GET /api/v1/photos?under=shared` lists only the library, whatever the caller's **Folders in Photos** rule leaves out.
 
 **Casting.** Checked against quark `v0.73.0` (`internal/cast`). The Quark finds TVs with an SSDP search and drives them
-over UPnP AVTransport. `GET /api/v0/cast/targets` lists them and reuses a search for a minute. `POST /api/v0/cast` takes
-`{targetId, photos, startIndex, intervalSeconds}`, with 3 to 3600 seconds and 5 by default. `GET /api/v0/cast` is the
-caller's running cast, `POST /api/v0/cast/command` takes `next`, `previous`, `pause` or `resume`, and
-`DELETE /api/v0/cast` stops it. The TV fetches each photo as a JPEG of at most 2048 pixels over plain HTTP, on TCP port
+over UPnP AVTransport. `GET /api/v1/cast/targets` lists them and reuses a search for a minute. `POST /api/v1/cast` takes
+`{targetId, photos, startIndex, intervalSeconds}`, with 3 to 3600 seconds and 5 by default. `GET /api/v1/cast` is the
+caller's running cast, `POST /api/v1/cast/command` takes `next`, `previous`, `pause` or `resume`, and
+`DELETE /api/v1/cast` stops it. The TV fetches each photo as a JPEG of at most 2048 pixels over plain HTTP, on TCP port
 41910, or any free port when that one is taken. The port is open only while something is cast. The address carries a
 random 256-bit token for that cast and nothing of the account's session. The token ends with the cast, which is on
 **Stop casting**, after six hours, or after three failed turns in a row. The account's access is checked again as each
@@ -1076,7 +1076,7 @@ drive and path, not by version. On iOS the folder is kept out of iCloud backup. 
 this cache and are not trimmed.
 
 **Frame.** `internal/server/frame` serves `GET /frame` and `/frame/<asset>` as a small static page, ahead of the
-Flutter app. It signs in with the same `POST /api/v0/auth/login` as the app and lists `GET /api/v0/albums`. Address
+Flutter app. It signs in with the same `POST /api/v1/auth/login` as the app and lists `GET /api/v1/albums`. Address
 options, read by `frame.js`:
 
 | Option     | Values                              | Default   |
@@ -1088,21 +1088,21 @@ options, read by `frame.js`:
 
 `newest` asks `?sort=taken&order=desc`. `oldest` asks `?sort=taken&order=asc`. Shuffle randomizes that list in the
 page. Photos matching `.jpg`, `.jpeg`, `.png`, `.webp`, `.bmp`, or `.avif` are asked for as
-`/api/v0/thumbnails/<path>?size=preview`, then as the file itself. A `.gif` is always the file itself. `.dng`, `.cr2`,
+`/api/v1/thumbnails/<path>?size=preview`, then as the file itself. A `.gif` is always the file itself. `.dng`, `.cr2`,
 `.cr3`, `.nef`, `.arw`, `.orf`, `.rw2`, `.raf`, and `.jxl` go the same way, with `format=jpeg` on the file. `.heic` and
 `.heif` try `?size=preview`, then `?size=lg`, and are skipped when there is neither. Anything else, including video, is
 skipped.
 
 The page stores its choices in `localStorage` under `quarkFrame`: the username, each person's albums, whether the clock
 shows, and the limited session of each person who signed in by phone. It does not store the password. An unlock is a
-`POST /api/v0/auth/display-sign-in` with `unlock: true`, which only the same account or an admin can approve. Sharing a
-frame is `PUT /api/v0/settings/shared-screens`. A password sign-in uses the app's session cookie: 30 days, sliding,
+`POST /api/v1/auth/display-sign-in` with `unlock: true`, which only the same account or an admin can approve. Sharing a
+frame is `PUT /api/v1/settings/shared-screens`. A password sign-in uses the app's session cookie: 30 days, sliding,
 capped at 90 days from creation (`sessionDuration`, `SessionMaxLifetime` in `pkg/util/authutil/service.go`). The album
 list reloads about every 10 minutes. A failed load retries about every 30 seconds. The on-screen menu hides after about
 10 seconds. `prefers-reduced-motion: reduce` drops the cross-fade. A legacy account that has not signed in from the app
 yet is told to do that first.
 
-**More routes.** Checked against quark `v0.73.0`. All paths are under `/api/v0`.
+**More routes.** Checked against quark `v0.73.0`. All paths are under `/api/v1`.
 
 | Method and path                           | What it does                                                      |
 | ----------------------------------------- | ----------------------------------------------------------------- |

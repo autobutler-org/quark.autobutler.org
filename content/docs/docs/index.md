@@ -249,7 +249,7 @@ check whether auto-save is off for your account: the cloud button's tooltip says
   knows the account may write the path: any path for an admin, and `users/<username>` on the internal drive for a
   member (`lib/utils/delete_doc_sheet.dart`). It is the same delete-to-trash call Files makes.
 - **Auto-save.** A 2-second debounce after the last edit. The on/off choice and the dark page are stored per account,
-  as `documentAutoSave` and `documentDarkPage` behind `GET` and `PUT /api/v0/settings/me`. A new account starts with a
+  as `documentAutoSave` and `documentDarkPage` behind `GET` and `PUT /api/v1/settings/me`. A new account starts with a
   copy of the settings of the admin who created or approved it.
 - **Conflicts and drafts.** Since v0.74.0, read from its source and not tried on a phone. Each save names the version it
   started from, and the Quark refuses it when the file has changed since. A save that can't reach the Quark is tried
@@ -257,15 +257,15 @@ check whether auto-save is off for your account: the cloud button's tooltip says
   the device's keystore, left out of device backups. One can be 10 MiB and all of them 50 MiB, and the oldest go first.
 - **PDF export.** Rendered on the device at A4.
 - **Word files.** The read-only viewer is `lib/pages/document_viewer_page.dart`, at `/document/` followed by the
-  path. It draws what `GET /api/v0/previews/document` streams for a `.docx`, `.docm`, `.odt` or `.rtf`. Macros never
+  path. It draws what `GET /api/v1/previews/document` streams for a `.docx`, `.docm`, `.odt` or `.rtf`. Macros never
   run, and a picture the document links to on the web is never fetched. **Open as Quark doc** calls
-  `POST /api/v0/files/convert/document`, which writes a sibling `.qdoc` and names what it flattened or dropped in
+  `POST /api/v1/files/convert/document`, which writes a sibling `.qdoc` and names what it flattened or dropped in
   `warnings`: tables become tab-separated lines and images are dropped. It answers 409 when a `.qdoc` of that name
   exists and `overwrite` was not set.
-- **Content search.** The list page calls `GET /api/v0/files/search/content?q=<query>` about 400 ms after typing
+- **Content search.** The list page calls `GET /api/v1/files/search/content?q=<query>` about 400 ms after typing
   stops, and lists up to 50 hits. The server only returns files the caller can read. The index is a PostgreSQL
   `tsvector` column. For a `.qdoc` it indexes
   the text pulled out of the Delta, not the JSON around it, and reads the first 512 KB of a file. The same index
   covers `.qsheet`, `.qslide` and plain-text formats such as `.txt`, `.md` and `.csv`. PDF, Word and media files
   are not indexed. The Docs page shows only the `.qdoc` and `.qsheet` hits. The Files search
-  (`GET /api/v0/files/search`) matches names only.
+  (`GET /api/v1/files/search`) matches names only.

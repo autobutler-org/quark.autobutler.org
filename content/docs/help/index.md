@@ -488,19 +488,19 @@ shows `Errors.adminOnly`. Vault is not in that set. The feature-flag registry in
 
 **Vault.** One vault per account. The household vault is gone (`038_drop_household_vault`). Keys and items are rows in
 the main database, not a file on a storage drive, which is why there is no disconnected-drive state. Setup, unlock,
-and **Start over** are on [Vault](/docs/vault#nerd-notes), including `DELETE /api/v0/vault`. The sentences above are
+and **Start over** are on [Vault](/docs/vault#nerd-notes), including `DELETE /api/v1/vault`. The sentences above are
 `Errors.vaultNotLoginPassword`, `Errors.vaultWrongPassword`, and `Errors.incorrectPassword`. A wrong unlock password
 fails on the device and sends nothing.
 
 **Uploads.** The chip label is `uploadCompleted/uploadTotal` (`file_top_bar_upload_chip.dart`). A 409 opens **That
 name is taken** (`lib/widgets/file_browser/upload_conflict_prompt.dart`). Where an upload lands is
-`resolveUploadSerial` in `lib/utils/upload_destination.dart`. Large files use `POST /api/v0/files/upload-session`
+`resolveUploadSerial` in `lib/utils/upload_destination.dart`. Large files use `POST /api/v1/files/upload-session`
 and can resume when the same file is sent to the same folder (`upload_manager.dart`).
 
 **Trash.** `TrashRetentionDays` is 30 (`pkg/util/storageutil/trash.go`).
 
 **Chat.** `Errors.chatKeysWrongPassword` is a local decrypt failure, the same account password the vault uses. The
-rate-limit text is `errTooManyRequests` in `internal/server/api/v0/chat/types.go`.
+rate-limit text is `errTooManyRequests` in `internal/server/api/v1/chat/types.go`.
 
 **Remote access.** Off until an admin turns it on. The card and the setup sheet are `RemoteAccessPanel` and
 `RemoteAccessSetupView` in `packages/quark_widgets`. The failure copy is `Errors.remoteAccessFailing`. The phone pause
@@ -514,7 +514,7 @@ choices are in `lib/widgets/layout/remote_access_pause_banner.dart`. The phone's
 `Errors.certificateUnconfirmed` are the two messages, and **Forget certificate** and **Review certificate** are in
 `lib/widgets/host_manager.dart`. The new pin is saved only on **Trust**.
 
-**Restart.** `POST /api/v0/admin/restart`, admin only. The card waits 90 seconds before it shows
+**Restart.** `POST /api/v1/admin/restart`, admin only. The card waits 90 seconds before it shows
 `Errors.restartDidNotFinish`. It is hidden where nothing would start Quark again.
 
 **Drives.** `Errors.driveNotConnected` and `Errors.driveNeedsRestart` are the two drive messages. A drive with no

@@ -86,9 +86,9 @@ is on [Self-Hosting](/docs/nerd-notes/self-hosting).
 
 ## Nerd Notes
 
-Checked against quark v0.70.0: the container image's settings, the route list, the database notes, and the backup
+Checked against quark v0.76.0: the container image's settings, the route list, the database notes, and the backup
 layout, each against the source at that tag. The API reference is `/openapi.json`. The recipes were last run end to
-end on v0.59.0. [Live events](#live-events) was checked against v0.73.0.
+end on v0.59.0. [Live events](#live-events) was checked against v0.76.0.
 
 ### Stack
 
@@ -210,17 +210,17 @@ password, and sends that instead:
 
 ```bash
 # Get the account's salt
-curl -s 'http://localhost:8080/api/v0/auth/salt?username=you'
+curl -s 'http://localhost:8080/api/v1/auth/salt?username=you'
 # → {"salt":"<base64, 16 bytes>","legacy":false,"legacyRecovery":false}
 
 # Login with the derived auth key
-curl -s -X POST http://localhost:8080/api/v0/auth/login \
+curl -s -X POST http://localhost:8080/api/v1/auth/login \
   -H "Content-Type: application/json" \
   -d '{"username":"you","authKey":"<base64 auth key>"}'
 # → {"token":"<64-char hex token>","legacyRecovery":false}
 
 # Use the token
-curl http://localhost:8080/api/v0/health \
+curl http://localhost:8080/api/v1/health \
   -H "Authorization: Bearer <token>"
 ```
 
@@ -229,7 +229,7 @@ The key is `HKDF-SHA256(Argon2id(password, salt, t=3, m=64 MiB, p=1), info="auth
 
 ```bash
 KEY="$(quark auth-key --host http://localhost:8080 -u you)"
-curl -u "you:$KEY" http://localhost:8080/api/v0/auth/sessions
+curl -u "you:$KEY" http://localhost:8080/api/v1/auth/sessions
 ```
 
 In the container, run it there: `docker exec -it quark quark auth-key --host http://localhost:8080 -u you`. A login
@@ -247,17 +247,19 @@ hex characters). A session lasts 30 days without use, and at most 90 days from s
 
 | Method | Path                                             | What it does                                             |
 | ------ | ------------------------------------------------ | -------------------------------------------------------- |
-| GET    | `/api/v0/health`                                 | System health (CPU, memory, disk, temperature, database) |
-| GET    | `/api/v0/files`                                  | List files                                               |
-| POST   | `/api/v0/files/upload/{rootDir}`                 | Upload files to a directory                              |
-| GET    | `/api/v0/storage/devices/status`                 | List storage devices                                     |
-| PATCH  | `/api/v0/storage/devices/rename?serial={serial}` | Rename a device                                          |
-| GET    | `/api/v0/version`                                | Installed version                                        |
+| GET    | `/api/v1/health`                                 | System health (CPU, memory, disk, temperature, database) |
+| GET    | `/api/v1/files`                                  | List files                                               |
+| POST   | `/api/v1/files/upload/{rootDir}`                 | Upload files to a directory                              |
+| GET    | `/api/v1/storage/devices/status`                 | List storage devices                                     |
+| PATCH  | `/api/v1/storage/devices/rename?serial={serial}` | Rename a device                                          |
+| GET    | `/api/v1/version`                                | Installed version                                        |
 
-Every API route sits under `/api/v0/`. The `v0` is part of the path, so keep it in your scripts. Three routes outside it
-need no sign-in: `/s/<token>` for a share link, `/sites/<slug>/` for a folder published as a website, and `/u/<token>`
+Every API route sits under `/api/v1/` (moved from `/api/v0/` in v0.75.0). The `v1` is part of the path, so keep it in
+new scripts. `/api/v0/` still serves, in-process and with no redirect, the 578 legacy routes that existed before the
+move; routes added after the move exist only under `/api/v1/` and return `404` under `/api/v0/`. Three routes outside
+it need no sign-in: `/s/<token>` for a share link, `/sites/<slug>/` for a folder published as a website, and `/u/<token>`
 for a guest upload link.
-`/api/v0/shares` and `/api/v0/sites` manage them. See [Users](/docs/users#nerd-notes). The full parameter list
+`/api/v1/shares` and `/api/v1/sites` manage them. See [Users](/docs/users#nerd-notes). The full parameter list
 for every route is in the OpenAPI document at `/openapi.json` on your Quark. `/swagger` redirects to `/docs`. The
 same reference is in the app, under **Settings → About → API Explorer**: browse every route, and try one signed in as
 yourself, with your own permissions. Anything other than a `GET` asks before it is sent, because it really changes
@@ -266,36 +268,36 @@ things. This page covers what the OpenAPI document can't show, plus the routes t
 **Document previews** (v0.56.0, slides in v0.58.0) are read-only, and none of them is admin-only. Each one
 needs read access on the file and writes nothing:
 
-- `GET /api/v0/previews/document` streams a `.docx`, `.docm`, `.odt`, or `.rtf` as blocks, one JSON line each. It
+- `GET /api/v1/previews/document` streams a `.docx`, `.docm`, `.odt`, or `.rtf` as blocks, one JSON line each. It
   is what the read-only document viewer shows. Swagger's text names only the first three; the reader in
   `pkg/util/docreadutil` takes `.rtf` too. Nothing in the document is run or fetched.
-- `GET /api/v0/previews/part` returns one image that stream names.
-- `GET /api/v0/previews/properties` returns the title, author, and counts a file saved for itself. It reads the
+- `GET /api/v1/previews/part` returns one image that stream names.
+- `GET /api/v1/previews/properties` returns the title, author, and counts a file saved for itself. It reads the
   metadata entry, not the body. The extensions are the ones `formatForName` in `pkg/util/docpropsutil/helpers.go`
   accepts: `.docx`, `.docm`, `.dotx`, `.dotm`, `.pptx`, `.pptm`, `.ppsx`, `.potx`, `.xlsx`, `.xlsm`, `.xltx`,
   `.xltm`, `.odt`, `.ott`, `.odp`, `.otp`, `.ods`, `.ots`, and `.rtf`.
-- `GET /api/v0/previews/slides` turns a `.pptx`, `.pptm`, or `.ppsx` into `.qslide` JSON for the read-only
+- `GET /api/v1/previews/slides` turns a `.pptx`, `.pptm`, or `.ppsx` into `.qslide` JSON for the read-only
   presentation viewer. It is what opening the deck as Quark slides would write, but nothing is saved beside the
   file. Pictures are named `part:ppt/media/…`, and `/previews/part` serves them. Macros are never opened. The
   `X-Quark-Import-Warnings` header counts what the import left out or approximated. A server busy converting other
   documents answers `503`.
 
 Calendar, Books, and Music are not in this table. [Calendar](/docs/calendar), [Books](/docs/books#nerd-notes), and
-[Music](/docs/music) have their own pages. The photo routes, such as `/api/v0/photos`, `/api/v0/albums`, and
-`/api/v0/thumbnails`, are on [Photos](/docs/photos#nerd-notes).
+[Music](/docs/music) have their own pages. The photo routes, such as `/api/v1/photos`, `/api/v1/albums`, and
+`/api/v1/thumbnails`, are on [Photos](/docs/photos#nerd-notes).
 
 ### Moving files with the API
 
 The recipes below assume two variables. On a device, `curl` needs `-k` for the self-signed certificate:
 
 ```bash
-BASE=https://quark.local/api/v0
+BASE=https://quark.local/api/v1
 AUTH="Authorization: Bearer <token>"
 ```
 
 Paths are relative to the top of your files. Without a `serial`, a request works on internal storage. Add
-`serial=<serial>` to work on a USB drive (`GET /api/v0/storage/devices/status` lists the serials). Listing with
-`GET /api/v0/files?rootDir=<folder>` and no `serial` merges every drive. You only see what you can read: anything
+`serial=<serial>` to work on a USB drive (`GET /api/v1/storage/devices/status` lists the serials). Listing with
+`GET /api/v1/files?rootDir=<folder>` and no `serial` merges every drive. You only see what you can read: anything
 else answers `404`. Uploads, moves and deletes need write access to the folder.
 
 **Upload a file:**
@@ -305,17 +307,20 @@ curl -k -X POST "$BASE/files/upload/Documents?keepBoth=true" -H "$AUTH" -F files
 # → {"paths":["<where each file landed>"]}
 ```
 
-A name that's already taken is a `409`, unless you pass `overwrite=true` to replace it or `keepBoth=true` to land as
-`report_(1).pdf`. The form field is `files`, plural. A part under any other name is skipped. If the body has no
-`files` part, Quark answers `400`:
+A name that's already taken is a `409`, unless you pass `overwrite=true` to replace it or `keepBoth=true` to save
+beside it. With `keepBoth=true`, a file with different bytes lands as `report_(1).pdf`. If the existing file at that
+name already holds the exact same bytes (since v0.75.0), nothing is written and Quark returns the existing path plus an
+`"existing"` list, for example `{"paths":["KB/kb.txt"],"existing":["KB/kb.txt"]}`. The form field is `files`, plural.
+A part under any other name is skipped. If the body has no `files` part, Quark answers `400`:
 
 ```json
 { "error": "no files in upload; send each file as a multipart part named files", "landed": [] }
 ```
 
-A batch that stops partway answers with `landed`: the paths saved before it stopped. A `409` for a taken name is
-`{"error":"vfs: conflict","landed":[…]}`. Resend only the files `landed` doesn't list. A request refused up front,
-such as one for a folder you can't write to, has no `landed`, and nothing was saved.
+A batch that stops partway answers with `landed`: the paths saved before it stopped. A `409` for a taken name includes
+the path in the error string, for example `{"error":"vfs: conflict: /Documents/report.pdf","landed":[]}`. Resend only
+the files `landed` doesn't list. A request refused up front, such as one for a folder you can't write to, has no
+`landed`, and nothing was saved.
 
 A body that also contains a `files` part answers `200`, and only the `files` parts are saved. A `files` part with
 empty contents still counts: a new empty file is a file. Add more `-F files=@…` parts to send several files at once.
@@ -329,7 +334,7 @@ curl -k -OJ --retry 5 "$BASE/files/download?filePath=Photos/2024" -H "$AUTH"
 A folder is zipped as it streams, so an interrupted zip starts over. When every zip slot is busy for 10 seconds, Quark
 answers `503` with a `Retry-After` header, which `--retry` honors. A single file downloads as itself and supports
 `Range` requests, so `curl -C -` resumes it. Add `format=jpeg` to get a TIFF, BMP, or raw photo as a JPEG. A HEIC is
-served as stored (quark #3915). For a JPEG of one, fetch `/api/v0/thumbnails/<path>?size=lg` (400 pixels) or
+served as stored (quark #3915). For a JPEG of one, fetch `/api/v1/thumbnails/<path>?size=lg` (400 pixels) or
 `?size=preview` (the whole photo, up to 2048 pixels on its long edge). Both exist only where Quark or an app could
 make one, and answer `404` otherwise.
 
@@ -338,7 +343,7 @@ in it. The stored files are never changed. The rule, from `pkg/util/usersettings
 
 - A folder zip, a selection zip, and a download made with a `downloadToken` follow the account's settings:
   `removeDownloadLocation` (on unless turned off) and `removeDownloadCamera` (off unless turned on), both on
-  `GET` and `PUT /api/v0/settings/me`. That `PUT` replaces the settings whole, so send every field you want kept.
+  `GET` and `PUT /api/v1/settings/me`. That `PUT` replaces the settings whole, so send every field you want kept.
 - A single file fetched with a bearer token, a cookie, or HTTP Basic comes back as stored.
 - `stripLocation=true|false` and `stripCamera=true|false` on the request override both. Any other value is a
   `400`. `stripCamera` also blanks the make, model, lens, serial numbers, and maker note.
@@ -407,14 +412,14 @@ Every change made through these routes is announced on the live events stream, s
 
 ### Live events
 
-`GET /api/v0/events` is a **WebSocket**, not Server-Sent Events. Every open app holds one, and it's how a change on
+`GET /api/v1/events` is a **WebSocket**, not Server-Sent Events. Every open app holds one, and it's how a change on
 one device shows up on another.
 
 Authenticate with `Authorization: Bearer <token>`, or with `?token=<token>` on the URL, since a browser's
 `new WebSocket()` can't set headers. With [websocat](https://github.com/vi/websocat) on a device:
 
 ```bash
-websocat -k "wss://quark.local/api/v0/events?token=<token>"
+websocat -k "wss://quark.local/api/v1/events?token=<token>"
 ```
 
 Each message is one JSON object with `kind`, `path`, `newPath` (on a move), `data` and `deviceSerial`. Empty fields
@@ -444,8 +449,11 @@ The kinds, by group (`pkg/util/eventbus/eventbus.go`):
   carries the link's token or password.
 - **Chat:** `chat_channel_changed`, `chat_key_needed`, `chat_key_granted`, `chat_message_created`,
   `chat_message_deleted`, `chat_message_edited`, `chat_reaction_changed`, `chat_read_marker_changed`, `chat_typing`,
-  `chat_presence_changed`, `chat_branch_changed` (a reply in a message's side conversation was posted or deleted), and
-  `chat_saved_changed` (your own saved list changed)
+  `chat_presence_changed`, `chat_branch_changed` (a reply in a message's side conversation was posted or deleted),
+  `chat_saved_changed` (your own saved list changed), `chat_emoji_changed` (household custom chat emoji added or
+  removed), `chat_nicknames_changed` (channel nicknames or member labels changed), `chat_pins_changed` (pinned messages
+  in a channel changed), `chat_areas_changed` (channel areas changed), `chat_resources_changed` (channel resources
+  changed), and `chat_system_notice` (a household or channel system notice was posted)
 - **Chat polls:** `chat_poll_answer_changed` (someone answered a poll that shows names, or changed their answer),
   `chat_poll_answers_changed` (an anonymous poll's answers changed; it carries no answer, so fetch again), and
   `chat_poll_closed` (the author closed a poll; a poll that closes on its timer sends nothing)
@@ -454,17 +462,21 @@ The kinds, by group (`pkg/util/eventbus/eventbus.go`):
   a feed's address, which can hold a private token. See [Feeds](/docs/feeds#nerd-notes).
 - **Your own account:** `upload_session_changed`, when one of the account's
   resumable uploads opens, makes progress, finishes, fails, or is canceled. It's a hint:
-  `GET /api/v0/files/upload-sessions` is the source of truth.
+  `GET /api/v1/files/upload-sessions` is the source of truth.
 - **Calendar:** `calendar_changed`, when an event is created, updated, or deleted. The calendar is shared, so every
   signed-in account hears it. [Calendar](/docs/calendar) is its page.
 - **Photos:** `photo_index_changed`, when the library index pass starts, finishes, pauses, resumes, or reports
   progress. The message carries nothing. The status it points at is admin-only. `photo_tags_changed`, when an
   account creates, renames, or deletes one of its photo tags, or puts its tags on photos or takes them off. It only
-  says to fetch `GET /api/v0/photos/tags` again. `photos_changed`, when someone changes or puts back photos' dates or
-  locations. `data.photos` lists only the photos the listener can read. `map_pack_changed`, when the offline map is
-  installed, updated, or removed. It carries nothing. See [Photos](/docs/photos#nerd-notes).
-- **Books:** `book_library_changed`, when the library index or a book's details change. See
-  [Books](/docs/books#nerd-notes).
+  says to fetch `GET /api/v1/photos/tags` again. `photos_changed`, when someone changes or puts back photos' dates or
+  locations. `data.photos` lists only the photos the listener can read. `albums_changed`, when a shared photo album is
+  created, updated, or shared. `photo_comments_changed`, when someone adds, edits, or removes a comment or reaction on a
+  shared-album photo. `map_pack_changed`, when the offline map is installed, updated, or removed. It carries nothing.
+  See [Photos](/docs/photos#nerd-notes).
+- **Books:** `book_library_changed`, when the library index or a book's details change. `dictionary_packs_changed`, when
+  an offline dictionary pack is installed or removed. See [Books](/docs/books#nerd-notes).
+- **Display speaker (Bluetooth):** `bluetooth_changed`, when paired or connected Bluetooth speakers change on the
+  display host, and `bluetooth_chime`, when a speaker test chime is triggered. Both go to admins.
 - **Catching up:** `resync` means you missed events (`data.dropped` says how many), so fetch again what you hold
 
 The rules (`FilterEvent` in `pkg/util/accessutil/accessutil.go`):
@@ -545,7 +557,7 @@ phone pairing route, and the API.
 **Updates.** A Quark device downloads a signed system update when an admin turns on **Automatic updates** or taps
 **Check for updates**, and starts it at the next boot of the device. [Versions](/docs/settings/versions#nerd-notes) has
 the units, the routes and the rollback. A container is updated by its image. **Restart Quark** exits without changing the
-binary (`GET` and `POST /api/v0/admin/restart`, admin only). It shows only where something will start Quark again,
+binary (`GET` and `POST /api/v1/admin/restart`, admin only). It shows only where something will start Quark again,
 such as a container with `QUARK_RESTART_SUPERVISED=1`. Run a container with `--restart unless-stopped` (or under a
 Kubernetes Deployment), or a restart leaves it stopped. Releases are published for Linux on `arm64` and `x86_64`.
 
@@ -611,7 +623,7 @@ redirects to `/docs`.
 
 The app's API Explorer reads a generated list, `lib/generated/api_explorer_registry.g.dart`. After you change a route or
 a service that calls one, run `make generate/frontend/api-explorer` and commit the result. A method in `lib/services/`
-that calls the Quark needs an `/// api:` tag, such as `/// api: GET /api/v0/version`. Without one, generation fails and
+that calls the Quark needs an `/// api:` tag, such as `/// api: GET /api/v1/version`. Without one, generation fails and
 names the file and line.
 
 ### Source

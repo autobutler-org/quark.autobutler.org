@@ -153,7 +153,7 @@ Still stuck? See [Help & Support](/docs/help).
 Checked against quark v0.70.0. **Import into Photos** is on a zip whose name starts with `takeout-`
 (`docs/user-journeys/photos.md`, JN-PH-071).
 
-**Where Extract here puts things.** `POST /api/v0/files/extract` unpacks into a hidden staging folder, then moves it
+**Where Extract here puts things.** `POST /api/v1/files/extract` unpacks into a hidden staging folder, then moves it
 into place beside the archive, named after the archive without its extension (double extensions such as `.tar.gz`
 included). On a name clash it picks a free name in the form `name_(1)` and never merges. A failed run deletes the
 staging folder (`pkg/util/fileutil/archive.go`, `pkg/util/storageutil/extract.go`, `storageutil.go`). Links inside the
@@ -166,19 +166,19 @@ deep.
 **Archive types.** `.zip`, `.rar`, `.7z`, `.tar`, `.tar.gz`/`.tgz`, `.tar.bz2`/`.tbz2`/`.tbz`, `.tar.xz`/`.txz`,
 `.tar.zst`/`.tzst`, single-file `.gz`/`.bz2`/`.xz`/`.zst`, and the zip-based `.cbz`, `.cb7`, `.jar`, `.apk` and `.whl`.
 
-**PowerPoint.** `POST /api/v0/files/import/pptx` converts `.pptx`, `.pptm` or `.ppsx` into a Quark presentation
-(`internal/server/api/v0/files/import_pptx.go`, `pkg/util/pptxutil`). The original file is left in place.
+**PowerPoint.** `POST /api/v1/files/import/pptx` converts `.pptx`, `.pptm` or `.ppsx` into a Quark presentation
+(`internal/server/api/v1/files/import_pptx.go`, `pkg/util/pptxutil`). The original file is left in place.
 
 **Excel.** Opening a workbook asks **Convert to .qsheet?** and writes a new `.qsheet` beside it. The workbook is not
 modified.
 
 **Word.** A `.docx`, `.docm`, `.odt`, or `.rtf` opens in the read-only document viewer, which reads
-`GET /api/v0/previews/document`. **Open as Quark doc** calls `POST /api/v0/files/convert/document`, which writes a
+`GET /api/v1/previews/document`. **Open as Quark doc** calls `POST /api/v1/files/convert/document`, which writes a
 sibling `.qdoc` and leaves the original in place. A `.qdoc` of that name already there is a 409 unless `overwrite`
 is asked for.
 
-**Photos.** `GET /api/v0/photos` lists every readable `image/*` file, HEIC included (`pkg/util/photoutil/list.go`).
+**Photos.** `GET /api/v1/photos` lists every readable `image/*` file, HEIC included (`pkg/util/photoutil/list.go`).
 With `includeVideos=true`, which the app sends, videos are listed beside them with `isVideo` and `durationMs`. A Live
 Photo's companion video is folded into its photo and not listed on its own. The account's `photoFolders` setting
-(`/api/v0/settings/me`) leaves out the folders it excludes, or everything outside the folders it includes, and the
+(`/api/v1/settings/me`) leaves out the folders it excludes, or everything outside the folders it includes, and the
 listing then carries `folderFilter: true`.
