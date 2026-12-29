@@ -243,10 +243,10 @@ What does not:
 Quark refuses a workbook bigger than any of these: 64 sheets, 100,000 rows on one sheet, 16,384 columns, or
 1,000,000 cells in all. It also refuses one that is not a real workbook.
 
-Old Excel files (`.xls`, from before 2007) are not converted. Save them as `.xlsx` in Excel first.
+Since v0.75.0, Quark also previews and converts older Excel workbooks (`.xls`) and OpenDocument spreadsheets (`.ods`).
 
-Google Sheets files (`.gsheet`) are not converted either. A Google Takeout export gives you `.xlsx` files, and those
-convert as above.
+Google Sheets files (`.gsheet`) are not converted. A Google Takeout export gives you `.xlsx` files, and those convert
+as above.
 
 ---
 

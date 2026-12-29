@@ -114,10 +114,10 @@ Tap **Present**, or choose **Present from this slide** in a slide's **⋮** menu
 
 ## PowerPoint in and out
 
-**Bringing a file in.** Quark opens `.pptx` files, and the related `.pptm` and `.ppsx`. It does not open the older
-`.ppt` format, or OpenDocument presentations (`.odp`). In Files, a PowerPoint file's menu also has **Open as
-presentation**, which does the same thing. So does **Open as Quark slides** in the
-[PowerPoint viewer](/docs/files/file-types#powerpoint-presentations).
+**Bringing a file in.** Quark opens `.pptx` files, the related `.pptm` and `.ppsx`, and OpenDocument presentations
+(`.odp`, since v0.75.0). It does not open the older `.ppt` format. In Files, a presentation file's menu also has **Open
+as presentation**, which does the same thing. So does **Open as Quark slides** in the
+[presentation viewer](/docs/files/file-types#powerpoint-presentations).
 
 The new presentation is saved next to the PowerPoint file. The PowerPoint file itself is not changed. Its pictures stay
 out of your Photos library.
