@@ -94,6 +94,11 @@ player.
 Timed lyrics follow the song, and tapping a line jumps to it. If you scroll ahead, they wait for you. Tap **Back to
 current line** to catch up.
 
+**Adding, editing, and removing lyrics** (since v0.75.0): if you are allowed to change the track's folder, a song with
+no lyrics offers **Add lyrics** and a song with lyrics offers an edit button. Both open the lyrics editor, where you can
+type, paste, fix, or remove the lyrics. Quark saves or trashes the `.lrc` file beside the song and never modifies the
+audio file.
+
 ### Finding lyrics online
 
 Quark can ask LRCLIB, a free public lyrics library, for the words to a song that has none. This is off to begin with,
@@ -219,8 +224,9 @@ A photo slideshow in [Photos](/docs/photos) can play one of your albums behind t
   **Settings → Updates and maintenance**. See [Settings](/docs/settings).
 - **A song is under the wrong album or artist.** Quark shows what is saved inside the file. Fix it with
   **Edit info**, on the song's three-dot menu.
-- **Lyrics says there are none.** Put a `.lrc` or `.txt` file with the song's name beside it, such as `Song.lrc` beside
-  `Song.mp3`, or [find them online](#finding-lyrics-online).
+- **Lyrics says there are none.** Tap **Add lyrics** in the player (if you can edit that folder) to type or paste them,
+  put a `.lrc` or `.txt` file with the song's name beside it (`Song.lrc` beside `Song.mp3`), or
+  [find them online](#finding-lyrics-online).
 - **There is no "Find lyrics online" button.** An admin hasn't turned on **Look up lyrics online**.
 - **An imported playlist is missing songs.** Those songs aren't on your Quark, or you can't open them. Add the files to
   [Files](/docs/files), then import the playlist again.
@@ -279,7 +285,8 @@ or with a real music app. All routes are under `/api/v1` and take the usual bear
   it.
 - **Play history.** A play counts after 30 seconds, or half the song when it is shorter than a minute.
 - **Lyrics.** Read in this order: a `.lrc` beside the song, its tags, then a `.txt` beside it. A file over 256 KiB is
-  passed over.
+  passed over. Since v0.75.0, the in-player editor saves (`PUT /music/lyrics`) or trashes (`DELETE /music/lyrics`) the
+  sidecar `.lrc` for callers with write access to the track's folder, without touching the audio file.
 - **Online lyrics.** The setting is `music.lyricsLookup`, off by default. `POST /music/lyrics/lookup` makes the Quark
   send one `GET` to `lrclib.net/api/get` with `track_name`, `artist_name`, `album_name` and `duration`, and a
   `User-Agent` that names Quark. There is a five-second timeout, and answers are kept on the Quark. `POST

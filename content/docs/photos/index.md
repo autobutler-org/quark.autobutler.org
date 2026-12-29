@@ -773,6 +773,7 @@ another house will not open it.
 Tap the picture to open a menu. The menu closes itself after a few seconds. It has:
 
 - **Albums**, to change what plays.
+- **Play music** (since v0.75.0), to browse and play the signed-in person's music while the slideshow runs.
 - **Now playing**. See [What you're playing](#what-youre-playing).
 - **Show clock** and **Hide clock**, for the time and date in the corner over the photos.
 - **Full screen** or **Leave full screen**, and **How to leave**, which explains how to get out of the slideshow.

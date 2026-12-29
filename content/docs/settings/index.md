@@ -349,6 +349,9 @@ More on versions and release notes: [Versions and release notes](/docs/settings/
   from [Music](/docs/music). Quark queues the scan, and Music lists what it finds when the scan is done.
 - **Offline map**: download or remove the map **Locations** draws. Pick a **Region** and tap **Download map**. The
   region is chosen by name, never from where photos were taken.
+- **Display speaker** (since v0.75.0): admins only, shown only on a Quark host that supports it (such as a NixOS display
+  kiosk). Pairs, connects, or forgets the Bluetooth speaker your display plays music through. On a kiosk, music pauses
+  when the speaker disconnects.
 
 **Reset this Quark** is the last entry, in its own red box. It erases what you tick. Read
 [Delete account vs Reset this Quark](#delete-account-vs-reset-this-quark) before you use it.
@@ -580,6 +583,7 @@ database write lock while it runs, then every Quark instance on that install res
 | Device name (admin)              | `GET` / `PUT /api/v1/hostname`                                            |
 | Installed version                | `GET /api/v1/version`                                                     |
 | Restart Quark (admin)            | `GET` / `POST /api/v1/admin/restart`                                      |
+| Display speaker (admin, kiosk)   | `/api/v1/system/bluetooth/*`                                              |
 | Software Bill of Materials       | `GET /api/v1/sbom`                                                        |
 
 `GET /api/v1/admin/restart` answers `{"available":bool,"reason":""|"not_supervised"}`. `POST` answers `200`, and the

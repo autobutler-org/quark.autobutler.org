@@ -66,6 +66,9 @@ if its files are named like chapters or tagged as an audiobook.
 - The sort button offers **Recently read**, **Title**, **Author**, and **Recently added**.
 - **Grid** shows covers and **List** shows rows.
 - The **Authors** and **Series** tabs group your books. A series is in reading order.
+- The **Notes** tab (since v0.75.0) lists every book you have bookmarked, highlighted, or written a note in, most
+  recently marked first, with counts such as "12 highlights · 3 notes · 1 bookmark". Tapping a book opens it straight to
+  its notebook.
 
 **Collections** are your own shelves, such as "Book club". Open the **Collections** tab and tap **New collection**. To
 fill it, open a book's menu and choose **Add to collection…**. The book itself stays in its folder, and deleting a
@@ -112,7 +115,7 @@ The buttons at the top:
 - **Search in book** finds a word or phrase.
 - **Bookmark this page** marks your page.
 - **Notebook** gathers your bookmarks, highlights, and notes. **Copy all** copies them, and **Save as a file** puts them
-  in Files.
+  in Files. You can also browse every annotated book from the **Notes** tab in Books.
 - **Auto-advance** turns the pages for you, at a speed you can change.
 - **Aa** changes how the page looks.
 
@@ -139,6 +142,8 @@ Tap **Aa**. The choices stay on the device you're using, so your phone and table
 - Text size has thirteen steps, up to very large print, with four steps of boldness.
 - Five fonts, including **Atkinson Hyperlegible** for low vision and **OpenDyslexic**.
 - **Warmth** turns the page a soft amber for reading at night, in ten steps. It starts **Off**.
+- **Brightness** (since v0.75.0) adjusts reading screen brightness right inside **Aa**, including **Match device**; on
+  iPhone and Android it uses the native screen brightness and restores the system level when you leave the book.
 - Page colors: **White**, **Paper**, **Sepia**, **Gray**, **Dark**, **Black**, **Match the app**, or **Your own**.
   **Dark at night** switches by the clock.
 - Line spacing, margins, alignment, and the space between letters and words.
@@ -186,8 +191,8 @@ the meantime, the newest place wins.
 ## Reading a PDF
 
 A PDF keeps its own page design, so there is no text size to change. Under **Aa** you can choose **One page**,
-**Two pages**, or **Scrolling**, turn the page **Sepia** or **Dark**, and use **Trim margins** to make better use of a
-small screen.
+**Two pages**, or **Scrolling**, turn the page **Sepia** or **Dark**, adjust **Warmth** and **Brightness** (since
+v0.75.0), and use **Trim margins** to make better use of a small screen.
 
 **Contents** also shows small pictures of the pages, and **Go to page** takes a number. Bookmarks, highlights, notes,
 and search work as they do in a book. A scanned PDF is only pictures of pages, so there is no text in it to search or
@@ -313,9 +318,10 @@ unpacked once into a size-limited cache on the Quark. `<Manga>Yes</Manga>` in `C
 `.chapters.vtt` file beside the audio, then from its tags. An audiobook is any `.m4b`, an audio file directly inside a
 folder named Audiobooks or Books, or a folder that `ClassifyFolder` in `pkg/util/audiobookutil` accepts.
 
-**Places and marks.** Places are saved with `PUT /api/v1/reading`, marks with `/api/v1/reading/annotations`, and reading
-time with `POST /api/v1/reading/time`, all per account. A place read while the connection is down is kept on the device
-and sent later. The **Aa** settings stay on the device, except saved styles, which are on the account.
+**Places and marks.** Places are saved with `PUT /api/v1/reading`, marks with `/api/v1/reading/annotations`, the
+**Notes** tab (`/books/notes`, opening books with `?notebook=1`) reads `GET /api/v1/reading/annotations/books`, and
+reading time uses `POST /api/v1/reading/time`, all per account. A place read while the connection is down is kept on the
+device and sent later. The **Aa** settings stay on the device, except saved styles, which are on the account.
 
 **Read aloud.** It uses the system's own speech on iOS and Android, and the browser's local voices on the web. A voice
 that needs the network is never offered.
@@ -330,9 +336,11 @@ that catalog hasn't been published, so the route answers 503, and the app has no
 Wiktionary data, under CC-BY-SA 4.0, and don't ship with Quark. Lookups go to `POST /api/v1/books/dictionary/lookup`,
 and the word is kept out of logs.
 
-**Reading apps.** An OPDS 1.2 catalog at `/opds`, outside `/api/v1`, with 50 entries a page. It takes a device password
-with the scope `books:opds` and refuses the account's own password. A caller on a public address gets 403. One account
-can have 20 device passwords, counting those for music apps.
+**Reading apps.** An OPDS 1.2 catalog at `/opds`, outside `/api/v1`, with 50 entries a page, and an OPDS 2.0 JSON
+catalog (`application/opds+json`, since v0.75.0) at `/opds/v2` and `/opds/v2/*` (and on `/opds` feed routes when the
+client sends `Accept: application/opds+json`). Both take a device password with the scope `books:opds` and refuse the
+account's own password. A caller on a public address gets 403. One account can have 20 device passwords, counting those
+for music apps.
 
 **KOReader progress sync.** `/kosync` speaks KOReader's own protocol and keeps places in step both ways. It needs a
 device password with the scope `books:koreader`. The app only makes `books:opds` ones at v0.74.0, so for now that

@@ -34,8 +34,10 @@ says **Backed up just now**.
 - A photo your Quark already has is not copied again.
 - If you edit a photo on your phone, the new version is copied beside the old one.
 - Photos in the iPhone's Hidden album are not copied.
-- An iPhone photo that is only in iCloud can't be copied until it is on the phone. Quark counts these as **waiting on
-  iCloud**.
+- With Optimize Storage on, an iPhone photo that is only in iCloud is downloaded automatically after the photos already
+  on the phone finish uploading (since v0.75.0). The status line says **Getting N photos from iCloud**, **Wi-Fi only**
+  still applies, and Quark deletes the temporary copy after it uploads. If downloading would leave the phone with less
+  than 512 MB free, Quark stops and counts the rest as **waiting on iCloud**.
 
 If you allowed only some photos, only those are backed up. Tap **Change which photos** to add more.
 
@@ -147,7 +149,7 @@ them.
 
 ## Nerd Notes
 
-Read from the quark `v0.74.0` source and its `docs/user-journeys/`. Not tested on a phone for this page.
+Read from the quark `v0.76.0` source and its `docs/user-journeys/`. Not tested on a phone for this page.
 
 **Where files go.** `Phone backup/<phone name>/<year>/<month>/<original name>` in the account's home, or in the shared
 library with that switch on. An account that is not an admin always backs up to built-in storage. A name that is taken
@@ -155,8 +157,10 @@ gets `_(1)`, never an overwrite, unless the bytes match, in which case nothing i
 cleaned: `: * ? " < > | \` become `_`. The file's modified date is set to the capture date.
 
 **Uploads.** At most two at a time, in resumable sessions. Each carries its SHA-256 and counts as backed up only once
-the Quark has verified it. A mismatch is sent once more, then reported as failed. On iOS, a file of 32 MiB or more is
-handed to the system's background uploader, which can't use the in-app remote access proxy.
+the Quark has verified it. A mismatch is sent once more, then reported as failed. On iOS (since v0.75.0), with Quark
+open, ordinary photos of 512 KiB or more (`openHandOffMinBytes`) are handed to the system's uploader so they finish
+after you leave the app; a background wake hands over files of 32 MiB or more (`handOffMinBytes`), which can't use the
+in-app remote access proxy.
 
 **Matching.** Free up space and the status screens match on SHA-256, never on name or date. Restore uses the backup's
 own record on the phone that made it. On any other phone it compares capture time and size in bytes.
