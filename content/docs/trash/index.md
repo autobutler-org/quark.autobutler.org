@@ -11,6 +11,9 @@ navigation:
 Deleting from Files asks **Move to Trash?** and moves the item there. The app drawer has no Trash row. Files and
 Photos lead to Trash instead.
 
+![Quark's Trash page listing deleted files with their original folder paths, 30-day countdowns, drive badges, and
+actions to restore or empty trash.](/assets/docs/trash-overview.webp){width="1600" height="1000"}
+
 ## How to use it
 
 1. In **Files**, tap the **Trash** shortcut beside **My files** and **Groups**. In **Photos**, tap **Trash** on the
