@@ -17,6 +17,10 @@ tries one anyway, Quark refuses.
 
 Not sure whether you are an admin? See [Accounts and Sharing](/docs/users).
 
+![Quark's Settings page on a wide screen, with the section list and search box on the left and the Account panel on the
+right showing two-factor authentication, sign-in security, and active sessions.](/assets/docs/settings-overview.webp){width="1600"
+height="1000"}
+
 ## How to use it
 
 1. Open **Settings** from the app drawer. You see one list of sections.

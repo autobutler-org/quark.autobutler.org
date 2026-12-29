@@ -17,6 +17,9 @@ browser or the Quark app. Away from home, the iPhone and Android apps can open i
 
 Formulas have their own page: [Sheets formulas](/docs/sheets/formulas).
 
+![Quark's Sheets editor showing a household budget spreadsheet with monthly columns, a highlighted SUM formula in the
+formula bar, and multiple sheet tabs at the bottom.](/assets/docs/sheets-overview.webp){width="1600" height="1000"}
+
 ## How to use it
 
 1. Open **Sheets** from the app menu.
