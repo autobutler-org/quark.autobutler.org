@@ -299,13 +299,13 @@ explains each reading and its limits.
 
 ## Settings
 
-Settings is one list of sections. Everyone sees **Appearance**, **This device**, **Apps and notifications**,
+Settings is one list of sections. Everyone sees **Appearance**, **This device**, **Notifications** and **Apps**,
 **Account**, **Jobs**, and **About**. Admins also see **People**, **Storage and backups**, **Health**, **Network and
 remote access**, and **Updates and maintenance**.
 
 - **Appearance**: the theme, high contrast, left-handed mode, and the theme color
 - **This device**: which Quark the app connects to, and the photos kept on this device
-- **Apps and notifications**: notifications, calendar reminders, your photo download choices, which folders Photos shows,
+- **Notifications** and **Apps**: notifications, calendar reminders, your photo download choices, which folders Photos shows,
   and a link to your drives
 - **Account**: **Change password**, **Sign out**, and a list of your **Sessions**, where you can sign out a session you
   no longer use

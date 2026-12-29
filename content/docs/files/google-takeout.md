@@ -96,7 +96,7 @@ share with them.
 - See your pictures and videos in **Photos**. After **Import into Photos**, they are already there, with their dates
   and albums. After **Extract here**, Quark finds pictures in your files on its own, and the dates follow the files.
 
-If you have told Photos to show **Only these folders**, in **Settings → Apps and notifications → Folders in Photos**,
+If you have told Photos to show **Only these folders**, in **Settings → Apps → Folders in Photos**,
 your new Takeout folder is hidden from Photos until you add it to that list. The files are still in **Files**.
 
 ## Tips
@@ -132,7 +132,7 @@ file, and Calendar can bring it in: open **Calendar**, tap **Sync**, then **Impo
 
 - **The upload stopped.** Check that you are still on your home WiFi, then upload that zip again. Quark picks up a
   big file where it stopped.
-- **My photos aren't in Photos.** Check **Settings → Apps and notifications → Folders in Photos**. An **Only these
+- **My photos aren't in Photos.** Check **Settings → Apps → Folders in Photos**. An **Only these
   folders** list leaves out every folder that isn't on it.
 - **Extract here isn't in the menu.** It only appears on zip files and other archives. A zip that is still inside
   another zip has to come out first.

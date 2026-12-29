@@ -167,7 +167,7 @@ the first.
 
 Quark reminds admins with the bell at the top of the app. **Back up this Quark** appears while no backup drive holds a
 backup. **Your backup is out of date** appears once the newest one is 30 days old. An admin can turn either reminder
-off in **Settings → Apps and notifications → Notifications**. The reminders only appear in the app.
+off in **Settings → Notifications**. The reminders only appear in the app.
 
 ### Keep a copy somewhere else
 

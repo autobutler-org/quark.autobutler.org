@@ -86,7 +86,7 @@ Feeds are quiet until you ask. To hear about new articles from one feed:
 The notice appears under the bell at the top of Quark. It gives a count, such as "3 new articles in Tech Blog", and
 never the headlines. The first batch from a new feed doesn't notify you.
 
-To silence every feed at once, turn off **New feed articles** in **Settings → Apps and notifications → Notifications**.
+To silence every feed at once, turn off **New feed articles** in **Settings → Notifications**.
 **Quiet hours** in the same place holds notices back for part of the day.
 
 ## Feeds for the whole household

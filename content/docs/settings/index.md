@@ -26,8 +26,8 @@ Not sure whether you are an admin? See [Accounts and Sharing](/docs/users).
 
 The list has three groups:
 
-- **For you**: [Appearance](#appearance), [This device](#this-device),
-  [Apps and notifications](#apps-and-notifications), and [Account](#account).
+- **For you**: [Appearance](#appearance), [This device](#this-device), [Notifications](#notifications), [Apps](#apps),
+  and [Account](#account).
 - **This Quark**: [People, Storage and backups, Health, and Jobs](#people-storage-health-and-jobs),
   [Network and remote access](#network), and [Updates and maintenance](#maintenance).
 - **Help**: [About](#about).
@@ -45,8 +45,8 @@ account request that is waiting.
 Each section has its own link, so you can bookmark one or send it to someone in your household.
 
 There used to be separate **System** and **Users** pages, and for a short while one called **Quark Admin**. All of it
-is in Settings now. The section called **General** is now three: **Appearance**, **This device**, and **Apps and
-notifications**. Old links and bookmarks still work.
+is in Settings now. The section called **General** is now **Appearance**, **This device**, **Notifications**, and
+**Apps** (split from the combined Apps and notifications section in v0.75.0). Old links and bookmarks still work.
 
 ---
 
@@ -134,22 +134,30 @@ count against the size limit above.
 
 ---
 
-## Apps and notifications
+## Notifications
+
+Split from **Notifications** and **Apps** in v0.75.0:
 
 - **Notifications**: a switch for each thing the bell can tell you about. Everyone has **New feed articles**, **Calendar
   reminders** and **Quiet hours**, which silences new feed notifications between the times you set. Admins also have
-  **No backup yet**, **Backup out of date**, **Camera card connected**, **Backup failed its check** and **Only one
-  admin**. Turning one off affects only you. Other admins still get it.
+  **No backup yet**, **Backup out of date**, **Camera card connected**, **Backup failed its check**, **Only one admin**,
+  and **Activity log** notices. Turning one off affects only you. Other admins still get it.
+- **Calendar alerts**: in the iPhone and Android apps only. An alert on this phone when a calendar reminder is due.
+- **Morning summary**: in the iPhone and Android apps only. An alert each morning with what's on that day.
+- **Chat alerts**: in the iPhone and Android apps, if your account has [Chat](/docs/chat). Includes background sync,
+  Android's opt-in **Instant chat alerts** for closed-app delivery, and **Do Not Disturb** to stop them all.
+
+---
+
+## Apps
+
+Organized by feature (since v0.75.0):
+
 - **Calendar opens on**: which view [Calendar](/docs/calendar) starts in, such as **Week** or **Month**. **Automatic**
   shows a list on a phone. Saved on this device only.
 - **Remind me before new events**: the reminder a new calendar event starts with, one choice for events with a time and
   one for all-day events. **Also remind me about everyone else's events** adds the rest of the household's.
-- **Morning summary**: in the iPhone and Android apps only. An alert each morning with what's on that day.
 - **Calendar color**: the color your events are drawn in. An admin can pick a color for each account.
-- **Calendar alerts**: in the iPhone and Android apps only. An alert on this phone when a calendar reminder is due.
-- **Chat alerts**: in the iPhone and Android apps, if your account has [Chat](/docs/chat). An alert on this phone when a
-  message arrives, but only while Quark is open. **Do Not Disturb** stops them all.
-- **Chat nickname**: the name other people see on your [Chat](/docs/chat) messages.
 - **Public holidays**: which countries' holidays [Calendar](/docs/calendar) shows, for admins to choose. Everyone has
   their own **Show holidays** switch.
 - **Online lyrics**: admins only. Lets [Music](/docs/music) ask an outside service for a song's words. It starts off.
@@ -158,6 +166,7 @@ count against the size limit above.
   HEIC photo. See [Photo downloads and photo details](#photo-downloads-and-photo-details) below.
 - **Photo details in downloads**: two switches, **Remove location from photos I download** and **Also remove camera
   details**. Also covered [below](#photo-downloads-and-photo-details).
+- **Chat nickname** moved to **Settings → Account** (under **Profile**) in v0.75.0.
 - **Folders in Photos**: which folders [Photos](/docs/photos) shows for your account. See
   [Folders in Photos](#folders-in-photos) below.
 - **Looking back**: **Show photos from this day in earlier years**, a row at the top of Photos.
@@ -411,9 +420,9 @@ included. Untick that box and every account stays, and the Quark does not go bac
 
 You choose what to erase:
 
-- **Accounts and settings**: ticked to start. Every account, album, calendar and setting on this Quark. Every person's
-  vault lives here too, so every saved login goes with it.
-- **Stored files**: ticked to start. Every photo and document stored on the Quark itself.
+- **Accounts and settings**: ticked to start. Every account, album, calendar, Google Drive sign-in, chat attachment, and
+  setting on this Quark. Every person's vault lives here too, so every saved login goes with it.
+- **Stored files**: ticked to start. Every photo and document stored on the Quark itself, plus Trash and caches.
 - **Quark data on attached drives**: unticked to start. Only Quark's own folder on the drives attached right now.
   Anything else on those drives is left alone.
 
@@ -456,10 +465,19 @@ admin-only.
 **New in v0.74.0.** Read from its source: **Connection speed**, the drawer order, autofill. The rest was checked in the
 web app. The drawer order is `drawerOrder` in `PUT /api/v1/settings/me`.
 
-**Network drive.** v0.74.0 has a WebDAV server at `/dav/` for Finder, File Explorer and Android file apps, but no screen
-for it yet. An admin turns it on with `PUT /api/v1/settings/network-drive`. It takes only a device password with a
-WebDAV scope, `dav:read` or `dav:read-write`, made at `POST /api/v1/auth/device-passwords`. `GET /api/v1/webdav/info`
-has the address and steps. It needs HTTPS, and a file deleted there goes to Trash.
+**Network drive.** Since v0.75.0, Settings includes a **Network drive** section with a switch to turn on the WebDAV
+server at `/dav/` (for Finder, File Explorer, and Android file apps), device password management (`dav:read` or
+`dav:read-write`), and a step-by-step mount guide. The API routes are `PUT /api/v1/settings/network-drive`,
+`POST /api/v1/auth/device-passwords`, and `GET /api/v1/webdav/info`. It needs HTTPS, and a file deleted there goes to
+Trash.
+
+**Activity log.** Since v0.75.0, every account can review its own sign-in and account activity under **Account**, and
+admins have a household **Activity log** recording admin and auth events, with optional bell notices.
+
+**Instance and data directories.** Since v0.75.0, `QUARK_DATA_DIR` (or `--data-dir`) chooses where Quark keeps its
+files, keys, and working state; `QUARK_STATE_DIR` (or `--state-dir`) separates per-host certificates and caches when
+instances share a data directory; `QUARK_INSTANCE_ID` names the instance (Quark refuses to start if another live
+instance uses the same id); and `GET /api/v1/health` returns `instanceId`.
 
 **The live rows.** `GET /api/v1/settings/summary` (since v0.73.0) feeds the card and the rows in one request. Every
 signed-in account gets `healthy`, `alerts`, `diskFreeBytes` and `diskTotalBytes`. An admin also gets `pendingRequests`,

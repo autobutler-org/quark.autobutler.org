@@ -86,11 +86,13 @@ Adding a group, such as `Family`, gives everyone in it the channel.
 2. Choose the file. Type a caption in the box if you want one.
 3. Send it.
 
-A picture shows in the conversation with its name. A video has a play button. Any other file is listed by its name
-and size. See [Attachments](/docs/chat#attachments) for opening and saving them.
+A picture or video shows whole and without a frame in the conversation (up to 400 × 480 dp), with no bordered card or
+buttons under it (since v0.76.0). A video has a play button. Other files, photos over 20 MB, and photos the device
+can't decode show as a card with their name and size. See [Attachments](/docs/chat#attachments) for opening and saving
+them.
 
-![A photo sent in a channel. The picture shows in the conversation with its file name and size, and Save
-to device and Save to my files buttons under it.](/assets/docs/chat-photo-attachment.webp){width="1600" height="1013"}
+![A photo sent in a channel, displayed directly in the conversation without a card
+frame.](/assets/docs/chat-photo-attachment.webp){width="1600" height="1013"}
 
 ### Add an emoji or a sticker
 
@@ -281,14 +283,21 @@ To take one off, open its menu and choose **Remove from saved**.
 
 ### Alerts on your phone
 
-The iPhone and Android apps can show an alert when a message arrives in a channel you are not looking at. It works only
-while Quark is open. **A closed app gets no chat alerts.** A phone also pauses an app soon after you leave it, and a
-paused app gets none either. The web and desktop apps show no chat alerts.
+The iPhone and Android apps can show an alert when a message arrives in a channel you are not looking at. The web and
+desktop apps show no chat alerts.
+
+Since v0.75.0, alerts work beyond an open app:
+
+- **Background sync** checks for new messages periodically on iPhone and Android.
+- **Instant chat alerts (Android):** an opt-in foreground service keeps alerts arriving even when the app is closed.
+- **Wake-ping relay:** Quark sends an empty wake ping through `https://push.autobutler.org` (admins can turn it off with
+  `QUARK_PUSH_RELAY_URL=off`) so the phone wakes up and fetches from your Quark. No message text or sender goes through
+  the relay. (iOS APNs delivery is wired in the codebase, pending Apple Developer Portal provisioning in the built app.)
 
 1. Open **Chat** on your phone. The first time, it asks "Get chat alerts on this phone?"
 2. Tap **Allow alerts**, then allow them when the phone asks. **Not now** leaves them off.
 
-To turn them on later, open **Settings → Apps and notifications → Chat alerts** and tap **Allow alerts on this phone**.
+To turn them on later, open **Settings → Notifications → Chat alerts** and tap **Allow alerts on this phone**.
 
 The alert says "New message" with the channel's name, or the names of the other people in a direct message. It never
 shows what the message says. Anyone who can see your screen can read those names. Tap the alert to open the channel.
@@ -296,9 +305,10 @@ shows what the message says. Anyone who can see your screen can read those names
 You get no alert for your own messages, for ones you already read on another device, or for replies in a side
 conversation you are not part of.
 
-- **To quiet one channel or direct message**, tap the gear beside its name on your phone and choose **Mute alerts**.
-  **Unmute alerts** brings them back.
-- **To quiet them all**, turn on **Do Not Disturb** under **Settings → Apps and notifications → Chat alerts**.
+- **To quiet one channel or direct message**, tap the gear beside its name on your phone and choose **Mute alerts** (or
+  **Mentions only** to alert only when someone mentions you or `@everyone`, since v0.75.0). **Unmute alerts** brings
+  them back.
+- **To quiet them all**, turn on **Do Not Disturb** under **Settings → Notifications → Chat alerts**.
 
 Both follow your account to every phone you use. Unread counts carry on as usual.
 
@@ -306,7 +316,7 @@ Both follow your account to every phone you use. Unread counts carry on as usual
 
 Pick a **nickname** and people see it in place of your username. It needs Quark v0.74.0 or later.
 
-1. Open **Settings → Apps and notifications** and tap **Chat nickname**.
+1. Open **Settings → Account** (under **Profile**) and tap **Chat nickname**.
 2. Type a name of up to 32 characters and tap **Save**. To go back to your username, empty the box and save.
 
 - It shows on your messages, old ones included, and in direct messages. The member list shows your username under it.
@@ -329,10 +339,33 @@ Anyone who can attach files in a channel has the **Attach** button. Members, Mod
 can't.
 
 - **Open it.** Tap a picture to see it larger. Tap the play button on a video to watch it.
-- **Save to device** puts a picture or video in your phone's photo library. Anything else, and every file in a
-  browser, is saved as a normal download.
-- **Save to my files** opens a folder picker on your own files. Choose a folder and tap **Save here**. If a file with
-  that name is already there, both are kept.
+- **Save to device** puts a picture or video in your phone's photo library. For a photo or video (since v0.76.0), open
+  the message's menu, press and hold the picture, or open it full screen (on a phone, tap **More options**). For any
+  other file, tap **Save to device** on its card; in a browser it saves as a normal download.
+- **Save to my files** lives beside **Save to device** in the same menu, hold sheet, or card. It opens a folder picker
+  on your own files. Choose a folder and tap **Save here**. If a file with that name is already there, both are kept.
+
+### Pinned, scheduled, and reminder messages
+
+Added in v0.75.0:
+
+- **Pinned messages:** pin important messages in a channel (up to 25 per channel). Open the **Pinned messages** sheet
+  from the channel header to browse them and jump straight back to the original message.
+- **Scheduled messages:** schedule a message on your device to send later.
+- **Message reminders:** set a private, on-device reminder on any message so you can come back to it later.
+
+### Channel areas, resources, noticeboards, and admin overview
+
+Added in v0.75.0:
+
+- **Channel areas:** group channels by household area (such as Home, Projects, or Family) and collapse areas you don't
+  need open.
+- **Channel resources:** attach shared files, links, or notes to a channel's **Resources** sheet. Access is checked when
+  each person opens a resource.
+- **Noticeboards and system notices:** choose **Noticeboard** when creating a channel for announcement-style updates,
+  and manage labeled local system notices in household notice settings.
+- **Chat admin overview:** admins have an overview sheet showing channel health, activity, and member remedies without
+  reading private messages.
 
 Things to know:
 
@@ -914,11 +947,18 @@ anonymous channel is refused as a nickname with the same words as a taken name. 
 adds emoji, and only an admin may `DELETE` one. A message holds only the name, inside its ciphertext. The app downloads
 every emoji when Chat opens, so a request never tells the Quark which one a message uses.
 
-**Alerts.** `ChatAlertsController` (since v0.73.0, quark #5259) raises a local notification on iOS and Android from
-`chat_message_created` on the `/api/v1/events` socket the app already holds. There is no Firebase, APNs or push relay. It
-never decrypts the message. Each channel has one alert, and a newer message replaces it. It reads the account's settings
-and channel list for each message, and shows nothing if it can't. Mutes and Do Not Disturb are `mutedChatChannels` (at
-most 500 ids) and `chatDoNotDisturb` in `PUT /api/v1/settings/me`, in plaintext.
+**Alerts.** `ChatAlertsController` (since v0.73.0, quark #5259) raises local notifications on iOS and Android from
+`chat_message_created` on `/api/v1/events`. Since v0.75.0, Quark also supports periodic background sync on Android and
+iOS, an opt-in Android foreground service ("Instant chat alerts") for closed-app delivery, and a stateless wake-ping
+relay (`cmd/push-relay`, default `https://push.autobutler.org`, disable with `QUARK_PUSH_RELAY_URL=off`) backed by a
+push token registry and wake-summary endpoint under `/api/v1/push/*`. iOS APNs registration and a
+`NotificationServiceExtension` are in the tree, pending Apple Developer Portal provisioning in `project.pbxproj`. The
+relay carries only an empty wake ping — never message ciphertext or plaintext. Mutes, mentions-only settings, and Do Not
+Disturb are stored in `PUT /api/v1/settings/me`, in plaintext.
+
+**v0.75.0 Chat routes (under `/api/v1/chat`):** pinned messages (`/channels/:id/pins`), channel areas (`/areas`),
+channel resources (`/channels/:id/resources`), admin overview (`/admin/overview`), and system notices
+(`/channels/:id/notices`). Scheduled messages and message reminders live on-device.
 
 **Mentions and unread counts.** A mention is only the text `@name` inside the ciphertext. The app finds it after
 decrypting, so the Quark never learns who was mentioned. `@everyone` is honored by each reader's app only when the

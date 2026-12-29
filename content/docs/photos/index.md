@@ -72,7 +72,7 @@ count. A kind with nothing in it has no row.
 
 On the whole library, a **Looking back** row can show photos taken within three days of today's date in earlier
 years. Tap a photo to open it, or dismiss one to hide it from the row. Turn the row off in
-**Settings → Apps and notifications → Looking back**.
+**Settings → Apps → Looking back**.
 
 Pictures that belong to a slideshow are not in this library. Importing a PowerPoint puts them in a folder next to the
 slideshow, with `_media` in the folder name. They stay in Files and in the slideshow. They stay out of Photos even
@@ -96,9 +96,9 @@ picks and the stacks you unstacked are remembered on that device.
 
 ### Folders Photos leaves out
 
-**Settings → Apps and notifications → Folders in Photos** chooses which folders feed your library.
+**Settings → Apps → Folders in Photos** chooses which folders feed your library.
 
-1. Open **Settings → Apps and notifications** and find **Folders in Photos**.
+1. Open **Settings → Apps** and find **Folders in Photos**.
 2. Leave **Photos shows** on **Everything except these folders**, or switch it to **Only these folders**.
 3. Tap **Add folder**, open the folder, and tap **Choose this folder**.
 
@@ -221,7 +221,7 @@ People can talk under a photo in a shared album.
 - Comments belong to the photo in that album. The same photo shows none in your library or in another album. Taking the
   photo out of the album deletes them.
 - The bell tells you there are new comments and in which album. It doesn't show what they say. Turn that off with
-  **Comments on shared albums** in **Settings → Apps and notifications**.
+  **Comments on shared albums** in **Settings → Apps**.
 - Comments aren't locked the way [Chat](/docs/chat) messages are. Your Quark stores them as plain text.
 
 ### Recently added and Recently deleted
@@ -321,7 +321,7 @@ own. It is off until an admin turns it on.
 
 To turn it on, an admin does this:
 
-1. Open **Settings → Apps and notifications** and find **Shared library**.
+1. Open **Settings → Apps** and find **Shared library**.
 2. Switch on **Turn on**.
 3. Under **Choose who**, keep **Everyone on this Quark**, or pick one of your [groups](/docs/users#groups).
 
@@ -438,7 +438,7 @@ on its original date. It is in the viewer's **More options** and on the selectio
 **Restore to this phone**, which does the same for the whole album. A photo the phone already has is skipped. On an
 iPhone, a Live Photo goes back as a Live Photo. Nothing is deleted from your Quark or your phone.
 
-iPhone photos are usually HEIC files, which some computers and websites can't open. **Settings → Apps and notifications
+iPhone photos are usually HEIC files, which some computers and websites can't open. **Settings → Apps
 → Photo downloads** decides what **Download** saves for them:
 
 - **Original** (the default) saves the HEIC exactly as it was taken.
@@ -463,7 +463,7 @@ saves. The photo on your Quark is never changed, and Quark still knows where it 
   out as it was recorded, with any location the phone saved in it. Quark does not warn you about this.
 - A zip of a selection or a folder removes the location the same way. If it holds files that kept their location, a
   note inside the zip names them.
-- **Settings → Apps and notifications → Photo details in downloads** has **Remove location from photos I download** (on
+- **Settings → Apps → Photo details in downloads** has **Remove location from photos I download** (on
   by default) and **Also remove camera details** (off by default). Both follow your account.
 - A photo's menu offers **Download with location** for one download. It reads **Download without location** while
   the setting is off.
@@ -714,7 +714,7 @@ reads that place from the photo when the photo arrives. A photo with no place is
 3. Tap a photo to open it.
 
 The map uses the offline map stored on your Quark, unless you choose another map in
-**Settings → Apps and notifications → Photo map**. An admin downloads or removes that offline map under
+**Settings → Apps → Photo map**. An admin downloads or removes that offline map under
 **Settings → Updates and maintenance → Offline map**. Until a map is downloaded, Locations shows the photos on a blank
 background. Turning the photo map off hides **Locations** and **Trips**, and no map tile is fetched. The choice belongs
 to your account.
@@ -869,7 +869,7 @@ Other snags:
 - **A picture from a slideshow is missing.** It lives in the folder next to the slideshow. Photos leaves that folder
   out on purpose.
 - **A downloaded photo has lost its location.** That is the default. Use **Download with location**, or change
-  **Settings → Apps and notifications → Photo details in downloads**.
+  **Settings → Apps → Photo details in downloads**.
 - **Duplicates look unfinished.** If you are an admin, read the panel at the top. A pass may still be running. Pause
   it with **Pause indexing** if the Quark is busy with something else, then **Resume indexing**.
 - **The frame page asks me to sign in again.** The session ended, or this account has never signed in from the Quark
@@ -1042,7 +1042,7 @@ admin's included, stay as they are. The [Vault](/docs/vault) is encrypted, but i
 
 **Photo map.** Positions come from each photo's own GPS, read when the photo is indexed. `GET /api/v1/photos/locations`
 feeds **Locations**. Tiles come from the Quark's offline pack under `maps/tiles` by default. An account can point the
-map at OpenStreetMap or a household tile server in **Settings → Apps and notifications → Photo map**. Turning **Show
+map at OpenStreetMap or a household tile server in **Settings → Apps → Photo map**. Turning **Show
 photos on a map** off hides Locations and fetches no tile. A location edit is stored beside the photo; the file's GPS is
 not rewritten. Trips are grouped on the Quark from capture times and positions.
 

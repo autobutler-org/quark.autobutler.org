@@ -200,7 +200,7 @@ These assume the account has the app in question. See [App access](#app-access).
   maintenance**
 - Set **This Quark's default** theme color
 - Get reminders under the bell about backups, camera cards, and having only one admin. Each has a switch under
-  **Settings → Apps and notifications → Notifications**. Turning one off affects only that admin.
+  **Settings → Notifications**. Turning one off affects only that admin.
 - **Reset this Quark**, at the bottom of **Settings → Updates and maintenance**
 - In Chat, see private channels they are not in. Those are listed apart, under **Other channels**, with the name and
   the topic. An admin can rename one, change its members, or delete it. Opening it shows the members and the settings.
