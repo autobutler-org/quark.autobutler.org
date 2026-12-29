@@ -766,7 +766,7 @@ this page and `chat-security.md` differ, `chat-security.md` is right.
 
 **Not a beta any more.** Chat left beta in v0.54.0 (quark #3327). The beta flag registry
 (`pkg/util/featureflagutil/registry.go`) is empty, so there is no admin switch for chat and no **Beta features** group
-in Settings. `GET /api/v0/settings/features` returns `{"features":[]}`.
+in Settings. `GET /api/v1/settings/features` returns `{"features":[]}`.
 
 **Keys.** Each account has an X-Wing keypair, the hybrid of X25519 and ML-KEM-768, for receiving channel keys, and an
 Ed25519 keypair, for signing key grants and channel events. An X25519 public key is still published beside them. All
@@ -802,10 +802,10 @@ member until they are verified again. Anonymous channels are left out, and there
 Viewer is the first; Member the first four; Moderator adds `mention_everyone`, `delete_messages`, `manage_reactions`
 and `manage_members`; Owner holds all nine. Only `read_messages` maps to the channel key.
 
-**Edits, replies and typing.** `PUT /api/v0/chat/messages/:id` swaps the ciphertext, key version and nonce in place
+**Edits, replies and typing.** `PUT /api/v1/chat/messages/:id` swaps the ciphertext, key version and nonce in place
 and sets `edited_at`; no earlier version is kept. It is allowed for the author alone, while they hold `read_messages`.
 A poll or a deleted message is a 409. A quote-reply carries the quoted id inside its ciphertext (`replyTo`), so the
-Quark can't tell it from any other message. `POST /api/v0/chat/channels/:id/typing` (no body, 204, needs
+Quark can't tell it from any other message. `POST /api/v1/chat/channels/:id/typing` (no body, 204, needs
 `send_messages`) sends `chat_typing` to the channel's other readers. It is never stored or logged.
 
 **Formatting, emoji, stickers and forwards.** All of these live inside the message ciphertext, with no endpoint or table.
@@ -816,10 +816,10 @@ again under a fresh key and id. Forwarding needs `send_messages` in the destinat
 has files. The side-conversation suggestion (`lib/utils/chat_branch_suggestion.dart`) is worked out in memory from
 decrypted messages.
 
-**Auto-delete.** `PUT /api/v0/chat/channels/:id/retention` takes `{days}`, 1 to 3650, or 0 for off. It needs
+**Auto-delete.** `PUT /api/v1/chat/channels/:id/retention` takes `{days}`, 1 to 3650, or 0 for off. It needs
 `manage_channel` or an admin; in a direct message, any member of it and nobody else. Members read it as
 `retentionDays`. A change records a signed `retention_set` event. An hourly job deletes each message past its period
-the way `DELETE /api/v0/chat/messages/:id` does: the ciphertext is wiped, the row stays as a tombstone, and the
+the way `DELETE /api/v1/chat/messages/:id` does: the ciphertext is wiped, the row stays as a tombstone, and the
 attachments, reactions and poll go. It is not secure erasure of the disk.
 
 **Saved messages.** The Quark stores a row per save naming the message and the time, never the text. The routes serve only
@@ -828,8 +828,8 @@ the caller's own list, and `chat_saved_changed` goes only to the caller's own se
 **Side conversations.** A reply names its root in the clear (`rootId` on the post, `root_id` on the row) and is sealed
 with additional data `"quark-chat-msg-v2" || channelId || keyVersion || rootId`, so the Quark can't move it to another
 branch. A root that is itself a reply is 409, and a poll in a branch is 400. **Also send to channel** stores a second,
-ordinary message; nothing on the Quark ties the two together. `GET /api/v0/chat/messages/:id/replies` pages a branch,
-`GET /api/v0/chat/channels/:id/branches` lists the roots with a live reply, and `PUT /api/v0/chat/messages/:id/read`
+ordinary message; nothing on the Quark ties the two together. `GET /api/v1/chat/messages/:id/replies` pages a branch,
+`GET /api/v1/chat/channels/:id/branches` lists the roots with a live reply, and `PUT /api/v1/chat/messages/:id/read`
 moves a branch's read marker. A channel message carries `branch` (`replyCount`, `lastReplyAt`, and for the caller
 `unreadCount` and `involved`). **Quiet** is drawn by the app a week after the last reply; nothing is hidden or deleted
 on the Quark.
@@ -855,23 +855,23 @@ If the key file is lost, restored answers still count, but nobody's shows as the
 open poll can answer again. The tally is counted on each device.
 
 **Direct messages.** A direct message is a channel of kind `dm`: no name, 1 to 15 other accounts, each with the Member
-set. `POST /api/v0/chat/dms` (`{userIds, fromChannelId?}`) answers 200 for an existing one and 201 for a new one;
+set. `POST /api/v1/chat/dms` (`{userIds, fromChannelId?}`) answers 200 for an existing one and 201 for a new one;
 `dm_key` stores the sorted account ids. Rename, delete, member changes, slow mode and `hideHistory` are 400. An admin
-outside one gets 404 on every route, it is left out of `GET /api/v0/chat/channels?all=1`, and its events skip them.
+outside one gets 404 on every route, it is left out of `GET /api/v1/chat/channels?all=1`, and its events skip them.
 **Add people** opens a new direct message and sets `forked`.
 
 **Anonymous channels.** Created with `anonymous: true`; the flag never changes. Each account gets a per-channel
 pseudonym (a random negative id) and an alias in `chat_channel_pseudonyms`. A member without `manage_members` is
 served pseudonyms and aliases only. An admin, and a holder of `manage_members`, get the account beside `pseudonymId`
-and `alias`, and may rename any alias with `PUT /api/v0/chat/channels/:id/members/alias`; every member may rename
+and `alias`, and may rename any alias with `PUT /api/v1/chat/channels/:id/members/alias`; every member may rename
 their own. Message authors, reactions, poll answers, grants and events carry the pseudonym for every viewer. The app
 derives a separate X-Wing, X25519 and Ed25519 set per anonymous channel from the account's seeds and the channel id
-(HKDF-SHA256) and publishes the public halves with `PUT /api/v0/chat/channels/:id/keys/me`, so members can't link a
+(HKDF-SHA256) and publishes the public halves with `PUT /api/v1/chat/channels/:id/keys/me`, so members can't link a
 pseudonym to an account through public keys. The Quark holds the pseudonym's row beside its account, and a database or
 a backup carries that table. The full list of what this does not hide is in `chat-security.md`, "What it does not
 hide".
 
-**Slow mode and hidden history.** `PATCH /api/v0/chat/channels/:id` takes `slowModeSeconds` (0 to 21600) and
+**Slow mode and hidden history.** `PATCH /api/v1/chat/channels/:id` takes `slowModeSeconds` (0 to 21600) and
 `hideHistory`; both need `manage_channel` or an admin. A post sooner than the limit after the caller's previous one in
 the channel, a branch reply or a since-deleted message included, is 429 with `Retry-After` and is not stored. Admins
 and holders of `manage_channel` or `delete_messages` are exempt. The channel list carries `slowModeSeconds`,
@@ -897,7 +897,7 @@ text.
   saved messages with the Quark's, so events missed while away are caught. Loading the channel list drops channels the
   account can no longer read, and messages past a channel's auto-delete period.
 - **Requests:** no route takes the index or a query. **Save older messages** pages through
-  `GET /api/v0/chat/channels/:id/messages`.
+  `GET /api/v1/chat/channels/:id/messages`.
 
 **Offline.** Since v0.74.0, quark #5430 and #3702.
 
@@ -908,22 +908,22 @@ text.
 - **Sending:** a waiting message is encrypted under the channel key when it is written, and its files under keys of their
   own, in the app's support directory. A browser holds them in `sessionStorage`.
 
-**Nicknames, labels and custom emoji.** `PUT /api/v0/chat/nickname` sets the caller's own nickname, and
-`GET /api/v0/chat/nicknames` lists them. `DELETE /api/v0/chat/nicknames/:userId` is for admins. An alias in use in an
-anonymous channel is refused as a nickname with the same words as a taken name. `/api/v0/chat/emoji` lists, serves and
+**Nicknames, labels and custom emoji.** `PUT /api/v1/chat/nickname` sets the caller's own nickname, and
+`GET /api/v1/chat/nicknames` lists them. `DELETE /api/v1/chat/nicknames/:userId` is for admins. An alias in use in an
+anonymous channel is refused as a nickname with the same words as a taken name. `/api/v1/chat/emoji` lists, serves and
 adds emoji, and only an admin may `DELETE` one. A message holds only the name, inside its ciphertext. The app downloads
 every emoji when Chat opens, so a request never tells the Quark which one a message uses.
 
 **Alerts.** `ChatAlertsController` (since v0.73.0, quark #5259) raises a local notification on iOS and Android from
-`chat_message_created` on the `/api/v0/events` socket the app already holds. There is no Firebase, APNs or push relay. It
+`chat_message_created` on the `/api/v1/events` socket the app already holds. There is no Firebase, APNs or push relay. It
 never decrypts the message. Each channel has one alert, and a newer message replaces it. It reads the account's settings
 and channel list for each message, and shows nothing if it can't. Mutes and Do Not Disturb are `mutedChatChannels` (at
-most 500 ids) and `chatDoNotDisturb` in `PUT /api/v0/settings/me`, in plaintext.
+most 500 ids) and `chatDoNotDisturb` in `PUT /api/v1/settings/me`, in plaintext.
 
 **Mentions and unread counts.** A mention is only the text `@name` inside the ciphertext. The app finds it after
 decrypting, so the Quark never learns who was mentioned. `@everyone` is honored by each reader's app only when the
 author holds `mention_everyone`; the Quark stores that permission and can't enforce it. Read markers are a message id
-per account per channel, and per account per side conversation; `GET /api/v0/chat/channels` carries `unreadCount`,
+per account per channel, and per account per side conversation; `GET /api/v1/chat/channels` carries `unreadCount`,
 `branchUnreadCount` and `otherBranchUnreadCount`. The "@" count is worked out on the device, from the newest page of
 each unread channel.
 
@@ -931,38 +931,38 @@ each unread channel.
 per account and per route: a burst of 100, then 10 a second (`ChatWriteRate`, `ChatWriteBurst` in `pkg/util/deputil`).
 Over that is a 429. The limits live in memory and reset when the Quark restarts. Slow mode is a separate 429.
 
-**API.** Everything is under `/api/v0/chat` (`internal/server/api/v0/chat/`). The only admin-only route is
+**API.** Everything is under `/api/v1/chat` (`internal/server/api/v1/chat/`). The only admin-only route is
 `POST /chat/channels/:id/keys/regenerate`, and a channel the caller may not see is a 404.
 
-- `GET` / `POST /api/v0/chat/channels` (`?all=1` for an admin's full list; create takes `anonymous`), and `PATCH` /
-  `DELETE /api/v0/chat/channels/:id`
-- `GET` / `PUT` / `DELETE /api/v0/chat/channels/:id/members`, and `PUT /api/v0/chat/channels/:id/members/alias`
-- `PUT /api/v0/chat/channels/:id/retention`
-- `POST /api/v0/chat/dms`
-- `GET` / `PUT /api/v0/chat/keys/me` and `GET /api/v0/chat/keys/:userId`
-- `GET` / `POST /api/v0/chat/channels/:id/keys`, `GET .../keys/pending`, `POST .../keys/grants`,
+- `GET` / `POST /api/v1/chat/channels` (`?all=1` for an admin's full list; create takes `anonymous`), and `PATCH` /
+  `DELETE /api/v1/chat/channels/:id`
+- `GET` / `PUT` / `DELETE /api/v1/chat/channels/:id/members`, and `PUT /api/v1/chat/channels/:id/members/alias`
+- `PUT /api/v1/chat/channels/:id/retention`
+- `POST /api/v1/chat/dms`
+- `GET` / `PUT /api/v1/chat/keys/me` and `GET /api/v1/chat/keys/:userId`
+- `GET` / `POST /api/v1/chat/channels/:id/keys`, `GET .../keys/pending`, `POST .../keys/grants`,
   `DELETE .../keys/grants/:version?format=2` (a recipient rejecting their own grant), and `PUT .../keys/me` (anonymous
   channels)
-- `POST /api/v0/chat/channels/:id/keys/regenerate` (admin, and the admin must hold `read_messages`; another member
+- `POST /api/v1/chat/channels/:id/keys/regenerate` (admin, and the admin must hold `read_messages`; another member
   gets 403). It makes the next key version even when `rotationNeeded` is false, and shares the key-version rate limit.
-- `GET /api/v0/chat/channels/:id/events` and `PUT .../events/:eventId/signature`
-- `GET` / `POST /api/v0/chat/channels/:id/messages` (`?before=<id>&limit=50`, or `?after=<id>`; a post takes `rootId`
+- `GET /api/v1/chat/channels/:id/events` and `PUT .../events/:eventId/signature`
+- `GET` / `POST /api/v1/chat/channels/:id/messages` (`?before=<id>&limit=50`, or `?after=<id>`; a post takes `rootId`
   and `poll`)
-- `PUT` / `DELETE /api/v0/chat/messages/:id`
-- `PUT` / `DELETE /api/v0/chat/messages/:id/saved`, and `GET /api/v0/chat/saved` (`?before=<save id>&limit=50`)
-- `GET /api/v0/chat/messages/:id/replies`, `GET /api/v0/chat/channels/:id/branches`
-- `POST /api/v0/chat/messages/:id/reactions` and `DELETE /api/v0/chat/reactions/:id`
-- `PUT /api/v0/chat/messages/:id/answer`, `GET /api/v0/chat/messages/:id/answers`,
-  `POST /api/v0/chat/messages/:id/close`
-- `PUT` / `GET /api/v0/chat/channels/:id/attachments/:attachmentId`
-- `PUT /api/v0/chat/channels/:id/read` and `PUT /api/v0/chat/messages/:id/read`
-- `POST /api/v0/chat/channels/:id/typing`
+- `PUT` / `DELETE /api/v1/chat/messages/:id`
+- `PUT` / `DELETE /api/v1/chat/messages/:id/saved`, and `GET /api/v1/chat/saved` (`?before=<save id>&limit=50`)
+- `GET /api/v1/chat/messages/:id/replies`, `GET /api/v1/chat/channels/:id/branches`
+- `POST /api/v1/chat/messages/:id/reactions` and `DELETE /api/v1/chat/reactions/:id`
+- `PUT /api/v1/chat/messages/:id/answer`, `GET /api/v1/chat/messages/:id/answers`,
+  `POST /api/v1/chat/messages/:id/close`
+- `PUT` / `GET /api/v1/chat/channels/:id/attachments/:attachmentId`
+- `PUT /api/v1/chat/channels/:id/read` and `PUT /api/v1/chat/messages/:id/read`
+- `POST /api/v1/chat/channels/:id/typing`
 
 **Backups.** A snapshot stores one PostgreSQL dump, `postgres_backup.dump`, inside the backup drive's restic
 repository, with a `.mac` that binds the dump to this Quark. Chat tables in that dump are ciphertext. Read markers
 and the poll voter key in `secrets/` are not copied. Since v0.74.0 the ciphertext files under `chat-attachments` are in
 the snapshot too, and restoring a lost Quark puts them back.
-`POST /api/v0/storage/devices/snapshot-backup/restore-chat` (admin, body `{deviceSerial, run, password}`, where
+`POST /api/v1/storage/devices/snapshot-backup/restore-chat` (admin, body `{deviceSerial, run, password}`, where
 `password` is the admin's auth key) restores chat from that dump into an empty chat only: a chat with messages or
 channels other than `general` gets 409. An account matches only with the same id and username; any other clash, or a
 matched account still pending approval, refuses the whole restore with 409. A backup another Quark wrote, one changed

@@ -93,16 +93,16 @@ is in quark's `docs/user-journeys/navigation.md`.
 
 | Route                        | What it does                                                              |
 | ---------------------------- | ------------------------------------------------------------------------- |
-| `GET /api/v0/trash`          | Lists a drive's trashed items, most recently trashed first                |
-| `GET /api/v0/trash/contents` | Lists a trashed folder, or a folder inside one (`trashName`, `path`)      |
-| `GET /api/v0/trash/photos`   | Lists the images in a drive's trash, for Photos' **Recently deleted**     |
-| `POST /api/v0/trash/restore` | Moves items back where they came from. An occupied destination is refused |
-| `POST /api/v0/trash/delete`  | Deletes the named items for good                                          |
-| `POST /api/v0/trash/empty`   | Deletes everything the caller may delete in a drive's trash               |
+| `GET /api/v1/trash`          | Lists a drive's trashed items, most recently trashed first                |
+| `GET /api/v1/trash/contents` | Lists a trashed folder, or a folder inside one (`trashName`, `path`)      |
+| `GET /api/v1/trash/photos`   | Lists the images in a drive's trash, for Photos' **Recently deleted**     |
+| `POST /api/v1/trash/restore` | Moves items back where they came from. An occupied destination is refused |
+| `POST /api/v1/trash/delete`  | Deletes the named items for good                                          |
+| `POST /api/v1/trash/empty`   | Deletes everything the caller may delete in a drive's trash               |
 
 - Retention is 30 days, and the sweep that removes expired items runs hourly.
 - Each drive keeps its trash on that drive, so a trashed file still counts toward that drive's used space.
 - A non-admin sees an item they trashed themselves, or one from a place they can read. The check runs on every
   listing, so a sharing change shows at once.
-- The page refreshes on the `trash_changed` and `access_changed` events from `/api/v0/events`. `trash_changed` also
+- The page refreshes on the `trash_changed` and `access_changed` events from `/api/v1/events`. `trash_changed` also
   fires when the hourly sweep removes something.

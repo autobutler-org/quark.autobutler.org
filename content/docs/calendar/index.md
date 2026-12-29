@@ -157,7 +157,7 @@ day. To change the view it opens on, go to **Settings → Apps and notifications
 There is one calendar, named Personal, stored in the Quark's database. Every signed-in account reads and writes it. No
 route is admin-only.
 
-The API lives under `/api/v0/calendar` and takes the usual bearer token:
+The API lives under `/api/v1/calendar` and takes the usual bearer token:
 
 | Method   | Path                           | What it does                                           |
 | -------- | ------------------------------ | ------------------------------------------------------ |

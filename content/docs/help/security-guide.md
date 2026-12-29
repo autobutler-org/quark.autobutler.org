@@ -358,14 +358,14 @@ vault key, and `chat-wrap` wraps the chat identity. The recovery phrase works th
 `recovery-vault-wrap` and `recovery-wrap`. The Quark stores the auth key as a SHA-256 hash and compares in constant
 time. A body carrying a raw `password` gets **426**. See quark's `docs/auth.md` and `lib/services/account_crypto.dart`.
 
-**Two-factor sign-in.** Since quark v0.71.0, an account can require an RFC 6238 code at `POST /api/v0/auth/login`. The
+**Two-factor sign-in.** Since quark v0.71.0, an account can require an RFC 6238 code at `POST /api/v1/auth/login`. The
 Quark holds the TOTP secret, because it has to check the code. It is sealed with AES-256-GCM under a key derived from a
 secret on the same Quark, so it does not protect against someone who has the whole Quark. It is a check at sign-in and
-takes no part in the vault's or chat's encryption. `POST /api/v0/auth/recover` deletes it in the transaction that resets
+takes no part in the vault's or chat's encryption. `POST /api/v1/auth/recover` deletes it in the transaction that resets
 the password. [Users](/docs/users#nerd-notes) has the routes.
 
 **A new recovery phrase.** Since v0.72.0 any signed-in account can make one from **Settings → Account**
-(`PUT /api/v0/auth/recovery-key`). The vault and chat keys are wrapped under the new phrase in the same change. Before
+(`PUT /api/v1/auth/recovery-key`). The vault and chat keys are wrapped under the new phrase in the same change. Before
 that, the app offered it only to an account whose phrase was short.
 
 **The privacy page.** `/privacy` (`lib/pages/privacy_page.dart`, since v0.71.0) opens with no session, and before a Quark
@@ -379,11 +379,11 @@ username, password, notes, two-factor secret, passkey and folder all live inside
 The old household vault and its master password are gone (`038_drop_household_vault`). Setup checks the typed password
 against the auth key, and the phrase, when there is one, against the account's recovery key, before it stores anything.
 
-- `GET`/`PUT /api/v0/vault/key`: the wrapped key. An account with no vault gets `404 {"error":"this account has no vault
+- `GET`/`PUT /api/v1/vault/key`: the wrapped key. An account with no vault gets `404 {"error":"this account has no vault
 yet"}`.
-- `GET`/`POST /api/v0/vault/items`, `GET`/`PUT`/`DELETE /api/v0/vault/items/:id`: ciphertext items.
-- `DELETE /api/v0/vault`: **Start over**.
-- `PUT /api/v0/auth/password` sends the vault key re-wrapped under the new password, in the same transaction.
+- `GET`/`POST /api/v1/vault/items`, `GET`/`PUT`/`DELETE /api/v1/vault/items/:id`: ciphertext items.
+- `DELETE /api/v1/vault`: **Start over**.
+- `PUT /api/v1/auth/password` sends the vault key re-wrapped under the new password, in the same transaction.
 - Face or fingerprint unlock (since v0.73.0, iOS and Android, opt-in) keeps the unwrapped vault key in the iOS Keychain,
   or sealed under an Android Keystore key, behind a biometric check. The Quark takes no part in it. See
   [Vault's Nerd Notes](/docs/vault#nerd-notes).
@@ -398,10 +398,10 @@ v0.73.0. [Chat's Nerd Notes](/docs/chat#nerd-notes) has the details.
 **App logs.** Checked against quark v0.72.0 (`lib/utils/app_log.dart`). The log is at most 1 MiB: one 512 KiB file and the
 one rotated out before it. `redactLogText` runs when an entry is written and again in `AppLog.readForSharing()`, the
 only text the app hands out. It replaces credentials with `[redacted]`, quoted text with `"[text]"`, folder paths with
-`[path]`, file names with a known extension with `[file]`, and a URL's path after `/api/v0/<area>` with `/[path]`. A
+`[path]`, file names with a known extension with `[file]`, and a URL's path after `/api/v1/<area>` with `/[path]`. A
 secret with no label, quotes or known extension is not recognized. The shared file is `quark-app-logs.txt`.
 
-**The calendar link.** `GET /api/v0/calendar/ical/url` returns a link to `GET /api/v0/calendar/ical` that carries the
+**The calendar link.** `GET /api/v1/calendar/ical/url` returns a link to `GET /api/v1/calendar/ical` that carries the
 caller's own session token as `?token=`. The other calendar app presents it on every fetch, which keeps that session
 alive. Signing the session out ends the subscription. The feed is read-only.
 
@@ -411,17 +411,17 @@ Published pages run in a browser sandbox, so they can't read a visitor's Quark s
 status codes are in [Users](/docs/users#nerd-notes).
 
 **Photos marked private are not encrypted.** A photo an account marks private leaves that account's own library,
-search, and albums until it types its password again (`POST /api/v0/photos/private/unlock`, open for 10 minutes on
+search, and albums until it types its password again (`POST /api/v1/photos/private/unlock`, open for 10 minutes on
 that one session). The file is not changed or locked. Other accounts that can read it, an admin included, still see
 it, and it stays in Files by name. Only the vault and chat are locked with your password.
 
 **Photos on a device.** The phone and desktop apps cache photos you open (`PhotoDiskCache`). `logout()` in
 `lib/services/auth_service.dart` clears the account's cache on that device. The web app uses the browser's cache.
 
-**Sessions and lockout.** A session lasts 30 days without use, and 90 days at most. `GET /api/v0/auth/sessions` lists
-them and `DELETE /api/v0/auth/sessions/:id` signs one out. `PUT /api/v0/auth/password` signs out every other session of
+**Sessions and lockout.** A session lasts 30 days without use, and 90 days at most. `GET /api/v1/auth/sessions` lists
+them and `DELETE /api/v1/auth/sessions/:id` signs one out. `PUT /api/v1/auth/password` signs out every other session of
 the account in the same transaction (since quark v0.53.0). An admin's **Disable** is
-`PUT /api/v0/admin/disable/:username`. After five wrong sign-ins, the next one gets **429** with `Retry-After`. The wait
+`PUT /api/v1/admin/disable/:username`. After five wrong sign-ins, the next one gets **429** with `Retry-After`. The wait
 starts at 30 seconds and doubles with each further miss, up to 15 minutes. HTTP Basic shares the same lockout.
 
 **Outbound contact.** The web app's drawing engine and its fallback fonts are served by the Quark itself
@@ -443,6 +443,6 @@ for a check. A container never runs this: it is updated by pulling a new image.
 [Versions](/docs/settings/versions#nerd-notes) has the signature and rollback details. Checked against the quark v0.72.0
 source.
 
-**Backups.** The protection card in **Settings → Storage and backups** reads `GET /api/v0/storage/protection`. A backup
+**Backups.** The protection card in **Settings → Storage and backups** reads `GET /api/v1/storage/protection`. A backup
 drive opens with `restic.key` or the Backup Key, both kept in the Quark's data directory and never in a snapshot or a
 bundle. See [The keys to a backup drive](/docs/system/storage-and-backups#the-keys-to-a-backup-drive).

@@ -386,8 +386,8 @@ or browser name to look for.
 ## Nerd Notes
 
 The routes, session limits, Trash retention and the empty features registry below were checked against Quark v0.70.0.
-Paths are relative to `/api/v0`, and every call except setup needs `Authorization: Bearer <token>`. An unknown
-`/api/v0/...` path answers `200` with the web app's HTML, not a `404`, so check `Content-Type` before trusting a `200`.
+Paths are relative to `/api/v1`, and every call except setup needs `Authorization: Bearer <token>`. An unknown
+`/api/v1/...` path answers `200` with the web app's HTML, not a `404`, so check `Content-Type` before trusting a `200`.
 
 ### First run
 

@@ -55,7 +55,7 @@ describe("vault docs page", () => {
     expect(notes).toContain("XChaCha20-Poly1305");
     expect(notes).toContain("vault-wrap");
     expect(notes).toContain("recovery-vault-wrap");
-    expect(notes).toContain("DELETE /api/v0/vault");
+    expect(notes).toContain("DELETE /api/v1/vault");
     expect(notes).toContain("password is required");
     expect(notes).toContain("quark_vault.json");
     expect(notes).toContain("quark_vault.csv");

@@ -239,7 +239,7 @@ A photo slideshow in [Photos](/docs/photos) can play one of your albums behind t
 ## Nerd Notes
 
 Checked against quark v0.74.0. The queue, lyrics lookup and music apps were read from its source, not tried on a phone
-or with a real music app. All routes are under `/api/v0` and take the usual bearer token.
+or with a real music app. All routes are under `/api/v1` and take the usual bearer token.
 
 | Route                | What it does                                                                         |
 | -------------------- | ------------------------------------------------------------------------------------ |
@@ -271,7 +271,7 @@ or with a real music app. All routes are under `/api/v0` and take the usual bear
   `SOLOIST` tags. `hasClassical` on `GET /music/status` shows the tabs. Recordings are joined by `MUSICBRAINZ_WORKID`
   first, then by composer and title. The routes are `/music/composers`, `/music/works` and `/music/people/<name>`.
   Search also takes `composer:`, `work:`, `conductor:`, `ensemble:`, `soloist:` and `catalog:`.
-- **Music apps.** OpenSubsonic 1.16.1 at `/rest/<method>`, outside `/api/v0`. It takes a device password with the scope
+- **Music apps.** OpenSubsonic 1.16.1 at `/rest/<method>`, outside `/api/v1`. It takes a device password with the scope
   `music:subsonic`, as token and salt or as `apiKey`. A plaintext `p=`, the account's own password and a session are all
   refused. Files are sent as they are, with byte ranges and no transcoding. A caller on a public address gets 403. One
   account can have 20 device passwords.
@@ -294,14 +294,14 @@ or with a real music app. All routes are under `/api/v0` and take the usual bear
   member calling `POST /music/rescan` gets 403.
 - **Search.** PostgreSQL full-text search (`066_music_search`). The `snippet` carries matched terms in `<b>…</b>`,
   so escape it before rendering it as HTML.
-- **Covers.** `GET /api/v0/thumbnails/<path>` with a track's path returns its embedded picture, or a `cover.jpg` or
+- **Covers.** `GET /api/v1/thumbnails/<path>` with a track's path returns its embedded picture, or a `cover.jpg` or
   `folder.jpg` beside it. A track with neither is a 404. An album's `coverSerial` and `coverPath` name the track to
   ask for.
 - **Scanning.** Tags and durations are read on the Quark in Go. There is no ffmpeg, and a scan contacts no
   metadata service. The index follows file events: an upload adds a track, a delete drops it, a move does both. It also
   backfills at startup and when a drive appears, and drops a drive's rows when the drive goes. The trash, version
   stores, and in-flight uploads are skipped. An unchanged file (same size and modified time) is not opened again.
-- **Rescan and Jobs.** A rescan is a `music_rescan` job, listed by `GET /api/v0/jobs?kind=music_rescan`. The
+- **Rescan and Jobs.** A rescan is a `music_rescan` job, listed by `GET /api/v1/jobs?kind=music_rescan`. The
   Settings card says its progress shows in Jobs, but the app's Jobs list at v0.72.0 only shows the kinds in
   `JobKinds.all` (`lib/models/job.dart`), and `music_rescan` is not one of them.
 - **Live updates.** The Quark publishes a debounced `music_library_changed` event when the library changes. The page

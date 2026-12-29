@@ -96,10 +96,10 @@ Read from the quark `v0.74.0` source and its `docs/`.
 touched. A photo with both marks shows only in Private, and stays archived when the private mark comes off. Marks follow
 a photo when it moves, goes to the trash, or is restored, and a backup carries them.
 
-**Unlocking.** `POST /api/v0/photos/private/unlock` checks the sign-in key again and opens the collection for that one
-session, for 10 minutes. `POST /api/v0/photos/private/lock` closes it early. Wrong tries count toward the sign-in rate
+**Unlocking.** `POST /api/v1/photos/private/unlock` checks the sign-in key again and opens the collection for that one
+session, for 10 minutes. `POST /api/v1/photos/private/lock` closes it early. Wrong tries count toward the sign-in rate
 limit. Open sessions live in memory, so a restart locks them all. HTTP Basic has no session and can't unlock. Until then
 the photo, its thumbnail, and its download answer 404 to that account.
 
-**Listing.** `GET /api/v0/photos?collection=archived` and `?collection=private`. `POST /api/v0/photos/visibility` sets or
+**Listing.** `GET /api/v1/photos?collection=archived` and `?collection=private`. `POST /api/v1/photos/visibility` sets or
 clears a mark. See [Photos](/docs/photos#nerd-notes) for the other photo routes.

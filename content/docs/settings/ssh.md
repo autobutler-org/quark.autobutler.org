@@ -114,10 +114,10 @@ The account may also manage the host's remote access service.
 **The vault.** Each account has its own vault, and it opens with the password that account uses to sign in. The
 household vault is gone, and there is no master password. Items are ciphertext in the main database, and a query is
 scoped to that account. Someone with the database, including this SSH login, reads ciphertext. Unlocking happens in
-the app. A wrong password fails on the device and sends nothing. `POST /api/v0/vault/unlock` is gone.
+the app. A wrong password fails on the device and sends nothing. `POST /api/v1/vault/unlock` is gone.
 [Vault](/docs/vault#nerd-notes) has the wraps and the routes.
 
-**When Settings can't manage it.** `GET /api/v0/ssh/status` is admin-only. When `available` is false, `reason` is one
+**When Settings can't manage it.** `GET /api/v1/ssh/status` is admin-only. When `available` is false, `reason` is one
 of these, and the app shows that sentence (`sshUnavailable` in `lib/utils/error_text.dart`):
 
 - `unsupported_os`: "SSH access can only be managed on a Quark running Linux."
@@ -131,7 +131,7 @@ Anything else shows "SSH access can't be managed on this Quark."
 has home `/var/lib/quark` and shell `/usr/sbin/nologin`. Use the container platform's shell.
 [Self-Hosting](/docs/nerd-notes/self-hosting#in-a-container) covers the image.
 
-**Routes.** All of these are admin-only, under `/api/v0`. An unknown `/api/v0/...` path can answer 200 with the web
+**Routes.** All of these are admin-only, under `/api/v1`. An unknown `/api/v1/...` path can answer 200 with the web
 app's HTML, so check `Content-Type` before you trust a 200.
 
 - `GET /ssh/status` reports `available`, `reason`, `enabled`, and `keys`.

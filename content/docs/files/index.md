@@ -509,11 +509,12 @@ Deleting a file to Trash keeps its history. Restore the file and the history com
 
 Tree view, tags, and version history were checked against quark v0.72.0, and the rest against v0.70.0.
 
-**Uploads.** `POST /api/v0/files/upload/<folder>?keepBoth=true` takes a multipart field named `files`. `serial` names
+**Uploads.** `POST /api/v1/files/upload/<folder>?keepBoth=true` takes a multipart field named `files`. `serial` names
 the drive. A name already in use is a 409 unless `overwrite` or `keepBoth` says what to do. A batch that stops partway
-answers with `landed`, the paths saved before it stopped: `{"error":"vfs: conflict","landed":[]}`. A retry should
+answers with `landed`, the paths saved before it stopped, and a `409` includes the conflicting path in the error string:
+`{"error":"vfs: conflict: /Documents/report.pdf","landed":[]}`. A retry should
 resend only the rest. The app does that itself. A request refused up front, such as one for a folder you can't write
-to, has no `landed`. A large file goes through a resumable session, `POST /api/v0/files/upload-session`, which takes an
+to, has no `landed`. A large file goes through a resumable session, `POST /api/v1/files/upload-session`, which takes an
 optional `sha256` (64 lowercase hex characters) and refuses the file if the bytes don't match. A resumed upload sends
 the same file to the same folder. The **Upload** chip's `3/10` count is the client upload queue.
 
@@ -521,23 +522,23 @@ the same file to the same folder. The **Upload** chip's `3/10` count is the clie
 `.m4a`, about 30 MB an hour. A browser records mono 16 kHz WAV, about 115 MB an hour, because a browser's own WebM
 recordings can't be trimmed. Checked against quark v0.72.0.
 
-**Uploads on Jobs.** `GET /api/v0/files/upload-sessions` returns the caller's own sessions: those in flight, oldest
+**Uploads on Jobs.** `GET /api/v1/files/upload-sessions` returns the caller's own sessions: those in flight, oldest
 first, then those that ended in the last 24 hours, newest first, at most 50. Sessions live in memory, so a restart
 empties the list. `upload_session_changed` events are a hint to refetch. The app marks an upload stalled after 30
 seconds without a byte (`UploadConfig.stallAfter`).
 
 **Upload destination.** `resolveUploadSerial` in `lib/utils/upload_destination.dart` picks the drive: the one Files
 is filtered to, else the only enabled drive, else the enabled Default Storage drive, else the **Upload to device**
-sheet. This is client-side only. The app reads `GET /api/v0/storage/devices`.
+sheet. This is client-side only. The app reads `GET /api/v1/storage/devices`.
 
-**Listing.** In `GET /api/v0/files`, a folder that the unified view merged carries a `devices` array naming every
+**Listing.** In `GET /api/v1/files`, a folder that the unified view merged carries a `devices` array naming every
 drive it exists on, such as `[{"serial":"","name":"Built-in storage"}]`. The internal drive's serial is empty.
 
-**Name search.** `GET /api/v0/files/search?query=` returns at most `MaxSearchResults` (500) readable files, from
+**Name search.** `GET /api/v1/files/search?query=` returns at most `MaxSearchResults` (500) readable files, from
 `pkg/util/fileutil/list.go`. An empty query returns an empty list. `serial` limits the search to one drive. This does
 not read file contents.
 
-**Content search.** `GET /api/v0/files/search/content?q=` searches indexed text in a PostgreSQL `tsvector` column.
+**Content search.** `GET /api/v1/files/search/content?q=` searches indexed text in a PostgreSQL `tsvector` column.
 `searchutil.MaxExtractBytes` is 512 KB, so bytes past that are not indexed. `limit` defaults to 50 and caps at 200. PDF,
 Office, images, video, and audio are not indexed. EPUB and FB2 books are, since v0.71.0, but no page shows those matches
 yet. The Docs, Sheets, and Slides pages call this.
@@ -547,10 +548,10 @@ drive only, keeps entries whose `fileKindForName` is `FileKind.image`, and sorts
 `FileKind.svg`, so it is not in the sequence. A failed list, or a name missing from the list, leaves `onLoadImage`
 null and the viewer on that one photo.
 
-**Downloads and photo metadata.** `GET /api/v0/files/download` takes `stripLocation` and `stripCamera`, each `true`
+**Downloads and photo metadata.** `GET /api/v1/files/download` takes `stripLocation` and `stripCamera`, each `true`
 or `false`. Anything else is a 400. Left out, a download through `downloadToken` and a folder zip follow the
 account's `removeDownloadLocation` (on unless turned off) and `removeDownloadCamera` (off unless turned on) settings
-from `/api/v0/settings/me`. Any other request, such as a plain bearer-token `GET`, returns the stored bytes. The app
+from `/api/v1/settings/me`. Any other request, such as a plain bearer-token `GET`, returns the stored bytes. The app
 sends both parameters on every single-file download. JPEG, PNG, and WebP are stripped in place at the same length, so
 `Range` requests still work. The response header `X-Quark-Metadata-Removed` is `true` when metadata was removed and
 `false` when the type can't be stripped yet (HEIC, TIFF, RAW, video). A zip ends with `location-not-removed.txt`
@@ -565,7 +566,7 @@ thumbnails and previews, not for downloads. The **Most compatible (JPEG)** downl
 Declining calls `Errors.photoLibraryAccessDenied`. Viewers share `downloadViewedFile`, which shows `Downloaded <name>`
 unless the dialog is canceled.
 
-**Moving a selection.** **Move selected** has no route of its own. The app sends one `PUT /api/v0/files` per item.
+**Moving a selection.** **Move selected** has no route of its own. The app sends one `PUT /api/v1/files` per item.
 
 **Archives.** `DefaultArchiveLimits` in `pkg/util/fileutil/archive.go`: 100,000 entries, 10 GiB per entry, 256 GiB
 total, depth 128. Password-protected archives are refused. The extension list mirrors `file_kind.dart`.
@@ -579,12 +580,12 @@ device. Folders load as they are opened. The pane on the right is `EmbeddedFileV
 
 | Route                                        | What it does                                                  |
 | -------------------------------------------- | ------------------------------------------------------------- |
-| `GET /api/v0/files/tags`                     | Lists your tags with how many items carry each                |
-| `POST /api/v0/files/tags`                    | Creates a tag. Body `{"name": …}`                             |
-| `PATCH` and `DELETE /api/v0/files/tags/<id>` | Renames a tag, or removes it from everything                  |
-| `POST /api/v0/files/tags/apply`              | Adds and removes tags on up to 1,000 items                    |
-| `GET /api/v0/files/tags/item?relPath=<path>` | Lists your tags on one file or folder. `serial` names a drive |
-| `GET /api/v0/files/by-tag`                   | Lists the files and folders that carry every tag asked for    |
+| `GET /api/v1/files/tags`                     | Lists your tags with how many items carry each                |
+| `POST /api/v1/files/tags`                    | Creates a tag. Body `{"name": …}`                             |
+| `PATCH` and `DELETE /api/v1/files/tags/<id>` | Renames a tag, or removes it from everything                  |
+| `POST /api/v1/files/tags/apply`              | Adds and removes tags on up to 1,000 items                    |
+| `GET /api/v1/files/tags/item?relPath=<path>` | Lists your tags on one file or folder. `serial` names a drive |
+| `GET /api/v1/files/by-tag`                   | Lists the files and folders that carry every tag asked for    |
 
 **Versions.** Automatic snapshots run only for `.qdoc`, `.qsheet`, and `.qslide` (`IsVersioned` in
 `internal/versions/store.go`), whenever something replaces the file. The menu offers **Version history** for any file or
@@ -592,16 +593,16 @@ folder on the internal drive (empty serial), outside an archive. On a folder it 
 
 | Route                                            | What it does                                              |
 | ------------------------------------------------ | --------------------------------------------------------- |
-| `GET /api/v0/versions?path=<file>`               | Lists a file's versions, newest first                     |
-| `POST /api/v0/versions`                          | Snapshots the file. Body `{"path": …, "label": …}`        |
-| `GET /api/v0/versions/<id>/content?path=<file>`  | Streams one version's content                             |
-| `POST /api/v0/versions/<id>/restore?path=<file>` | Restores it. Answers `{restored, backup}`                 |
-| `DELETE /api/v0/versions/<id>?path=<file>`       | Deletes a named version. Retention removes automatic ones |
-| `GET /api/v0/versions/retention`                 | A folder's retention, and the space its versions use      |
-| `GET /api/v0/versions/retention/preview`         | What a change would remove                                |
-| `PUT /api/v0/versions/retention`                 | Saves it and queues a `version-retention` job             |
+| `GET /api/v1/versions?path=<file>`               | Lists a file's versions, newest first                     |
+| `POST /api/v1/versions`                          | Snapshots the file. Body `{"path": …, "label": …}`        |
+| `GET /api/v1/versions/<id>/content?path=<file>`  | Streams one version's content                             |
+| `POST /api/v1/versions/<id>/restore?path=<file>` | Restores it. Answers `{restored, backup}`                 |
+| `DELETE /api/v1/versions/<id>?path=<file>`       | Deletes a named version. Retention removes automatic ones |
+| `GET /api/v1/versions/retention`                 | A folder's retention, and the space its versions use      |
+| `GET /api/v1/versions/retention/preview`         | What a change would remove                                |
+| `PUT /api/v1/versions/retention`                 | Saves it and queues a `version-retention` job             |
 
-`POST /api/v0/versions` makes a named version unless `kind` says otherwise, and a named version needs a `label` of up
+`POST /api/v1/versions` makes a named version unless `kind` says otherwise, and a named version needs a `label` of up
 to 100 characters. Without one the answer is 400 `fileversionutil: invalid label`. Content identical to the newest
 version isn't copied again: the answer has `created: false`. Restore without `?path=` is 400
 `fileversionutil: invalid path`. Retention defaults to 50 automatic versions and 90 days, with at most one automatic
@@ -609,5 +610,5 @@ snapshot every 10 minutes. A folder can set 1 to 200 versions and 1 to 1825 days
 `.quark-versions/.quark-version-policy.json` beside its files. The 256 MiB cap per file is fixed. Preview refuses kinds
 without a viewer, and anything over 25 MB (`FileVersionsSheet.maxPreviewBytes`). Compare stops at 5 MB a side
 (`maxCompareBytes`). Office files are exempt from both, because the Quark reads the version itself: the
-`/api/v0/previews/*` routes take a `version` id. A video version streams with `Range` support. Stores live beside the
+`/api/v1/previews/*` routes take a `version` id. A video version streams with `Range` support. Stores live beside the
 file, so they are not a second copy.

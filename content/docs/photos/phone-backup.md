@@ -161,7 +161,7 @@ handed to the system's background uploader, which can't use the in-app remote ac
 **Matching.** Free up space and the status screens match on SHA-256, never on name or date. Restore uses the backup's
 own record on the phone that made it. On any other phone it compares capture time and size in bytes.
 
-**Endpoints.** All under `/api/v0`.
+**Endpoints.** All under `/api/v1`.
 
 | Method and path                            | What it does                                               |
 | ------------------------------------------ | ---------------------------------------------------------- |

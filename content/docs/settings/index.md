@@ -454,14 +454,14 @@ the list. **Account and data** is `/settings/account-and-data`, **Automatic upda
 admin-only.
 
 **New in v0.74.0.** Read from its source: **Connection speed**, the drawer order, autofill. The rest was checked in the
-web app. The drawer order is `drawerOrder` in `PUT /api/v0/settings/me`.
+web app. The drawer order is `drawerOrder` in `PUT /api/v1/settings/me`.
 
 **Network drive.** v0.74.0 has a WebDAV server at `/dav/` for Finder, File Explorer and Android file apps, but no screen
-for it yet. An admin turns it on with `PUT /api/v0/settings/network-drive`. It takes only a device password with a
-WebDAV scope, `dav:read` or `dav:read-write`, made at `POST /api/v0/auth/device-passwords`. `GET /api/v0/webdav/info`
+for it yet. An admin turns it on with `PUT /api/v1/settings/network-drive`. It takes only a device password with a
+WebDAV scope, `dav:read` or `dav:read-write`, made at `POST /api/v1/auth/device-passwords`. `GET /api/v1/webdav/info`
 has the address and steps. It needs HTTPS, and a file deleted there goes to Trash.
 
-**The live rows.** `GET /api/v0/settings/summary` (since v0.73.0) feeds the card and the rows in one request. Every
+**The live rows.** `GET /api/v1/settings/summary` (since v0.73.0) feeds the card and the rows in one request. Every
 signed-in account gets `healthy`, `alerts`, `diskFreeBytes` and `diskTotalBytes`. An admin also gets `pendingRequests`,
 `activeUsers`, `protectionLevel`, `updateState` and `stagedVersion`.
 
@@ -473,7 +473,7 @@ open the same section under `/settings`, and a bare `/system` or `/admin` opens 
 **Who can open a section.** `adminRoutes` in `lib/router.dart` holds People, Storage, Health, Network and Maintenance. A
 member who opens one is sent to the app they land on, with "Only an admin can open that page."
 
-**Opening app and pins.** Both are saved per account with `PUT /api/v0/users/me/landing-app`, which takes `landingApp`,
+**Opening app and pins.** Both are saved per account with `PUT /api/v1/users/me/landing-app`, which takes `landingApp`,
 `pinnedApps` or both. A field left out keeps its value; `null` clears it. Every app named has to be one the account can
 open. Whether **More apps** is open is kept on the device.
 
@@ -481,11 +481,11 @@ open. Whether **More apps** is open is kept on the device.
 equalizer, phone backup, the photo cache size and the list of kept albums are stored by the app on the device. Your
 theme, theme color, auto-refresh interval, the Docs editor's auto-save and dark page, your photo download choices, your
 Photos folders and your disabled notification types are stored on the Quark, per account, behind `GET` /
-`PUT /api/v0/settings/me`. A new account, made or approved by an admin, starts with a one-time copy of that admin's
+`PUT /api/v1/settings/me`. A new account, made or approved by an admin, starts with a one-time copy of that admin's
 theme, theme color, interval and Docs editor choices; after that it keeps its own. An account the Quark has no settings
 for yet uploads the first signed-in device's values. The household default color is stored on the Quark.
 
-**Fields of `/api/v0/settings/me`.** A `PUT` replaces the settings whole, so a field left out goes back to "never
+**Fields of `/api/v1/settings/me`.** A `PUT` replaces the settings whole, so a field left out goes back to "never
 chosen". A value out of range is a `400`.
 
 | Field                                  | Values                                                      |
@@ -507,7 +507,7 @@ The same document holds `notificationQuietHours`, `newEventReminders`, `calendar
 account.
 
 **Photo details in downloads.** The app sends the two choices as `stripLocation` and `stripCamera` on
-`GET /api/v0/files/download`. The Quark blanks the tags in the copy it sends and marks the answer
+`GET /api/v1/files/download`. The Quark blanks the tags in the copy it sends and marks the answer
 `X-Quark-Metadata-Removed: true`. The stored file is never changed. A read with a bearer token and neither parameter
 returns the file as stored.
 
@@ -515,13 +515,13 @@ returns the file as stored.
 opened originals get a separate 500 MiB. The least recently used go first, and a copy nobody has opened for a year is
 dropped. Kept albums have no limit and are never trimmed (`lib/utils/photo_disk_cache_config.dart`).
 
-**Rescan music library.** `POST /api/v0/music/rescan` (admin) answers `202` with a `music_rescan` job.
-`GET /api/v0/music/status` reports `trackCount` and, while a scan runs, `scanJobId`.
+**Rescan music library.** `POST /api/v1/music/rescan` (admin) answers `202` with a `music_rescan` job.
+`GET /api/v1/music/status` reports `trackCount` and, while a scan runs, `scanJobId`.
 
 **API Explorer.** Its list of routes ships inside the app (`lib/generated/api_explorer_registry.g.dart`). It is
 generated from the OpenAPI document plus the `/// api:` tags on the app's services. Requests go out as the signed-in
 account: the bearer token in the apps, the session cookie on the web. Anything but a `GET` asks to confirm. A response
-is cut off at 64 KiB or 10 seconds and marked truncated, so a download or `/api/v0/events` can't hang the page. It adds
+is cut off at 64 KiB or 10 seconds and marked truncated, so a download or `/api/v1/events` can't hang the page. It adds
 no access: a member gets a member's `403`s.
 
 **Names tried when adding a Quark.** A name ending in `.local`, `.lan`, `.home` or `.localdomain`, or with no dot at
@@ -529,42 +529,42 @@ all, is stripped to its base and also tried as `<base>.local`, `<base>.lan` and 
 that stack the suffixes, like `quark.local.lan`. An IPv4 or IPv6 address, `localhost`, and any other dotted name are
 tried as typed only.
 
-**Password change.** `PUT /api/v0/auth/password` re-checks the current auth key, then swaps in the new one. In the same
+**Password change.** `PUT /api/v1/auth/password` re-checks the current auth key, then swaps in the new one. In the same
 transaction it re-wraps the account's chat identity and vault key under the new password, and signs out every other
 session of the account. The session that made the change stays signed in. This has been the behavior since v0.53.0.
 
-**Beta features.** `GET /api/v0/settings/features` lists the registered beta flags; `PUT /api/v0/settings/features/:key`
+**Beta features.** `GET /api/v1/settings/features` lists the registered beta flags; `PUT /api/v1/settings/features/:key`
 flips one (admin only). In v0.72.0 the registry is empty, so **Beta features** is hidden.
 
-**Delete account and reset.** Both are `DELETE /api/v0/auth/account`, with the password's auth key in the JSON body,
+**Delete account and reset.** Both are `DELETE /api/v1/auth/account`, with the password's auth key in the JSON body,
 never the URL. Delete account sends `account=true` and nothing else. Reset sends `database`, `files` and `devices`
 (admin only; a request selecting none is a `400`). The vault tables reference the account with `ON DELETE CASCADE`, so
 deleting an account deletes its vault; a `database` reset drops and re-creates the whole database, every vault
 included. `devices=true` reaches only the Quark data directory on drives attached at the time. A reset holds the
 database write lock while it runs, then every Quark instance on that install restarts within a few seconds.
 
-**SSH.** Keys are managed under `/api/v0/ssh/*`. The login user is always `quark`, and root can't sign in over SSH.
+**SSH.** Keys are managed under `/api/v1/ssh/*`. The login user is always `quark`, and root can't sign in over SSH.
 [SSH Access](/docs/settings/ssh) has the commands.
 
 **Other endpoints.**
 
 | What                             | Endpoint                                                                  |
 | -------------------------------- | ------------------------------------------------------------------------- |
-| Your settings                    | `GET` / `PUT /api/v0/settings/me`                                         |
-| Household default color (admin)  | `PUT /api/v0/settings/theme-color`                                        |
-| Settings readable before sign-in | `GET /api/v0/settings/public`                                             |
-| Sessions                         | `GET /api/v0/auth/sessions`, `DELETE /api/v0/auth/sessions[/:id]`         |
-| Connected devices                | `GET /api/v0/devices`, `DELETE /api/v0/devices/:id` (admin)               |
-| Remote access                    | `GET` / `POST` / `DELETE /api/v0/settings/remote-access` (changes: admin) |
-| Custom domain (admin)            | `GET` / `PUT` / `DELETE /api/v0/settings/custom-domain`                   |
-| Quark ID                         | `GET /api/v0/identity`                                                    |
-| Two-factor authentication        | `GET /api/v0/auth/totp`, `POST /api/v0/auth/totp/{setup,verify,disable}`  |
-| Device name (admin)              | `GET` / `PUT /api/v0/hostname`                                            |
-| Installed version                | `GET /api/v0/version`                                                     |
-| Restart Quark (admin)            | `GET` / `POST /api/v0/admin/restart`                                      |
-| Software Bill of Materials       | `GET /api/v0/sbom`                                                        |
+| Your settings                    | `GET` / `PUT /api/v1/settings/me`                                         |
+| Household default color (admin)  | `PUT /api/v1/settings/theme-color`                                        |
+| Settings readable before sign-in | `GET /api/v1/settings/public`                                             |
+| Sessions                         | `GET /api/v1/auth/sessions`, `DELETE /api/v1/auth/sessions[/:id]`         |
+| Connected devices                | `GET /api/v1/devices`, `DELETE /api/v1/devices/:id` (admin)               |
+| Remote access                    | `GET` / `POST` / `DELETE /api/v1/settings/remote-access` (changes: admin) |
+| Custom domain (admin)            | `GET` / `PUT` / `DELETE /api/v1/settings/custom-domain`                   |
+| Quark ID                         | `GET /api/v1/identity`                                                    |
+| Two-factor authentication        | `GET /api/v1/auth/totp`, `POST /api/v1/auth/totp/{setup,verify,disable}`  |
+| Device name (admin)              | `GET` / `PUT /api/v1/hostname`                                            |
+| Installed version                | `GET /api/v1/version`                                                     |
+| Restart Quark (admin)            | `GET` / `POST /api/v1/admin/restart`                                      |
+| Software Bill of Materials       | `GET /api/v1/sbom`                                                        |
 
-`GET /api/v0/admin/restart` answers `{"available":bool,"reason":""|"not_supervised"}`. `POST` answers `200`, and the
+`GET /api/v1/admin/restart` answers `{"available":bool,"reason":""|"not_supervised"}`. `POST` answers `200`, and the
 process exits about two seconds later for its supervisor to start it again. It answers `409` when nothing would start
 Quark again, or when a restart is already under way. A container only offers a restart with a restart policy and
 `QUARK_RESTART_SUPERVISED=1`. See

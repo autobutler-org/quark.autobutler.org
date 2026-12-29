@@ -136,7 +136,7 @@ off. After a failed check, scheduled checks wait 24 hours, then 48, then 96, the
 the release to GitHub Releases (`docs/release.md`). The notes are GitHub's generated "What's Changed" list. `docs:`
 and `test:` commits are left out (`.goreleaser.yaml`).
 
-**API.** Paths are relative to `/api/v0`. All need a signed-in user.
+**API.** Paths are relative to `/api/v1`. All need a signed-in user.
 
 - `GET /version` returns `semver`, `gitCommit`, `goVersion`, `buildDate`, `multiInstance` and `updatesDisabled`. A
   development build sends `"NOSEMVER"` as `semver`. A release stamps only the version, so it sends
@@ -153,7 +153,7 @@ and `test:` commits are left out (`.goreleaser.yaml`).
   `state` in `GET /updates/status` is `up_to_date`, or `rolled_back` if the new version did not start properly.
 
 ```bash
-curl -s http://<your-quark>/api/v0/version -H "Authorization: Bearer $TOKEN"
+curl -s http://<your-quark>/api/v1/version -H "Authorization: Bearer $TOKEN"
 ```
 
 **On the box.** On a release, `quark version` prints just the number, such as `0.73.0`. `@commit` and the build date

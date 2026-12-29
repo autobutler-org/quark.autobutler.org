@@ -420,20 +420,20 @@ go to `/read/…`, and `.m4b` to `/listen/…`. A PDF stays at `/view/…`. See 
 
 **Document viewer.** `documentViewerExtensions` in `lib/utils/document_viewer_files.dart` is `.docx`, `.docm`,
 `.odt`, and `.rtf`. All four map to `FileKind.docx`. `DocumentViewerPage` reads
-`GET /api/v0/previews/document?filePath=`, which streams the document as NDJSON, one block per line: a `meta` line,
+`GET /api/v1/previews/document?filePath=`, which streams the document as NDJSON, one block per line: a `meta` line,
 then headings, paragraphs, list items, tables, images, page breaks, and omitted markers, then an `end` line with
 counts, warnings, and `truncated` when a limit stopped it early. A stream with no `end` line was cut off by a server
-error. Pictures come from `GET /api/v0/previews/part`. Nothing in the document is executed or fetched. **Open as
-Quark doc** calls `POST /api/v0/files/convert/document?filePath=`, which writes the `.qdoc` and answers with its
+error. Pictures come from `GET /api/v1/previews/part`. Nothing in the document is executed or fetched. **Open as
+Quark doc** calls `POST /api/v1/files/convert/document?filePath=`, which writes the `.qdoc` and answers with its
 `path` and any `warnings`, such as `1 table flattened to text`. A `.qdoc` of that name already there is a 409 unless
 `overwrite` is asked for.
 
-**Presentation and workbook viewers.** `GET /api/v0/previews/slides` and `GET /api/v0/previews/sheet` convert the file
-to `.qslide` or `.qsheet` JSON and store nothing. **Open as Quark slides** calls `POST /api/v0/files/import/pptx`, and
-**Open as Quark sheet** calls `POST /api/v0/files/convert/xlsx`. Both buttons are hidden when the account doesn't have
+**Presentation and workbook viewers.** `GET /api/v1/previews/slides` and `GET /api/v1/previews/sheet` convert the file
+to `.qslide` or `.qsheet` JSON and store nothing. **Open as Quark slides** calls `POST /api/v1/files/import/pptx`, and
+**Open as Quark sheet** calls `POST /api/v1/files/convert/xlsx`. Both buttons are hidden when the account doesn't have
 Slides or Sheets.
 
-**Document properties.** `GET /api/v0/previews/properties?filePath=` reads only the file's metadata entry, for the
+**Document properties.** `GET /api/v1/previews/properties?filePath=` reads only the file's metadata entry, for the
 extensions in `lib/utils/document_properties_files.dart`. The viewers replace the saved counts with their own, and the
 sheet then says "Counts from this preview." Markdown counts are worked out in the app, with no request.
 
@@ -463,7 +463,7 @@ parts it reaches are decompressed, and those decompressed bytes are held to the 
 (`parseQuarkModel` in `packages/quark_widgets`). The stats strip is `model_viewer_stats.dart`, with the beds in
 `models/quark_print_bed.dart` and the units in `models/quark_model_unit.dart`. A unit choice multiplies the numbers
 only for the bed check. Thumbnails for `.stl`, `.obj`, and `.ply` are rendered by the app
-(`lib/utils/client_thumbnail_config.dart`) and stored with `PUT /api/v0/thumbnails/<path>`, the same route an
+(`lib/utils/client_thumbnail_config.dart`) and stored with `PUT /api/v1/thumbnails/<path>`, the same route an
 app uses for a HEIC the Quark can't decode.
 
 **Code viewer.** `CodeViewerConfig.pageBytes` is 256 KB.
@@ -472,7 +472,7 @@ app uses for a HEIC the Quark can't decode.
 `.nrw`, `.arw`, `.srf`, `.sr2`, `.orf`, `.rw2`, `.pef`, `.dng`, `.raf`, `.rwl`, `.x3f`, `.3fr`, `.iiq`, `.erf`,
 `.mrw`, `.srw`, `.kdc`, `.dcr`, and `.mos`. `serverConvertedImageExtensions` (TIFF, BMP, AVIF, JPEG XL, and every RAW)
 are asked for with `?format=jpeg`. A RAW is served from the JPEG preview embedded in it. `heicImageExtensions` are shown
-from the screen-sized preview the Quark makes with libheif, `GET /api/v0/thumbnails/<path>?size=preview`. It is a 404 with
+from the screen-sized preview the Quark makes with libheif, `GET /api/v1/thumbnails/<path>?size=preview`. It is a 404 with
 `"clientRender": true` when the Quark can't decode the file and no app has uploaded one. `format=jpeg` on a HEIC returns
 the HEIC. A JPEG XL is decoded up to 24 megapixels and 64 MiB. HEIC, JPEG XL, and HDR were checked against quark v0.72.0.
 G-code (`.gcode`, `.gco`, `.g`) opens `/gcode/…`.
@@ -480,16 +480,16 @@ G-code (`.gcode`, `.gco`, `.g`) opens `/gcode/…`.
 `FileKind.image` only, so SVG does not step.
 
 **Video.** Keys are handled in `lib/widgets/video_viewer/video_surface_with_controls.dart` (`_handleKey`, a
-10-second `_skip`). The `/api/v0/videos/*` routes answer 422 with a `reason` of `unsupported_format`, `damaged`,
+10-second `_skip`). The `/api/v1/videos/*` routes answer 422 with a `reason` of `unsupported_format`, `damaged`,
 `fragmented`, or `cannot_trim`, which the app turns into the sentences in `lib/utils/error_text.dart`. Resume and
-watched state are `GET` and `PUT /api/v0/playback`, and `PUT /api/v0/playback/watched`. Each entry of
-`GET /api/v0/videos/transcode/formats` may carry `drops`, `dropWarning`, and `keptSummary`, which name what that
+watched state are `GET` and `PUT /api/v1/playback`, and `PUT /api/v1/playback/watched`. Each entry of
+`GET /api/v1/videos/transcode/formats` may carry `drops`, `dropWarning`, and `keptSummary`, which name what that
 container would lose: subtitles, extra audio or video tracks, chapters, timecode, rotation, or file details. Checked
 against quark v0.72.0.
 
 **Audio.** The waveform is at most 1024 peaks, measured by the app and stored with
-`PUT /api/v0/thumbnails/<path>`, then read with `?size=peaks`. The Quark decodes no audio. A WAV is measured up to
+`PUT /api/v1/thumbnails/<path>`, then read with `?size=peaks`. The Quark decodes no audio. A WAV is measured up to
 200 MiB, and an `.m4a` or `.opus` up to 32 MiB (15 minutes in a browser) with the device's own decoder. The Linux app
 measures WAV only. Someone who can't write the file sees a waveform but doesn't store one. **Trim…** queues the same
-`POST /api/v0/videos/trim` job as a video. `.m4a`, `.m4b`, and `.wav` keep their extension, and a WAV is cut by its
+`POST /api/v1/videos/trim` job as a video. `.m4a`, `.m4b`, and `.wav` keep their extension, and a WAV is cut by its
 samples. Checked against quark v0.72.0.

@@ -311,18 +311,18 @@ size limits above.
 - **Auto-save.** A fixed 2-second debounce after each change, with no off switch.
 - **Narrow screens.** Below 600 pixels wide, both toolbars become one row under the grid that scrolls sideways, shown
   only while a cell is selected (`lib/widgets/spreadsheet_editor/sheet_tab_view.dart`).
-- **Excel export.** `GET /api/v0/files/export/xlsx` streams the `.qsheet` back as an `.xlsx`, one worksheet per tab.
+- **Excel export.** `GET /api/v1/files/export/xlsx` streams the `.qsheet` back as an `.xlsx`, one worksheet per tab.
   Formulas are written as their text, because the server has no formula engine to supply the cached results Excel
   expects. It only reads; nothing is written beside the sheet.
 - **Excel viewer.** The read-only viewer is at `/workbook/` followed by the path. It draws what
-  `GET /api/v0/previews/sheet` returns, which is stored nowhere. **Open as Quark sheet** is hidden when the account
+  `GET /api/v1/previews/sheet` returns, which is stored nowhere. **Open as Quark sheet** is hidden when the account
   doesn't have Sheets.
-- **Excel import.** `POST /api/v0/files/convert/xlsx` writes a sibling `.qsheet` and leaves the workbook alone. It
+- **Excel import.** `POST /api/v1/files/convert/xlsx` writes a sibling `.qsheet` and leaves the workbook alone. It
   answers 409 when a `.qsheet` of that name exists and `overwrite` was not set. With `overwrite` on the internal drive,
   the old sheet is saved to its version history first. The limits are in `pkg/util/xlsxutil`: 64 sheets, 100,000 rows,
   16,384 columns and 1,000,000 cells.
 - **CSV import.** Parsed on the device and uploaded as a `.qsheet` with overwrite on, which is why it replaces without
   asking.
-- **Content search.** The list page calls `GET /api/v0/files/search/content` about 400 ms after typing stops, and shows
+- **Content search.** The list page calls `GET /api/v1/files/search/content` about 400 ms after typing stops, and shows
   only the `.qsheet` and `.qdoc` hits. For a `.qsheet` the index holds the tab names and every cell's text, formulas
   included, so searching `SUM` finds sheets that use it. See [Docs](/docs/docs#nerd-notes) for the rest of the search.

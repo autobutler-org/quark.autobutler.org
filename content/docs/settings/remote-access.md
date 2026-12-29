@@ -148,7 +148,7 @@ use their own bridge.
 None of this happens while remote access is off.
 
 **Phones.** A signed-in app on iOS or Android that reaches the Quark at home and has no saved pairing calls
-`POST /api/v0/settings/remote-access/devices`. That returns a single-use key for the phone and the Quark's private
+`POST /api/v1/settings/remote-access/devices`. That returns a single-use key for the phone and the Quark's private
 address. The app keeps them in platform secure storage and starts its own embedded node, with an on-device proxy in
 front of the Quark (`lib/controllers/connection_controller.dart`, `lib/services/device_pairing_store.dart`). The app
 probes the home address first and the remote address second. The remote address is never shown on screen. The web app
@@ -161,17 +161,17 @@ connection isn't running, whose key the Quark rejected, or that was made before 
 and pairs again in the same check. Signing out forgets the phone's node and pairing for that Quark, so the next person
 to sign in doesn't inherit them.
 
-`POST /api/v0/settings/remote-access/devices` answers `409` when remote access is off or the Quark has no household to
+`POST /api/v1/settings/remote-access/devices` answers `409` when remote access is off or the Quark has no household to
 add to, `503` while the Quark is still connecting, and `429` when one account asks for too many keys: three at once,
 then one every 30 minutes (`PairDeviceBurst` and `PairDeviceRate` in `internal/settings/remote.go`).
 
-**API.** `GET /api/v0/settings/remote-access` returns `enabled`, `connected`, and `needsSetup`, plus `remoteUrl` once
+**API.** `GET /api/v1/settings/remote-access` returns `enabled`, `connected`, and `needsSetup`, plus `remoteUrl` once
 connected. `POST` turns it on and `DELETE` turns it off; both are admin only
 (`internal/settings`). Turning it off signs the networking service out and keeps its machine key, so turning it on
 again rejoins as the same node. A failure reason goes to the Quark's log, never to the screen. The app shows
 `Errors.remoteAccessFailing` instead.
 
-`GET /api/v0/settings/remote-access/paths` is an admin-only debugging aid. For each device it says whether traffic goes
+`GET /api/v1/settings/remote-access/paths` is an admin-only debugging aid. For each device it says whether traffic goes
 `direct` or through a `relay`, with byte counts and the last handshake, and it reports the Quark's last network check.
 `?refresh=true` runs a new check first. Nothing in the app shows it. See `docs/remote-access-path.md` in the Quark
 repository.
