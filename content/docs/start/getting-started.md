@@ -14,7 +14,12 @@ won't need a terminal.
 ## How to use it
 
 1. Plug Quark into power and into your router, then wait a minute.
-2. On a phone or computer on your home WiFi, open a browser and go to **quark.local**.
+2. On a phone or computer on your home WiFi, open a browser and go to
+   **[`https://quark.local`](https://quark.local)**.
+
+   > **Note:** You will have to proceed even though it says unsafe.
+   > [Here is why](#your-browser-warns-you-the-connection-is-not-private).
+
 3. Agree to the terms, create your owner account, and save your recovery phrase.
 4. Pick a theme. You land in **Files**, ready to upload.
 
@@ -41,10 +46,11 @@ Steps:
 1. Plug Quark into power and into your router.
 2. Attach any extra storage you want Quark to manage.
 3. Wait a minute for it to come up.
-4. On a phone or computer already on that home WiFi, open a browser and go to **`https://quark.local`**. If that
-   doesn't open, [Connecting](/docs/start/connecting#finding-your-quark) lists the other addresses to try.
-5. Your browser warns you that the connection is not private. That is expected, and
-   [explained below](#your-browser-warns-you-the-connection-is-not-private). Continue past it.
+4. On a phone or computer already on that home WiFi, open a browser and go to
+   **[`https://quark.local`](https://quark.local)**. If that doesn't open,
+   [Connecting](/docs/start/connecting#finding-your-quark) lists the other addresses to try.
+5. Your browser warns you that the connection is not private. You will have to proceed even though it says unsafe. That
+   is expected, and [explained below](#your-browser-warns-you-the-connection-is-not-private).
 6. Read the terms. They are the first screen. The page opens with a plain-language summary: "Your files stay on your
    Quark", "Keep your own backup", and "It's for your household". The full terms follow, and they are what you accept.
    Click **I Agree**.
@@ -95,7 +101,7 @@ The warning comes back on a new browser or device, and about once a year when Qu
 ## Accessing Quark day to day
 
 1. Open a browser on a device on your home WiFi.
-2. Go to **`https://quark.local`** (or your Quark's own name).
+2. Go to **[`https://quark.local`](https://quark.local)** (or your Quark's own name).
 3. Sign in with your username and password.
 
 > **Tip:** Bookmark the address so you don't have to type it every time.

@@ -71,7 +71,9 @@ export const masthead = {
     { label: "Source", href: repoUrl },
     { label: "AutoButler", href: orgSiteUrl },
   ] as readonly Link[],
-  /** Rendered apart from the other links, as the one solid button in the bar. */
+  /** For someone whose Quark just arrived. Colored apart from the waitlist button. */
+  setup: { label: "Setting Up First Time", href: "/docs/start/getting-started" } as Link,
+  /** Rendered apart from the other links, as a solid button in the bar. */
   cta: { label: "Join the waitlist", href: "/signup" } as Link,
   themeToggle: {
     groupLabel: "Color theme",

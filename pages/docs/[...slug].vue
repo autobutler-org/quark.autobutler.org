@@ -177,6 +177,10 @@ useHead({
   color: var(--color-text-strong);
 }
 
+.prose :deep(li > blockquote) {
+  margin-top: 0.75rem;
+}
+
 .prose :deep(blockquote p:last-child) {
   margin-bottom: 0;
 }
