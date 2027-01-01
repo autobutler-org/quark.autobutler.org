@@ -68,11 +68,15 @@ export default defineNuxtConfig({
           content: definition,
         },
         { property: "og:url", content: "https://quark.autobutler.org" },
-        { property: "og:image", content: "https://quark.autobutler.org/quark.png" },
-        { property: "og:image:width", content: "912" },
-        { property: "og:image:height", content: "912" },
-        { property: "og:image:alt", content: "The Quark logo" },
-        { name: "twitter:card", content: "summary" },
+        { property: "og:image", content: "https://quark.autobutler.org/og-card.png" },
+        { property: "og:image:width", content: "1200" },
+        { property: "og:image:height", content: "630" },
+        {
+          property: "og:image:alt",
+          content:
+            "Quark: Your family home base — floating Photos, Files, Books, Calendar, and Music screens on a warm studio canvas",
+        },
+        { name: "twitter:card", content: "summary_large_image" },
         {
           name: "twitter:title",
           content: "Quark: Your Family Home Base, a Private Home Cloud",
@@ -81,9 +85,9 @@ export default defineNuxtConfig({
           name: "twitter:description",
           content: definition,
         },
-        { name: "twitter:image", content: "https://quark.autobutler.org/quark.png" },
-        { name: "theme-color", content: "#f7f6f3", media: "(prefers-color-scheme: light)" },
-        { name: "theme-color", content: "#161615", media: "(prefers-color-scheme: dark)" },
+        { name: "twitter:image", content: "https://quark.autobutler.org/og-card.png" },
+        { name: "theme-color", content: "#f9f6ef", media: "(prefers-color-scheme: light)" },
+        { name: "theme-color", content: "#151412", media: "(prefers-color-scheme: dark)" },
       ],
       link: [
         { rel: "icon", href: "/favicon.ico", sizes: "any" },
@@ -91,6 +95,12 @@ export default defineNuxtConfig({
         { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
         { rel: "icon", type: "image/png", sizes: "192x192", href: "/icon-192.png" },
         { rel: "icon", type: "image/png", sizes: "512x512", href: "/icon-512.png" },
+      ],
+      script: [
+        {
+          innerHTML:
+            'try{var t=localStorage.getItem("quark-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}',
+        },
       ],
     },
   },

@@ -169,9 +169,11 @@ useHead({
 
 .prose :deep(blockquote) {
   margin: 0 0 1.5rem;
-  padding: 1rem 1.25rem;
-  border-radius: var(--radius-md);
+  padding: 1.1rem 1.35rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
   background: var(--pastel-blue);
+  box-shadow: var(--shadow-tile);
   color: var(--color-text-strong);
 }
 
@@ -237,10 +239,11 @@ useHead({
 
 .prose :deep(pre) {
   margin: 0 0 1.5rem;
-  padding: 1.1rem 1.25rem;
+  padding: 1.15rem 1.35rem;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   background: var(--color-surface);
+  box-shadow: var(--shadow-card);
   font-size: 0.875rem;
   line-height: 1.65;
   overflow-x: auto;
@@ -252,9 +255,13 @@ useHead({
   font-size: inherit;
 }
 
-/* Shiki emits both themes as variables; pick the one matching the page. */
+/* Shiki emits both themes as variables; follow both manual toggle and OS preference. */
+:global(:root[data-theme="dark"]) .prose :deep(pre span) {
+  color: var(--shiki-dark);
+}
+
 @media (prefers-color-scheme: dark) {
-  .prose :deep(pre span) {
+  :global(:root:not([data-theme="light"])) .prose :deep(pre span) {
     color: var(--shiki-dark);
   }
 }
@@ -266,6 +273,7 @@ useHead({
   margin: 2rem 0;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-window);
 }
 
 @media (max-width: 860px) {

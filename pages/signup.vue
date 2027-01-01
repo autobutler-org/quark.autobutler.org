@@ -59,9 +59,12 @@ h1 {
 }
 
 .launch {
-  margin: 2.5rem 0 0;
-  padding-top: 1.75rem;
-  border-top: 1px solid var(--color-border-strong);
+  margin: 2rem 0 0;
+  padding: 1.5rem 1.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
 }
 
 .launch p {

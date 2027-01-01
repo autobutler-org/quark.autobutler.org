@@ -17,18 +17,25 @@ withDefaults(defineProps<{ link: Link; variant?: "primary" | "secondary" }>(), {
   justify-content: center;
   gap: 0.5rem;
   min-height: 3rem;
-  padding: 0 1.5rem;
+  padding: 0 1.6rem;
   box-sizing: border-box;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-pill);
   border: 1px solid transparent;
   font-size: var(--text-body);
   font-weight: 500;
   letter-spacing: -0.005em;
   text-decoration: none;
+  box-shadow: var(--shadow-tile);
   transition:
     background-color var(--duration-fast) ease,
     border-color var(--duration-fast) ease,
-    transform var(--duration-fast) var(--ease-out);
+    box-shadow var(--duration-float) var(--ease-float),
+    transform var(--duration-float) var(--ease-float);
+}
+
+.btn:hover {
+  transform: var(--lift-sm);
+  box-shadow: var(--shadow-card-hover);
 }
 
 .btn:active {
@@ -67,6 +74,12 @@ withDefaults(defineProps<{ link: Link; variant?: "primary" | "secondary" }>(), {
 @media (max-width: 640px) {
   .btn {
     width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn:hover {
+    transform: none;
   }
 }
 </style>

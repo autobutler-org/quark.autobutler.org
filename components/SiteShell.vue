@@ -23,7 +23,6 @@ import { skipLink } from "~/data/copy";
   width: 100%;
   min-height: 100vh;
   overflow-x: clip;
-  background: var(--color-canvas);
   color: var(--color-text);
 }
 

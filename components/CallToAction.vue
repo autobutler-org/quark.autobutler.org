@@ -10,6 +10,7 @@ import { callToAction } from "~/data/copy";
       :eyebrow="callToAction.eyebrow"
       :heading="callToAction.heading"
       :lede="callToAction.body"
+      accent="home"
     />
     <div class="actions">
       <ActionButton :link="callToAction.action" />
