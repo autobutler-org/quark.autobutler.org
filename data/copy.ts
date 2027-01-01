@@ -884,6 +884,7 @@ export const footer = {
   links: [
     { label: "Docs", href: "/docs" },
     { label: "Support", href: "/support" },
+    { label: "Privacy", href: "/privacy" },
     { label: "About", href: "/about" },
     { label: "GitHub", href: repoUrl },
     { label: "Contributing", href: `${repoUrl}/blob/main/CONTRIBUTING.md` },

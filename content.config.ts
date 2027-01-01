@@ -15,5 +15,9 @@ export default defineContentConfig({
         modified: z.string().optional(),
       }),
     }),
+    legal: defineCollection({
+      source: "legal/**",
+      type: "page",
+    }),
   },
 });
