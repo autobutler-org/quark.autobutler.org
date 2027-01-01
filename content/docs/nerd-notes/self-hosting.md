@@ -71,13 +71,60 @@ files on a release page are the Linux desktop app, not the server. v0.72.0 publi
 ### A Quark device
 
 A Quark device runs a NixOS image that holds the system, PostgreSQL and Quark together. Each release builds it for two
-boards: the ODROID-N2 (and N2+) and the Raspberry Pi 4. The Armbian images are gone, and so are the ODROID-M1S and
-ODROID-C4 images, which v0.71.1 was the last release to build. Each board also has a desktop image, which shows Quark on
-an attached screen.
+boards: the ODROID-N2 (and N2+) (`odroidn2`) and the Raspberry Pi 4 (`rpi4b`). The Armbian images are gone, and so are
+the ODROID-M1S and ODROID-C4 images, which v0.71.1 was the last release to build. Each board also has a desktop image,
+which shows Quark on an attached screen.
 
 Updates replace the whole system at once, are signed, and roll back if the new one does not start. An admin turns them
 on in Settings. They come from `quark.releases.autobutler.org`, which is on an outside CDN. The desktop images do not
 get these updates yet. [Versions](/docs/settings/versions#nerd-notes) has the details.
+
+#### Flashing a board image
+
+NixOS board images are not attached to GitHub Releases. Download the image and its checksum from the release CDN:
+
+```bash
+TAG=v0.80.0
+BOARD=odroidn2   # or rpi4b
+
+mkdir -p "quark-nixos-${TAG}" && cd "quark-nixos-${TAG}"
+curl -fSL -O "https://quark.releases.autobutler.org/quark/${TAG}/${BOARD}/quark-nixos-${BOARD}.img.xz.sha256"
+curl -fSL -O "https://quark.releases.autobutler.org/quark/${TAG}/${BOARD}/quark-nixos-${BOARD}.img.xz"
+sha256sum -c "quark-nixos-${BOARD}.img.xz.sha256"
+```
+
+Confirm `sha256sum` prints `OK`, then write the decompressed image to the **whole block device** (for example `/dev/sda`
+or `/dev/mmcblk0`, never a partition like `/dev/sda1`):
+
+```bash
+lsblk -o NAME,SIZE,FSTYPE,LABEL,MODEL,TRAN,MOUNTPOINT
+udisksctl unmount -b /dev/sdX1 2>/dev/null || true
+udisksctl unmount -b /dev/sdX2 2>/dev/null || true
+
+xz -dc "quark-nixos-${BOARD}.img.xz" \
+  | sudo dd of=/dev/sdX bs=4M conv=fsync status=progress
+sync
+udisksctl unmount -b /dev/sdX1 2>/dev/null || true
+udisksctl unmount -b /dev/sdX2 2>/dev/null || true
+```
+
+#### Booting and connecting (ODROID-N2 / N2+ and Raspberry Pi 4)
+
+- **ODROID-N2 / N2+ boot switch:** Seat the eMMC module firmly until it clicks (or insert a microSD card with no eMMC
+  attached) and set the slide switch next to the eMMC module to **`MMC`** (pushed right, toward the eMMC — not `SPI`).
+  Leaving the switch on **`SPI`** boots Petitboot instead; Petitboot grabs a DHCP lease and answers pings, while
+  refusing TCP ports `22`, `80`, and `443` and ignoring `/boot/extlinux/extlinux.conf`.
+- **First-boot time and diagnostics:** Wait 1–2 minutes while NixOS expands the root partition, initializes PostgreSQL,
+  and generates its self-signed certificate. On the ODROID-N2/N2+, a blinking blue heartbeat LED means Linux has booted,
+  and an attached HDMI monitor shows live kernel and systemd logs (`console=tty0`). A solid red LED with no blue LED
+  while the board answers `ping` and times out (`filtered`) on all TCP ports means U-Boot failed to read storage and
+  fell back to PXE/DHCP — use `v0.80.0` or later for Hardkernel red-PCB Kingston eMMC modules.
+- **HTTPS-only on port 443:** Unlike the container (`:8080`), the appliance image serves **HTTPS on port `443` only**
+  (port `80` is closed by the firewall). Open `https://quark.local` (or `https://<LAN-IP>` from your router's DHCP
+  leases), accept the self-signed certificate warning, and create your owner account.
+- **SSH is off by default:** There is no default SSH password and no root login. After finishing first-run setup, turn
+  SSH on and add your public key under **Settings → Network → SSH access**, then sign in as `quark@quark.local`. See
+  [SSH Access](/docs/settings/ssh).
 
 ### A Linux machine
 

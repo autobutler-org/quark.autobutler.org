@@ -26,7 +26,8 @@ The rest of this page walks through each step, then shows you around.
 
 What you need:
 
-- Your Quark device (or a supported box you've installed Quark on)
+- Your Quark device (or a supported ODROID-N2/N2+ or Raspberry Pi 4 you've
+  [flashed with a Quark image](/docs/nerd-notes/self-hosting#a-quark-device))
 - A free ethernet port on your home router (preferred) or WiFi if your setup uses that
 - A phone or computer on the same home network
 
