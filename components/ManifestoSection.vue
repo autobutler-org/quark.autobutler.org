@@ -6,7 +6,7 @@ import { manifesto } from "~/data/copy";
 <template>
   <section class="manifesto">
     <div class="aside">
-      <SectionIntro :eyebrow="manifesto.eyebrow" :heading="manifesto.heading" />
+      <SectionIntro :eyebrow="manifesto.eyebrow" :heading="manifesto.heading" accent="home" />
     </div>
     <div class="body reveal">
       <p v-for="paragraph in manifesto.paragraphs" :key="paragraph">
@@ -53,10 +53,12 @@ import { manifesto } from "~/data/copy";
 }
 
 .body .pull {
-  margin: 2.5rem 0;
-  padding: 1.75rem 0;
-  border-top: 1px solid var(--color-border-strong);
-  border-bottom: 1px solid var(--color-border-strong);
+  margin: 2.25rem 0;
+  padding: 1.75rem 2rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
   font-family: var(--font-serif);
   font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);
   font-style: italic;

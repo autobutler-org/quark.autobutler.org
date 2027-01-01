@@ -25,6 +25,7 @@ import { footer, hero, masthead } from "~/data/copy";
 <style scoped>
 .footer {
   border-top: 1px solid var(--color-border);
+  background: var(--color-surface-elevated);
 }
 
 .inner {

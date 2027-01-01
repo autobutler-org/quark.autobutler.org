@@ -165,7 +165,11 @@ a:hover {
 
 dl {
   margin: 0;
-  border-top: 1px solid var(--color-text-strong);
+  padding: 0.5rem 1.5rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
 }
 
 .fact {
@@ -174,8 +178,12 @@ dl {
   align-items: center;
   gap: 0.25rem 1.5rem;
   min-height: 2.75rem;
-  padding: 0.5rem 0;
-  border-bottom: 1px solid var(--color-border-strong);
+  padding: 0.65rem 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.fact:last-child {
+  border-bottom: none;
 }
 
 dt {

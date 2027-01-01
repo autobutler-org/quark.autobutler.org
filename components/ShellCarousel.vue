@@ -36,7 +36,11 @@ function onScroll() {
 <template>
   <section class="gallery" aria-roledescription="carousel" :aria-label="shellGallery.heading">
     <div class="head">
-      <SectionIntro :eyebrow="shellGallery.eyebrow" :heading="shellGallery.heading" />
+      <SectionIntro
+        :eyebrow="shellGallery.eyebrow"
+        :heading="shellGallery.heading"
+        accent="books"
+      />
       <div class="controls">
         <span class="count" aria-live="polite">
           {{ String(current + 1).padStart(2, "0") }} / {{ shellGallery.slides.length }}
@@ -106,7 +110,8 @@ function onScroll() {
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
-  border-radius: var(--radius-lg);
+  padding: 0.5rem 0 1.75rem;
+  border-radius: var(--radius-xl);
 }
 
 .track::-webkit-scrollbar {
@@ -120,6 +125,8 @@ function onScroll() {
 .slide {
   flex: 0 0 100%;
   margin: 0;
+  padding: 0 0.25rem;
+  box-sizing: border-box;
   scroll-snap-align: start;
 }
 
@@ -127,8 +134,9 @@ function onScroll() {
   overflow: hidden;
   aspect-ratio: 16 / 9;
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-xl);
   background: var(--color-surface-sunken);
+  box-shadow: var(--shadow-window);
 }
 
 .frame img {
@@ -139,7 +147,7 @@ function onScroll() {
 }
 
 figcaption {
-  padding-top: 1rem;
+  padding-top: 1.1rem;
   font-family: var(--font-serif);
   font-size: 1.05rem;
   font-style: italic;
@@ -164,19 +172,23 @@ figcaption {
 button {
   width: 2.75rem;
   height: 2.75rem;
-  border: 1px solid var(--color-border-strong);
-  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
   background: var(--color-surface);
   color: var(--color-text-strong);
   font-size: 1.05rem;
+  box-shadow: var(--shadow-tile);
   cursor: pointer;
   transition:
     border-color var(--duration-fast) ease,
-    transform var(--duration-fast) var(--ease-out);
+    box-shadow var(--duration-float) var(--ease-float),
+    transform var(--duration-float) var(--ease-float);
 }
 
 button:hover:not(:disabled) {
-  border-color: var(--color-text-muted);
+  border-color: var(--color-border-strong);
+  box-shadow: var(--shadow-card);
+  transform: var(--lift-sm);
 }
 
 button:active:not(:disabled) {
@@ -186,5 +198,11 @@ button:active:not(:disabled) {
 button:disabled {
   opacity: 0.4;
   cursor: default;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button:hover:not(:disabled) {
+    transform: none;
+  }
 }
 </style>

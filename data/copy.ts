@@ -73,6 +73,12 @@ export const masthead = {
   ] as readonly Link[],
   /** Rendered apart from the other links, as the one solid button in the bar. */
   cta: { label: "Join the waitlist", href: "/signup" } as Link,
+  themeToggle: {
+    groupLabel: "Color theme",
+    light: "Light theme",
+    system: "System theme",
+    dark: "Dark theme",
+  },
   menuLabel: "Menu",
   /** Names the dimmed backdrop behind the open phone menu, which closes it. */
   closeMenuLabel: "Close menu",
@@ -81,12 +87,21 @@ export const masthead = {
 /** The first thing a keyboard user reaches on every page: a jump past the header. */
 export const skipLink = { label: "Skip to main content", href: "#main" } as Link;
 
+export interface HeroPreview {
+  readonly src: string;
+  readonly darkSrc?: string;
+  readonly alt: string;
+  readonly width: number;
+  readonly height: number;
+}
+
 export const hero = {
   /**
    * Decorative: the "Quark" wordmark in the masthead already names the brand,
    * so an alt here would only repeat it. Hence the empty alt.
    */
   logo: { src: "/quark.png", alt: "" },
+  eyebrow: "Quark · Home cloud",
   headline: "Your family home base",
   /** The short form, for the footer and link lists. */
   subhead: "A private home cloud that plugs into your router.",
@@ -97,9 +112,47 @@ export const hero = {
     "documents on its built-in storage, or add a USB drive for more room.",
   primary: { label: "Join the waitlist", href: "/signup" } as Link,
   secondary: { label: "See how it works", href: "#how" } as Link,
+  /** Layered floating app previews echoing the App Store / Play Store headers. */
+  previews: {
+    photos: {
+      src: "/assets/product/screenshots/photos.webp",
+      darkSrc: "/assets/product/screenshots/photos-dark.webp",
+      alt: "Quark Photos showing a library grid of full-resolution photos grouped by day.",
+      width: 1600,
+      height: 1000,
+    },
+    books: {
+      src: "/assets/product/screenshots/books.webp",
+      darkSrc: "/assets/product/screenshots/books-dark.webp",
+      alt: "Quark Books displaying EPUB book covers in a personal library.",
+      width: 1600,
+      height: 1000,
+    },
+    calendar: {
+      src: "/assets/product/screenshots/calendar.webp",
+      darkSrc: "/assets/product/screenshots/calendar-dark.webp",
+      alt: "Quark Calendar showing color-coded shared household events.",
+      width: 1600,
+      height: 1000,
+    },
+    files: {
+      src: "/assets/product/screenshots/files.webp",
+      darkSrc: "/assets/product/screenshots/files-dark.webp",
+      alt: "Quark Files showing personal and household folders.",
+      width: 1600,
+      height: 1000,
+    },
+    mobile: {
+      src: "/assets/product/screenshots/music-mobile.webp",
+      darkSrc: "/assets/product/screenshots/music-mobile-dark.webp",
+      alt: "Quark Music streaming a personal audio library on mobile.",
+      width: 645,
+      height: 1398,
+    },
+  } as const satisfies Record<string, HeroPreview>,
   /**
    * Plain facts about the product and the business, set like a spec sheet
-   * beside the headline. Each one is backed by copy further down the page.
+   * below the hero stage. Each one is backed by copy further down the page.
    */
   factsLabel: "Quark at a glance",
   facts: [
@@ -228,10 +281,15 @@ export const howItWorks = {
   ] as readonly Step[],
 } as const;
 
+export type AccentDomain = "home" | "photos" | "files" | "books" | "calendar" | "music";
+
 /** One product screenshot in the landing-page app showcase, with desktop and mobile crops. */
 export interface AppSlide extends Slide {
   readonly label: string;
+  readonly accent: AccentDomain;
+  readonly darkSrc?: string;
   readonly mobileSrc: string;
+  readonly mobileDarkSrc?: string;
   readonly mobileWidth: number;
   readonly mobileHeight: number;
 }
@@ -239,16 +297,19 @@ export interface AppSlide extends Slide {
 export const appShowcase = {
   eyebrow: "Inside Quark",
   heading: "See the app.",
-  lede: "Real screens from Quark running on a home network — photos, files, books, music, calendar, and system health in one place.",
+  lede: "Real screens from Quark running on a home network — photos, files, books, calendar, and music in one place.",
   tabListLabel: "Quark app screens",
   slides: [
     {
       src: "/assets/product/screenshots/photos.webp",
+      darkSrc: "/assets/product/screenshots/photos-dark.webp",
       mobileSrc: "/assets/product/screenshots/photos-mobile.webp",
+      mobileDarkSrc: "/assets/product/screenshots/photos-mobile-dark.webp",
       alt: "Quark Photos showing a library grid of full-resolution photos grouped by day, with sidebar links for Trips, Archive, Private, Locations, and Albums.",
       caption:
         "Photos — full-resolution originals organized by day, month, and year on your own drive.",
       label: "Photos",
+      accent: "photos",
       width: 1600,
       height: 1000,
       mobileWidth: 645,
@@ -256,11 +317,14 @@ export const appShowcase = {
     },
     {
       src: "/assets/product/screenshots/files.webp",
+      darkSrc: "/assets/product/screenshots/files-dark.webp",
       mobileSrc: "/assets/product/screenshots/files-mobile.webp",
+      mobileDarkSrc: "/assets/product/screenshots/files-mobile-dark.webp",
       alt: "Quark Files showing personal household folders for Books, Documents, Music, Photos, and Spreadsheets, with a device storage bar at the bottom.",
       caption:
         "Files — browse, upload, and share personal and household folders from any browser or phone.",
       label: "Files",
+      accent: "files",
       width: 1600,
       height: 1000,
       mobileWidth: 645,
@@ -268,11 +332,14 @@ export const appShowcase = {
     },
     {
       src: "/assets/product/screenshots/books.webp",
+      darkSrc: "/assets/product/screenshots/books-dark.webp",
       mobileSrc: "/assets/product/screenshots/books-mobile.webp",
+      mobileDarkSrc: "/assets/product/screenshots/books-mobile-dark.webp",
       alt: "Quark Books library grid displaying EPUB book covers including Pride and Prejudice, Moby Dick, Alice's Adventures in Wonderland, and The Adventures of Sherlock Holmes.",
       caption:
         "Books — your PDF and EPUB library with covers, authors, collections, and reading progress.",
       label: "Books",
+      accent: "books",
       width: 1600,
       height: 1000,
       mobileWidth: 645,
@@ -280,11 +347,14 @@ export const appShowcase = {
     },
     {
       src: "/assets/product/screenshots/calendar.webp",
+      darkSrc: "/assets/product/screenshots/calendar-dark.webp",
       mobileSrc: "/assets/product/screenshots/calendar-mobile.webp",
+      mobileDarkSrc: "/assets/product/screenshots/calendar-mobile-dark.webp",
       alt: "Quark Calendar in week view displaying color-coded shared household events for five family members and whole-household activities.",
       caption:
         "Calendar — one shared household schedule with day, week, month, and upcoming views.",
       label: "Calendar",
+      accent: "calendar",
       width: 1600,
       height: 1000,
       mobileWidth: 645,
@@ -292,23 +362,14 @@ export const appShowcase = {
     },
     {
       src: "/assets/product/screenshots/music.webp",
+      darkSrc: "/assets/product/screenshots/music-dark.webp",
       mobileSrc: "/assets/product/screenshots/music-mobile.webp",
+      mobileDarkSrc: "/assets/product/screenshots/music-mobile-dark.webp",
       alt: "Quark Music songs view listing Claude Debussy's Clair de Lune and Ludwig van Beethoven's Moonlight Sonata with track durations and tabs for Songs, Albums, Artists, Genres, and Playlists.",
       caption:
         "Music — stream your own audio library across devices with albums, artists, and playlists.",
       label: "Music",
-      width: 1600,
-      height: 1000,
-      mobileWidth: 645,
-      mobileHeight: 1398,
-    },
-    {
-      src: "/assets/product/screenshots/system.webp",
-      mobileSrc: "/assets/product/screenshots/system-mobile.webp",
-      alt: "Quark Settings Health view displaying live CPU, memory, disk usage, and temperature meters alongside feature readiness checks.",
-      caption:
-        "System — check CPU, memory, disk space, and temperature at a glance without reading logs.",
-      label: "System",
+      accent: "music",
       width: 1600,
       height: 1000,
       mobileWidth: 645,

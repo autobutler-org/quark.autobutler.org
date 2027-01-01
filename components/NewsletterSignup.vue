@@ -46,8 +46,9 @@ withDefaults(defineProps<{ showHeading?: boolean }>(), {
 .form {
   padding: var(--card-pad);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-xl);
   background: var(--color-surface);
+  box-shadow: var(--shadow-card);
   text-align: left;
 }
 
@@ -110,19 +111,23 @@ button {
   height: 3rem;
   padding: 0 1.5rem;
   border: none;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-pill);
   background: var(--color-ink);
   color: var(--color-on-ink);
   font: inherit;
   font-weight: 500;
+  box-shadow: var(--shadow-tile);
   cursor: pointer;
   transition:
     background-color var(--duration-fast) ease,
-    transform var(--duration-fast) var(--ease-out);
+    box-shadow var(--duration-float) var(--ease-float),
+    transform var(--duration-float) var(--ease-float);
 }
 
 button:hover {
   background: var(--color-ink-hover);
+  box-shadow: var(--shadow-card);
+  transform: translateY(-1px);
 }
 
 button:active {

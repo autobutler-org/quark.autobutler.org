@@ -58,15 +58,23 @@ h2 {
   background: var(--color-surface);
   color: inherit;
   text-decoration: none;
-  box-shadow: var(--shadow-none);
+  box-shadow: var(--shadow-card);
   transition:
-    box-shadow var(--duration-fast) ease,
+    transform var(--duration-float) var(--ease-float),
+    box-shadow var(--duration-float) var(--ease-float),
     border-color var(--duration-fast) ease;
 }
 
 .card:hover {
   border-color: var(--color-border-strong);
-  box-shadow: var(--shadow-hover);
+  box-shadow: var(--shadow-card-hover);
+  transform: var(--lift-sm);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card:hover {
+    transform: none;
+  }
 }
 
 .title {

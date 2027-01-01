@@ -171,9 +171,12 @@ a.category-title:hover,
 
 .category-title.active,
 .pages a.active {
-  border-left-color: var(--color-text-strong);
+  border-left-color: var(--accent-home);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  background: var(--color-surface);
   color: var(--color-text-strong);
   font-weight: 600;
+  box-shadow: var(--shadow-tile);
 }
 
 @media (max-width: 860px) {

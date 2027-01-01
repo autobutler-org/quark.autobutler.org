@@ -3,9 +3,11 @@
  * literals. Media-query breakpoints stay literal because custom properties are
  * not allowed in media conditions; keep them in sync with --breakpoint-* below.
  *
- * Direction: a warm, light, editorial page — bone canvas, white cards with a
- * single hairline border, an off-black ink, and colour only as washed-out
- * pastels on tags. A matching warm dark variant follows the system setting.
+ * Direction: a warm, sunlit studio editorial page matching the App Store and
+ * Google Play creative set — warm cream paper canvas with soft atmospheric
+ * glows, layered floating product windows and cards with diffused ambient
+ * shadows, off-black ink, and domain-colored tracked eyebrows. A matching warm
+ * charcoal studio variant follows the system setting.
  */
 :root {
   color-scheme: light dark;
@@ -16,7 +18,7 @@
   --font-mono: "Geist Mono Variable", "SF Mono", ui-monospace, monospace;
 
   /* Type scale */
-  --text-display: clamp(2.75rem, 1.5rem + 6vw, 6.5rem);
+  --text-display: clamp(2.75rem, 1.5rem + 5.2vw, 5.5rem);
   --text-h1: clamp(2.5rem, 1.6rem + 3.6vw, 4.25rem);
   --text-h2: clamp(2rem, 1.4rem + 2.4vw, 3.25rem);
   --text-h3: 1.4rem;
@@ -27,123 +29,306 @@
   --text-micro: 0.8125rem;
   --tracking-tight: -0.03em;
   --tracking-snug: -0.015em;
-  --tracking-wide: 0.06em;
+  --tracking-wide: 0.08em;
+  --tracking-eyebrow: 0.16em;
   --leading-tight: 1.05;
   --leading-body: 1.6;
 
-  /* Canvas and surfaces */
-  --color-canvas: #f7f6f3;
-  --color-canvas-veil: rgba(247, 246, 243, 0.86);
+  /* Warm studio canvas and surfaces */
+  --color-canvas: #f9f6ef;
+  --color-canvas-bright: #fdfbf7;
+  --color-canvas-deep: #f2ece0;
+  --color-canvas-veil: rgba(253, 251, 247, 0.78);
   --color-surface: #ffffff;
-  --color-surface-sunken: #efeee9;
-  --color-grid-line: rgba(17, 17, 17, 0.045);
+  --color-surface-elevated: rgba(255, 255, 255, 0.88);
+  --color-surface-sunken: #f2ede3;
+  --color-grid-line: rgba(25, 23, 20, 0.04);
+
+  /* Atmospheric studio corner glows (matching appstore/headers/) */
+  --color-glow-sage: rgba(59, 110, 86, 0.065);
+  --color-glow-slate: rgba(44, 96, 152, 0.07);
+  --color-glow-warm: rgba(186, 134, 72, 0.055);
+
+  /* Floating window and device chrome */
+  --color-window-bar: #f5f2eb;
+  --color-window-dot: #d5cfc3;
+  --color-device-bezel: #181715;
+  --color-device-ring: rgba(255, 255, 255, 0.16);
+  --color-device-screen-bg: #faf9f6;
+
   /* Mask stops: only their alpha matters, never shown as colour. */
   --mask-opaque: #000;
   --mask-clear: rgba(0, 0, 0, 0);
 
   /* Lines */
-  --color-border: #e6e4de;
-  --color-border-strong: #d3d0c8;
+  --color-border: rgba(25, 23, 20, 0.085);
+  --color-border-strong: rgba(25, 23, 20, 0.15);
 
   /* Text */
-  --color-text: #2f3437;
-  --color-text-strong: #111111;
-  --color-text-muted: #6a6964;
+  --color-text: #3a3630;
+  --color-text-strong: #171512;
+  --color-text-muted: #645e55;
 
   /* Ink: solid controls (primary buttons) */
-  --color-ink: #111111;
-  --color-ink-hover: #333333;
-  --color-on-ink: #ffffff;
+  --color-ink: #171512;
+  --color-ink-hover: #2d2924;
+  --color-on-ink: #fdfbf7;
 
   /* Focus ring */
-  --color-focus: #1f6c9f;
+  --color-focus: #2e5d8f;
 
   /* Dims the page behind an open menu */
-  --color-scrim: rgba(17, 17, 17, 0.4);
+  --color-scrim: rgba(23, 21, 18, 0.36);
+
+  /* Per-app editorial eyebrow accents (WCAG AA on warm studio canvas) */
+  --accent-home: #366852;
+  --accent-photos: #366852;
+  --accent-files: #2e5d8f;
+  --accent-books: #8a5528;
+  --accent-calendar: #51468f;
+  --accent-music: #8a3b58;
 
   /* Muted pastels, for tags and small accents only */
   --pastel-red: #fdebec;
   --pastel-red-ink: #9f2f2d;
-  --pastel-blue: #e1f3fe;
-  --pastel-blue-ink: #1f6c9f;
-  --pastel-green: #edf3ec;
-  --pastel-green-ink: #346538;
-  --pastel-yellow: #fbf3db;
-  --pastel-yellow-ink: #956400;
+  --pastel-blue: #e3f1fc;
+  --pastel-blue-ink: #245787;
+  --pastel-green: #e9f2ec;
+  --pastel-green-ink: #2f5e48;
+  --pastel-yellow: #fbf2da;
+  --pastel-yellow-ink: #8a5a08;
 
-  /* Elevation: practically none */
-  --shadow-none: 0 0 0 rgba(0, 0, 0, 0);
-  --shadow-hover: 0 2px 8px rgba(0, 0, 0, 0.04);
+  /* Multi-layer diffused studio elevation */
+  --shadow-none: 0 0 0 rgba(28, 24, 18, 0);
+  --shadow-tile: 0 4px 12px rgba(28, 24, 18, 0.08), 0 1px 3px rgba(28, 24, 18, 0.05);
+  --shadow-pill: 0 8px 24px rgba(28, 24, 18, 0.07), 0 1px 4px rgba(28, 24, 18, 0.04);
+  --shadow-card: 0 8px 24px rgba(28, 24, 18, 0.055), 0 2px 6px rgba(28, 24, 18, 0.035);
+  --shadow-card-hover: 0 18px 42px rgba(28, 24, 18, 0.1), 0 4px 12px rgba(28, 24, 18, 0.05);
+  --shadow-hover: var(--shadow-card-hover);
+  --shadow-window: 0 24px 60px rgba(28, 24, 18, 0.13), 0 6px 18px rgba(28, 24, 18, 0.06);
+  --shadow-window-hover: 0 32px 76px rgba(28, 24, 18, 0.17), 0 10px 24px rgba(28, 24, 18, 0.08);
+  --shadow-device: 0 26px 64px rgba(22, 19, 14, 0.24), 0 6px 18px rgba(22, 19, 14, 0.11);
+  --shadow-device-hover: 0 34px 80px rgba(22, 19, 14, 0.29), 0 10px 26px rgba(22, 19, 14, 0.14);
 
   /* Shape */
-  --radius-sm: 4px;
-  --radius-md: 6px;
-  --radius-lg: 12px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 22px;
   --radius-pill: 9999px;
 
   /* Layout */
   --content-width: 74rem;
   --prose-width: 42rem;
-  --lede-width: 36rem;
+  --lede-width: 38rem;
   --gutter: clamp(1rem, 4vw, 2rem);
-  --section-gap: clamp(5rem, 10vw, 9rem);
+  --section-gap: clamp(5rem, 10vw, 8.5rem);
   --card-pad: clamp(1.5rem, 3vw, 2.25rem);
-  --header-height: 4rem;
+  --header-height: 4.25rem;
   --breakpoint-sm: 640px;
   --breakpoint-md: 960px;
 
   /* Motion */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-float: cubic-bezier(0.22, 1, 0.36, 1);
   --duration-fast: 200ms;
-  --duration-reveal: 600ms;
+  --duration-float: 340ms;
+  --duration-reveal: 640ms;
+  --lift-sm: translateY(-2px);
+  --lift-md: translateY(-4px);
   --press: scale(0.98);
 }
 
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-canvas: #151412;
+  --color-canvas-bright: #1e1c19;
+  --color-canvas-deep: #100f0d;
+  --color-canvas-veil: rgba(24, 23, 20, 0.78);
+  --color-surface: #1d1b18;
+  --color-surface-elevated: rgba(31, 29, 26, 0.88);
+  --color-surface-sunken: #25231f;
+  --color-grid-line: rgba(255, 255, 255, 0.035);
+
+  --color-glow-sage: rgba(94, 173, 136, 0.085);
+  --color-glow-slate: rgba(96, 152, 214, 0.09);
+  --color-glow-warm: rgba(214, 158, 92, 0.06);
+
+  --color-window-bar: #23211d;
+  --color-window-dot: #4a463f;
+  --color-device-bezel: #0c0b0a;
+  --color-device-ring: rgba(255, 255, 255, 0.16);
+  --color-device-screen-bg: #151412;
+
+  --color-border: rgba(244, 240, 232, 0.09);
+  --color-border-strong: rgba(244, 240, 232, 0.17);
+
+  --color-text: #d7d3cb;
+  --color-text-strong: #f4f1ea;
+  --color-text-muted: #9e988e;
+
+  --color-ink: #f4f1ea;
+  --color-ink-hover: #e2ddd3;
+  --color-on-ink: #151412;
+
+  --color-focus: #8ab8e8;
+  --color-scrim: rgba(0, 0, 0, 0.62);
+
+  --accent-home: #86c7a7;
+  --accent-photos: #86c7a7;
+  --accent-files: #8ab8e8;
+  --accent-books: #e2ad7b;
+  --accent-calendar: #b5aae8;
+  --accent-music: #e39bb5;
+
+  --pastel-red: #3a2323;
+  --pastel-red-ink: #f2aaa7;
+  --pastel-blue: #172c3a;
+  --pastel-blue-ink: #8cc7ee;
+  --pastel-green: #1e2e24;
+  --pastel-green-ink: #96d1b0;
+  --pastel-yellow: #352d18;
+  --pastel-yellow-ink: #e6c475;
+
+  --shadow-tile:
+    0 6px 16px rgba(0, 0, 0, 0.42), 0 1px 4px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --shadow-pill:
+    0 10px 28px rgba(0, 0, 0, 0.45), 0 2px 6px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --shadow-card:
+    0 10px 28px rgba(0, 0, 0, 0.36), 0 2px 8px rgba(0, 0, 0, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  --shadow-card-hover:
+    0 20px 48px rgba(0, 0, 0, 0.52), 0 6px 16px rgba(0, 0, 0, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  --shadow-window:
+    0 26px 68px rgba(0, 0, 0, 0.62), 0 8px 20px rgba(0, 0, 0, 0.38),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --shadow-window-hover:
+    0 36px 86px rgba(0, 0, 0, 0.72), 0 12px 28px rgba(0, 0, 0, 0.44),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --shadow-device: 0 28px 70px rgba(0, 0, 0, 0.7), 0 8px 22px rgba(0, 0, 0, 0.45);
+  --shadow-device-hover: 0 36px 88px rgba(0, 0, 0, 0.78), 0 12px 30px rgba(0, 0, 0, 0.5);
+}
+
 @media (prefers-color-scheme: dark) {
-  :root {
-    --color-canvas: #161615;
-    --color-canvas-veil: rgba(22, 22, 21, 0.86);
-    --color-surface: #1d1d1b;
-    --color-surface-sunken: #252523;
+  :root:not([data-theme="light"]) {
+    --color-canvas: #151412;
+    --color-canvas-bright: #1e1c19;
+    --color-canvas-deep: #100f0d;
+    --color-canvas-veil: rgba(24, 23, 20, 0.78);
+    --color-surface: #1d1b18;
+    --color-surface-elevated: rgba(31, 29, 26, 0.88);
+    --color-surface-sunken: #25231f;
     --color-grid-line: rgba(255, 255, 255, 0.035);
 
-    --color-border: #2d2c29;
-    --color-border-strong: #3e3d39;
+    --color-glow-sage: rgba(94, 173, 136, 0.085);
+    --color-glow-slate: rgba(96, 152, 214, 0.09);
+    --color-glow-warm: rgba(214, 158, 92, 0.06);
 
-    --color-text: #d6d5d0;
-    --color-text-strong: #f2f1ee;
-    --color-text-muted: #9c9a94;
+    --color-window-bar: #23211d;
+    --color-window-dot: #4a463f;
+    --color-device-bezel: #0c0b0a;
+    --color-device-ring: rgba(255, 255, 255, 0.16);
+    --color-device-screen-bg: #151412;
 
-    --color-ink: #f2f1ee;
-    --color-ink-hover: #d6d5d0;
-    --color-on-ink: #161615;
+    --color-border: rgba(244, 240, 232, 0.09);
+    --color-border-strong: rgba(244, 240, 232, 0.17);
 
-    --color-focus: #8cc7ee;
-    --color-scrim: rgba(0, 0, 0, 0.6);
+    --color-text: #d7d3cb;
+    --color-text-strong: #f4f1ea;
+    --color-text-muted: #9e988e;
+
+    --color-ink: #f4f1ea;
+    --color-ink-hover: #e2ddd3;
+    --color-on-ink: #151412;
+
+    --color-focus: #8ab8e8;
+    --color-scrim: rgba(0, 0, 0, 0.62);
+
+    --accent-home: #86c7a7;
+    --accent-photos: #86c7a7;
+    --accent-files: #8ab8e8;
+    --accent-books: #e2ad7b;
+    --accent-calendar: #b5aae8;
+    --accent-music: #e39bb5;
 
     --pastel-red: #3a2323;
     --pastel-red-ink: #f2aaa7;
     --pastel-blue: #172c3a;
     --pastel-blue-ink: #8cc7ee;
-    --pastel-green: #1e2e20;
-    --pastel-green-ink: #9fcca2;
+    --pastel-green: #1e2e24;
+    --pastel-green-ink: #96d1b0;
     --pastel-yellow: #352d18;
     --pastel-yellow-ink: #e6c475;
 
-    --shadow-hover: 0 2px 8px rgba(0, 0, 0, 0.3);
+    --shadow-tile:
+      0 6px 16px rgba(0, 0, 0, 0.42), 0 1px 4px rgba(0, 0, 0, 0.28),
+      inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    --shadow-pill:
+      0 10px 28px rgba(0, 0, 0, 0.45), 0 2px 6px rgba(0, 0, 0, 0.3),
+      inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    --shadow-card:
+      0 10px 28px rgba(0, 0, 0, 0.36), 0 2px 8px rgba(0, 0, 0, 0.24),
+      inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    --shadow-card-hover:
+      0 20px 48px rgba(0, 0, 0, 0.52), 0 6px 16px rgba(0, 0, 0, 0.32),
+      inset 0 1px 0 rgba(255, 255, 255, 0.07);
+    --shadow-window:
+      0 26px 68px rgba(0, 0, 0, 0.62), 0 8px 20px rgba(0, 0, 0, 0.38),
+      inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    --shadow-window-hover:
+      0 36px 86px rgba(0, 0, 0, 0.72), 0 12px 28px rgba(0, 0, 0, 0.44),
+      inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    --shadow-device: 0 28px 70px rgba(0, 0, 0, 0.7), 0 8px 22px rgba(0, 0, 0, 0.45);
+    --shadow-device-hover: 0 36px 88px rgba(0, 0, 0, 0.78), 0 12px 30px rgba(0, 0, 0, 0.5);
+  }
+}
+
+/* Theme-aware image swap that responds to both OS prefers-color-scheme and data-theme. */
+.theme-img-dark {
+  display: none !important;
+}
+
+:root[data-theme="dark"] .theme-img-light {
+  display: none !important;
+}
+
+:root[data-theme="dark"] .theme-img-dark {
+  display: block !important;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-img-light {
+    display: none !important;
+  }
+
+  :root:not([data-theme="light"]) .theme-img-dark {
+    display: block !important;
   }
 }
 
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  scroll-padding-top: calc(var(--header-height) + 1rem);
+  scroll-padding-top: calc(var(--header-height) + 1.5rem);
 }
 
 body {
   margin: 0;
   min-height: 100vh;
-  background: var(--color-canvas);
+  background: radial-gradient(
+      ellipse 120% 55% at 50% 0%,
+      var(--color-canvas-bright) 0%,
+      var(--color-canvas) 58%,
+      var(--color-canvas-deep) 100%
+    )
+    var(--color-canvas);
   color: var(--color-text);
   font-family: var(--font-sans);
   font-size: var(--text-body);
@@ -164,7 +349,7 @@ body {
 }
 
 /*
- * Scroll-entry reveal for major blocks: a 12px rise and fade tied to the
+ * Scroll-entry reveal for major blocks: a gentle rise and fade tied to the
  * element entering the viewport. Pure CSS (scroll-driven animation), so it
  * needs no observer and costs nothing where unsupported — content is simply
  * shown at rest. Gated on motion preference.
@@ -172,7 +357,7 @@ body {
 @keyframes reveal {
   from {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(18px) scale(0.985);
   }
 
   to {
@@ -181,18 +366,40 @@ body {
   }
 }
 
+/* Subtle ambient breathing float for layered decorative hero/showcase chrome. */
+@keyframes float-drift {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
     .reveal {
       animation: reveal linear both;
       animation-timeline: view();
-      animation-range: entry 0% entry 40%;
+      animation-range: entry 0% entry 36%;
     }
+  }
+
+  .float-ambient {
+    animation: float-drift 7.5s ease-in-out infinite;
+  }
+
+  .float-ambient-delayed {
+    animation: float-drift 9s ease-in-out -3.2s infinite;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .reveal {
+  .reveal,
+  .float-ambient,
+  .float-ambient-delayed {
     animation: none;
   }
 }

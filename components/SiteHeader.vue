@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref } from "vue";
 
+import ThemeToggle from "./ThemeToggle.vue";
 import { hero, masthead } from "~/data/copy";
 
 const menuOpen = ref(false);
@@ -18,7 +19,9 @@ function closeMenu(): void {
   <header class="masthead" @keydown.esc="closeMenu">
     <div class="bar">
       <a href="/" class="wordmark">
-        <img class="mark" :src="hero.logo.src" alt="" width="912" height="912" />
+        <span class="mark-tile" aria-hidden="true">
+          <img class="mark" :src="hero.logo.src" alt="" width="912" height="912" />
+        </span>
         <span class="wordmark-text">{{ masthead.wordmark }}</span>
       </a>
       <nav id="site-nav" aria-label="Site" :class="{ open: menuOpen }">
@@ -27,6 +30,7 @@ function closeMenu(): void {
         </a>
       </nav>
       <div class="end">
+        <ThemeToggle />
         <a class="cta" :href="masthead.cta.href">{{ masthead.cta.label }}</a>
         <button
           type="button"
@@ -60,12 +64,17 @@ function closeMenu(): void {
 <style scoped>
 .masthead {
   position: sticky;
-  top: 0;
+  top: 0.75rem;
   z-index: 10;
-  border-bottom: 1px solid var(--color-border);
+  width: min(calc(100% - 2 * var(--gutter)), var(--content-width));
+  margin: 0.75rem auto 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
   background: var(--color-canvas-veil);
-  -webkit-backdrop-filter: saturate(1.4) blur(12px);
-  backdrop-filter: saturate(1.4) blur(12px);
+  box-shadow: var(--shadow-pill);
+  -webkit-backdrop-filter: saturate(1.5) blur(16px);
+  backdrop-filter: saturate(1.5) blur(16px);
+  box-sizing: border-box;
 }
 
 .bar {
@@ -74,27 +83,37 @@ function closeMenu(): void {
   align-items: center;
   gap: 2rem;
   width: 100%;
-  max-width: var(--content-width);
   height: var(--header-height);
-  margin: 0 auto;
-  padding: 0 var(--gutter);
+  padding: 0 0.75rem 0 1rem;
   box-sizing: border-box;
 }
 
 .wordmark {
   display: inline-flex;
   align-items: center;
-  gap: 0.6rem;
+  gap: 0.65rem;
   font-family: var(--font-serif);
-  font-size: 1.5rem;
+  font-size: 1.45rem;
   font-weight: 500;
   letter-spacing: var(--tracking-snug);
   color: var(--color-text-strong);
   text-decoration: none;
 }
 
+.mark-tile {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid var(--color-border);
+  border-radius: 9px;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-tile);
+  flex: none;
+}
+
 .mark {
-  width: 1.5rem;
+  width: 1.35rem;
   height: auto;
 }
 
@@ -108,12 +127,13 @@ function closeMenu(): void {
 
 nav {
   display: flex;
-  gap: 1.75rem;
+  gap: 1.5rem;
   margin-right: auto;
   font-size: var(--text-small);
 }
 
 nav a {
+  padding: 0.35rem 0.25rem;
   color: var(--color-text-muted);
   text-decoration: none;
   transition: color var(--duration-fast) ease;
@@ -133,21 +153,25 @@ nav a:hover {
   display: inline-flex;
   align-items: center;
   height: 2.75rem;
-  padding: 0 1rem;
-  border-radius: var(--radius-md);
+  padding: 0 1.2rem;
+  border-radius: var(--radius-pill);
   background: var(--color-ink);
   color: var(--color-on-ink);
   font-size: var(--text-small);
   font-weight: 500;
   text-decoration: none;
   white-space: nowrap;
+  box-shadow: var(--shadow-tile);
   transition:
     background-color var(--duration-fast) ease,
-    transform var(--duration-fast) var(--ease-out);
+    box-shadow var(--duration-float) var(--ease-float),
+    transform var(--duration-float) var(--ease-float);
 }
 
 .cta:hover {
   background: var(--color-ink-hover);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-card);
 }
 
 .cta:active {
@@ -162,8 +186,9 @@ nav a:hover {
   height: 2.75rem;
   padding: 0;
   border: 1px solid var(--color-border-strong);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-pill);
   background: var(--color-surface);
+  box-shadow: var(--shadow-tile);
   cursor: pointer;
 }
 
@@ -192,9 +217,16 @@ nav a:hover {
 }
 
 @media (max-width: 760px) {
+  .masthead {
+    top: 0.5rem;
+    margin-top: 0.5rem;
+    border-radius: var(--radius-xl);
+  }
+
   .bar {
     justify-content: space-between;
     gap: 0.5rem;
+    padding: 0 0.65rem 0 0.85rem;
   }
 
   .menu-toggle {
@@ -204,15 +236,17 @@ nav a:hover {
   nav {
     display: none;
     position: absolute;
-    top: 100%;
+    top: calc(100% + 0.5rem);
     left: 0;
     right: 0;
     flex-direction: column;
     gap: 0;
     margin: 0;
-    padding: 0.5rem var(--gutter) 1rem;
-    border-bottom: 1px solid var(--color-border);
-    background: var(--color-canvas);
+    padding: 0.5rem 1.15rem 0.75rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-card-hover);
     font-size: var(--text-body);
   }
 
@@ -244,10 +278,55 @@ nav a:hover {
   }
 }
 
-/* Room for the wordmark, the button and the menu on the narrowest phones. */
-@media (max-width: 360px) {
+/* Room for the wordmark, theme button, CTA, and menu on the narrowest phones. */
+@media (max-width: 480px) {
+  .masthead {
+    width: calc(100% - 1rem);
+  }
+
+  .bar {
+    gap: 0.35rem;
+    padding: 0 0.45rem 0 0.55rem;
+  }
+
+  .wordmark {
+    gap: 0.4rem;
+    font-size: 1.2rem;
+  }
+
+  .mark-tile {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+
+  .mark {
+    width: 1.15rem;
+  }
+
+  .end {
+    gap: 0.3rem;
+  }
+
   .cta {
-    padding: 0 0.6rem;
+    padding: 0 0.65rem;
+    font-size: var(--text-micro);
+  }
+}
+
+@media (max-width: 360px) {
+  .wordmark {
+    font-size: 1.1rem;
+  }
+
+  .cta {
+    padding: 0 0.5rem;
+    font-size: 0.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cta:hover {
+    transform: none;
   }
 }
 </style>

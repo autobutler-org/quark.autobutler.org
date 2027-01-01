@@ -183,15 +183,18 @@ h1 {
   flex: 1 1 16rem;
   min-width: 0;
   height: 3.25rem;
-  padding: 0 1rem;
+  padding: 0 1.25rem;
   box-sizing: border-box;
-  border: 1px solid var(--color-border-strong);
-  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
   background: var(--color-surface);
   color: var(--color-text-strong);
   font: inherit;
   font-size: 1.0625rem;
-  transition: border-color var(--duration-fast) ease;
+  box-shadow: var(--shadow-card);
+  transition:
+    border-color var(--duration-fast) ease,
+    box-shadow var(--duration-fast) ease;
 }
 
 .search-input::placeholder {
@@ -199,23 +202,28 @@ h1 {
 }
 
 .search-input:focus {
-  border-color: var(--color-text-muted);
+  border-color: var(--color-border-strong);
+  box-shadow: var(--shadow-card-hover);
 }
 
 .clear {
   height: 3.25rem;
-  padding: 0 1.1rem;
-  border: 1px solid var(--color-border-strong);
-  border-radius: var(--radius-md);
+  padding: 0 1.25rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
   background: var(--color-surface);
   color: var(--color-text-strong);
   font: inherit;
+  box-shadow: var(--shadow-tile);
   cursor: pointer;
-  transition: border-color var(--duration-fast) ease;
+  transition:
+    border-color var(--duration-fast) ease,
+    box-shadow var(--duration-fast) ease;
 }
 
 .clear:hover {
-  border-color: var(--color-text-muted);
+  border-color: var(--color-border-strong);
+  box-shadow: var(--shadow-card);
 }
 
 .count {
@@ -252,15 +260,17 @@ h1 {
   background: var(--color-surface);
   color: inherit;
   text-decoration: none;
-  box-shadow: var(--shadow-none);
+  box-shadow: var(--shadow-card);
   transition:
-    box-shadow var(--duration-fast) ease,
+    transform var(--duration-float) var(--ease-float),
+    box-shadow var(--duration-float) var(--ease-float),
     border-color var(--duration-fast) ease;
 }
 
 .card:hover {
   border-color: var(--color-border-strong);
-  box-shadow: var(--shadow-hover);
+  box-shadow: var(--shadow-card-hover);
+  transform: var(--lift-sm);
 }
 
 .card h3 {
@@ -311,6 +321,7 @@ h1 {
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   background: var(--color-surface);
+  box-shadow: var(--shadow-card);
 }
 
 .category h3 {

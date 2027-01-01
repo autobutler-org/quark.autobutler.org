@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { nextTick, ref } from "vue";
 
+import DeviceFrame from "./DeviceFrame.vue";
 import SectionIntro from "./SectionIntro.vue";
 import { features } from "~/data/copy";
 
@@ -55,7 +56,12 @@ async function toggleFeature(name: string) {
 
 <template>
   <section class="features">
-    <SectionIntro :eyebrow="features.eyebrow" :heading="features.heading" :lede="features.lede" />
+    <SectionIntro
+      :eyebrow="features.eyebrow"
+      :heading="features.heading"
+      :lede="features.lede"
+      accent="files"
+    />
     <ul ref="gridRef" class="bento">
       <li
         v-for="(feature, index) in features.items"
@@ -109,14 +115,16 @@ async function toggleFeature(name: string) {
           <div class="detail">
             <p>{{ feature.body }}</p>
             <div v-if="feature.screenshot" class="shot">
-              <img
-                :src="feature.screenshot.src"
-                :alt="feature.screenshot.alt"
-                :width="feature.screenshot.width"
-                :height="feature.screenshot.height"
-                loading="lazy"
-                decoding="async"
-              />
+              <DeviceFrame variant="phone">
+                <img
+                  :src="feature.screenshot.src"
+                  :alt="feature.screenshot.alt"
+                  :width="feature.screenshot.width"
+                  :height="feature.screenshot.height"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </DeviceFrame>
             </div>
           </div>
         </details>
@@ -148,25 +156,29 @@ async function toggleFeature(name: string) {
 .card {
   display: flex;
   flex-direction: column;
-  padding: var(--card-pad);
+  padding: 0;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   background: var(--color-surface);
-  box-shadow: var(--shadow-none);
+  box-shadow: var(--shadow-card);
   transition:
-    box-shadow var(--duration-fast) ease,
+    transform var(--duration-float) var(--ease-float),
+    box-shadow var(--duration-float) var(--ease-float),
     border-color var(--duration-fast) ease,
     background-color var(--duration-fast) ease;
 }
 
 .card:hover {
-  box-shadow: var(--shadow-hover);
+  border-color: var(--color-border-strong);
+  box-shadow: var(--shadow-card-hover);
+  transform: var(--lift-sm);
 }
 
 .card.expanded,
 .card:has(> details[open]) {
   border-color: var(--color-border-strong);
-  box-shadow: var(--shadow-hover);
+  box-shadow: var(--shadow-card-hover);
+  transform: none;
 }
 
 details {
@@ -179,9 +191,15 @@ summary {
   display: flex;
   flex-direction: column;
   flex: 1;
-  border-radius: var(--radius-md);
+  padding: var(--card-pad);
+  border-radius: var(--radius-lg);
   cursor: pointer;
   list-style: none;
+}
+
+details[open] summary {
+  flex: 0 0 auto;
+  padding-bottom: 0;
 }
 
 summary::-webkit-details-marker {
@@ -192,21 +210,46 @@ summary::-webkit-details-marker {
   display: flex;
   align-items: center;
   gap: 1rem;
-  min-height: 1.5rem;
-  margin-bottom: 1.5rem;
+  min-height: 2.75rem;
+  margin: -0.5rem -0.5rem 1.25rem 0;
 }
 
 .toggle {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-sunken);
+  transition:
+    background-color var(--duration-fast) ease,
+    border-color var(--duration-fast) ease,
+    box-shadow var(--duration-fast) ease;
+}
+
+.toggle::after {
+  content: "";
   width: 0.5rem;
   height: 0.5rem;
-  border-right: 2px solid var(--color-text-muted);
-  border-bottom: 2px solid var(--color-text-muted);
+  margin-top: -0.18rem;
+  border-right: 1.75px solid var(--color-text-strong);
+  border-bottom: 1.75px solid var(--color-text-strong);
   transform: rotate(45deg);
   transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-details[open] .toggle {
+summary:hover .toggle {
+  border-color: var(--color-border-strong);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-tile);
+}
+
+details[open] .toggle::after {
+  margin-top: 0.22rem;
   transform: rotate(-135deg);
 }
 
@@ -464,6 +507,7 @@ h3 {
   flex-direction: column;
   gap: 1.25rem;
   margin-top: 1rem;
+  padding: 0 var(--card-pad) var(--card-pad);
 }
 
 details[open] .detail {
@@ -506,20 +550,14 @@ p {
 
 .shot {
   width: 100%;
-  max-width: 14rem;
-  margin: 0.25rem auto 0;
-  overflow: hidden;
-  aspect-ratio: 645 / 1398;
-  border: 1px solid var(--color-border-strong);
-  border-radius: 1.5rem;
-  background: var(--color-surface-sunken);
-  box-shadow: var(--shadow-hover);
+  max-width: 14.5rem;
+  margin: 0.5rem auto 0;
 }
 
 .shot img {
   display: block;
   width: 100%;
-  height: 100%;
+  aspect-ratio: 645 / 1398;
   object-fit: cover;
 }
 
@@ -556,6 +594,10 @@ p {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .card:hover {
+    transform: none;
+  }
+
   details[open] .detail,
   details[open] .shot {
     animation: none;
