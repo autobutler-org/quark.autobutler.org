@@ -35,6 +35,18 @@ describe("SiteHeader", () => {
     expect(cta?.text()).toBe(masthead.cta.label);
   });
 
+  it("offers first-time setup in the bar and in the phone menu", () => {
+    const wrapper = mount(SiteHeader);
+    const setupLinks = wrapper
+      .findAll("a")
+      .filter((anchor) => anchor.text() === "Setting Up First Time");
+    expect(setupLinks.map((anchor) => anchor.attributes("href"))).toEqual([
+      "/docs/start/getting-started",
+      "/docs/start/getting-started",
+    ]);
+    expect(wrapper.get("nav").text()).toContain("Setting Up First Time");
+  });
+
   it("starts with the mobile menu collapsed", () => {
     const wrapper = mount(SiteHeader);
     expect(wrapper.get("button.menu-toggle").attributes("aria-expanded")).toBe("false");

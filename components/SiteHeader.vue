@@ -25,12 +25,16 @@ function closeMenu(): void {
         <span class="wordmark-text">{{ masthead.wordmark }}</span>
       </a>
       <nav id="site-nav" aria-label="Site" :class="{ open: menuOpen }">
+        <a class="setup setup-menu" :href="masthead.setup.href" @click="closeMenu">
+          {{ masthead.setup.label }}
+        </a>
         <a v-for="link in masthead.links" :key="link.href" :href="link.href" @click="closeMenu">
           {{ link.label }}
         </a>
       </nav>
       <div class="end">
         <ThemeToggle />
+        <a class="setup setup-bar" :href="masthead.setup.href">{{ masthead.setup.label }}</a>
         <a class="cta" :href="masthead.cta.href">{{ masthead.cta.label }}</a>
         <button
           type="button"
@@ -132,14 +136,14 @@ nav {
   font-size: var(--text-small);
 }
 
-nav a {
+nav a:not(.setup) {
   padding: 0.35rem 0.25rem;
   color: var(--color-text-muted);
   text-decoration: none;
   transition: color var(--duration-fast) ease;
 }
 
-nav a:hover {
+nav a:not(.setup):hover {
   color: var(--color-text-strong);
 }
 
@@ -149,7 +153,8 @@ nav a:hover {
   gap: 0.5rem;
 }
 
-.cta {
+.cta,
+.setup {
   display: inline-flex;
   align-items: center;
   height: 2.75rem;
@@ -168,13 +173,27 @@ nav a:hover {
     transform var(--duration-float) var(--ease-float);
 }
 
+.setup {
+  background: var(--accent-home);
+}
+
+/* The phone menu's copy of the setup button; the bar has its own above 700px. */
+.setup-menu {
+  display: none;
+}
+
 .cta:hover {
   background: var(--color-ink-hover);
+}
+
+.cta:hover,
+.setup:hover {
   transform: translateY(-1px);
   box-shadow: var(--shadow-card);
 }
 
-.cta:active {
+.cta:active,
+.setup:active {
   transform: var(--press);
 }
 
@@ -216,7 +235,7 @@ nav a:hover {
   display: none;
 }
 
-@media (max-width: 760px) {
+@media (max-width: 1100px) {
   .masthead {
     top: 0.5rem;
     margin-top: 0.5rem;
@@ -267,7 +286,7 @@ nav a:hover {
     cursor: pointer;
   }
 
-  nav a {
+  nav a:not(.setup) {
     padding: 0.85rem 0;
     border-bottom: 1px solid var(--color-border);
     color: var(--color-text-strong);
@@ -275,6 +294,19 @@ nav a:hover {
 
   nav a:last-child {
     border-bottom: none;
+  }
+}
+
+/* The bar has no room for a second button, so setup leads the menu instead. */
+@media (max-width: 700px) {
+  .setup-bar {
+    display: none;
+  }
+
+  .setup-menu {
+    display: flex;
+    justify-content: center;
+    margin: 0.5rem 0;
   }
 }
 
@@ -325,7 +357,8 @@ nav a:hover {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .cta:hover {
+  .cta:hover,
+  .setup:hover {
     transform: none;
   }
 }
